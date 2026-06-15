@@ -1,0 +1,52 @@
+name: Robothon CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r submissions/TEAM_HERMES/requirements.txt
+        
+    - name: Run evaluation
+      run: |
+        cd submissions/TEAM_HERMES
+        python robot_controller/robot_controller.py
+        
+    - name: Run robustness test
+      run: |
+        cd submissions/TEAM_HERMES
+        python evaluation/robust_simulator.py
+        
+    - name: Check performance
+      run: |
+        cd submissions/TEAM_HERMES
+        python -c "
+        import json
+        with open('evaluation_report.json', 'r') as f:
+            report = json.load(f)
+        print(f\"综合分数: {report.get('comprehensive_score', 0)}\")
+        print(f\"稳定性: {report.get('stability_score', 0)}\")
+        print(f\"效率: {report.get('efficiency_score', 0)}\")
+        print(f\"成功率: {report.get('success_rate_score', 0)}\")
+        if report.get('comprehensive_score', 0) < 60:
+            print('❌ 性能不达标')
+            exit(1)
+        else:
+            print('✅ 性能达标')
+        "
