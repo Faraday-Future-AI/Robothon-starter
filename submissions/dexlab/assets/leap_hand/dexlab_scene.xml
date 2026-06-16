@@ -1,0 +1,73 @@
+<mujoco model="dexlab_leap_reorient">
+  <!--
+    DexLab in-hand reorientation scene.
+    Includes the (pristine) LEAP right-hand model and adds a manipulable,
+    marked object plus object-frame sensors. The hand is palm-up by default,
+    so the object rests in the finger cage and gravity aids stability.
+    Authored for Robothon 2026 (see ../../README.md). LEAP hand: MIT, see LICENSE.
+  -->
+  <include file="right_hand.xml"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <statistic center="0.04 0 0.13" extent="0.35"/>
+
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.85 0.88 0.92 1"/>
+    <global azimuth="130" elevation="-35" offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.78 0.84 0.92" rgb2="0.95 0.96 0.98"
+      width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge"
+      rgb1="0.92 0.93 0.95" rgb2="0.82 0.84 0.88" markrgb="0.7 0.72 0.78"
+      width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="6 6" reflectance="0.05"/>
+    <texture type="cube" name="obj_tex" builtin="checker" mark="cross"
+      rgb1="0.20 0.42 0.78" rgb2="0.96 0.97 0.99" markrgb="0.95 0.75 0.10"
+      width="128" height="128"/>
+    <material name="obj_core" texture="obj_tex" texuniform="true" specular="0.2" shininess="0.3"/>
+    <material name="mk_x" rgba="0.86 0.22 0.27 1"/>
+    <material name="mk_y" rgba="0.18 0.55 0.32 1"/>
+    <material name="mk_z" rgba="0.20 0.42 0.78 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.2 0.2 0.8" dir="-0.2 -0.2 -0.8" directional="true" diffuse="0.5 0.5 0.5"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- Showcase camera tracks the manipulation region. -->
+    <camera name="showcase" pos="0.18 -0.28 0.30" xyaxes="0.86 0.51 0 -0.22 0.37 0.90"/>
+    <camera name="topdown" pos="0.05 0.0 0.42" xyaxes="1 0 0 0 1 0"/>
+
+    <!--
+      Manipulable object: a marked sphere. Three orthogonal colored markers
+      (X=red, Y=green, Z=blue) make any rotation visually obvious. Markers are
+      non-colliding decoration; only obj_core participates in contact.
+    -->
+    <body name="obj" pos="0.052 0.018 0.165">
+      <freejoint name="obj_free"/>
+      <inertial pos="0 0 0" mass="0.045" diaginertia="1.2e-5 1.2e-5 1.2e-5"/>
+      <geom name="obj_core" type="sphere" size="0.026" material="obj_core"
+        friction="1.1 0.02 0.002" condim="6" priority="1"
+        solref="0.004 1" solimp="0.95 0.99 0.001"/>
+      <geom name="obj_mk_x" type="capsule" fromto="0 0 0 0.027 0 0" size="0.004"
+        material="mk_x" contype="0" conaffinity="0" mass="0"/>
+      <geom name="obj_mk_y" type="capsule" fromto="0 0 0 0 0.027 0" size="0.004"
+        material="mk_y" contype="0" conaffinity="0" mass="0"/>
+      <geom name="obj_mk_z" type="capsule" fromto="0 0 0 0 0 0.027" size="0.004"
+        material="mk_z" contype="0" conaffinity="0" mass="0"/>
+      <site name="obj_site" pos="0 0 0" size="0.003" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <!-- Object pose + motion: the feedback signals for reorientation control. -->
+    <framepos name="obj_pos" objtype="site" objname="obj_site"/>
+    <framequat name="obj_quat" objtype="site" objname="obj_site"/>
+    <framelinvel name="obj_linvel" objtype="site" objname="obj_site"/>
+    <frameangvel name="obj_angvel" objtype="site" objname="obj_site"/>
+  </sensor>
+</mujoco>
