@@ -17,13 +17,11 @@
     <!--
       Watermelon material hierarchy — shared by both whole and halved pieces:
         wm_green : outer skin, slightly waxy (low specular)
-        wm_dark  : dark stripes, stem, blossom scar
         wm_rind  : pale cream inner rind layer
         wm_red   : red flesh on cut face
         wm_seed  : dark oval seeds on cut face
     -->
     <material name="wm_green" rgba="0.12 0.55 0.08 1" specular="0.15" shininess="0.25"/>
-    <material name="wm_dark"  rgba="0.05 0.30 0.04 1"/>
     <material name="wm_rind"  rgba="0.93 0.90 0.78 1" specular="0.05" shininess="0.10"/>
     <material name="wm_red"   rgba="0.90 0.12 0.12 1" specular="0.05" shininess="0.10"/>
     <material name="wm_seed"  rgba="0.10 0.06 0.03 1"/>
@@ -41,7 +39,7 @@
     <!-- Table: surface at z=0.55 -->
     <body name="table">
       <geom name="tabletop" type="box" size="0.50 0.38 0.025"
-            pos="0 0.28 0.525" material="wood"/>
+            pos="0 0.28 0.525" material="wood" friction="1 0.005 0.001" condim="6"/>
       <geom type="cylinder" size="0.025 0.26" pos="-0.45 -0.06 0.26"
             material="wood" contype="0" conaffinity="0"/>
       <geom type="cylinder" size="0.025 0.26" pos=" 0.45 -0.06 0.26"
@@ -61,25 +59,12 @@
       <freejoint name="wm_free"/>
       <geom name="wm_whole" type="ellipsoid" size="0.12 0.09 0.09"
             material="wm_green" mass="1.5"/>
-      <!-- 6 dark stripes at 60° intervals (pole-to-pole) -->
-      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0  0.082  0.000"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0  0.041  0.071"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0 -0.041  0.071"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0 -0.082  0.000"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0 -0.041 -0.071"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0  0.041 -0.071"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <!-- stem nub at +x pole (extends just past ellipsoid tip at x=0.12) -->
-      <geom type="cylinder" size="0.008 0.013" pos="0.130 0 0" euler="0 90 0"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
-      <!-- dried blossom scar at -x pole -->
-      <geom type="sphere" size="0.011" pos="-0.120 0 0"
-            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <!-- subtle highlight patch: slightly brighter green toward the sun (+x -y +z) -->
+      <geom type="ellipsoid" size="0.09 0.058 0.036" pos="0.015 -0.022 0.085"
+            rgba="0.22 0.70 0.14 0.28" mass="0" contype="0" conaffinity="0"/>
+      <!-- stem: thin capsule rooted at +x tip, slight off-axis tilt -->
+      <geom type="capsule" size="0.004 0.010" pos="0.131 0 0.003" euler="0 83 0"
+            rgba="0.22 0.30 0.07 1" mass="0" contype="0" conaffinity="0"/>
     </body>
 
     <!--
@@ -99,9 +84,18 @@
     -->
     <body name="wm_half_L" pos="-0.07 0.28 -5.0">
       <freejoint name="wm_L_free"/>
-      <geom name="wm_left" type="ellipsoid" size="0.065 0.09 0.09"
-            material="wm_green" rgba="0.12 0.55 0.08 0" mass="0.5"
-            friction="0.4 0.005 0.0001"/>
+      <!--
+        Collision: horizontal cylinder (axis=y), radius=0.09 matches ellipsoid height.
+        Constant contact radius means CM stays at fixed z while rolling — no cartwheel.
+      -->
+      <geom name="wm_left_col" type="cylinder" size="0.09"
+            fromto="0 -0.085 0  0 0.085 0"
+            mass="0.5" friction="0.4 0.005 0.003" condim="6"
+            rgba="0 0 0 0"/>
+      <!-- Visual: half-ellipsoid shell (shorter x), no physics -->
+      <geom name="wm_left" type="ellipsoid" size="0.060 0.09 0.09"
+            material="wm_green" rgba="0.12 0.55 0.08 0" mass="0"
+            contype="0" conaffinity="0"/>
       <geom name="wm_left_rind" type="cylinder" size="0.086 0.002"
             pos="0.057 0 0" euler="0 90 0"
             material="wm_rind" rgba="0.93 0.90 0.78 0"
@@ -110,30 +104,40 @@
             pos="0.062 0 0" euler="0 90 0"
             material="wm_red" rgba="0.90 0.12 0.12 0"
             mass="0" contype="0" conaffinity="0"/>
-      <!-- 4 seed dots scattered on red flesh zone (r=30–57mm from center) -->
+      <!-- 5 seeds: irregular scatter at varying r (35–63 mm), non-uniform angles -->
       <geom name="wm_left_seed1" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="0.063  0.030  0.030"
+            pos="0.063  0.050  0.028"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_left_seed2" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="0.063 -0.040  0.025"
+            pos="0.064 -0.020  0.055"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_left_seed3" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="0.063  0.048 -0.030"
+            pos="0.063  0.038 -0.050"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_left_seed4" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="0.063 -0.025 -0.045"
+            pos="0.063 -0.060 -0.010"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_left_seed5" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="0.064  0.018  0.030"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
     </body>
 
     <body name="wm_half_R" pos="0.07 0.28 -5.0">
       <freejoint name="wm_R_free"/>
-      <geom name="wm_right" type="ellipsoid" size="0.065 0.09 0.09"
-            material="wm_green" rgba="0.12 0.55 0.08 0" mass="0.5"
-            friction="0.4 0.005 0.0001"/>
+      <!-- Collision: cylinder along y-axis; slightly lower rolling friction → stops later than left -->
+      <geom name="wm_right_col" type="cylinder" size="0.09"
+            fromto="0 -0.085 0  0 0.085 0"
+            mass="0.5" friction="0.4 0.005 0.0025" condim="6"
+            rgba="0 0 0 0"/>
+      <!-- Visual: half-ellipsoid shell, no physics -->
+      <geom name="wm_right" type="ellipsoid" size="0.060 0.09 0.09"
+            material="wm_green" rgba="0.12 0.55 0.08 0" mass="0"
+            contype="0" conaffinity="0"/>
       <geom name="wm_right_rind" type="cylinder" size="0.086 0.002"
             pos="-0.057 0 0" euler="0 90 0"
             material="wm_rind" rgba="0.93 0.90 0.78 0"
@@ -143,19 +147,23 @@
             material="wm_red" rgba="0.90 0.12 0.12 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_right_seed1" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="-0.063  0.030  0.030"
+            pos="-0.063  0.050  0.028"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_right_seed2" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="-0.063 -0.040  0.025"
+            pos="-0.064 -0.020  0.055"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_right_seed3" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="-0.063  0.048 -0.030"
+            pos="-0.063  0.038 -0.050"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
       <geom name="wm_right_seed4" type="ellipsoid" size="0.002 0.007 0.004"
-            pos="-0.063 -0.025 -0.045"
+            pos="-0.063 -0.060 -0.010"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_right_seed5" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="-0.064  0.018  0.030"
             material="wm_seed" rgba="0.10 0.06 0.03 0"
             mass="0" contype="0" conaffinity="0"/>
     </body>
@@ -199,10 +207,16 @@
     qvel from mj_resetDataKeyframe = 0 → watermelon fully static at start.
   -->
   <keyframe>
+    <!--
+      Halves parked at z=100 (free-fall during pre-cut phase, never near any surface).
+      This keeps them in MuJoCo's BVH so table contact detection fires immediately
+      after teleport at cut time.  z=-5 (underground) excluded contype=0 geoms from
+      the BVH at load time, making runtime contype re-enable ineffective.
+    -->
     <key name="home"
          qpos="0 0.28 0.64  1 0 0 0
-               -0.07 0.28 -5.0  1 0 0 0
-                0.07 0.28 -5.0  1 0 0 0
+               -0.07 0.28 100.0  1 0 0 0
+                0.07 0.28 100.0  1 0 0 0
                 1.3963"/>
   </keyframe>
 
