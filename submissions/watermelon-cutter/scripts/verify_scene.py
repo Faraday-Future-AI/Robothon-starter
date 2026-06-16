@@ -141,9 +141,11 @@ def main() -> None:
         print("ERROR: 'home' keyframe not found in scene.xml", file=sys.stderr)
         sys.exit(1)
     mujoco.mj_resetDataKeyframe(model, data, key_id)
+    j_swing_adr = model.jnt_qposadr[
+        mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'j_swing')]
     print(f"\nReset to keyframe 'home' (id={key_id})")
-    print(f"  j_swing qpos = {data.qpos[21]:.4f} rad "
-          f"= {np.degrees(data.qpos[21]):.1f}°")
+    print(f"  j_swing qpos = {data.qpos[j_swing_adr]:.4f} rad "
+          f"= {np.degrees(data.qpos[j_swing_adr]):.1f}°")
 
     pose_ok    = check_initial_pose(model, data)
     # Re-reset for the hold test (check_initial_pose calls mj_forward which is fine,
