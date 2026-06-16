@@ -11,11 +11,22 @@
     <texture name="checker" type="2d" builtin="checker"
              rgb1=".12 .20 .30" rgb2=".20 .30 .40" width="300" height="300"/>
     <material name="checker_mat" texture="checker" texrepeat="5 5" reflectance=".2"/>
-    <material name="metal"     rgba="0.70 0.70 0.82 1" specular="0.9" shininess="0.6"/>
-    <material name="wood"      rgba="0.62 0.42 0.22 1" specular="0.1"/>
-    <material name="wm_green"  rgba="0.12 0.55 0.08 1"/>
-    <material name="wm_red"    rgba="0.90 0.12 0.12 1"/>
+    <material name="metal"    rgba="0.70 0.70 0.82 1" specular="0.9" shininess="0.6"/>
+    <material name="wood"     rgba="0.62 0.42 0.22 1" specular="0.1"/>
     <material name="blade_mat" rgba="0.88 0.88 0.96 1" specular="1.0" shininess="0.9"/>
+    <!--
+      Watermelon material hierarchy — shared by both whole and halved pieces:
+        wm_green : outer skin, slightly waxy (low specular)
+        wm_dark  : dark stripes, stem, blossom scar
+        wm_rind  : pale cream inner rind layer
+        wm_red   : red flesh on cut face
+        wm_seed  : dark oval seeds on cut face
+    -->
+    <material name="wm_green" rgba="0.12 0.55 0.08 1" specular="0.15" shininess="0.25"/>
+    <material name="wm_dark"  rgba="0.05 0.30 0.04 1"/>
+    <material name="wm_rind"  rgba="0.93 0.90 0.78 1" specular="0.05" shininess="0.10"/>
+    <material name="wm_red"   rgba="0.90 0.12 0.12 1" specular="0.05" shininess="0.10"/>
+    <material name="wm_seed"  rgba="0.10 0.06 0.03 1"/>
   </asset>
 
   <worldbody>
@@ -29,10 +40,8 @@
 
     <!-- Table: surface at z=0.55 -->
     <body name="table">
-      <!-- tabletop: half-height 0.025, center z=0.525 → top surface z=0.55 -->
       <geom name="tabletop" type="box" size="0.50 0.38 0.025"
             pos="0 0.28 0.525" material="wood"/>
-      <!-- legs (decorative, no collision) -->
       <geom type="cylinder" size="0.025 0.26" pos="-0.45 -0.06 0.26"
             material="wood" contype="0" conaffinity="0"/>
       <geom type="cylinder" size="0.025 0.26" pos=" 0.45 -0.06 0.26"
@@ -44,70 +53,129 @@
     </body>
 
     <!--
-      Watermelon (whole): ellipsoid resting on table.
-      Center z = 0.55 (table surface) + 0.09 (semi-axis z) = 0.64
+      Whole watermelon: wm_green outer skin, 6 wm_dark stripes, stem + blossom.
+      Center z = 0.55 (table surface) + 0.09 (semi-axis z) = 0.64.
+      All decorative geoms: mass="0" contype="0" conaffinity="0".
     -->
     <body name="watermelon" pos="0 0.28 0.64">
       <freejoint name="wm_free"/>
       <geom name="wm_whole" type="ellipsoid" size="0.12 0.09 0.09"
             material="wm_green" mass="1.5"/>
+      <!-- 6 dark stripes at 60° intervals (pole-to-pole) -->
+      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0  0.082  0.000"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0  0.041  0.071"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0 -0.041  0.071"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0 -0.082  0.000"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0 -0.041 -0.071"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <geom type="ellipsoid" size="0.112 0.014 0.014" pos="0  0.041 -0.071"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <!-- stem nub at +x pole (extends just past ellipsoid tip at x=0.12) -->
+      <geom type="cylinder" size="0.008 0.013" pos="0.130 0 0" euler="0 90 0"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
+      <!-- dried blossom scar at -x pole -->
+      <geom type="sphere" size="0.011" pos="-0.120 0 0"
+            material="wm_dark" mass="0" contype="0" conaffinity="0"/>
     </body>
 
     <!--
-      Watermelon halves: hidden below ground (z=-5) until cut is triggered.
-      Alpha=0 makes them invisible. They have freejoints so they can fall/slide
-      when teleported to the cut position.
+      Watermelon halves: parked underground (z=-5) until cut fires.
+      Three-layer cross-section per half (all initially rgba alpha=0):
+        wm_left / wm_right     — green outer skin (wm_green material, same as whole)
+        wm_left_rind / _rind   — cream rind ring  (wm_rind material)
+        wm_left_face / _face   — red flesh disk    (wm_red material)
+        wm_left_seedN / _seedN — dark seed dots    (wm_seed material)
+
+      Depth ordering from the camera at the cut face:
+        flesh disk (front) → rind ring (wider, behind) → green skin (outer edge)
+
+      Geometry: flesh radius=72mm, rind radius=86mm, skin semi-axis=90mm.
+      The rind ring (86mm) is visible at r=72–86mm around the red center.
+      The green skin is visible as a thin edge beyond r=86mm and as the curved back.
     -->
     <body name="wm_half_L" pos="-0.07 0.28 -5.0">
       <freejoint name="wm_L_free"/>
-      <!-- half-ellipsoid approximation: x-semi-axis = 0.065 (half of 0.12) -->
       <geom name="wm_left" type="ellipsoid" size="0.065 0.09 0.09"
-            material="wm_red" rgba="0.90 0.12 0.12 0" mass="0.75"/>
+            material="wm_green" rgba="0.12 0.55 0.08 0" mass="0.5"
+            friction="0.4 0.005 0.0001"/>
+      <geom name="wm_left_rind" type="cylinder" size="0.086 0.002"
+            pos="0.057 0 0" euler="0 90 0"
+            material="wm_rind" rgba="0.93 0.90 0.78 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_left_face" type="cylinder" size="0.072 0.003"
+            pos="0.062 0 0" euler="0 90 0"
+            material="wm_red" rgba="0.90 0.12 0.12 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <!-- 4 seed dots scattered on red flesh zone (r=30–57mm from center) -->
+      <geom name="wm_left_seed1" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="0.063  0.030  0.030"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_left_seed2" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="0.063 -0.040  0.025"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_left_seed3" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="0.063  0.048 -0.030"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_left_seed4" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="0.063 -0.025 -0.045"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
     </body>
 
     <body name="wm_half_R" pos="0.07 0.28 -5.0">
       <freejoint name="wm_R_free"/>
       <geom name="wm_right" type="ellipsoid" size="0.065 0.09 0.09"
-            material="wm_red" rgba="0.90 0.12 0.12 0" mass="0.75"/>
+            material="wm_green" rgba="0.12 0.55 0.08 0" mass="0.5"
+            friction="0.4 0.005 0.0001"/>
+      <geom name="wm_right_rind" type="cylinder" size="0.086 0.002"
+            pos="-0.057 0 0" euler="0 90 0"
+            material="wm_rind" rgba="0.93 0.90 0.78 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_right_face" type="cylinder" size="0.072 0.003"
+            pos="-0.062 0 0" euler="0 90 0"
+            material="wm_red" rgba="0.90 0.12 0.12 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_right_seed1" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="-0.063  0.030  0.030"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_right_seed2" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="-0.063 -0.040  0.025"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_right_seed3" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="-0.063  0.048 -0.030"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_right_seed4" type="ellipsoid" size="0.002 0.007 0.004"
+            pos="-0.063 -0.025 -0.045"
+            material="wm_seed" rgba="0.10 0.06 0.03 0"
+            mass="0" contype="0" conaffinity="0"/>
     </body>
 
-    <!--
-      Support frame: two side posts + a top crossbar.
-      All static (no joint relative to world).
-    -->
+    <!-- Support frame + pendulum arm -->
     <body name="frame">
-      <!-- left post -->
       <geom type="cylinder" size="0.022 0.75" pos="-0.32 0.28 0.75"
             material="metal" contype="0" conaffinity="0"/>
-      <!-- right post -->
       <geom type="cylinder" size="0.022 0.75" pos=" 0.32 0.28 0.75"
             material="metal" contype="0" conaffinity="0"/>
-      <!-- top crossbar (cylinder rotated 90° around y to lie along x-axis) -->
       <geom type="cylinder" size="0.018 0.32" pos="0 0.28 1.50"
             euler="0 90 0" material="metal" contype="0" conaffinity="0"/>
 
-      <!--
-        Pendulum arm: pivots at the crossbar centre (0, 0.28, 1.50).
-        Joint rotates around y-axis so the arm swings in the x-z plane.
-        Arm rod: 0.80m along local -z.
-        Blade: thin box at rod tip; size=(0.004, 0.055, 0.11).
-
-        Geometry check (j_swing=0, arm vertical):
-          blade centre world pos = (0, 0.28, 1.50 - 0.80) = (0, 0.28, 0.70)
-          blade z-extent: 0.70 ± 0.11  → [0.59, 0.81]
-          watermelon centre z=0.64, radius=0.09 → [0.55, 0.73]
-          overlap: [0.59, 0.73] ✓  blade intersects watermelon at j≈0
-      -->
       <body name="pendulum" pos="0 0.28 1.50">
         <joint name="j_swing" type="hinge" axis="0 1 0"
                range="-90 90" damping="2" stiffness="0"/>
-        <!-- arm rod -->
         <geom type="capsule" size="0.016" fromto="0 0 0 0 0 -0.80"
               material="metal" contype="0" conaffinity="0"/>
-        <!-- pivot sphere (visual) -->
         <geom type="sphere" size="0.028" pos="0 0 0"
               material="metal" contype="0" conaffinity="0"/>
-        <!-- blade body at rod tip -->
         <body name="blade" pos="0 0 -0.80">
           <geom name="blade_geom" type="box" size="0.004 0.055 0.11"
                 material="blade_mat"/>
@@ -118,27 +186,17 @@
   </worldbody>
 
   <actuator>
-    <!--
-      Position actuator for the swing joint.
-      kp: position gain, kv: velocity (damping) gain.
-      Used in run_demo.py to command the arm to an angle.
-      Note: ctrlrange is in degrees because the joint uses degrees? No —
-      MuJoCo position actuators use radians. ctrlrange here is in radians.
-    -->
     <position name="act_swing" joint="j_swing" kp="200" kv="20"
               ctrllimited="true" ctrlrange="-1.5708 1.5708"/>
   </actuator>
 
   <!--
-    Home keyframe: arm raised to +80° (1.3963 rad) on the right side.
-    At this angle the blade is at (~0.79, 0.28, 1.36) — well clear of the
-    watermelon at (0, 0.28, 0.64). Physics start from this pose.
-
     qpos layout (22 values):
       [0:7]   watermelon freejoint   (x y z  qw qx qy qz)
       [7:14]  wm_half_L freejoint
       [14:21] wm_half_R freejoint
-      [21]    j_swing hinge angle (radians)
+      [21]    j_swing hinge (rad)
+    qvel from mj_resetDataKeyframe = 0 → watermelon fully static at start.
   -->
   <keyframe>
     <key name="home"
