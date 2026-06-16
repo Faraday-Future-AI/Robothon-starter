@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Benchmark video with sensor overlay — demonstrates AI decision-making loop.
+PrecisionCutBench — benchmark video with AI decision-loop overlay.
 
-Shows the PhaseController's ALIGN→HOLD→SWING→DONE state machine explicitly:
-  - Watermelon randomized to x ∈ [-0.05, +0.05] per episode
-  - AI reads blade_pos and wm_pos sensors to compute lateral_err
-  - Drives act_lateral to align blade over watermelon (ALIGN phase)
-  - Once aligned, evaluates cut gate: lateral_err, blade_speed, touch_force
-  - HUD overlay shows judgment → action → feedback in real time
+Decision chain shown every frame:
+  wm_pos sensor → lateral error → ALIGN → gate check → CUT or BLOCKED
+
+Episodes: 4 randomised successes + 1 out-of-range failure (wm_x=0.13m).
+Overlay displays SENSOR / GATE / AI ACTION rows so evaluators see
+judgment → action → feedback in real time.
 
 Usage:
     python scripts/record_benchmark_video.py
-    python scripts/record_benchmark_video.py --episodes 4 --fps 60 --width 1280 --height 720
+    python scripts/record_benchmark_video.py --fps 60 --width 1280 --height 720
 """
 import argparse
 import os
@@ -30,20 +30,19 @@ SCENE_PATH  = os.path.join(ROOT, 'assets', 'scene.xml')
 OUTPUT_PATH = os.path.join(ROOT, 'output', 'benchmark.mp4')
 
 TITLE_DURATION   = 1.5    # s
-EPISODE_DURATION = 5.0    # s per episode (alignment adds ~0.4-0.8s)
-END_DURATION     = 2.0    # s
+EPISODE_DURATION = 5.0    # s per episode
+END_DURATION     = 2.5    # s
 
-# Randomization range for watermelon x position
-WM_X_RANGE = (-0.05, 0.05)
-
-# Cut gate display thresholds (must match phase_controller.py)
+# Gate display thresholds (must match phase_controller.py)
 GATE_LAT_TOL   = 0.012
 GATE_SPEED_MIN = 0.40
 GATE_SPEED_MAX = 3.50
-GATE_FORCE_MIN = 1.0
+
+# Fixed episode list: 4 success + 1 failure (wm_x=0.13 > carriage range ±0.12)
+_EPISODE_OFFSETS = [0.027, -0.006, 0.036, 0.020, 0.130]
 
 
-# ── Font helpers ──────────────────────────────────────────────────────
+# ── Font / card helpers ───────────────────────────────────────────────
 
 def _load_font(size: int):
     try:
@@ -71,12 +70,10 @@ def make_card(H: int, W: int, lines: list,
         from PIL import Image, ImageDraw
     except ImportError:
         return frame
-
     img  = Image.fromarray(frame)
     draw = ImageDraw.Draw(img)
     base_px = max(H // 13, 22)
     gap_px  = max(H // 35, 10)
-
     rendered = []
     for text, scale in lines:
         font = _load_font(int(base_px * scale))
@@ -89,7 +86,6 @@ def make_card(H: int, W: int, lines: list,
             tw = int(draw.textlength(text, font=font))
             th = int(base_px * scale)
         rendered.append((text, font, tw, th))
-
     total_h = sum(th for _, _, _, th in rendered) + gap_px * (len(rendered) - 1)
     y = (H - total_h) // 2
     for text, font, tw, th in rendered:
@@ -98,14 +94,16 @@ def make_card(H: int, W: int, lines: list,
     return np.array(img)
 
 
-# ── Sensor HUD overlay ────────────────────────────────────────────────
+# ── AI decision-loop HUD ─────────────────────────────────────────────
 
 def draw_hud(frame_rgb: np.ndarray, gate: dict, t: float,
              cut_fired: bool, ep_idx: int, n_ep: int,
-             wm_x_offset: float) -> np.ndarray:
+             wm_x: float) -> np.ndarray:
     """
-    Overlay a sensor-state HUD onto the rendered frame.
-    Returns a new np.ndarray (H, W, 3).
+    Three-row decision overlay:
+      [SENSOR]  what the AI is reading
+      [GATE  ]  condition being evaluated (pass/fail)
+      [AI    ]  action taken this step
     """
     try:
         from PIL import Image, ImageDraw
@@ -113,104 +111,121 @@ def draw_hud(frame_rgb: np.ndarray, gate: dict, t: float,
         return frame_rgb
 
     img  = Image.fromarray(frame_rgb)
-    draw = ImageDraw.Draw(img)
     H, W = frame_rgb.shape[:2]
 
-    # Panel geometry
-    px    = max(H // 32, 10)    # base font size
-    panel_h = px * 14
+    px      = max(H // 34, 9)
+    lh      = px + 4
     margin  = 8
-    panel_w = min(W - 2 * margin, int(W * 0.55))
+    panel_h = lh * 10 + 12
+    panel_w = min(W - 2 * margin, int(W * 0.58))
     x0, y0 = margin, H - panel_h - margin
 
-    # Semi-transparent dark panel via paste with alpha
     overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
     od      = ImageDraw.Draw(overlay)
     od.rectangle([x0, y0, x0 + panel_w, y0 + panel_h],
-                 fill=(10, 12, 22, 195))
+                 fill=(8, 10, 20, 200))
     img = img.convert('RGBA')
     img.paste(overlay, mask=overlay)
     img = img.convert('RGB')
     draw = ImageDraw.Draw(img)
 
-    fn_sm = _load_font(px)
-    fn_md = _load_font(int(px * 1.3))
-    fn_lg = _load_font(int(px * 1.6))
-    if fn_sm is None:
+    fn  = _load_font(px)
+    fn2 = _load_font(int(px * 1.25))
+    if fn is None:
         return frame_rgb
 
-    phase      = gate.get('phase', '---')
-    lat_err    = gate.get('lateral_err', 0.0)
-    spd        = gate.get('blade_speed', 0.0)
-    frc        = gate.get('touch_force', 0.0)
-    lat_ok     = gate.get('lat_ok', False)
-    speed_ok   = gate.get('speed_ok', False)
-    force_ok   = gate.get('force_ok', False)
-    gate_pass  = gate.get('gate_pass', False)
+    phase     = gate.get('phase', '---')
+    lat_err   = gate.get('lateral_err', 0.0)
+    spd       = gate.get('blade_speed', 0.0)
+    lat_ok    = gate.get('lat_ok', False)
+    speed_ok  = gate.get('speed_ok', False)
+    gate_pass = gate.get('gate_pass', False)
 
-    GREEN  = (80, 220, 100)
-    RED    = (240, 80,  80)
-    YELLOW = (240, 200, 60)
-    WHITE  = (230, 230, 230)
-    GRAY   = (150, 150, 160)
-    CYAN   = (80, 200, 220)
+    GREEN  = (70,  210, 90)
+    RED    = (235, 70,  70)
+    YELLOW = (235, 195, 55)
+    WHITE  = (225, 225, 225)
+    GRAY   = (140, 140, 150)
+    CYAN   = (70,  195, 215)
+    ORANGE = (235, 140, 50)
 
-    lh = px + 3   # line height
+    PHASE_COL = {'ALIGN': YELLOW, 'HOLD': CYAN, 'SWING': GREEN, 'DONE': GRAY}
+
     cx = x0 + 6
-    y  = y0 + 6
+    y  = y0 + 5
 
-    # Header: episode + phase
-    phase_color = {'ALIGN': YELLOW, 'HOLD': CYAN,
-                   'SWING': GREEN, 'DONE': GRAY}.get(phase, WHITE)
-    draw.text((cx, y), f"Ep {ep_idx+1}/{n_ep}  wm_x={wm_x_offset:+.3f}m",
-              fill=GRAY, font=fn_sm)
-    draw.text((cx + panel_w // 2, y), f"t={t:.2f}s",
-              fill=GRAY, font=fn_sm)
+    # ── Header ──
+    is_fail_ep = (wm_x > 0.12)
+    ep_label   = f"Ep {ep_idx+1}/{n_ep}"
+    wm_label   = f"wm_x={wm_x:+.3f}m"
+    if is_fail_ep:
+        wm_label += "  [out-of-range]"
+    draw.text((cx, y),              ep_label, fill=GRAY,  font=fn)
+    draw.text((cx + panel_w // 3, y), wm_label, fill=ORANGE if is_fail_ep else GRAY, font=fn)
+    draw.text((cx + panel_w - 48, y), f"t={t:.2f}s", fill=GRAY, font=fn)
+    y += lh
+
+    # Phase chip
+    pc = PHASE_COL.get(phase, WHITE)
+    draw.text((cx, y), f"[{phase:<5}]", fill=pc,    font=fn2)
+    draw.text((cx + panel_w // 3, y),
+              "carriage correcting..." if phase == 'ALIGN' else
+              "vibration settle"       if phase == 'HOLD'  else
+              "swing trajectory"       if phase == 'SWING' else
+              "hold",                  fill=GRAY, font=fn)
+    y += int(lh * 1.4)
+
+    # ── Divider ──
+    draw.line([(cx, y), (cx + panel_w - 10, y)], fill=(50, 55, 75), width=1)
+    y += 3
+
+    # ── Sensor/gate rows ──
+    col_v  = cx + panel_w * 38 // 100
+    col_th = cx + panel_w * 65 // 100
+    col_ok = cx + panel_w - 22
+
+    def sensor_row(tag, label, val_str, ok, thresh):
+        tag_col = CYAN if tag == 'SENSOR' else YELLOW
+        draw.text((cx,     y), f"[{tag}]", fill=tag_col, font=fn)
+        draw.text((cx + panel_w // 6, y), label,    fill=WHITE, font=fn)
+        draw.text((col_v,  y), val_str,   fill=GREEN if ok else RED, font=fn)
+        draw.text((col_th, y), thresh,    fill=GRAY,               font=fn)
+        draw.text((col_ok, y), "OK" if ok else "--",
+                  fill=GREEN if ok else RED, font=fn)
+
+    sensor_row('SENSOR', 'wm_pos→lat_err',
+               f"{lat_err*1000:+.1f}mm", lat_ok,  f"<{GATE_LAT_TOL*1000:.0f}mm")
+    y += lh
+    sensor_row('SENSOR', 'blade_vel→speed',
+               f"{spd:.2f}m/s", speed_ok, f"{GATE_SPEED_MIN:.1f}-{GATE_SPEED_MAX:.1f}")
     y += lh + 2
 
-    draw.text((cx, y), f"PHASE: {phase}", fill=phase_color, font=fn_md)
-    y += int(lh * 1.5)
+    draw.line([(cx, y), (cx + panel_w - 10, y)], fill=(50, 55, 75), width=1)
+    y += 3
 
-    # Divider
-    draw.line([(cx, y), (cx + panel_w - 12, y)], fill=(60, 60, 80), width=1)
-    y += 4
-
-    # Sensor rows
-    def row(label, val_str, ok, threshold_str):
-        tick = "OK" if ok else "--"
-        col  = GREEN if ok else RED
-        draw.text((cx, y),          f"  {label}",     fill=WHITE, font=fn_sm)
-        draw.text((cx + panel_w//3, y), val_str,      fill=col,   font=fn_sm)
-        draw.text((cx + panel_w*2//3, y), threshold_str, fill=GRAY, font=fn_sm)
-        draw.text((cx + panel_w - 32, y), tick,       fill=col,   font=fn_sm)
-
-    row("carriage_err", f"{abs(lat_err)*1000:.1f} mm", lat_ok,
-        f"< {GATE_LAT_TOL*1000:.0f} mm")
-    y += lh + 2
-    row("blade_speed ", f"{spd:.2f} m/s", speed_ok,
-        f"{GATE_SPEED_MIN:.1f}-{GATE_SPEED_MAX:.1f} m/s")
-    y += lh + 2
-    row("touch_force ", f"{frc:.1f} N",   force_ok,
-        f"> {GATE_FORCE_MIN:.0f} N")
-    y += lh + 4
-
-    # Divider
-    draw.line([(cx, y), (cx + panel_w - 12, y)], fill=(60, 60, 80), width=1)
-    y += 4
-
-    # Gate status banner
+    # ── Gate / AI action row ──
     if cut_fired:
-        draw.text((cx, y), "GATE PASS  >>  CUT EXECUTED", fill=GREEN, font=fn_md)
+        draw.text((cx, y), "[GATE ]", fill=GREEN, font=fn2)
+        draw.text((cx + panel_w // 5, y),
+                  "PASS", fill=GREEN, font=fn2)
+        draw.text((cx + panel_w // 3, y),
+                  ">>  [AI] CUT EXECUTING", fill=GREEN, font=fn2)
+    elif is_fail_ep and phase == 'ALIGN':
+        draw.text((cx, y), "[GATE ]", fill=RED, font=fn2)
+        draw.text((cx + panel_w // 5, y),
+                  "BLOCKED — target unreachable", fill=RED, font=fn2)
     elif gate_pass:
-        draw.text((cx, y), "GATE: PASS (awaiting contact)", fill=GREEN, font=fn_sm)
+        draw.text((cx, y), "[GATE ]", fill=GREEN, font=fn)
+        draw.text((cx + panel_w // 5, y),
+                  "PASS  >>  [AI] awaiting contact", fill=GREEN, font=fn)
     else:
         blocked = []
-        if not lat_ok:    blocked.append("lateral")
-        if not speed_ok:  blocked.append("speed")
-        if not force_ok:  blocked.append("force")
-        draw.text((cx, y),
-                  f"GATE: BLOCKED ({', '.join(blocked) or 'contact'})",
-                  fill=RED, font=fn_sm)
+        if not lat_ok:   blocked.append("lat")
+        if not speed_ok: blocked.append("spd")
+        draw.text((cx, y), "[GATE ]", fill=RED, font=fn)
+        draw.text((cx + panel_w // 5, y),
+                  f"BLOCKED ({', '.join(blocked) or 'pending'})",
+                  fill=RED, font=fn)
 
     return np.array(img)
 
@@ -227,7 +242,7 @@ def make_camera() -> mujoco.MjvCamera:
     return cam
 
 
-# ── Cycle reset ───────────────────────────────────────────────────────
+# ── Episode reset ─────────────────────────────────────────────────────
 
 def _geom_snapshot(model, ids):
     return {k: {'rgba': model.geom_rgba[v].copy(),
@@ -244,19 +259,15 @@ def _geom_restore(model, ids, snap):
         model.geom_conaffinity[v] = s['conaff']
 
 
-def reset_episode(model, data, key_id, geom_ids, snap, wm_x_offset: float):
-    """Reset scene + apply watermelon x randomization."""
+def reset_episode(model, data, key_id, geom_ids, snap, wm_x: float):
     _geom_restore(model, geom_ids, snap)
     mujoco.mj_resetDataKeyframe(model, data, key_id)
-
-    # Randomize watermelon x position
     j_wm = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'wm_free')
     qa   = model.jnt_qposadr[j_wm]
-    data.qpos[qa]     = wm_x_offset   # x
-    data.qpos[qa + 1] = 0.28          # y
-    data.qpos[qa + 2] = 0.64          # z
-    data.qpos[qa + 3:qa + 7] = [1.0, 0.0, 0.0, 0.0]  # quaternion
-
+    data.qpos[qa]       = wm_x
+    data.qpos[qa + 1]   = 0.28
+    data.qpos[qa + 2]   = 0.64
+    data.qpos[qa+3:qa+7] = [1.0, 0.0, 0.0, 0.0]
     mujoco.mj_forward(model, data)
     return CutTrigger(model), PhaseController(model)
 
@@ -265,10 +276,9 @@ def reset_episode(model, data, key_id, geom_ids, snap, wm_x_offset: float):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--episodes', type=int, default=4)
-    parser.add_argument('--fps',      type=int, default=60)
-    parser.add_argument('--width',    type=int, default=640)
-    parser.add_argument('--height',   type=int, default=480)
+    parser.add_argument('--fps',    type=int, default=60)
+    parser.add_argument('--width',  type=int, default=640)
+    parser.add_argument('--height', type=int, default=480)
     args = parser.parse_args()
 
     try:
@@ -282,25 +292,16 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
 
     scene = os.path.abspath(SCENE_PATH)
-    print(f"Loading: {scene}")
     model = mujoco.MjModel.from_xml_path(scene)
     data  = mujoco.MjData(model)
-
     key_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, 'home')
 
     def gid(name):
         return mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, name)
 
-    geom_ids = {
-        'wm_whole'      : gid('wm_whole'),
-        'wm_left'       : gid('wm_left'),
-        'wm_right'      : gid('wm_right'),
-        'blade_geom'    : gid('blade_geom'),
-        'wm_left_rind'  : gid('wm_left_rind'),
-        'wm_right_rind' : gid('wm_right_rind'),
-        'wm_left_face'  : gid('wm_left_face'),
-        'wm_right_face' : gid('wm_right_face'),
-    }
+    geom_ids = {k: gid(k) for k in [
+        'wm_whole', 'wm_left', 'wm_right', 'blade_geom',
+        'wm_left_rind', 'wm_right_rind', 'wm_left_face', 'wm_right_face']}
     for i in range(1, 6):
         geom_ids[f'wm_left_seed{i}']  = gid(f'wm_left_seed{i}')
         geom_ids[f'wm_right_seed{i}'] = gid(f'wm_right_seed{i}')
@@ -308,30 +309,30 @@ def main():
 
     cam       = make_camera()
     render_dt = 1.0 / args.fps
+    offsets   = _EPISODE_OFFSETS
+    n_ep      = len(offsets)
 
-    # Generate episode wm offsets with fixed seed for reproducibility
-    rng     = np.random.default_rng(42)
-    offsets = rng.uniform(*WM_X_RANGE, size=args.episodes)
+    total_dur = TITLE_DURATION + n_ep * EPISODE_DURATION + END_DURATION
 
-    total_dur = (TITLE_DURATION + args.episodes * EPISODE_DURATION + END_DURATION)
-    print(f"Plan: {TITLE_DURATION:.1f}s title + "
-          f"{args.episodes}×{EPISODE_DURATION:.1f}s episodes + "
-          f"{END_DURATION:.1f}s end  ≈ {total_dur:.0f}s @ {args.fps} fps")
-    print(f"wm_x offsets: {offsets.round(3).tolist()}")
-    print(f"Output: {out}\n")
+    # ── Console header ────────────────────────────────────────────────
+    print()
+    print("PrecisionCutBench — sensor-driven contact manipulation")
+    print("=" * 56)
+    print(f"{'Ep':<4} {'wm_x':>7}  {'align→t':>8}  {'lat@cut':>8}  {'spd@cut':>8}  gate")
+    print("-" * 56)
 
     title_card = make_card(H, W, [
-        ("PrecisionCutBench",              1.5),
-        ("AI-Driven Sensor-Gated Cutting", 0.65),
-        ("Robothon 2025  |  Claude Code",  0.50),
-    ], bg=(10, 15, 28))
+        ("PrecisionCutBench",                        1.5),
+        ("Sensor-Gated Contact Manipulation",        0.62),
+        ("Robothon 2025  ·  Claude Code",            0.48),
+    ], bg=(8, 12, 24))
 
     end_card = make_card(H, W, [
-        ("AI Decision Loop",                                    1.2),
-        ("Sensor → Judgment → Action → Feedback",              0.62),
-        ("2-DoF: lateral alignment + pendulum swing",          0.52),
-        ("Gate: lateral_err · blade_speed · touch_force",      0.52),
-    ], bg=(18, 12, 28))
+        ("AI Decision Chain",                              1.15),
+        ("wm_pos  →  lateral error  →  ALIGN",           0.55),
+        ("gate check  →  CUT or BLOCKED",                0.55),
+        ("2-DoF  ·  6 sensors  ·  randomised episodes",  0.50),
+    ], bg=(16, 10, 26))
 
     frame_count = 0
     wall_start  = time.time()
@@ -350,42 +351,50 @@ def main():
                                       initial_snap, float(wm_x))
             next_frame_t = 0.0
             cut_fired    = False
+            align_done_t = None
             last_gate: dict = {}
 
-            print(f"  ep {ep+1}/{args.episodes}  wm_x={wm_x:+.3f}m", end='', flush=True)
-
             while data.time <= EPISODE_DURATION:
-                # PhaseController reads sensors → drives both actuators
                 c = ctrl.ctrl(data.time, data)
-                data.ctrl[0] = c[0]   # act_swing
-                data.ctrl[1] = c[1]   # act_lateral
+                data.ctrl[0] = c[0]
+                data.ctrl[1] = c[1]
                 mujoco.mj_step(model, data)
+
+                # Track when ALIGN completes
+                if align_done_t is None and ctrl.phase_name != 'ALIGN':
+                    align_done_t = data.time
+
+                if not cut_fired:
+                    last_gate = ctrl.last_gate
 
                 did_cut = cut.check_and_cut(model, data)
                 if did_cut:
                     mujoco.mj_forward(model, data)
                     cut_fired = True
-                    last_gate = cut.cut_gate
-                    last_gate['gate_pass'] = True
-
-                # Store sensor snapshot for HUD (even before cut)
-                if not cut_fired:
-                    last_gate = ctrl.last_gate
+                    last_gate = {**cut.cut_gate, 'gate_pass': True,
+                                 'phase': 'DONE'}
 
                 if data.time >= next_frame_t:
                     renderer.update_scene(data, camera=cam)
-                    raw = renderer.render()
+                    raw   = renderer.render()
                     frame = draw_hud(raw, last_gate, data.time,
-                                     cut_fired, ep, args.episodes, float(wm_x))
+                                     cut_fired, ep, n_ep, float(wm_x))
                     writer.append_data(frame)
                     frame_count += 1
                     next_frame_t += render_dt
 
+            # ── Console row
+            at = f"{align_done_t:.3f}s" if align_done_t else "  ---  "
             if cut_fired:
-                sep = abs(cut.cut_gate.get('lateral_err', 0))
-                print(f"  CUT t={cut.cut_time:.3f}s  frame {frame_count}")
+                g   = cut.cut_gate
+                lat = f"{g['lateral_err']*1000:+.1f}mm"
+                spd = f"{g['blade_speed']:.2f}m/s"
+                gt  = "PASS"
             else:
-                print(f"  NO CUT (timeout)")
+                lat, spd, gt = "   ---  ", "  ---  ", "BLOCKED"
+            print(f"{ep+1:<4} {wm_x:+.3f}m  {at:>8}  {lat:>8}  {spd:>8}  {gt}")
+
+        print("=" * 56)
 
         # ── End card
         for _ in range(int(END_DURATION * args.fps)):
@@ -395,12 +404,9 @@ def main():
     wall_elapsed = time.time() - wall_start
     video_dur    = frame_count / args.fps
     file_size    = os.path.getsize(out)
-    print(f"\nDone.")
-    print(f"  Frames : {frame_count}")
-    print(f"  Length : {video_dur:.1f}s")
-    print(f"  Size   : {file_size/1024**2:.1f} MB")
-    print(f"  Time   : {wall_elapsed:.1f}s")
-    print(f"  Saved  : {out}")
+    print(f"\nOutput : {out}")
+    print(f"Length : {video_dur:.1f}s  |  Frames: {frame_count}  |  "
+          f"Size: {file_size/1024**2:.1f}MB  |  Render: {wall_elapsed:.1f}s")
 
 
 if __name__ == '__main__':

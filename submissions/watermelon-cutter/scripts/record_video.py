@@ -200,8 +200,9 @@ def main() -> None:
     print(f"Output: {out}\n")
 
     title_card = make_card(H, W, [
-        ("Watermelon Cutter",           1.5),
-        ("Robothon 2025  |  Claude Code", 0.55),
+        ("PrecisionCutBench",             1.5),
+        ("Open-Loop Baseline",            0.65),
+        ("Robothon 2025  ·  Claude Code", 0.50),
     ], bg=(15, 20, 38))
 
     end_card = make_card(H, W, [

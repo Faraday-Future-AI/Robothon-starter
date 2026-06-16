@@ -1,10 +1,17 @@
 # PrecisionCutBench
 
-A MuJoCo benchmark for **sensor-driven robotic cutting** — the AI agent reads live sensor data, evaluates gate conditions, and decides when to act.
+> **AI-controlled contact manipulation — sensor-driven, gate-checked, not scripted.**
+
+The agent reads live sensor data every step, evaluates two explicit gate conditions, and decides whether to cut. Watermelon position is randomised each episode; the agent must detect the offset, correct for it, and confirm alignment before committing to the swing.
+
+```
+Decision chain (runs every step):
+  wm_pos sensor  →  lateral error  →  ALIGN  →  gate check  →  CUT or BLOCKED
+```
 
 - **Competition**: Robothon 2025
 - **AI tool**: Claude Code
-- **Engine**: MuJoCo 3.x (no GPU, no ROS)
+- **Engine**: MuJoCo 3.x, no GPU, no ROS, no Gymnasium
 
 ---
 
