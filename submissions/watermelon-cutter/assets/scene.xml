@@ -68,7 +68,9 @@
     </body>
 
     <!--
-      Watermelon halves: parked underground (z=-5) until cut fires.
+      Watermelon halves: parked at z=100 (free-fall during pre-cut, never near any surface).
+      Bodies stay in MuJoCo's BVH so table contact fires the instant they are
+      teleported to cut position.  Default body pos is ignored by the keyframe.
       Three-layer cross-section per half (all initially rgba alpha=0):
         wm_left / wm_right     — green outer skin (wm_green material, same as whole)
         wm_left_rind / _rind   — cream rind ring  (wm_rind material)
@@ -82,7 +84,7 @@
       The rind ring (86mm) is visible at r=72–86mm around the red center.
       The green skin is visible as a thin edge beyond r=86mm and as the curved back.
     -->
-    <body name="wm_half_L" pos="-0.07 0.28 -5.0">
+    <body name="wm_half_L" pos="-0.07 0.28 100.0">
       <freejoint name="wm_L_free"/>
       <!--
         Collision: horizontal cylinder (axis=y), radius=0.09 matches ellipsoid height.
@@ -127,7 +129,7 @@
             mass="0" contype="0" conaffinity="0"/>
     </body>
 
-    <body name="wm_half_R" pos="0.07 0.28 -5.0">
+    <body name="wm_half_R" pos="0.07 0.28 100.0">
       <freejoint name="wm_R_free"/>
       <!-- Collision: cylinder along y-axis; slightly lower rolling friction → stops later than left -->
       <geom name="wm_right_col" type="cylinder" size="0.09"
