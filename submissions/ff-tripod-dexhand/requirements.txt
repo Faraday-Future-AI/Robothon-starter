@@ -1,0 +1,7 @@
+# Core simulation (only dependency needed to run the task)
+mujoco>=3.1,<3.2
+numpy>=1.24,<2
+
+# Demo video rendering (optional — only needed for render_demo.py / --video)
+imageio[ffmpeg]>=2.30
+pillow>=9.0

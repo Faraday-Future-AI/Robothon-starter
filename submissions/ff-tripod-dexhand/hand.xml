@@ -1,0 +1,139 @@
+<mujoco model="ff_tripod_dexhand">
+  <!--
+    FF Tripod Dexterous Hand — a fully self-contained MJCF dexterous hand.
+    No external meshes: every link is a primitive geom, so the scene runs anywhere
+    with only `pip install mujoco`. A thumb opposes two fingers (a tripod hand);
+    each finger has two actuated flexion joints. Fingertips carry touch sensors,
+    so the controller can close until force-closure is detected. The whole hand
+    rides on an actuated wrist (vertical slide + roll about the palm normal) so it
+    can descend, grasp, lift, and reorient the object in hand.
+  -->
+
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="2"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <map znear="0.01"/>
+  </visual>
+
+  <statistic center="0 0 0.18" extent="0.6"/>
+
+  <default>
+    <!-- Finger phalanx links: capsules with high friction, slightly soft contact. -->
+    <default class="phalanx">
+      <geom type="capsule" size="0.0075" rgba="0.25 0.27 0.32 1"
+            friction="1.4 0.02 0.001" condim="4" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+      <joint type="hinge" damping="0.08" armature="0.002" frictionloss="0.002"/>
+    </default>
+    <!-- Soft, grippy fingertip pads — full contact dim to resist slipping during reorient. -->
+    <default class="pad">
+      <geom type="sphere" size="0.009" rgba="0.95 0.62 0.20 1"
+            friction="2.2 0.12 0.004" condim="6" solref="0.008 1" solimp="0.97 0.99 0.001"/>
+    </default>
+    <!-- Position actuators share a default gain; per-actuator forcerange caps grip force. -->
+    <default class="fjoint">
+      <position kp="3.2" kv="0.16" forcerange="-5 5"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.18 0.20 0.24" rgb2="0.10 0.11 0.13"
+             width="512" height="512" mark="edge" markrgb="0.4 0.42 0.5"/>
+    <material name="grid" texture="grid" texrepeat="6 6" reflectance="0.12"/>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.08 0.10 0.16" rgb2="0.02 0.02 0.04"
+             width="256" height="256"/>
+    <material name="cube" rgba="0.20 0.70 0.85 1" reflectance="0.05"/>
+    <material name="palm" rgba="0.16 0.18 0.22 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0.3 -0.3 0.9" dir="-0.3 0.3 -0.9" diffuse="0.8 0.8 0.8"/>
+    <light name="fill" pos="-0.4 0.2 0.6" dir="0.4 -0.2 -0.6" diffuse="0.3 0.3 0.35"/>
+    <camera name="demo" pos="0.34 -0.34 0.26" xyaxes="0.71 0.71 0 -0.25 0.25 0.94"/>
+
+    <geom name="table" type="plane" size="0.6 0.6 0.05" material="grid" friction="1.0 0.01 0.001"/>
+
+    <!-- Target object: a graspable cube on the table. condim=6 so it can be held
+         firmly while the wrist rolls it to a new orientation. -->
+    <body name="object" pos="0 0 0.025">
+      <freejoint name="obj_free"/>
+      <geom name="obj" type="box" size="0.025 0.025 0.025" material="cube" mass="0.06"
+            friction="1.8 0.12 0.004" condim="6" solref="0.01 1" solimp="0.96 0.99 0.001"/>
+      <!-- a small face marker so rotation is visible in the video -->
+      <geom name="obj_mark" type="box" size="0.026 0.008 0.008" pos="0 0 0.018"
+            rgba="0.98 0.85 0.2 1" contype="0" conaffinity="0" mass="0"/>
+      <site name="obj_site" pos="0 0 0" size="0.004"/>
+    </body>
+
+    <!-- Wrist: vertical slide + roll about the palm normal (z). The palm faces down. -->
+    <body name="wrist" pos="0 0 0.30">
+      <joint name="wrist_z"    type="slide" axis="0 0 1" range="-0.22 0.05" damping="6" armature="0.01"/>
+      <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-3.3 3.3" damping="0.5" armature="0.01"/>
+      <geom name="palm" type="box" size="0.05 0.05 0.012" material="palm" mass="0.4"
+            friction="1.2 0.02 0.001" condim="4"/>
+
+      <!-- Thumb (+x side), flexes inward (toward -x) with positive ctrl. -->
+      <body name="th_prox" pos="0.05 0 -0.012">
+        <joint name="th_mcp" class="phalanx" axis="0 1 0" range="-0.2 1.7"/>
+        <geom class="phalanx" fromto="0 0 0 0 0 -0.045"/>
+        <body name="th_dist" pos="0 0 -0.045">
+          <joint name="th_pip" class="phalanx" axis="0 1 0" range="0 1.7"/>
+          <geom class="phalanx" fromto="0 0 0 0 0 -0.038"/>
+          <geom name="th_pad" class="pad" pos="0 0 -0.04"/>
+          <site name="th_tip" type="sphere" pos="0 0 -0.04" size="0.013" rgba="1 0 0 0.25"/>
+        </body>
+      </body>
+
+      <!-- Finger 1 (-x,+y). axis=-y so positive ctrl flexes inward (toward +x). -->
+      <body name="f1_prox" pos="-0.05 0.026 -0.012">
+        <joint name="f1_mcp" class="phalanx" axis="0 -1 0" range="-0.2 1.7"/>
+        <geom class="phalanx" fromto="0 0 0 0 0 -0.045"/>
+        <body name="f1_dist" pos="0 0 -0.045">
+          <joint name="f1_pip" class="phalanx" axis="0 -1 0" range="0 1.7"/>
+          <geom class="phalanx" fromto="0 0 0 0 0 -0.038"/>
+          <geom name="f1_pad" class="pad" pos="0 0 -0.04"/>
+          <site name="f1_tip" type="sphere" pos="0 0 -0.04" size="0.013" rgba="1 0 0 0.25"/>
+        </body>
+      </body>
+
+      <!-- Finger 2 (-x,-y). -->
+      <body name="f2_prox" pos="-0.05 -0.026 -0.012">
+        <joint name="f2_mcp" class="phalanx" axis="0 -1 0" range="-0.2 1.7"/>
+        <geom class="phalanx" fromto="0 0 0 0 0 -0.045"/>
+        <body name="f2_dist" pos="0 0 -0.045">
+          <joint name="f2_pip" class="phalanx" axis="0 -1 0" range="0 1.7"/>
+          <geom class="phalanx" fromto="0 0 0 0 0 -0.038"/>
+          <geom name="f2_pad" class="pad" pos="0 0 -0.04"/>
+          <site name="f2_tip" type="sphere" pos="0 0 -0.04" size="0.013" rgba="1 0 0 0.25"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Wrist -->
+    <position name="a_wrist_z"    joint="wrist_z"    kp="800" kv="60"  forcerange="-120 120" ctrlrange="-0.22 0.05"/>
+    <position name="a_wrist_roll" joint="wrist_roll" kp="12"  kv="1.2" forcerange="-8 8"     ctrlrange="-3.3 3.3"/>
+    <!-- Fingers: one actuator per joint (6 finger DOF total) -->
+    <position name="a_th_mcp" class="fjoint" joint="th_mcp" ctrlrange="-0.2 1.7"/>
+    <position name="a_th_pip" class="fjoint" joint="th_pip" ctrlrange="0 1.7"/>
+    <position name="a_f1_mcp" class="fjoint" joint="f1_mcp" ctrlrange="-0.2 1.7"/>
+    <position name="a_f1_pip" class="fjoint" joint="f1_pip" ctrlrange="0 1.7"/>
+    <position name="a_f2_mcp" class="fjoint" joint="f2_mcp" ctrlrange="-0.2 1.7"/>
+    <position name="a_f2_pip" class="fjoint" joint="f2_pip" ctrlrange="0 1.7"/>
+  </actuator>
+
+  <sensor>
+    <!-- Fingertip touch sensors (force-closure feedback) -->
+    <touch name="th_touch" site="th_tip"/>
+    <touch name="f1_touch" site="f1_tip"/>
+    <touch name="f2_touch" site="f2_tip"/>
+    <!-- Object pose telemetry -->
+    <framepos  name="obj_pos"  objtype="site" objname="obj_site"/>
+    <framequat name="obj_quat" objtype="site" objname="obj_site"/>
+    <framezaxis name="obj_zaxis" objtype="site" objname="obj_site"/>
+  </sensor>
+</mujoco>
