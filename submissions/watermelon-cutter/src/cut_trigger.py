@@ -23,10 +23,10 @@ import numpy as np
 # ── Tuning parameters ─────────────────────────────────────────────────
 _HALF_OFFSET_X  = 0.075   # lateral offset at teleport (m); >0.065 prevents overlap
 _ARM_LENGTH     = 0.80    # pendulum arm length (m) — matches scene.xml
-_SEPARATE_SPEED = 0.28    # base lateral separation (m/s); 0.28 → realistic table-cut slide
-_UP_SPEED       = 0.55    # fixed upward launch (m/s); reduced from 1.8 → ~15mm arc
-_BLADE_ENHANCE  = 0.05    # blade tangential contribution; 0.05 → very subtle boost
-_SPIN_SPEED     = 1.2     # tumbling angular velocity (rad/s); reduced from 3.5 → gentle rock
+_SEPARATE_SPEED = 0.350   # base lateral separation (m/s); condim=6 rolling friction stops halves
+_UP_SPEED       = 0.26    # fixed upward launch (m/s); minimal arc near table surface
+_BLADE_ENHANCE  = 0.009   # blade tangential contribution; negligible boost
+_SPIN_SPEED     = 0.25    # tumbling angular velocity (rad/s); slow, barely visible rock
 
 
 class CutTrigger:
@@ -46,8 +46,8 @@ class CutTrigger:
         self._g_right_rind  = gid('wm_right_rind')
         self._g_left_face   = gid('wm_left_face')
         self._g_right_face  = gid('wm_right_face')
-        self._g_left_seeds  = [gid(f'wm_left_seed{i}')  for i in range(1, 5)]
-        self._g_right_seeds = [gid(f'wm_right_seed{i}') for i in range(1, 5)]
+        self._g_left_seeds  = [gid(f'wm_left_seed{i}')  for i in range(1, 6)]
+        self._g_right_seeds = [gid(f'wm_right_seed{i}') for i in range(1, 6)]
 
         self._b_wm = bid('watermelon')
 
@@ -117,21 +117,22 @@ class CutTrigger:
         data.qpos[qa+3:qa+7] = [1.0, 0.0, 0.0, 0.0]
         data.qvel[self._dv_whole:self._dv_whole+6] = 0.0
 
-        # 2. Launch left half (flies left, tumbles +y)
+        # 2. Left half: slightly higher arc, small +y drift
+        #    wx/wz kept near-zero — large values alter table contact friction
         self._place_half(data, self._qa_left,  self._dv_left,
                          cx - _HALF_OFFSET_X, cy, cz,
-                         vx=-lateral, vz=vz, spin=+_SPIN_SPEED)
+                         vx=-lateral, vy=+0.012, vz=vz + 0.022,
+                         wx=+0.025, wy=+_SPIN_SPEED, wz=+0.018)
 
-        # 3. Launch right half (flies right, tumbles -y)
+        # 3. Right half: slightly flatter arc, small -y drift
         self._place_half(data, self._qa_right, self._dv_right,
                          cx + _HALF_OFFSET_X, cy, cz,
-                         vx=+lateral, vz=vz, spin=-_SPIN_SPEED)
+                         vx=+lateral, vy=-0.009, vz=vz - 0.014,
+                         wx=-0.018, wy=-_SPIN_SPEED, wz=-0.012)
 
-        # 4. Reveal half ellipsoids (collision + visual)
+        # 4. Reveal half ellipsoid visual shells (collision comes from _col cylinder geoms)
         for g in (self._g_left, self._g_right):
-            model.geom_rgba[g, 3]     = 1.0
-            model.geom_contype[g]     = 1
-            model.geom_conaffinity[g] = 1
+            model.geom_rgba[g, 3] = 1.0
 
         # 5. Reveal cut-face layers (visual only): rind ring, flesh disk, seed dots
         for g in (self._g_left_rind, self._g_right_rind,
@@ -150,8 +151,9 @@ class CutTrigger:
     def _place_half(data: mujoco.MjData,
                     qa: int, dv: int,
                     x: float, y: float, z: float,
-                    vx: float, vz: float, spin: float) -> None:
+                    vx: float, vy: float, vz: float,
+                    wx: float, wy: float, wz: float) -> None:
         data.qpos[qa:qa+3]   = [x, y, z]
         data.qpos[qa+3:qa+7] = [1.0, 0.0, 0.0, 0.0]
-        data.qvel[dv:dv+3]   = [vx, 0.0, vz]
-        data.qvel[dv+3:dv+6] = [0.0, spin, 0.0]    # tumble around y-axis
+        data.qvel[dv:dv+3]   = [vx, vy, vz]
+        data.qvel[dv+3:dv+6] = [wx, wy, wz]
