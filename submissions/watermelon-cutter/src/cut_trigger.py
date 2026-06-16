@@ -66,10 +66,53 @@ class CutTrigger:
         self._dv_right = model.jnt_dofadr[j_right]
         self._dv_swing = model.jnt_dofadr[j_swing]    # hinge angular velocity (rad/s)
 
-        self.cut_done = False
-        self.cut_time = None
+        # Sensor + joint addresses for gate evaluation
+        def sid(name):
+            return mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SENSOR, name)
+
+        self._adr_touch = model.sensor_adr[sid('blade_touch')]
+        self._adr_vel   = model.sensor_adr[sid('blade_vel')]
+        self._adr_wm_p  = model.sensor_adr[sid('wm_pos')]
+
+        # j_lateral qpos: lateral error = j_lateral - wm_x (same metric as PhaseController)
+        j_lat = jid('j_lateral')
+        self._qa_lat = model.jnt_qposadr[j_lat]
+
+        self.cut_done  = False
+        self.cut_time  = None
+        self.cut_gate  = {}   # gate readings captured at cut moment
 
     # ------------------------------------------------------------------
+    def _read_gate(self, data: mujoco.MjData) -> dict:
+        """
+        Evaluate cut gate at moment of blade-watermelon contact.
+
+        lateral_err = j_lateral - wm_x
+          Carriage position vs watermelon x — same metric PhaseController uses.
+          After successful ALIGN: j_lateral ≈ wm_x → |lateral_err| < 0.012 m.
+        """
+        j_lat       = float(data.qpos[self._qa_lat])
+        wm_x        = float(data.sensordata[self._adr_wm_p])   # framepos x component
+        blade_v     = data.sensordata[self._adr_vel : self._adr_vel + 3]
+        touch       = float(data.sensordata[self._adr_touch])
+
+        lat_err     = j_lat - wm_x
+        blade_speed = float(np.linalg.norm(blade_v))
+
+        lat_ok   = abs(lat_err) < 0.012
+        speed_ok = 0.40 <= blade_speed <= 3.50
+        force_ok = touch > 0.0   # display only; touch sensor at t=0 contact step ≈ 0 before solver warmup
+
+        return {
+            'lateral_err': lat_err,
+            'blade_speed': blade_speed,
+            'touch_force': touch,
+            'lat_ok':    lat_ok,
+            'speed_ok':  speed_ok,
+            'force_ok':  force_ok,
+            'gate_pass': lat_ok and speed_ok,   # force shown but not gating
+        }
+
     def check_and_cut(self, model: mujoco.MjModel,
                       data: mujoco.MjData) -> bool:
         """Call every step AFTER mj_step. Returns True once on the cut step."""
@@ -79,6 +122,8 @@ class CutTrigger:
             c = data.contact[i]
             pair = (c.geom1, c.geom2)
             if self._g_blade in pair and self._g_whole in pair:
+                gate = self._read_gate(data)
+                self.cut_gate = gate
                 self._perform_cut(model, data)
                 return True
         return False
