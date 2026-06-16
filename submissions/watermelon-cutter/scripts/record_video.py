@@ -185,7 +185,7 @@ def main() -> None:
         'wm_left_face'  : gid('wm_left_face'),
         'wm_right_face' : gid('wm_right_face'),
     }
-    for i in range(1, 5):
+    for i in range(1, 6):
         geom_ids[f'wm_left_seed{i}']  = gid(f'wm_left_seed{i}')
         geom_ids[f'wm_right_seed{i}'] = gid(f'wm_right_seed{i}')
     initial_snap = _geom_snapshot(model, geom_ids)
