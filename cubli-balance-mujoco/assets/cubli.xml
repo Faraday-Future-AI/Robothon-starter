@@ -1,0 +1,89 @@
+<mujoco model="cubli_balance">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <asset>
+    <material name="cube_mat" rgba="0.10 0.16 0.22 1"/>
+    <material name="frame_mat" rgba="0.94 0.94 0.88 1"/>
+    <material name="rubber_mat" rgba="0.01 0.01 0.01 1"/>
+    <material name="board_mat" rgba="0.02 0.55 0.20 1"/>
+    <material name="electronics_mat" rgba="0.08 0.08 0.10 1"/>
+    <material name="wheel_x_mat" rgba="0.90 0.20 0.15 1"/>
+    <material name="wheel_y_mat" rgba="0.20 0.65 0.95 1"/>
+    <material name="wheel_z_mat" rgba="0.30 0.85 0.35 1"/>
+    <material name="floor_mat" rgba="0.86 0.86 0.82 1"/>
+    <material name="platform_mat" rgba="0.88 0.88 0.82 1"/>
+    <material name="target_mat" rgba="1.0 0.92 0.15 1"/>
+    <material name="pin_mat" rgba="1.0 0.05 0.02 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 -3 4" dir="0 1 -1"/>
+    <geom name="floor" type="plane" pos="0 0 -0.08" size="4 4 0.1" material="floor_mat" friction="1.2 0.03 0.003"/>
+    <geom name="world_anchor_pin" type="capsule" fromto="0 0 -0.055 0 0 0.28" size="0.009" material="pin_mat" contype="0" conaffinity="0"/>
+
+    <body name="tilting_platform" mocap="true" pos="0 0 0.052">
+      <geom name="platform_geom" type="box" pos="0 0 -0.025" size="1.25 0.65 0.025" material="platform_mat" friction="5.0 0.18 0.02"/>
+      <geom name="contact_target" type="cylinder" pos="0 0 0.002" size="0.045 0.002" material="target_mat" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="cubli" pos="0 0 0.45" quat="0.985 0.12 -0.08 0.08">
+      <freejoint name="root"/>
+      <site name="imu_site" pos="0 0 0" size="0.01"/>
+
+      <!-- Open Cubli-style frame: twelve edge beams instead of a solid cube. -->
+      <geom name="frame_x_pp" type="box" pos="0 0.18 0.18" size="0.18 0.012 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_x_pn" type="box" pos="0 0.18 -0.18" size="0.18 0.012 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_x_np" type="box" pos="0 -0.18 0.18" size="0.18 0.012 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_x_nn" type="box" pos="0 -0.18 -0.18" size="0.18 0.012 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_y_pp" type="box" pos="0.18 0 0.18" size="0.012 0.18 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_y_pn" type="box" pos="0.18 0 -0.18" size="0.012 0.18 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_y_np" type="box" pos="-0.18 0 0.18" size="0.012 0.18 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_y_nn" type="box" pos="-0.18 0 -0.18" size="0.012 0.18 0.012" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_z_pp" type="box" pos="0.18 0.18 0" size="0.012 0.012 0.18" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_z_pn" type="box" pos="0.18 -0.18 0" size="0.012 0.012 0.18" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_z_np" type="box" pos="-0.18 0.18 0" size="0.012 0.012 0.18" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+      <geom name="frame_z_nn" type="box" pos="-0.18 -0.18 0" size="0.012 0.012 0.18" mass="0.035" material="frame_mat" friction="2.6 0.08 0.008"/>
+
+      <geom name="face_brace_top" type="capsule" fromto="-0.18 -0.18 0.18 0.18 0.18 0.18" size="0.007" mass="0.012" material="frame_mat" friction="0.18 0.005 0.0001"/>
+      <geom name="face_brace_front" type="capsule" fromto="-0.18 -0.18 -0.18 0.18 -0.18 0.18" size="0.007" mass="0.012" material="frame_mat" friction="0.18 0.005 0.0001"/>
+      <geom name="face_brace_side" type="capsule" fromto="-0.18 -0.18 -0.18 -0.18 0.18 0.18" size="0.007" mass="0.012" material="frame_mat" friction="0.18 0.005 0.0001"/>
+
+      <geom name="rubber_corner_pad" type="sphere" pos="-0.18 -0.18 -0.18" size="0.022" mass="0.025" material="rubber_mat" friction="5.0 0.18 0.02"/>
+      <geom name="electronics_core" type="box" pos="0.02 0.02 0.02" size="0.055 0.04 0.035" mass="0.08" material="electronics_mat" contype="0" conaffinity="0"/>
+      <geom name="board_top" type="box" pos="0 0 0.125" size="0.115 0.055 0.004" mass="0.025" material="board_mat" contype="0" conaffinity="0"/>
+      <geom name="board_side" type="box" pos="-0.125 0 0" size="0.004 0.055 0.115" mass="0.025" material="board_mat" contype="0" conaffinity="0"/>
+      <geom name="board_front" type="box" pos="0 -0.125 0" size="0.115 0.004 0.055" mass="0.025" material="board_mat" contype="0" conaffinity="0"/>
+
+      <body name="wheel_x" pos="0 0 0">
+        <joint name="wheel_x_hinge" type="hinge" axis="1 0 0" damping="0.01"/>
+        <geom name="wheel_x_geom" type="cylinder" fromto="-0.13 0 0 0.13 0 0" size="0.09" mass="0.55" material="wheel_x_mat"/>
+      </body>
+
+      <body name="wheel_y" pos="0 0 0">
+        <joint name="wheel_y_hinge" type="hinge" axis="0 1 0" damping="0.01"/>
+        <geom name="wheel_y_geom" type="cylinder" fromto="0 -0.13 0 0 0.13 0" size="0.09" mass="0.55" material="wheel_y_mat"/>
+      </body>
+
+      <body name="wheel_z" pos="0 0 0">
+        <joint name="wheel_z_hinge" type="hinge" axis="0 0 1" damping="0.01"/>
+        <geom name="wheel_z_geom" type="cylinder" fromto="0 0 -0.13 0 0 0.13" size="0.09" mass="0.55" material="wheel_z_mat"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="wheel_x_motor" joint="wheel_x_hinge" gear="1" ctrlrange="-18 18"/>
+    <motor name="wheel_y_motor" joint="wheel_y_hinge" gear="1" ctrlrange="-18 18"/>
+    <motor name="wheel_z_motor" joint="wheel_z_hinge" gear="1" ctrlrange="-18 18"/>
+  </actuator>
+
+  <sensor>
+    <framequat name="cube_orientation" objtype="body" objname="cubli"/>
+    <gyro name="cube_gyro" site="imu_site"/>
+  </sensor>
+
+</mujoco>
