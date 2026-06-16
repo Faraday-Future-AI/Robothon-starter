@@ -2,8 +2,8 @@
 """
 Phase 3 – long demo video with title card, cut cycles, and end card.
 
-Video structure (default ~62 s):
-  [title card 4 s]  +  [N_CYCLES × 4.5 s cut cycle]  +  [end card 4 s]
+Video structure (default ~52 s):
+  [title card 1.5 s]  +  [N_CYCLES × 4.0 s cut cycle]  +  [end card 2.5 s]
 
 Usage:
     python scripts/record_video.py
@@ -25,9 +25,9 @@ from src.cut_trigger import CutTrigger
 SCENE_PATH  = os.path.join(ROOT, 'assets', 'scene.xml')
 OUTPUT_PATH = os.path.join(ROOT, 'output', 'demo.mp4')
 
-TITLE_DURATION = 4.0   # seconds
-END_DURATION   = 4.0   # seconds
-CYCLE_DURATION = 4.5   # seconds per cut cycle (cut fires at ~1.92 s)
+TITLE_DURATION = 1.5   # seconds
+END_DURATION   = 2.5   # seconds
+CYCLE_DURATION = 4.0   # seconds per cut cycle (cut fires at ~1.9 s)
 
 
 # ── Text cards ────────────────────────────────────────────────────────
@@ -194,14 +194,13 @@ def main() -> None:
     render_dt = 1.0 / args.fps
 
     total_dur = TITLE_DURATION + args.cycles * CYCLE_DURATION + END_DURATION
-    print(f"Plan: {TITLE_DURATION:.0f}s title + "
+    print(f"Plan: {TITLE_DURATION:.1f}s title + "
           f"{args.cycles}×{CYCLE_DURATION}s cycles + "
-          f"{END_DURATION:.0f}s end  =  ~{total_dur:.0f}s @ {args.fps} fps")
+          f"{END_DURATION:.1f}s end  =  ~{total_dur:.0f}s @ {args.fps} fps")
     print(f"Output: {out}\n")
 
     title_card = make_card(H, W, [
         ("Watermelon Cutter",           1.5),
-        ("MuJoCo Physics Simulation",   0.75),
         ("Robothon 2025  |  Claude Code", 0.55),
     ], bg=(15, 20, 38))
 
