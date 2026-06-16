@@ -174,13 +174,20 @@ def main() -> None:
     def gid(name):
         return mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, name)
 
-    # The 4 geom properties that CutTrigger.perform_cut() modifies
+    # All geom properties that CutTrigger.perform_cut() modifies
     geom_ids = {
-        'wm_whole'  : gid('wm_whole'),
-        'wm_left'   : gid('wm_left'),
-        'wm_right'  : gid('wm_right'),
-        'blade_geom': gid('blade_geom'),
+        'wm_whole'      : gid('wm_whole'),
+        'wm_left'       : gid('wm_left'),
+        'wm_right'      : gid('wm_right'),
+        'blade_geom'    : gid('blade_geom'),
+        'wm_left_rind'  : gid('wm_left_rind'),
+        'wm_right_rind' : gid('wm_right_rind'),
+        'wm_left_face'  : gid('wm_left_face'),
+        'wm_right_face' : gid('wm_right_face'),
     }
+    for i in range(1, 5):
+        geom_ids[f'wm_left_seed{i}']  = gid(f'wm_left_seed{i}')
+        geom_ids[f'wm_right_seed{i}'] = gid(f'wm_right_seed{i}')
     initial_snap = _geom_snapshot(model, geom_ids)
 
     cam       = make_camera()
