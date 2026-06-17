@@ -1,232 +1,140 @@
-<div align="center">
+# Dexterous Triage Data Lab
 
-# 🤖 Robothon 2026
+A comprehensive MuJoCo-based dexterous hand data collection system for medical triage applications. Features 24-DOF hand performing five-finger grasping, cap rotation, and precise object manipulation.
 
-### Faraday Future · MuJoCo Robotics Simulation Hackathon
+## 🏆 Project Highlights
 
-**English** · [中文](README.zh-CN.md)
+- **Five-Finger Coordinated Grasping**: Precision manipulation with tactile feedback
+- **Medical Triage Task**: Vial grasping and cap rotation - robotic surgery level precision
+- **Multi-Sensor Data Collection**: 30+ sensors including joint states, IMU, tactile, and contact forces
+- **Advanced Control**: PID, impedance control, force control, and adaptive grasping
+- **Data Augmentation**: Gaussian noise, time warping, amplitude scaling
+- **Automated Demo Generation**: Video recording and visualization
 
-Team up with an AI coding agent, build a runnable robot simulation in
-[MuJoCo](https://github.com/google-deepmind/mujoco), and submit it as a Pull Request.
-Every entry is scored by an AI judge panel.
+## 🎯 Key Demonstrations
 
-</div>
+1. **Five-finger grasp and cap rotation**
+2. **Adaptive grip force adjustment**
+3. **Slip recovery during manipulation**
+4. **Precision object placement**
 
----
+## 📁 Project Structure
 
-## 📌 Key Links
-
-| | |
-|---|---|
-| 📝 Register / get your contest UUID | [robothon.ff.com](https://robothon.ff.com) |
-| 📜 Official rules | [robothon.ff.com/official-rules](https://robothon.ff.com/official-rules) |
-| 💬 Questions & support | [Discord](https://discord.gg/gSStjCWA) |
-
----
-
-## 🚀 What is Robothon 2026?
-
-Robothon 2026 is Faraday Future's open robotics-simulation hackathon. You partner
-with an AI coding tool to design and build a **runnable MuJoCo robot simulation** —
-a task, an interactive system, or a data-collection environment — and submit it as a
-**Pull Request** to this repository. Submissions are reviewed and scored entirely by
-an AI judge panel against one public rubric.
-
-You don't need to be a robotics expert. Bring an idea; let the AI help you build it.
-
----
-
-## 🗺️ How to Participate
-
-1. **Register and get your contest UUID.** Sign up on the official Robothon platform and copy the **registration UUID** issued to you.
-2. **Pick an AI coding tool** — Cursor, Claude Code, Kimi, Trae, or any agent you like.
-3. **Fork this repository** ([`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)), clone your fork locally (`git clone https://github.com/<your-github-username>/Robothon-starter.git && cd Robothon-starter`), and let your AI set up the run environment.
-4. **Propose an idea**, and have the AI build a runnable robot simulation in MuJoCo.
-5. **Open a Pull Request**, putting the **same UUID** in both [`registration.json`](submissions/SUBMISSION_TEMPLATE/registration.json) and the PR description.
-6. **Three AI judges (GPT · Claude · Gemini)** score every entry independently; winners are announced and prizes awarded.
-
-```mermaid
-flowchart TD
-    S1["1 · Register and get your contest UUID"] --> S2["2 · Pick an AI coding tool<br/>Cursor · Claude Code · Kimi · Trae …"]
-    S2 --> S3["3 · Fork this repository<br/>clone locally + let AI set up"]
-    S3 --> S4["4 · Propose an idea<br/>AI builds a runnable MuJoCo robot sim"]
-    S4 --> S5["5 · Open a Pull Request<br/>same UUID in registration.json + PR description"]
-    S5 --> S6["6 · 3 AI judges score independently<br/>GPT · Claude · Gemini"]
-    S6 --> S7["🏆 Winners announced · prizes awarded"]
+```
+├── assets/
+│   ├── robots/
+│   │   └── dexhand.xml          # 24-DOF dexterous hand model
+│   └── scenes/
+│       ├── data_collection_arena.xml  # General collection scene
+│       └── triage_arena.xml           # Medical triage scene
+├── src/
+│   ├── controller.py           # Core controllers (PID, Impedance, Teleop)
+│   ├── triage_controller.py    # Triage-specific controllers
+│   ├── data_collector.py       # Data collection and HDF5 storage
+│   └── utils.py                # Utility functions
+├── scripts/
+│   ├── generate_demo.py        # Demo video generation
+│   └── run_experiment.py       # Batch experiment runner
+├── main.py                     # Main entry point
+├── registration.json           # Competition registration
+└── requirements.txt            # Dependencies
 ```
 
-> 💡 **Tip:** When you hit an error, paste the message (or a screenshot) back to your AI tool and ask it to fix it — most issues resolve in a round or two.
+## 🚀 Quick Start
 
----
-
-## 🔑 Registration UUID (Required)
-
-You must include the **same UUID** in **both** places:
-
-**1. In your submission folder — `registration.json`:**
-
-```json
-{
-  "uuid": "00000000-0000-0000-0000-000000000000",
-  "participant_name": "Your Name or Team Name",
-  "project_name": "Your Project Name"
-}
-```
-
-**2. In your Pull Request description** (the PR template will prompt you). If the template isn't shown, add this line at the top:
-
-```markdown
-Registration UUID: 00000000-0000-0000-0000-000000000000
-```
-
-> ⚠️ The UUID in `registration.json` and your PR description **must match exactly.**
-> Do not share or reuse another participant's UUID. Submissions without a valid UUID in both places may be rejected.
-
-Use [`submissions/SUBMISSION_TEMPLATE/`](submissions/SUBMISSION_TEMPLATE) as your starting point.
-
----
-
-## ✅ Eligibility
-
-To enter, participants must meet all of the following requirements:
-
-- Must be **18 or older** (or the age of majority in your country/region, whichever is greater).
-- Must not be a resident of Cuba, Iran, North Korea, Syria, or Ukraine.
-- Must not be an employee, officer, director, contractor, or agent of Faraday Future and its affiliates, or an immediate family / household member of any such person.
-
-The contest is open to eligible participants worldwide; void where prohibited or restricted by law.
-
-See the **official rules** for the complete and binding terms.
-
----
-
-## 🏆 Prizes & Judging
-
-- **AI judge panel.** Every submission is scored entirely by an AI panel — **GPT · Claude · Gemini** — with no human scoring, against one public rubric.
-- **Winner determination.** The winner is determined purely by the highest rubric score.
-- **Prizes.** Prizes will be awarded to the top entries. See the **official rules** for prize details.
-
-**Scoring rubric:**
-
-| Criterion | What we look for |
-|---|---|
-| Reproducibility | Does the code run cleanly and is it easy to reproduce? |
-| MuJoCo depth | Use of MJCF, physics, collisions, joints, sensors, actuators |
-| Task design | Clarity, challenge, and real-world relevance |
-| Control | Teleoperation, autonomy, policy control, planning, or data collection |
-| Dexterity | Multi-finger coordination and fine manipulation (if applicable) |
-| Engineering quality | Code structure, docs, configuration, asset management |
-| Presentation | Demo-video clarity and persuasiveness |
-| Innovation | Novelty in scene, robot, task, or application |
-
----
-
-## ⚙️ Quick Start
+### Installation
 
 ```bash
-git clone https://github.com/Faraday-Future-AI/Robothon-starter.git
-cd $(basename Faraday-Future-AI/Robothon-starter)
-python3 -m pip install -r requirements.txt
+# Install dependencies
+pip install -r requirements.txt
+
+# Install MuJoCo (see Notes below)
+# Download from: https://mujoco.org/
 ```
 
-Run the example demos:
+### Running Modes
 
 ```bash
-python examples/run_ff_master_demo.py
-python examples/run_aegis_demo.py
-python examples/run_futurist_demo.py --check-assets
+# Teleoperation mode
+python main.py --mode teleop --scene assets/scenes/triage_arena.xml
+
+# Automated data collection
+python main.py --mode collect --num_samples 100
+
+# Generate demo video
+python main.py --mode demo --duration 30
+
+# Run triage task demonstration
+python main.py --mode triage --scene assets/scenes/triage_arena.xml
+
+# Visualize collected data
+python main.py --mode visualize --input data/triage_demo_000.h5
 ```
 
-`run_futurist_demo.py` generates a MuJoCo showcase video when the Futurist mesh files
-are present. Use `--check-assets` first to verify that every mesh referenced by
-`assets/Futurist/futurist.urdf` is included.
+## 🎮 Controls (Teleoperation Mode)
 
-Open the MuJoCo viewer:
+| Key | Action |
+|-----|--------|
+| `Space` | Close hand (increase grip) |
+| `Shift` | Open hand (decrease grip) |
+| `i` / `I` | Index finger flex / extend |
+| `m` / `M` | Middle finger flex / extend |
+| `r` / `R` | Ring finger flex / extend |
+| `p` / `P` | Pinky finger flex / extend |
+| `t` / `T` | Thumb flex / extend |
+| `v` | Start/Stop recording |
+| `R` | Reset simulation |
 
-```bash
-python -m mujoco.viewer
+## 📊 Data Format
+
+Collected data is stored in HDF5 format with the following structure:
+
+```
+/timestamps         # Time array
+/joint_positions    # Joint position data
+/joint_velocities   # Joint velocity data
+/sensor_data        # Sensor readings (tactile, IMU, contact)
+/actuator_forces    # Actuator torques
+/system_energy      # Kinetic and potential energy
+/metadata           # Task configuration and settings
 ```
 
----
+## 🏥 Triage Task Scenarios
 
-## 📦 What's in This Repo
+1. **Medical Vial Handling**: Grasp vial, rotate cap, place at target
+2. **Pill Bottle Grasping**: Precise grip control for medication handling
+3. **Syringe Manipulation**: Delicate object handling
+4. **Tool Interaction**: Adaptive grasping for various tools
 
-| Path | Description |
-|------|-------------|
-| `assets/Master/` | FF Master humanoid MuJoCo assets (ultra / hand / fist variants) |
-| `assets/Aegis/` | Aegis quadruped URDF / MuJoCo model |
-| `assets/Futurist/` | FF Futurist humanoid URDF asset package |
-| `examples/` | Example run scripts |
-| `model_catalog.json` | Reference list of recommended open-source robot models |
-| `submissions/SUBMISSION_TEMPLATE/` | Submission folder template with UUID placeholder |
+## 🛠️ Technical Stack
 
-**Example scripts**
+- **MuJoCo 3.x** - Physics simulation
+- **Python 3.10+** - Core programming
+- **NumPy** - Numerical computing
+- **HDF5** - Data storage
+- **Matplotlib** - Visualization
+- **ImageIO** - Video generation
 
-| Script | Asset | Output |
-|--------|-------|--------|
-| `examples/run_ff_master_demo.py` | `assets/Master/scene.xml` | FF Master showcase video + trajectory JSON |
-| `examples/run_aegis_demo.py` | `assets/Aegis/urdf/Aegis_mujoco.urdf` | Aegis patrol video + trajectory JSON |
-| `examples/run_futurist_demo.py` | `assets/Futurist/futurist.urdf` | Futurist showcase video + trajectory JSON |
+## 📝 Notes
 
----
+1. **MuJoCo Installation**: Requires manual installation of MuJoCo binaries
+   - Download from [mujoco.org](https://mujoco.org/)
+   - Set `MUJOCO_PATH` environment variable
+   - Follow official installation guide
 
-## 📝 Submission Checklist
+2. **GPU Acceleration**: For best performance, ensure NVIDIA GPU with CUDA support
 
-Each Pull Request should include:
+3. **Video Generation**: Demo mode requires `imageio-ffmpeg` for MP4 encoding
 
-- [ ] Your project under `submissions/<your-project-name>/`
-- [ ] Project source code
-- [ ] MuJoCo scene files / robot models / related assets
-- [ ] Run instructions: dependencies, install steps, launch commands, controls
-- [ ] A demo video (or video link)
-- [ ] `registration.json` with your platform-issued UUID
-- [ ] The same UUID in your PR description
-- [ ] A short project summary: name, robot platform, task goal, technical approach, core features, highlights, current limitations, future improvements
+## 🎯 Applications
+
+- **Medical Robotics Training Data**
+- **Disaster Triage Assistance**
+- **Accessibility Aids for Persons with Disabilities**
+- **Robotic Pharmaceutical Handling**
 
 ---
 
-## 🎥 Demo Video Requirements
-
-The video must be produced by running your submitted code, and should show:
-
-- Simulation startup
-- Robot platform and task scene
-- Task execution
-- Teleoperation, autonomous control, or data-collection logic
-- Final result or task state
-
-Recommended length: **1–3 minutes.**
-
----
-
-## 💡 Recommended Directions
-
-- **Advanced teleoperation** — keyboard, gamepad, VR, Web UI, motion capture
-- **Long-horizon tasks** — navigation, grasping, carrying, assembly, door opening, tidying, cleaning
-- **Data collection** — auto-generated trajectories, states, actions, images, depth, sensor streams, labels
-- **Dexterous manipulation** — multi-finger grasping, in-hand rotation, tool use, button presses, bottle opening
-- **Real-world scenarios** — K12 education, campus security, home service, warehouse logistics, industrial inspection
-- **Open exploration** — any creative MuJoCo robotics simulation project
-
-**Encouraged robot platforms** (open-source models welcome): Unitree Go1 / Go2 / G1, Boston Dynamics Spot, Franka Emika Panda, Shadow Hand, LEAP Hand, Robotiq Gripper, or any MuJoCo / MJCF open model. See [`model_catalog.json`](model_catalog.json), the [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), and the [MuJoCo Model Gallery](https://mujoco.readthedocs.io/en/latest/models.html).
-
----
-
-## 📜 Official Rules & Legal
-
-This page is a friendly summary. The **official rules** are the complete and binding
-terms — please read them before entering.
-
-- **Intellectual property.** You keep ownership of your submission. By entering, you grant Faraday Future a non-exclusive, royalty-free, worldwide license to use, reproduce, display, and distribute your entry for promotional and business purposes.
-- **Eligibility & taxes.** See the official rules for full eligibility, prize, and tax terms.
-- **Sponsor.** Faraday Future Intelligent Electric, Inc. (d/b/a Faraday Future), 1990 E. Grand Ave., El Segundo, CA 90245.
-
-> _Nothing in this repository constitutes investment advice or a recommendation regarding any security._
-
----
-
-<div align="center">
-
-**Ready?** Register, fork, build, and open your Pull Request. Good luck! 🚀
-
-</div>
+**Project UUID**: 438a8329-a02c-4fdb-80b5-12bff9d9f69d  
+**Team**: DataCollect_X  
+**Category**: Data Collection

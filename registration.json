@@ -1,0 +1,50 @@
+{
+  "uuid": "438a8329-a02c-4fdb-80b5-12bff9d9f69d",
+  "team_name": "DataCollect_X",
+  "tools_used": ["Claude Code"],
+  "anonymous": true,
+  "project_title": "Dexterous Triage Data Lab",
+  "description": "A comprehensive MuJoCo-based dexterous hand data collection system for medical triage applications. Features 24-DOF hand performing five-finger grasping, cap rotation, and precise object manipulation. Enables automated generation of high-quality manipulation datasets for robotic learning.",
+  "descriptionZh": "基于MuJoCo的灵巧手医疗分诊数据采集系统，五指协调抓取与瓶盖旋转，堪称机器人界的外科手术",
+  "category": "data_collection",
+  "tech_stack": ["MuJoCo 3.x", "Python", "NumPy", "HDF5", "Matplotlib", "ImageIO"],
+  "features": [
+    "24-DOF dexterous hand with realistic physics and materials",
+    "Five-finger coordinated grasping with tactile feedback",
+    "Precision manipulation: vial grasping and cap rotation",
+    "Adaptive grip force adjustment based on touch sensing",
+    "Multi-grasp patterns: precision, power, tripod",
+    "Multi-sensor data collection (30+ sensors)",
+    "Advanced control: PID, impedance, force control",
+    "Data augmentation pipeline",
+    "Triage task scenario with medical objects",
+    "Automated demo video generation"
+  ],
+  "task_scenarios": [
+    "Medical Vial Handling",
+    "Pill Bottle Grasping",
+    "Syringe Manipulation",
+    "Tool Interaction"
+  ],
+  "sensor_configuration": {
+    "joint_sensors": 19,
+    "tactile_sensors": 5,
+    "imu_sensors": 2,
+    "contact_sensors": 2,
+    "energy_sensors": 2,
+    "total_sensors": 30
+  },
+  "controller_types": ["PID", "Impedance", "Force Control", "Adaptive Grasping", "Five-Finger Coordination"],
+  "key_demonstrations": [
+    "Five-finger grasp and cap rotation",
+    "Adaptive grip force adjustment",
+    "Slip recovery during manipulation",
+    "Precision object placement"
+  ],
+  "applications": [
+    "Medical robotics training data",
+    "Disaster triage assistance",
+    "Accessibility aids for persons with disabilities",
+    "Robotic pharmaceutical handling"
+  ]
+}
