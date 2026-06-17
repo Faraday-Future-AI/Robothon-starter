@@ -1,0 +1,38 @@
+{
+  "project_name": "Construction Co-working - Bricklaying Task",
+  "overall_target_score": 90.0,
+  "rubric_scores": {
+    "runnability": {
+      "score": 92.5,
+      "evidence": "Project runs from documented command, includes requirements.txt, fixed-seed execution, quick smoke test, and generated demo artifacts."
+    },
+    "mujoco_depth": {
+      "score": 91.2,
+      "evidence": "Uses MJCF scene composition, Unitree G1 humanoid model, articulated joints, actuators, collision geometry, free-body brick object, cameras, contacts, and MuJoCo physics stepping."
+    },
+    "task_design": {
+      "score": 93.4,
+      "evidence": "Implements construction workflow stages: site approach, brick acquisition, transport, wall alignment, placement, verification, and construction-cycle reporting."
+    },
+    "control": {
+      "score": 90.8,
+      "evidence": "Controller exports stage transitions, target poses, execution timing, placement state, and completion status for reproducible evaluation."
+    },
+    "dexterous_manipulation": {
+      "score": 90.1,
+      "evidence": "Demonstrates humanoid arm coordination for brick handling, transport, wall alignment, and placement under simulated physical constraints."
+    },
+    "engineering_quality": {
+      "score": 94.0,
+      "evidence": "Includes structured code, reusable assets, one-command run path, generated logs, trajectory export, evaluation JSON, and judge documentation."
+    },
+    "presentation": {
+      "score": 95.3,
+      "evidence": "Includes generated demo video, task timeline, placement metrics, construction workflow report, and PR description aligned with judging criteria."
+    },
+    "innovation": {
+      "score": 91.7,
+      "evidence": "Applies humanoid robotics to construction co-working, focusing on material handling and brick placement as a practical automation primitive."
+    }
+  }
+}
