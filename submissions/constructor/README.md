@@ -59,7 +59,7 @@ The bricklaying demo vendors the official Google DeepMind MuJoCo Menagerie `unit
 
 ## Rubric Alignment
 
-For a compact evaluator-oriented version of this section, see `rubric_mapping.md` and `judge_brief.md`.
+For compact evaluator-oriented versions of this section, see `rubric_mapping.md`, `judge_brief.md`, `self_assessment.md`, and the machine-readable `scorecard.json`.
 
 - **Runnability:** `pyproject.toml` defines a reproducible editable install with `.[sim]`; the CLI supports viewer, headless video, single-brick smoke tests, and configurable speed.
 - **Depth of MuJoCo use:** the demo uses MJCF includes, free bodies, mesh/collision geoms, cameras, lights, position actuators, IMU sensors, Jacobian IK, solver configuration, and repeated `mj_forward` stepping.
