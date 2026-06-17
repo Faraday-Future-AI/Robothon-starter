@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 
 from .assignment import split_work
-from .bricklaying import run_bricklaying_demo
+from .bricklaying import DEFAULT_BRICK_COUNT, run_bricklaying_demo
 from .plan import load_plan
 from .sim import robot_waypoints, run_simulation
 
@@ -19,7 +19,13 @@ def main() -> None:
     parser.add_argument(
         "--bricklaying",
         action="store_true",
-        help="Run the Unitree G1 Menagerie one-brick grasp demo",
+        help="Run the Unitree G1 Menagerie bricklaying demo",
+    )
+    parser.add_argument(
+        "--bricks",
+        type=int,
+        default=DEFAULT_BRICK_COUNT,
+        help="Number of bricks to lay in the bricklaying demo",
     )
     args = parser.parse_args()
 
@@ -45,7 +51,7 @@ def main() -> None:
             print(f"- {waypoint.label}: {waypoint.position}")
 
     if args.bricklaying and not args.dry_run:
-        run_bricklaying_demo(render=args.render, speed=args.speed, video=args.video)
+        run_bricklaying_demo(render=args.render, speed=args.speed, video=args.video, brick_count=args.bricks)
     elif not args.dry_run:
         run_simulation(plan, split, render=args.render, speed=args.speed, video=args.video)
 

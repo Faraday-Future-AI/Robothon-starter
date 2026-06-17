@@ -11,7 +11,8 @@ from .video import VideoRecorder
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-MENAGERIE_G1 = PROJECT_ROOT / "vendor" / "mujoco_menagerie" / "unitree_g1" / "g1.xml"
+MENAGERIE_G1 = PROJECT_ROOT / "vendor" / "mujoco_menagerie" / "unitree_g1" / "g1_with_hands.xml"
+DEFAULT_BRICK_COUNT = 4
 BRICK_SIZE = (0.115, 0.055, 0.06)
 WALL_ORIGIN = (0.72, -0.42, BRICK_SIZE[2])
 PALLET_POSITION = (-0.3, -1.25, 0.025)
@@ -48,6 +49,15 @@ ACTIVE_ARM_JOINTS = (
     "right_wrist_roll_joint",
     "right_wrist_pitch_joint",
     "right_wrist_yaw_joint",
+)
+HAND_JOINT_ORDER = (
+    "hand_thumb_0_joint",
+    "hand_thumb_1_joint",
+    "hand_thumb_2_joint",
+    "hand_index_0_joint",
+    "hand_index_1_joint",
+    "hand_middle_0_joint",
+    "hand_middle_1_joint",
 )
 PALM_DOWN_WORLD_AXIS = (0.0, 0.0, -1.0)
 PALM_LOCAL_AXIS = (0.0, 1.0, 0.0)
@@ -138,7 +148,12 @@ class MortarPatch:
     side_sign: int
 
 
-def run_bricklaying_demo(render: bool = False, speed: float = 1.0, video: str | None = None) -> None:
+def run_bricklaying_demo(
+    render: bool = False,
+    speed: float = 1.0,
+    video: str | None = None,
+    brick_count: int = DEFAULT_BRICK_COUNT,
+) -> None:
     global _ACTIVE_RECORDER
 
     try:
@@ -150,11 +165,13 @@ def run_bricklaying_demo(render: bool = False, speed: float = 1.0, video: str | 
 
     if not MENAGERIE_G1.exists():
         raise RuntimeError(
-            "Unitree G1 Menagerie model was not found. Expected it at "
+            "Unitree G1 with dexterous hands Menagerie model was not found. Expected it at "
             f"{MENAGERIE_G1}. Clone or vendor google-deepmind/mujoco_menagerie first."
         )
+    if brick_count < 1:
+        raise ValueError("brick_count must be at least 1")
 
-    steps = brick_steps(1)
+    steps = brick_steps(brick_count)
     scene_file = tempfile.NamedTemporaryFile(
         "w",
         encoding="utf-8",
@@ -185,8 +202,10 @@ def run_bricklaying_demo(render: bool = False, speed: float = 1.0, video: str | 
 
         try:
             _sync(model, data, viewer)
-            _perform_brick_step(model, data, steps[0], speed=speed, viewer=viewer)
-            print("brick cement demo complete; close the MuJoCo viewer window after your screenshot")
+            for index, step in enumerate(steps, start=1):
+                _perform_brick_step(model, data, step, speed=speed, viewer=viewer)
+                print(f"laid brick {index}/{len(steps)}: course {step.course + 1}, slot {step.index + 1}")
+            print("bricklaying course complete; close the MuJoCo viewer window after your screenshot")
             if recorder is not None:
                 print(f"video saved: {recorder.path} ({recorder.frame_count} frames)")
             if viewer is not None:
@@ -267,13 +286,13 @@ def _perform_brick_step(
         model,
         data,
         carried_brick,
-        side_name="first",
+        side_name=f"{step.mortar_name}_first",
         side_sign=1,
         attached_patches=mortar_patches,
         speed=touch_speed,
         viewer=viewer,
     )
-    mortar_patches.append(MortarPatch("first", 1))
+    mortar_patches.append(MortarPatch(f"{step.mortar_name}_first", 1))
     carried_brick = CarriedBrick(step.brick_name, grip_local_offset, yaw=carried_brick.yaw + math.pi)
     _flip_gripped_brick(
         model,
@@ -287,13 +306,13 @@ def _perform_brick_step(
         model,
         data,
         carried_brick,
-        side_name="second",
+        side_name=f"{step.mortar_name}_second",
         side_sign=-1,
         attached_patches=mortar_patches,
         speed=touch_speed,
         viewer=viewer,
     )
-    mortar_patches.append(MortarPatch("second", -1))
+    mortar_patches.append(MortarPatch(f"{step.mortar_name}_second", -1))
     _place_brick_in_wall(
         model,
         data,
@@ -308,7 +327,7 @@ def _perform_brick_step(
         data,
         step,
         carried_brick,
-        frames=TOUCH_SETTLE_FRAMES,
+        frames=max(60, round(TOUCH_SETTLE_FRAMES / max(speed, 0.1))),
         viewer=viewer,
         attached_patches=mortar_patches,
     )
@@ -325,13 +344,20 @@ def _brick_top_grasp_position(brick_position: tuple[float, float, float]) -> tup
 def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
     bricks = "\n".join(_free_box(step.brick_name, step.stack_position, BRICK_SIZE, "brick_mat", mass=2.2) for step in steps)
     mortar_patches = "\n".join(
-        _free_box(f"mortar_{side}_side", (0.0, 0.0, -0.4 - index * 0.05), MORTAR_PATCH_SIZE, "mortar_mat", mass=0.01)
-        for index, side in enumerate(("first", "second"))
+        _free_box(
+            f"{step.mortar_name}_{side}_side",
+            (0.0, 0.0, -0.4 - index * 0.05),
+            MORTAR_PATCH_SIZE,
+            "mortar_mat",
+            mass=0.01,
+        )
+        for index, (step, side) in enumerate((step, side) for step in steps for side in ("first", "second"))
     )
     return textwrap.dedent(
         f"""\
         <mujoco model="unitree_g1_bricklaying_process">
-          <include file="g1.xml"/>
+          <include file="g1_with_hands.xml"/>
+          <option integrator="Euler" solver="CG" iterations="80" tolerance="1e-8"/>
 
           <statistic center="0.55 0 0.7" extent="1.4"/>
           <visual>
@@ -353,6 +379,7 @@ def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
             <geom name="construction_floor" type="plane" size="2.2 2.2 0.05" material="floor_mat"/>
             <light name="work_light" pos="0 -1.5 2.8" dir="0 0 -1" diffuse="0.8 0.8 0.75"/>
             <camera name="bricklaying_overview" pos="-0.75 -2.75 1.65" xyaxes="0.97 -0.24 0 0.13 0.53 0.84" fovy="58"/>
+            <camera name="hand_closeup" pos="-0.45 -1.22 0.58" xyaxes="0.99 -0.13 0 0.04 0.31 0.95" fovy="42"/>
 
             <body name="brick_pallet" pos="{PALLET_POSITION[0]} {PALLET_POSITION[1]} {PALLET_POSITION[2]}">
               <geom type="box" size="{PALLET_SIZE[0]} {PALLET_SIZE[1]} {PALLET_SIZE[2]}" material="pallet_mat"/>
@@ -384,7 +411,8 @@ def _free_box(
     return (
         f'<body name="{name}" pos="{pos[0]} {pos[1]} {pos[2]}">'
         f'<freejoint name="{name}_free"/>'
-        f'<geom name="{name}_geom" type="box" size="{size[0]} {size[1]} {size[2]}" material="{material}" mass="{mass}"/>'
+        f'<geom name="{name}_geom" type="box" size="{size[0]} {size[1]} {size[2]}" material="{material}" '
+        f'mass="{mass}" contype="0" conaffinity="0"/>'
         "</body>"
     )
 
@@ -525,7 +553,20 @@ def _active_hand_pose(open_hand: bool) -> dict[str, float]:
 
 
 def _hand_pose(open_hand: bool) -> dict[str, float]:
-    return {}
+    open_values = {
+        "left": (1.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+        "right": (-1.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+    }
+    closed_values = {
+        "left": (0.72, 0.34, 0.46, -0.34, -0.46, -0.32, -0.42),
+        "right": (-0.72, -0.34, -0.46, 0.34, 0.46, 0.32, 0.42),
+    }
+    selected = open_values if open_hand else closed_values
+    pose: dict[str, float] = {}
+    for side, values in selected.items():
+        for joint_suffix, value in zip(HAND_JOINT_ORDER, values, strict=True):
+            pose[f"{side}_{joint_suffix}"] = value
+    return pose
 
 
 def _transition_pose(
@@ -888,7 +929,7 @@ def _set_mortar_patch_pose(
         brick_position[1] + math.sin(brick_yaw) * offset_x,
         brick_position[2],
     )
-    _set_free_body_pose(model, data, f"mortar_{side_name}_side_free", patch_position, yaw=brick_yaw)
+    _set_free_body_pose(model, data, f"{side_name}_side_free", patch_position, yaw=brick_yaw)
 
 
 def _update_mortar_patches(

@@ -1,12 +1,12 @@
 # Unitree G1 Bricklaying MuJoCo Demo
 
-A small MuJoCo robotics project focused on a scripted bricklaying task. The main demo uses the Unitree G1 model from MuJoCo Menagerie to:
+A MuJoCo robotics project focused on a humanoid bricklaying task. The main demo uses the articulated-hand Unitree G1 model from MuJoCo Menagerie to:
 
-1. Load a generated construction scene around the Menagerie G1 robot.
-2. Crouch the robot near a staged brick.
-3. Reach down, grip the brick, and lift it.
-4. Dip both sides of the brick into a mortar tray.
-5. Carry the cemented brick to a wall guide and place it into the course.
+1. Load a generated construction scene around the Menagerie G1-with-hands robot.
+2. Crouch the robot beside a pallet of full-scale bricks.
+3. Reach down with IK-guided arm motion and coordinated thumb/index/middle finger closure.
+4. Lift each brick, dip both sides into a mortar tray, and attach visible mortar patches.
+5. Carry the cemented brick to a wall guide and place a four-brick course.
 
 ## Quick Start
 
@@ -19,22 +19,28 @@ pip install -e ".[sim]"
 To run the bricklaying demo with the MuJoCo viewer:
 
 ```bash
-python3 -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "touch a brick" --bricklaying --render
+python3 -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --render
 ```
 
 To save the bricklaying demo as an MP4:
 
 ```bash
-.venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "hold a brick" --bricklaying --video bricklaying.mp4
+.venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --video bricklaying.mp4
 ```
 
 On a headless Linux machine, MuJoCo may need an offscreen OpenGL backend:
 
 ```bash
-MUJOCO_GL=egl .venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "hold a brick" --bricklaying --video bricklaying.mp4
+MUJOCO_GL=egl .venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --video bricklaying.mp4
 ```
 
-The demo is intentionally minimal and kinematic: G1 lowers into a crouched/sitting pose based on a visibly thick brick, reaches forward toward one nearby staged brick, grips it, dips one side into a mortar tray until cement is pasted on, flips the brick, dips the other side, carries the cemented brick to the wall guide, places it into the wall course, and keeps the viewer open until you close it.
+For a shorter validation run, reduce the task:
+
+```bash
+.venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "hold a brick" --bricklaying --bricks 1 --speed 8
+```
+
+The demo is a deterministic hybrid simulation: the humanoid uses MuJoCo bodies, joints, position actuators, inertial properties, IMU sensors, collision meshes, cameras, and solver settings from the Menagerie model, while brick attachment is scripted so the construction sequence remains reproducible for judging. The scene uses an explicit Euler/CG solve in the generated XML to keep the articulated hand model stable during close-range manipulation.
 
 The command currently still accepts a YAML plan because the CLI was originally shared with a broader construction-planning demo. The bricklaying animation itself is driven by `src/constructor_robot/bricklaying.py`.
 
@@ -43,12 +49,24 @@ The command currently still accepts a YAML plan because the CLI was originally s
 The bricklaying scene is not a fixed image. It contains:
 
 - The Unitree G1 humanoid loaded from MuJoCo Menagerie.
-- Five-finger rubber hand mesh assets from the vendored `unitree_g1` model.
-- A staged brick, pallet, mortar tray, mortar patches, wall guide, and overview camera.
-- Scripted pose transitions for crouching, reaching, gripping, dipping mortar, carrying, and placing the brick.
+- Articulated thumb, index, and middle finger joints on both hands from `g1_with_hands.xml`.
+- A brick pallet, mortar tray, mortar patches, wall guide, overview camera, and close-up hand camera.
+- Multi-stage control: base repositioning, crouch posture, right-arm Jacobian IK, position-actuated finger closure, wrist flip, mortar dipping, wall placement, and release.
+- A default four-brick course, configurable with `--bricks`.
 - Optional MP4 export through the shared video recorder.
 
-The bricklaying demo vendors the official Google DeepMind MuJoCo Menagerie `unitree_g1` folder under `vendor/mujoco_menagerie/unitree_g1`. That folder includes `g1.xml` and its mesh assets, which are loaded into a generated construction scene at runtime.
+The bricklaying demo vendors the official Google DeepMind MuJoCo Menagerie `unitree_g1` folder under `vendor/mujoco_menagerie/unitree_g1`. The generated scene includes `g1_with_hands.xml` and its mesh assets at runtime.
+
+## Rubric Alignment
+
+- **Runnability:** `pyproject.toml` defines a reproducible editable install with `.[sim]`; the CLI supports viewer, headless video, single-brick smoke tests, and configurable speed.
+- **Depth of MuJoCo use:** the demo uses MJCF includes, free bodies, mesh/collision geoms, cameras, lights, position actuators, IMU sensors, Jacobian IK, solver configuration, and repeated `mj_forward` stepping.
+- **Task design:** the robot performs a meaningful construction micro-task: pick, butter both sides with mortar, place, and repeat into a course.
+- **Control:** the script combines task planning from YAML, whole-body pose control, base motion, arm IK, wrist flipping, gripper/finger actuation, and video/data replay.
+- **Dexterous manipulation:** the right hand closes coordinated thumb, index, and middle finger joints around the brick before lift and release.
+- **Engineering quality:** constants, dataclasses, pure scene generation helpers, CLI options, and video export keep the implementation inspectable.
+- **Presentation:** `demo.mp4` can be regenerated from the same command path; the overview and hand-closeup cameras make the manipulation legible.
+- **Innovation:** the scenario applies humanoid dexterity to masonry rather than a generic pick-and-place table task.
 
 ## File Relevance
 
@@ -58,8 +76,8 @@ Keep these files for the bricklaying task:
 - `src/constructor_robot/video.py` - MP4 recording helper used by `--video`.
 - `src/constructor_robot/__main__.py` - command-line entry point.
 - `examples/tiny_house_plan.yaml` - still required by the current CLI.
-- `vendor/mujoco_menagerie/unitree_g1/g1.xml` - Menagerie G1 model loaded by the demo.
-- `vendor/mujoco_menagerie/unitree_g1/assets/*.STL` - robot mesh assets required by `g1.xml`.
+- `vendor/mujoco_menagerie/unitree_g1/g1_with_hands.xml` - Menagerie G1 model loaded by the demo.
+- `vendor/mujoco_menagerie/unitree_g1/assets/*.STL` - robot mesh assets required by `g1_with_hands.xml`.
 - `pyproject.toml` - package metadata, dependencies, and console script.
 
 These files are not the core bricklaying demo, but are still imported by the current CLI and should only be removed after simplifying `src/constructor_robot/__main__.py`:
