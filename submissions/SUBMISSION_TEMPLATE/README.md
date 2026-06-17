@@ -1,43 +1,91 @@
-# Submission Template
+# LEAP Hand 3-Ball Sort
 
-Copy this folder to `submissions/<your-project-name>/` and replace the placeholders.
+**FFAI Robothon Summer 2026**
+UUID: 25f95080-faa3-44cb-8b83-75a9e6de8906
 
-## Required files
+## Overview
 
-| File | Purpose |
-|------|---------|
-| `registration.json` | Your platform-issued registration UUID and project metadata |
-| `README.md` | Project summary, run instructions, and demo notes |
-| Your code / assets | MuJoCo scenes, scripts, configs, etc. |
-| Demo video | `demo.mp4` or a link in README |
+A MuJoCo-based dexterous manipulation simulation featuring the LEAP Hand (16-DOF) mounted on a 3-axis gantry. The demo performs **autonomous pick-and-sort** of three colored spheres into matching bins using a **scoop grasp** technique.
 
-## Registration UUID
+### How it works
 
-1. Register on the official Hackathon platform.
-2. Copy the UUID you receive.
-3. Paste it into `registration.json`:
+The LEAP Hand with identity quat has fingers that extend **horizontally** from the palm — impractical for pinch grasping a ball on a table. Instead, the demo uses a **side-approach scoop**:
 
-```json
-{
-  "uuid": "00000000-0000-0000-0000-000000000000",
-  "participant_name": "Your Name or Team Name",
-  "project_name": "Your Project Name"
-}
+1. **Approach** — Gantry positions palm behind the ball (x offset -4cm), fingers extended past it
+2. **Descend** — Lower to scoop height (z=0.30)
+3. **Curl** — PIP/DIP joints curl (1.5 rad), moving finger tips **down 3.5cm and backward 3.4cm**; thumb converges toward center (th_cmc=1.5, th_mcp=1.5)
+4. **Scoop** — Gantry rises from z=0.30→0.40 with curled fingers; ball is cradled and lifted
+5. **Carry** — Transport to color-matched bin at z=0.40
+6. **Release** — Descend to z=0.31, slowly open fingers; ball drops ~2cm into bin
+7. **Return** — Lift to z=0.45, move to next ball
+
+### Camera
+
+The demo features **multi-angle camera switching** with 4 presets:
+
+| Preset | Angle | Used during |
+|--------|-------|-------------|
+| 👁️ **god** | Straight down (elevation=-90°) | Opening, carry, release settle |
+| 🎯 **track** | Right side (azimuth=90°) | Descend, scoop, bin descend |
+| 🔍 **closeup** | Tight side view | Finger curl, ball release |
+| 📐 **wide** | Wide angled | Hand approach, return |
+
+The camera **auto-tracks** the hand position using `cam.lookat`, keeping the action centered.
+
+### Release
+
+- Palm offset `BIN_OFFSET = -0.02` places ball at bin center when fingers open
+- Slow 30-frame finger opening drops ball only 3cm into bin
+- Return lifts to z=0.48 (20cm above bin) before moving away
+
+## Requirements
+
+- Python 3.10+
+- `mujoco>=3.0`
+- `imageio` + `imageio-ffmpeg` (for video)
+- `numpy`
+
+## How to Run
+
+```bash
+# Install
+pip install mujoco imageio imageio-ffmpeg numpy
+
+# Run with video
+python run_demo.py
+
+# Run without video (fast)
+python run_demo.py --no-video
+
+# Quality options
+python run_demo.py --quality low      # 80x60 @ 6fps (fastest)
+python run_demo.py --quality medium   # 160x120 @ 10fps
+python run_demo.py --quality high     # 320x240 @ 15fps
 ```
 
-4. Paste the same UUID at the top of your Pull Request description.
+## Files
 
-Submissions missing a valid UUID in both places may be rejected.
+| File | Description |
+|------|-------------|
+| `scene_leap_task.xml` | MuJoCo scene: LEAP Hand, gantry, 3 balls, 3 bins, touch sensor |
+| `run_demo.py` | Control script with scoop grasp + video rendering |
+| `registration.json` | Participant UUID |
+| `vendor/leap_hand/` | LEAP Hand 3D mesh assets (from official repo) |
+| `demo.mp4` | Generated demo video |
 
-## Suggested README sections
+## Scene Layout
 
-- Project name
-- Robot platform
-- Task goal
-- Technical approach
-- Core features
-- Highlights
-- Current limitations
-- Future improvements
-- How to run
-- Demo video
+- **Table**: z=0.245 (surface)
+- **Balls**: 1.8cm radius, placed at z=0.27 (on table surface)
+  - Red: (0.00, 0.00) → Red bin: (0.26, 0.26)
+  - Green: (-0.10, 0.10) → Green bin: (-0.26, 0.26)
+  - Blue: (0.10, -0.10) → Blue bin: (0.26, -0.26)
+- **Gantry**: 3-axis slide joints, kp=3000, kv=50
+- **Touch sensor**: palm_touch_site for contact detection
+
+## Technical Notes
+
+- Uses EGL for headless rendering (set `MUJOCO_GL=egl`)
+- Gantry must be at stable z before finger curl to avoid oscillation
+- Bin geoms have full collision (`contype`/`conaffinity` removed from defaults)
+- Processing order: Green → Red → Blue (avoids thumb-ball collision during carry)
