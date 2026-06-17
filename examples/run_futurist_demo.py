@@ -69,7 +69,7 @@ def mujoco_ready_urdf(source_urdf: Path, temp_dir: Path) -> Path:
     text = source_urdf.read_text(encoding="utf-8")
     compiler = (
         "  <mujoco>\n"
-        f'    <compiler meshdir="{source_urdf.parent}" discardvisual="false"/>\n'
+        f'    <compiler meshdir="{source_urdf.parent.as_posix()}" discardvisual="false"/>\n'
         "  </mujoco>\n"
     )
     if "<mujoco>" not in text:

@@ -1,0 +1,9771 @@
+{
+  "project": "Aegis Obstacle Course Navigator",
+  "task": "Perform dynamic closed-loop obstacle avoidance using distance rangefinders to steer Aegis to a goal pad on a long runway.",
+  "robot_platform": "Aegis Quadruped Robot Dog",
+  "sensor_setup": "3x Rangefinders (Forward, Left 30deg, Right 30deg) attached to BASE_LINK with matching dynamic laser beam geometries",
+  "control_logic": "Closed-loop reactive steering based on lidar distances, integrated with a trotting gait controller.",
+  "obstacles": "Dynamic sliding obstacles (obs_2, obs_4, obs_6) and static obstacles (obs_1, obs_3, obs_5)",
+  "success": true,
+  "reached_goal": true,
+  "collision_frames": 0,
+  "final_position": [
+    2.20469,
+    0.00225,
+    0.3344
+  ],
+  "duration_s": 65.0,
+  "video": "C:\\Users\\IFEANYICHUKWU\\OneDrive\\Desktop\\Robotics\\submissions\\aegis_obstacle_navigator\\demo.mp4",
+  "trajectory": "C:\\Users\\IFEANYICHUKWU\\OneDrive\\Desktop\\Robotics\\submissions\\aegis_obstacle_navigator\\trajectory.json",
+  "trajectory_samples": [
+    {
+      "time_s": 0.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32134
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32463
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32031
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30865
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30663
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31906
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33241
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33357
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 0.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32141
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30786
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30623
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31812
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33185
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33395
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32235
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30844
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30589
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31719
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 1.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33125
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33427
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32327
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30907
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.3056
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31627
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33061
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33453
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32418
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30973
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 2.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32992
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33473
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32508
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31044
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30518
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31448
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 3.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30507
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31361
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32843
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33497
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32681
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31196
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30501
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31277
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 4.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32764
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.335
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32764
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31277
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30501
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31196
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32681
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33497
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32843
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31361
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 5.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30507
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31448
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30518
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31044
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32508
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33473
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 6.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32992
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30973
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32418
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33453
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33061
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31627
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.3056
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30907
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 7.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32327
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33427
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33125
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31719
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30589
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30844
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32235
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33395
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33185
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31812
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 8.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30623
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30786
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32141
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33357
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33241
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31906
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30663
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30734
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32047
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33314
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 9.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33291
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30709
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30686
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31953
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33266
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33337
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32094
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30759
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30643
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 10.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31859
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33214
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33377
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32188
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30815
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30605
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31765
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33156
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33411
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32281
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 11.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30875
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30573
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31673
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33093
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.3344
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32373
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30939
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30547
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31582
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33027
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 12.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31008
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30527
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31492
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32956
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33482
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32552
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31081
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30512
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 13.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31404
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32882
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.1,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33493
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.2,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32639
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.3,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31157
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.4,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.30503
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.5,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31319
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.6,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32804
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.7,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.33499
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.8,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32723
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 14.9,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.31236
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.0,
+      "base_pos": [
+        -0.65,
+        0.0,
+        0.32
+      ],
+      "base_yaw": 0.144,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.1,
+      "base_pos": [
+        -0.62425,
+        0.03455,
+        0.33291
+      ],
+      "base_yaw": 0.1169,
+      "sensors": {
+        "rf_forward": 1.239,
+        "rf_left": -1.0,
+        "rf_right": 0.567
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.2,
+      "base_pos": [
+        -0.5984,
+        0.06119,
+        0.33314
+      ],
+      "base_yaw": 0.088,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": 0.552
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.3,
+      "base_pos": [
+        -0.57248,
+        0.08131,
+        0.32047
+      ],
+      "base_yaw": 0.0669,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": 0.538
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.4,
+      "base_pos": [
+        -0.54653,
+        0.09664,
+        0.30734
+      ],
+      "base_yaw": 0.0512,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": 0.526
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.5,
+      "base_pos": [
+        -0.52056,
+        0.10836,
+        0.30663
+      ],
+      "base_yaw": 0.0388,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": 0.519
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.6,
+      "base_pos": [
+        -0.49458,
+        0.11712,
+        0.31906
+      ],
+      "base_yaw": 0.0035,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.7,
+      "base_pos": [
+        -0.46858,
+        0.12041,
+        0.33241
+      ],
+      "base_yaw": 0.0341,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": 0.48
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.8,
+      "base_pos": [
+        -0.44259,
+        0.12264,
+        0.33357
+      ],
+      "base_yaw": -0.0032,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 15.9,
+      "base_pos": [
+        -0.41659,
+        0.12192,
+        0.32141
+      ],
+      "base_yaw": -0.0023,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.0,
+      "base_pos": [
+        -0.39059,
+        0.1214,
+        0.30786
+      ],
+      "base_yaw": -0.0017,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.1,
+      "base_pos": [
+        -0.36459,
+        0.12102,
+        0.30623
+      ],
+      "base_yaw": -0.0012,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.2,
+      "base_pos": [
+        -0.33859,
+        0.12075,
+        0.31812
+      ],
+      "base_yaw": -0.0009,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.3,
+      "base_pos": [
+        -0.31259,
+        0.12054,
+        0.33185
+      ],
+      "base_yaw": -0.0007,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.4,
+      "base_pos": [
+        -0.28659,
+        0.1204,
+        0.33395
+      ],
+      "base_yaw": -0.0005,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.5,
+      "base_pos": [
+        -0.26059,
+        0.12029,
+        0.32235
+      ],
+      "base_yaw": -0.0003,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.6,
+      "base_pos": [
+        -0.23459,
+        0.11937,
+        0.30844
+      ],
+      "base_yaw": 0.0189,
+      "sensors": {
+        "rf_forward": 0.852,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.7,
+      "base_pos": [
+        -0.20859,
+        0.11902,
+        0.30589
+      ],
+      "base_yaw": 0.027,
+      "sensors": {
+        "rf_forward": 0.817,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.8,
+      "base_pos": [
+        -0.1826,
+        0.11881,
+        0.31719
+      ],
+      "base_yaw": 0.0341,
+      "sensors": {
+        "rf_forward": 0.787,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 16.9,
+      "base_pos": [
+        -0.15661,
+        0.11871,
+        0.33125
+      ],
+      "base_yaw": 0.0409,
+      "sensors": {
+        "rf_forward": 0.761,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.0,
+      "base_pos": [
+        -0.13063,
+        0.11863,
+        0.33427
+      ],
+      "base_yaw": 0.0474,
+      "sensors": {
+        "rf_forward": 0.736,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.1,
+      "base_pos": [
+        -0.10465,
+        0.11849,
+        0.32327
+      ],
+      "base_yaw": 0.0533,
+      "sensors": {
+        "rf_forward": 0.716,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.2,
+      "base_pos": [
+        -0.07867,
+        0.11816,
+        0.30907
+      ],
+      "base_yaw": 0.0566,
+      "sensors": {
+        "rf_forward": 0.706,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.3,
+      "base_pos": [
+        -0.05271,
+        0.11744,
+        0.3056
+      ],
+      "base_yaw": 0.0031,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.4,
+      "base_pos": [
+        -0.02671,
+        0.11813,
+        0.31627
+      ],
+      "base_yaw": 0.0022,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.5,
+      "base_pos": [
+        -0.00071,
+        0.11864,
+        0.33061
+      ],
+      "base_yaw": 0.0016,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.6,
+      "base_pos": [
+        0.02529,
+        0.11901,
+        0.33453
+      ],
+      "base_yaw": 0.0012,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.7,
+      "base_pos": [
+        0.05129,
+        0.11928,
+        0.32418
+      ],
+      "base_yaw": 0.0009,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.8,
+      "base_pos": [
+        0.07729,
+        0.11947,
+        0.30973
+      ],
+      "base_yaw": 0.0006,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 17.9,
+      "base_pos": [
+        0.10329,
+        0.11962,
+        0.30536
+      ],
+      "base_yaw": 0.0005,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.0,
+      "base_pos": [
+        0.12929,
+        0.11972,
+        0.31536
+      ],
+      "base_yaw": 0.0003,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.1,
+      "base_pos": [
+        0.15529,
+        0.1198,
+        0.32992
+      ],
+      "base_yaw": 0.0002,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.2,
+      "base_pos": [
+        0.18129,
+        0.11985,
+        0.33473
+      ],
+      "base_yaw": 0.0002,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.3,
+      "base_pos": [
+        0.20729,
+        0.11989,
+        0.32508
+      ],
+      "base_yaw": 0.0001,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.4,
+      "base_pos": [
+        0.23329,
+        0.11992,
+        0.31044
+      ],
+      "base_yaw": 0.0001,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.5,
+      "base_pos": [
+        0.25929,
+        0.11994,
+        0.30518
+      ],
+      "base_yaw": 0.0001,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.6,
+      "base_pos": [
+        0.28529,
+        0.11996,
+        0.31448
+      ],
+      "base_yaw": 0.0001,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.7,
+      "base_pos": [
+        0.31129,
+        0.11997,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.8,
+      "base_pos": [
+        0.33729,
+        0.11998,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 18.9,
+      "base_pos": [
+        0.36329,
+        0.11998,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.0,
+      "base_pos": [
+        0.38929,
+        0.11999,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.1,
+      "base_pos": [
+        0.41513,
+        0.13439,
+        0.30507
+      ],
+      "base_yaw": -0.192,
+      "sensors": {
+        "rf_forward": 0.197,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.2,
+      "base_pos": [
+        0.44065,
+        0.08639,
+        0.31361
+      ],
+      "base_yaw": -0.192,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": 0.164,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.3,
+      "base_pos": [
+        0.46631,
+        0.06095,
+        0.32843
+      ],
+      "base_yaw": 0.192,
+      "sensors": {
+        "rf_forward": 0.169,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.4,
+      "base_pos": [
+        0.49183,
+        0.10895,
+        0.33497
+      ],
+      "base_yaw": -0.192,
+      "sensors": {
+        "rf_forward": 0.14,
+        "rf_left": -1.0,
+        "rf_right": 0.875
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.5,
+      "base_pos": [
+        0.51735,
+        0.06095,
+        0.32681
+      ],
+      "base_yaw": -0.192,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": 0.112,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.6,
+      "base_pos": [
+        0.54301,
+        0.0227,
+        0.31196
+      ],
+      "base_yaw": -0.1357,
+      "sensors": {
+        "rf_forward": 0.8,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.7,
+      "base_pos": [
+        0.5688,
+        -0.00877,
+        0.30501
+      ],
+      "base_yaw": -0.1264,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.8,
+      "base_pos": [
+        0.59462,
+        -0.03841,
+        0.31277
+      ],
+      "base_yaw": -0.0979,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 19.9,
+      "base_pos": [
+        0.62052,
+        -0.06052,
+        0.32764
+      ],
+      "base_yaw": -0.0714,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.0,
+      "base_pos": [
+        0.64646,
+        -0.07664,
+        0.335
+      ],
+      "base_yaw": -0.052,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.1,
+      "base_pos": [
+        0.67243,
+        -0.08839,
+        0.32764
+      ],
+      "base_yaw": -0.0379,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.2,
+      "base_pos": [
+        0.69842,
+        -0.09696,
+        0.31277
+      ],
+      "base_yaw": -0.0277,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.3,
+      "base_pos": [
+        0.72441,
+        -0.1032,
+        0.30501
+      ],
+      "base_yaw": -0.0202,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.4,
+      "base_pos": [
+        0.75041,
+        -0.10775,
+        0.31196
+      ],
+      "base_yaw": -0.0147,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.5,
+      "base_pos": [
+        0.7764,
+        -0.11107,
+        0.32681
+      ],
+      "base_yaw": -0.0107,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.6,
+      "base_pos": [
+        0.8024,
+        -0.11349,
+        0.33497
+      ],
+      "base_yaw": -0.0078,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.7,
+      "base_pos": [
+        0.8284,
+        -0.11526,
+        0.32843
+      ],
+      "base_yaw": -0.0057,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.8,
+      "base_pos": [
+        0.8544,
+        -0.11654,
+        0.31361
+      ],
+      "base_yaw": -0.0042,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 20.9,
+      "base_pos": [
+        0.8804,
+        -0.11748,
+        0.30507
+      ],
+      "base_yaw": -0.003,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.0,
+      "base_pos": [
+        0.9064,
+        -0.11816,
+        0.31118
+      ],
+      "base_yaw": -0.0022,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.1,
+      "base_pos": [
+        0.9324,
+        -0.11866,
+        0.32596
+      ],
+      "base_yaw": -0.0016,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.2,
+      "base_pos": [
+        0.9584,
+        -0.11902,
+        0.33488
+      ],
+      "base_yaw": -0.0012,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.3,
+      "base_pos": [
+        0.9844,
+        -0.11929,
+        0.32919
+      ],
+      "base_yaw": -0.0009,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.4,
+      "base_pos": [
+        1.0104,
+        -0.11948,
+        0.31448
+      ],
+      "base_yaw": -0.0006,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.5,
+      "base_pos": [
+        1.0364,
+        -0.11962,
+        0.30518
+      ],
+      "base_yaw": -0.0005,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.6,
+      "base_pos": [
+        1.0624,
+        -0.11972,
+        0.31044
+      ],
+      "base_yaw": -0.0003,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.7,
+      "base_pos": [
+        1.0884,
+        -0.1198,
+        0.32508
+      ],
+      "base_yaw": -0.0002,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.8,
+      "base_pos": [
+        1.1144,
+        -0.11985,
+        0.33473
+      ],
+      "base_yaw": -0.0002,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 21.9,
+      "base_pos": [
+        1.1404,
+        -0.11989,
+        0.32992
+      ],
+      "base_yaw": -0.0001,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.0,
+      "base_pos": [
+        1.1664,
+        -0.11815,
+        0.31536
+      ],
+      "base_yaw": 0.192,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": 0.157
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.1,
+      "base_pos": [
+        1.19207,
+        -0.08303,
+        0.30536
+      ],
+      "base_yaw": 0.0713,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.2,
+      "base_pos": [
+        1.21784,
+        -0.05223,
+        0.30973
+      ],
+      "base_yaw": 0.125,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.3,
+      "base_pos": [
+        1.2436,
+        -0.01788,
+        0.32418
+      ],
+      "base_yaw": 0.1508,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.4,
+      "base_pos": [
+        1.26933,
+        0.01823,
+        0.33453
+      ],
+      "base_yaw": 0.1221,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.5,
+      "base_pos": [
+        1.29517,
+        0.04581,
+        0.33061
+      ],
+      "base_yaw": 0.089,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.6,
+      "base_pos": [
+        1.32108,
+        0.06592,
+        0.31627
+      ],
+      "base_yaw": 0.0649,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.7,
+      "base_pos": [
+        1.34704,
+        0.08057,
+        0.3056
+      ],
+      "base_yaw": 0.0473,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.8,
+      "base_pos": [
+        1.37301,
+        0.09126,
+        0.30907
+      ],
+      "base_yaw": 0.0345,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 22.9,
+      "base_pos": [
+        1.399,
+        0.09905,
+        0.32327
+      ],
+      "base_yaw": 0.0251,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.0,
+      "base_pos": [
+        1.42499,
+        0.10473,
+        0.33427
+      ],
+      "base_yaw": 0.0183,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.1,
+      "base_pos": [
+        1.45099,
+        0.10886,
+        0.33125
+      ],
+      "base_yaw": 0.0134,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.2,
+      "base_pos": [
+        1.47699,
+        0.11188,
+        0.31719
+      ],
+      "base_yaw": 0.0097,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.3,
+      "base_pos": [
+        1.50299,
+        0.11408,
+        0.30589
+      ],
+      "base_yaw": 0.0071,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.4,
+      "base_pos": [
+        1.52899,
+        0.11569,
+        0.30844
+      ],
+      "base_yaw": 0.0052,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.5,
+      "base_pos": [
+        1.55499,
+        0.11686,
+        0.32235
+      ],
+      "base_yaw": 0.0038,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.6,
+      "base_pos": [
+        1.58099,
+        0.11771,
+        0.33395
+      ],
+      "base_yaw": 0.0028,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.7,
+      "base_pos": [
+        1.60699,
+        0.11833,
+        0.33185
+      ],
+      "base_yaw": 0.002,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.8,
+      "base_pos": [
+        1.63299,
+        0.11878,
+        0.31812
+      ],
+      "base_yaw": 0.0015,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 23.9,
+      "base_pos": [
+        1.65899,
+        0.11911,
+        0.30623
+      ],
+      "base_yaw": 0.0011,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.0,
+      "base_pos": [
+        1.68499,
+        0.11935,
+        0.30786
+      ],
+      "base_yaw": 0.0008,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.1,
+      "base_pos": [
+        1.71099,
+        0.11953,
+        0.32141
+      ],
+      "base_yaw": 0.0006,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.2,
+      "base_pos": [
+        1.73699,
+        0.11966,
+        0.33357
+      ],
+      "base_yaw": 0.0004,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.3,
+      "base_pos": [
+        1.76299,
+        0.11975,
+        0.33241
+      ],
+      "base_yaw": 0.0003,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.4,
+      "base_pos": [
+        1.78899,
+        0.11982,
+        0.31906
+      ],
+      "base_yaw": -0.0009,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.5,
+      "base_pos": [
+        1.81499,
+        0.11869,
+        0.30663
+      ],
+      "base_yaw": -0.0142,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.6,
+      "base_pos": [
+        1.84098,
+        0.1135,
+        0.30734
+      ],
+      "base_yaw": -0.0345,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.7,
+      "base_pos": [
+        1.86696,
+        0.10316,
+        0.32047
+      ],
+      "base_yaw": -0.0543,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.8,
+      "base_pos": [
+        1.89291,
+        0.08829,
+        0.33314
+      ],
+      "base_yaw": -0.0681,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 24.9,
+      "base_pos": [
+        1.91885,
+        0.07071,
+        0.33291
+      ],
+      "base_yaw": -0.0721,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.0,
+      "base_pos": [
+        1.94478,
+        0.05315,
+        0.32
+      ],
+      "base_yaw": -0.0634,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.1,
+      "base_pos": [
+        1.97074,
+        0.03877,
+        0.30709
+      ],
+      "base_yaw": -0.0465,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.2,
+      "base_pos": [
+        1.99672,
+        0.02827,
+        0.30686
+      ],
+      "base_yaw": -0.0339,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.3,
+      "base_pos": [
+        2.0227,
+        0.02061,
+        0.31953
+      ],
+      "base_yaw": -0.0247,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.4,
+      "base_pos": [
+        2.0487,
+        0.01502,
+        0.33266
+      ],
+      "base_yaw": -0.018,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.5,
+      "base_pos": [
+        2.07469,
+        0.01095,
+        0.33337
+      ],
+      "base_yaw": -0.0131,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.6,
+      "base_pos": [
+        2.10069,
+        0.00798,
+        0.32094
+      ],
+      "base_yaw": -0.0096,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.7,
+      "base_pos": [
+        2.12669,
+        0.00582,
+        0.30759
+      ],
+      "base_yaw": -0.007,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.8,
+      "base_pos": [
+        2.15269,
+        0.00424,
+        0.30643
+      ],
+      "base_yaw": -0.0051,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 25.9,
+      "base_pos": [
+        2.17869,
+        0.00309,
+        0.31859
+      ],
+      "base_yaw": -0.0037,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33291
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33314
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32047
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30734
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30663
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31906
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33241
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33357
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 26.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32141
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30786
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30623
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31812
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33185
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33395
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32235
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30844
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30589
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31719
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 27.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33125
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33427
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32327
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30907
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3056
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31627
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33061
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33453
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32418
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30973
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 28.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32992
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33473
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32508
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31044
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30518
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31448
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 29.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30507
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31361
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32843
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33497
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32681
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31196
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30501
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31277
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 30.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32764
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.335
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32764
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31277
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30501
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31196
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32681
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33497
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32843
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31361
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 31.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30507
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31448
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30518
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31044
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32508
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33473
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 32.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32992
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30973
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32418
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33453
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33061
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31627
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3056
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30907
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 33.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32327
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33427
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33125
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31719
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30589
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30844
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32235
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33395
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33185
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31812
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 34.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30623
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30786
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32141
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33357
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33241
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31906
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30663
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30734
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32047
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33314
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 35.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33291
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30709
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30686
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31953
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33266
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33337
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32094
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30759
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30643
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 36.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31859
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33214
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33377
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32188
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30815
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30605
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31765
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33156
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33411
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32281
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 37.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30875
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30573
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31673
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33093
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3344
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32373
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30939
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30547
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31582
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33027
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 38.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31008
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30527
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31492
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32956
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33482
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32552
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31081
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30512
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 39.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31404
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32882
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33493
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32639
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31157
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30503
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31319
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32804
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33499
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32723
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 40.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31236
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.305
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31236
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32723
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33499
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32804
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31319
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30503
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31157
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32639
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 41.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33493
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32882
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31404
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30512
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31081
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32552
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33482
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32956
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31492
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30527
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 42.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31008
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33027
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31582
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30547
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30939
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32373
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3344
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33093
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 43.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31673
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30573
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30875
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32281
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33411
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33156
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31765
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30605
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30815
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32188
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 44.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33377
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33214
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31859
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30643
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30759
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32094
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33337
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33266
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31953
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30686
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 45.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30709
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33291
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33314
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32047
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30734
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30663
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31906
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33241
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33357
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 46.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32141
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30786
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30623
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31812
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33185
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33395
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32235
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30844
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30589
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31719
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 47.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33125
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33427
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32327
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30907
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3056
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31627
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33061
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33453
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32418
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30973
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 48.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32992
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33473
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32508
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31044
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30518
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31448
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 49.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30507
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31361
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32843
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33497
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32681
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31196
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30501
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31277
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 50.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32764
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.335
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32764
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31277
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30501
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31196
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32681
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33497
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32843
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31361
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 51.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30507
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31118
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32596
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33488
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32919
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31448
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30518
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31044
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32508
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33473
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 52.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32992
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30536
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30973
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32418
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33453
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33061
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31627
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3056
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30907
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 53.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32327
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33427
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33125
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31719
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30589
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30844
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32235
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33395
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33185
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31812
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 54.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30623
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30786
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32141
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33357
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33241
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31906
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30663
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30734
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32047
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33314
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 55.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33291
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30709
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30686
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31953
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33266
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33337
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32094
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30759
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30643
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 56.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31859
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33214
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33377
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32188
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30815
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30605
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31765
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33156
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33411
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32281
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 57.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30875
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30573
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31673
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33093
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3344
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32373
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30939
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30547
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31582
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33027
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 58.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31008
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30527
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31492
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32956
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33482
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32552
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31081
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30512
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 59.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31404
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32882
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33493
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32639
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31157
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30503
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31319
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32804
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33499
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32723
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 60.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31236
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.305
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31236
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32723
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33499
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32804
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31319
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30503
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31157
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32639
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 61.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33493
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32882
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31404
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30512
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31081
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32552
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33482
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32956
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31492
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30527
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 62.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31008
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33464
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33027
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31582
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30547
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30939
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32373
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.3344
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33093
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 63.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31673
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.0,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30573
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.1,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30875
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.2,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32281
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.3,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33411
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.4,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33156
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.5,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.31765
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.6,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30605
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.7,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.30815
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.8,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.32188
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    },
+    {
+      "time_s": 64.9,
+      "base_pos": [
+        2.20469,
+        0.00225,
+        0.33377
+      ],
+      "base_yaw": 0.0,
+      "sensors": {
+        "rf_forward": -1.0,
+        "rf_left": -1.0,
+        "rf_right": -1.0
+      },
+      "collision_detected": false
+    }
+  ]
+}
