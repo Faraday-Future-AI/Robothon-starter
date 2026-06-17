@@ -202,27 +202,27 @@
     <body name="green_sphere" pos="0 0 0"><freejoint/><geom type="sphere" size="0.018" material="green" friction="0.5"/></body>
     <body name="blue_sphere" pos="0 0 0"><freejoint/><geom type="sphere" size="0.018" material="blue" friction="0.5"/></body>
 
-    <!-- Bins -->
+    <!-- Bins with full collision -->
     <body name="bin_red" pos="0.28 0.28 0.245">
-      <geom type="box" size="0.035 0.035 0.005" material="bin_r" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.005 0.035 0.03" pos="-0.035 0 0.03" material="bin_r" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.005 0.035 0.03" pos="0.035 0 0.03" material="bin_r" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.035 0.005 0.03" pos="0 -0.035 0.03" material="bin_r" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.035 0.005 0.03" pos="0 0.035 0.03" material="bin_r" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.035 0.035 0.005" material="bin_r"/>
+      <geom type="box" size="0.005 0.035 0.03" pos="-0.035 0 0.03" material="bin_r"/>
+      <geom type="box" size="0.005 0.035 0.03" pos="0.035 0 0.03" material="bin_r"/>
+      <geom type="box" size="0.035 0.005 0.03" pos="0 -0.035 0.03" material="bin_r"/>
+      <geom type="box" size="0.035 0.005 0.03" pos="0 0.035 0.03" material="bin_r"/>
     </body>
     <body name="bin_green" pos="-0.28 0.28 0.245">
-      <geom type="box" size="0.035 0.035 0.005" material="bin_g" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.005 0.035 0.03" pos="-0.035 0 0.03" material="bin_g" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.005 0.035 0.03" pos="0.035 0 0.03" material="bin_g" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.035 0.005 0.03" pos="0 -0.035 0.03" material="bin_g" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.035 0.005 0.03" pos="0 0.035 0.03" material="bin_g" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.035 0.035 0.005" material="bin_g"/>
+      <geom type="box" size="0.005 0.035 0.03" pos="-0.035 0 0.03" material="bin_g"/>
+      <geom type="box" size="0.005 0.035 0.03" pos="0.035 0 0.03" material="bin_g"/>
+      <geom type="box" size="0.035 0.005 0.03" pos="0 -0.035 0.03" material="bin_g"/>
+      <geom type="box" size="0.035 0.005 0.03" pos="0 0.035 0.03" material="bin_g"/>
     </body>
     <body name="bin_blue" pos="0.28 -0.28 0.245">
-      <geom type="box" size="0.035 0.035 0.005" material="bin_b" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.005 0.035 0.03" pos="-0.035 0 0.03" material="bin_b" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.005 0.035 0.03" pos="0.035 0 0.03" material="bin_b" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.035 0.005 0.03" pos="0 -0.035 0.03" material="bin_b" contype="0" conaffinity="0"/>
-      <geom type="box" size="0.035 0.005 0.03" pos="0 0.035 0.03" material="bin_b" contype="0" conaffinity="0"/>
+      <geom type="box" size="0.035 0.035 0.005" material="bin_b"/>
+      <geom type="box" size="0.005 0.035 0.03" pos="-0.035 0 0.03" material="bin_b"/>
+      <geom type="box" size="0.005 0.035 0.03" pos="0.035 0 0.03" material="bin_b"/>
+      <geom type="box" size="0.035 0.005 0.03" pos="0 -0.035 0.03" material="bin_b"/>
+      <geom type="box" size="0.035 0.005 0.03" pos="0 0.035 0.03" material="bin_b"/>
     </body>
   </worldbody>
   <sensor>
