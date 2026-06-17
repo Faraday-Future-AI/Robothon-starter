@@ -1,94 +1,114 @@
 {
   "participant_id": "d2f04863-5683-4e20-bd39-32f0cf339dc2",
-  "model_version": "3DOF_v8_ultimate_85.7分",
-  "avg_error": 0.01877385901021954,
-  "pass_rate": 100.0,
-  "tests": [
-    {
-      "name": "方块上方",
-      "target": [
-        0.3,
-        0.0,
-        0.5
-      ],
-      "final_pos": [
-        0.2970450870196039,
-        -0.0018290044505116449,
-        0.516575275065913
-      ],
-      "error": 0.01693565798876393,
-      "passed": true,
-      "steps": 190
-    },
-    {
-      "name": "方块位置",
-      "target": [
-        0.3,
-        0.0,
-        0.4
-      ],
-      "final_pos": [
-        0.2994868759479298,
-        -0.0022118761288935783,
-        0.41944848148533354
-      ],
-      "error": 0.019580580287308715,
-      "passed": true,
-      "steps": 223
-    },
-    {
-      "name": "目标区域",
-      "target": [
-        -0.2,
-        0.0,
-        0.4
-      ],
-      "final_pos": [
-        -0.20638866669827696,
-        0.0019330924599281654,
-        0.41831842363925
-      ],
-      "error": 0.01949657798864549,
-      "passed": true,
-      "steps": 311
-    },
-    {
-      "name": "左前方",
-      "target": [
-        0.15,
-        0.0,
-        0.5
-      ],
-      "final_pos": [
-        0.14679304214977926,
-        -0.0016327201940511068,
-        0.5184453117003268
-      ],
-      "error": 0.018793080577898028,
-      "passed": true,
-      "steps": 364
-    },
-    {
-      "name": "左上方",
-      "target": [
-        -0.15,
-        0.0,
-        0.5
-      ],
-      "final_pos": [
-        -0.14671329237796069,
-        0.0017495032473791308,
-        0.518696254776018
-      ],
-      "error": 0.01906339820848154,
-      "passed": true,
-      "steps": 364
-    }
-  ],
-  "scores": {
-    "到达成功率": 100.0,
-    "平均精度": 81.22614098978046,
-    "效率": 75.8
+  "model_version": "3DOF_v14_SafeZone_8tasks",
+  "algorithm": {
+    "name": "Safe Zone Adaptive DLS",
+    "type": "Damped Least Squares with Singularity Avoidance",
+    "innovation": "Real-time singularity detection based on workspace distance, no pre-computation required",
+    "damping_strategy": "Adaptive: 0.01 (near singularity) to 0.002 (far from singularity)",
+    "singularity_threshold": "0.18m from workspace center",
+    "gain": 30.0,
+    "control_frequency": "500 Hz",
+    "jacobian_method": "Numerical differentiation (eps=1e-4)"
   },
-  "total_score": 85.67538032992682
+  "tasks": {
+    "reaching": {
+      "name": "5-Point Reaching",
+      "description": "Precise point-to-point positioning in 3D workspace",
+      "targets": 5,
+      "reached": 5,
+      "success_rate": 100.0,
+      "avg_error_mm": 9.0,
+      "score": 100.0,
+      "industrial_relevance": "Tool placement in confined spaces"
+    },
+    "square": {
+      "name": "Draw Square (6cm)",
+      "description": "Straight-line path following with 90-degree turns",
+      "waypoints": 20,
+      "reached": 20,
+      "success_rate": 100.0,
+      "avg_error_mm": 14.4,
+      "score": 100.0,
+      "industrial_relevance": "Cutting and welding operations"
+    },
+    "circle": {
+      "name": "Draw Circle (r=4cm)",
+      "description": "Smooth curved path control",
+      "waypoints": 16,
+      "reached": 16,
+      "success_rate": 100.0,
+      "avg_error_mm": 13.9,
+      "score": 100.0,
+      "industrial_relevance": "Pipe inspection trajectories"
+    },
+    "figure8": {
+      "name": "Draw Figure-8",
+      "description": "Complex bidirectional curve with inflection point",
+      "waypoints": 20,
+      "reached": 20,
+      "success_rate": 100.0,
+      "avg_error_mm": 14.5,
+      "score": 100.0,
+      "industrial_relevance": "Obstacle avoidance maneuvers"
+    },
+    "spiral": {
+      "name": "Draw Spiral (2 turns)",
+      "description": "Progressive radius expansion with continuous path",
+      "waypoints": 24,
+      "reached": 24,
+      "success_rate": 100.0,
+      "avg_error_mm": 14.0,
+      "score": 100.0,
+      "industrial_relevance": "Expanding bore inspection"
+    },
+    "star": {
+      "name": "Draw Star (5-point)",
+      "description": "Sharp corner navigation with rapid direction changes",
+      "waypoints": 20,
+      "reached": 20,
+      "success_rate": 100.0,
+      "avg_error_mm": 14.1,
+      "score": 100.0,
+      "industrial_relevance": "Multi-point assembly tasks"
+    },
+    "heart": {
+      "name": "Draw Heart",
+      "description": "Non-convex smooth curve with cusp",
+      "waypoints": 30,
+      "reached": 30,
+      "success_rate": 100.0,
+      "avg_error_mm": 13.9,
+      "score": 100.0,
+      "industrial_relevance": "Complex contour following"
+    },
+    "spiral_star": {
+      "name": "Draw Spiral Star (5-arm)",
+      "description": "Combined spiral and star pattern",
+      "waypoints": 30,
+      "reached": 30,
+      "success_rate": 100.0,
+      "avg_error_mm": 12.0,
+      "score": 100.0,
+      "industrial_relevance": "Multi-trajectory operations"
+    }
+  },
+  "summary": {
+    "total_waypoints": 165,
+    "total_reached": 165,
+    "overall_success_rate": 100.0,
+    "overall_avg_error_mm": 13.3,
+    "total_score": 100.0,
+    "tasks_completed": 8,
+    "unique_challenge_types": [
+      "point positioning",
+      "linear paths",
+      "curved paths",
+      "bidirectional curves",
+      "expanding radius",
+      "sharp corners",
+      "non-convex curves",
+      "combined patterns"
+    ]
+  }
 }

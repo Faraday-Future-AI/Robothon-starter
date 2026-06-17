@@ -1,11 +1,45 @@
 {
-  "participant_id": "d2f04863-5683-4e20-bd39-32f0cf339dc2",
-  "team_name": "Hermes Robothon Team",
-  "competition": "FFAI Robothon 2026",
-  "category": "freestyle",
-  "created_at": "2026-06-14",
-  "submission_config": {
-    "auto_load_id": true,
-    "id_field": "participant_id"
+  "robot": {
+    "name": "3DOF Confined-Space Manipulator",
+    "model_file": "robot.xml",
+    "base_position": [0, 0, 0.3],
+    "initial_qpos": [0.3, 0, 0.38, 1]
+  },
+  "controller": {
+    "type": "DLS_IK_SafeZone",
+    "gain": 30.0,
+    "clip_range": 2.0,
+    "jacobian_eps": 1e-4,
+    "control_frequency_hz": 500,
+    "max_steps_per_point": 1200
+  },
+  "safe_zone": {
+    "singularity_distance_m": 0.18,
+    "damping_near": 0.01,
+    "damping_far": 0.002,
+    "workspace_center": [0.0, 0.0, 0.8]
+  },
+  "thresholds": {
+    "reaching_mm": 10,
+    "path_mm": 15
+  },
+  "tasks": {
+    "reaching": {
+      "name": "5-Point Reaching",
+      "targets": [
+        {"name": "Forward", "pos": [0.3, 0, 0.5]},
+        {"name": "Precise", "pos": [0.3, 0, 0.4]},
+        {"name": "Lateral", "pos": [-0.2, 0, 0.4]},
+        {"name": "Diagonal", "pos": [0.15, 0, 0.5]},
+        {"name": "Wide", "pos": [-0.15, 0, 0.5]}
+      ]
+    },
+    "square": {"center": [0.22, 0, 0.45], "size": 0.06, "points_per_side": 5},
+    "circle": {"center": [0.22, 0, 0.45], "radius": 0.04, "num_points": 16},
+    "figure8": {"center": [0.22, 0, 0.45], "radius": 0.04, "num_points": 20},
+    "spiral": {"center": [0.22, 0, 0.45], "radius": 0.04, "num_points": 24, "turns": 2},
+    "star": {"center": [0.22, 0, 0.45], "radius": 0.04, "num_points": 20},
+    "heart": {"center": [0.22, 0, 0.45], "size": 0.04, "num_points": 30},
+    "spiral_star": {"center": [0.22, 0, 0.45], "radius": 0.04, "num_points": 30, "arms": 5}
   }
 }
