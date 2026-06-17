@@ -1,232 +1,148 @@
-<div align="center">
+# DexterousHand-Manipulator
 
-# 🤖 Robothon 2026
+基于MuJoCo的多指灵巧手抓取与操作系统，支持精细物体操控和自适应力控制。
 
-### Faraday Future · MuJoCo Robotics Simulation Hackathon
+## 🏆 项目概述
 
-**English** · [中文](README.zh-CN.md)
+本项目是为FFAI Robothon Summer 2026活动开发的灵巧手仿真系统，实现了基于力反馈的自适应抓取控制算法。
 
-Team up with an AI coding agent, build a runnable robot simulation in
-[MuJoCo](https://github.com/google-deepmind/mujoco), and submit it as a Pull Request.
-Every entry is scored by an AI judge panel.
+### 参与者信息
+- **UUID**: 940b0d71-fe53-4c6d-95f1-75815dd78881
+- **昵称**: xiaoxiao
+- **挑战方向**: 灵巧手
 
-</div>
+### 功能特性
 
----
+| 特性 | 描述 |
+|------|------|
+| **多指协调控制** | 5指独立控制，支持复杂抓取姿态 |
+| **自适应力控制** | 基于力反馈的混合位置-力控制算法 |
+| **多种物体抓取** | 支持立方体、球体、圆柱体、椭球体、胶囊体、四面体 |
+| **实时力反馈** | 10个力传感器实时监测接触力 |
+| **可视化输出** | 2分钟演示视频 + 力反馈图表 |
 
-## 📌 Key Links
+## 📁 项目结构
 
-| | |
-|---|---|
-| 📝 Register / get your contest UUID | [robothon.ff.com](https://robothon.ff.com) |
-| 📜 Official rules | [robothon.ff.com/official-rules](https://robothon.ff.com/official-rules) |
-| 💬 Questions & support | [Discord](https://discord.gg/gSStjCWA) |
-
----
-
-## 🚀 What is Robothon 2026?
-
-Robothon 2026 is Faraday Future's open robotics-simulation hackathon. You partner
-with an AI coding tool to design and build a **runnable MuJoCo robot simulation** —
-a task, an interactive system, or a data-collection environment — and submit it as a
-**Pull Request** to this repository. Submissions are reviewed and scored entirely by
-an AI judge panel against one public rubric.
-
-You don't need to be a robotics expert. Bring an idea; let the AI help you build it.
-
----
-
-## 🗺️ How to Participate
-
-1. **Register and get your contest UUID.** Sign up on the official Robothon platform and copy the **registration UUID** issued to you.
-2. **Pick an AI coding tool** — Cursor, Claude Code, Kimi, Trae, or any agent you like.
-3. **Fork this repository** ([`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)), clone your fork locally (`git clone https://github.com/<your-github-username>/Robothon-starter.git && cd Robothon-starter`), and let your AI set up the run environment.
-4. **Propose an idea**, and have the AI build a runnable robot simulation in MuJoCo.
-5. **Open a Pull Request**, putting the **same UUID** in both [`registration.json`](submissions/SUBMISSION_TEMPLATE/registration.json) and the PR description.
-6. **Three AI judges (GPT · Claude · Gemini)** score every entry independently; winners are announced and prizes awarded.
-
-```mermaid
-flowchart TD
-    S1["1 · Register and get your contest UUID"] --> S2["2 · Pick an AI coding tool<br/>Cursor · Claude Code · Kimi · Trae …"]
-    S2 --> S3["3 · Fork this repository<br/>clone locally + let AI set up"]
-    S3 --> S4["4 · Propose an idea<br/>AI builds a runnable MuJoCo robot sim"]
-    S4 --> S5["5 · Open a Pull Request<br/>same UUID in registration.json + PR description"]
-    S5 --> S6["6 · 3 AI judges score independently<br/>GPT · Claude · Gemini"]
-    S6 --> S7["🏆 Winners announced · prizes awarded"]
+```
+dexterous_hand/
+├── demo.py              # 演示脚本（主入口）
+├── main.py              # 主程序入口
+├── registration.json    # 参与者注册信息
+├── requirements.txt     # 依赖列表
+├── sim/
+│   ├── scene.xml        # MuJoCo场景定义
+│   ├── controller.py    # 自适应力控制器
+│   └── robot.py         # 机器人控制类
+├── utils/
+│   └── plotting.py      # 可视化工具
+└── data/
+    ├── demo_video.mp4   # 演示视频
+    ├── force_feedback_plot.png  # 力反馈图表
+    └── simulation_stats.npy     # 统计数据
 ```
 
-> 💡 **Tip:** When you hit an error, paste the message (or a screenshot) back to your AI tool and ask it to fix it — most issues resolve in a round or two.
+## 🔧 安装与运行
 
----
+### 环境要求
+- Python >= 3.8
+- MuJoCo >= 3.0.0
 
-## 🔑 Registration UUID (Required)
-
-You must include the **same UUID** in **both** places:
-
-**1. In your submission folder — `registration.json`:**
-
-```json
-{
-  "uuid": "00000000-0000-0000-0000-000000000000",
-  "participant_name": "Your Name or Team Name",
-  "project_name": "Your Project Name"
-}
-```
-
-**2. In your Pull Request description** (the PR template will prompt you). If the template isn't shown, add this line at the top:
-
-```markdown
-Registration UUID: 00000000-0000-0000-0000-000000000000
-```
-
-> ⚠️ The UUID in `registration.json` and your PR description **must match exactly.**
-> Do not share or reuse another participant's UUID. Submissions without a valid UUID in both places may be rejected.
-
-Use [`submissions/SUBMISSION_TEMPLATE/`](submissions/SUBMISSION_TEMPLATE) as your starting point.
-
----
-
-## ✅ Eligibility
-
-To enter, participants must meet all of the following requirements:
-
-- Must be **18 or older** (or the age of majority in your country/region, whichever is greater).
-- Must not be a resident of Cuba, Iran, North Korea, Syria, or Ukraine.
-- Must not be an employee, officer, director, contractor, or agent of Faraday Future and its affiliates, or an immediate family / household member of any such person.
-
-The contest is open to eligible participants worldwide; void where prohibited or restricted by law.
-
-See the **official rules** for the complete and binding terms.
-
----
-
-## 🏆 Prizes & Judging
-
-- **AI judge panel.** Every submission is scored entirely by an AI panel — **GPT · Claude · Gemini** — with no human scoring, against one public rubric.
-- **Winner determination.** The winner is determined purely by the highest rubric score.
-- **Prizes.** Prizes will be awarded to the top entries. See the **official rules** for prize details.
-
-**Scoring rubric:**
-
-| Criterion | What we look for |
-|---|---|
-| Reproducibility | Does the code run cleanly and is it easy to reproduce? |
-| MuJoCo depth | Use of MJCF, physics, collisions, joints, sensors, actuators |
-| Task design | Clarity, challenge, and real-world relevance |
-| Control | Teleoperation, autonomy, policy control, planning, or data collection |
-| Dexterity | Multi-finger coordination and fine manipulation (if applicable) |
-| Engineering quality | Code structure, docs, configuration, asset management |
-| Presentation | Demo-video clarity and persuasiveness |
-| Innovation | Novelty in scene, robot, task, or application |
-
----
-
-## ⚙️ Quick Start
+### 安装依赖
 
 ```bash
-git clone https://github.com/Faraday-Future-AI/Robothon-starter.git
-cd $(basename Faraday-Future-AI/Robothon-starter)
-python3 -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-Run the example demos:
+### 运行演示
 
 ```bash
-python examples/run_ff_master_demo.py
-python examples/run_aegis_demo.py
-python examples/run_futurist_demo.py --check-assets
+python demo.py
 ```
 
-`run_futurist_demo.py` generates a MuJoCo showcase video when the Futurist mesh files
-are present. Use `--check-assets` first to verify that every mesh referenced by
-`assets/Futurist/futurist.urdf` is included.
+## 🎮 控制算法
 
-Open the MuJoCo viewer:
+### 自适应力控制原理
 
-```bash
-python -m mujoco.viewer
+系统采用**混合位置-力控制**策略：
+
+1. **位置控制阶段**：当接触力低于阈值时，使用PD控制驱动手指闭合
+2. **力控制阶段**：当检测到接触后，切换到力控制维持目标抓取力
+3. **自适应调节**：根据接触力实时调整手指位置
+
+### 控制器参数
+
+```python
+# PD控制参数
+kp_pos = 5.0   # 位置比例系数
+kd_pos = 2.0   # 位置微分系数
+
+# 力控制参数
+kp_force = 0.5  # 力比例系数
+max_force = 5.0  # 最大抓取力
+force_threshold = 0.5  # 接触力阈值
+adaptation_rate = 0.01  # 自适应速率
 ```
 
----
+### 抓取策略规划
 
-## 📦 What's in This Repo
+针对不同物体类型采用不同抓取策略：
 
-| Path | Description |
-|------|-------------|
-| `assets/Master/` | FF Master humanoid MuJoCo assets (ultra / hand / fist variants) |
-| `assets/Aegis/` | Aegis quadruped URDF / MuJoCo model |
-| `assets/Futurist/` | FF Futurist humanoid URDF asset package |
-| `examples/` | Example run scripts |
-| `model_catalog.json` | Reference list of recommended open-source robot models |
-| `submissions/SUBMISSION_TEMPLATE/` | Submission folder template with UUID placeholder |
+| 物体类型 | 抓取方式 | 目标力分布 (N) |
+|---------|---------|----------------|
+| 立方体 | 四指夹紧 | [2.5, 2.0, 2.0, 1.8, 0.5] |
+| 球体 | 五指包围 | [1.5, 1.5, 1.5, 1.2, 0.8] |
+| 圆柱体 | 拇指食指夹持 | [3.0, 3.0, 0.5, 0.3, 0.2] |
+| 椭球体 | 自适应接触 | [1.8, 1.6, 1.6, 1.4, 0.8] |
+| 胶囊体 | 端部夹持 | [2.8, 2.8, 0.6, 0.4, 0.2] |
+| 四面体 | 顶点接触 | [2.0, 1.8, 1.8, 1.5, 1.0] |
 
-**Example scripts**
+## 📊 传感器配置
 
-| Script | Asset | Output |
-|--------|-------|--------|
-| `examples/run_ff_master_demo.py` | `assets/Master/scene.xml` | FF Master showcase video + trajectory JSON |
-| `examples/run_aegis_demo.py` | `assets/Aegis/urdf/Aegis_mujoco.urdf` | Aegis patrol video + trajectory JSON |
-| `examples/run_futurist_demo.py` | `assets/Futurist/futurist.urdf` | Futurist showcase video + trajectory JSON |
+系统配备10个传感器：
+- 5个触觉传感器（touch）：检测接触状态
+- 5个力传感器（force）：测量三维接触力
 
----
+传感器布局：
+```
+大拇指 ──── thumb_touch, thumb_force
+食指   ──── index_touch, index_force  
+中指   ──── middle_touch, middle_force
+无名指 ──── ring_touch, ring_force
+小指   ──── pinky_touch, pinky_force
+```
 
-## 📝 Submission Checklist
+## 🎬 演示视频
 
-Each Pull Request should include:
+### 视频内容
+演示视频时长约2分钟，展示以下内容：
 
-- [ ] Your project under `submissions/<your-project-name>/`
-- [ ] Project source code
-- [ ] MuJoCo scene files / robot models / related assets
-- [ ] Run instructions: dependencies, install steps, launch commands, controls
-- [ ] A demo video (or video link)
-- [ ] `registration.json` with your platform-issued UUID
-- [ ] The same UUID in your PR description
-- [ ] A short project summary: name, robot platform, task goal, technical approach, core features, highlights, current limitations, future improvements
+1. **张开阶段**（3秒）：手指张开至初始位置
+2. **抓取阶段**（4秒）：自适应力控制抓取物体
+3. **保持阶段**（3秒）：维持稳定抓取力
+4. **释放阶段**（2秒）：手指张开释放
 
----
+### 输出文件
+- `data/demo_video.mp4` - 主演示视频
+- `data/force_feedback_plot.png` - 实时力反馈曲线图
+- `data/simulation_stats.npy` - 仿真统计数据
 
-## 🎥 Demo Video Requirements
+## 🛠️ 技术栈
 
-The video must be produced by running your submitted code, and should show:
+| 组件 | 版本 | 用途 |
+|------|------|------|
+| MuJoCo | >=3.0.0 | 物理仿真引擎 |
+| NumPy | >=1.24.0 | 数值计算 |
+| Matplotlib | >=3.7.0 | 数据可视化 |
+| imageio | >=2.31.0 | 视频生成 |
 
-- Simulation startup
-- Robot platform and task scene
-- Task execution
-- Teleoperation, autonomous control, or data-collection logic
-- Final result or task state
+## 📝 License
 
-Recommended length: **1–3 minutes.**
+MIT License
 
----
+## 📧 联系方式
 
-## 💡 Recommended Directions
-
-- **Advanced teleoperation** — keyboard, gamepad, VR, Web UI, motion capture
-- **Long-horizon tasks** — navigation, grasping, carrying, assembly, door opening, tidying, cleaning
-- **Data collection** — auto-generated trajectories, states, actions, images, depth, sensor streams, labels
-- **Dexterous manipulation** — multi-finger grasping, in-hand rotation, tool use, button presses, bottle opening
-- **Real-world scenarios** — K12 education, campus security, home service, warehouse logistics, industrial inspection
-- **Open exploration** — any creative MuJoCo robotics simulation project
-
-**Encouraged robot platforms** (open-source models welcome): Unitree Go1 / Go2 / G1, Boston Dynamics Spot, Franka Emika Panda, Shadow Hand, LEAP Hand, Robotiq Gripper, or any MuJoCo / MJCF open model. See [`model_catalog.json`](model_catalog.json), the [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), and the [MuJoCo Model Gallery](https://mujoco.readthedocs.io/en/latest/models.html).
+如有问题或建议，请联系项目参与者。
 
 ---
 
-## 📜 Official Rules & Legal
-
-This page is a friendly summary. The **official rules** are the complete and binding
-terms — please read them before entering.
-
-- **Intellectual property.** You keep ownership of your submission. By entering, you grant Faraday Future a non-exclusive, royalty-free, worldwide license to use, reproduce, display, and distribute your entry for promotional and business purposes.
-- **Eligibility & taxes.** See the official rules for full eligibility, prize, and tax terms.
-- **Sponsor.** Faraday Future Intelligent Electric, Inc. (d/b/a Faraday Future), 1990 E. Grand Ave., El Segundo, CA 90245.
-
-> _Nothing in this repository constitutes investment advice or a recommendation regarding any security._
-
----
-
-<div align="center">
-
-**Ready?** Register, fork, build, and open your Pull Request. Good luck! 🚀
-
-</div>
+**FFAI Robothon Summer 2026** | *让机器人更灵巧* 🤖
