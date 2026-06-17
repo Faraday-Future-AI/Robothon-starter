@@ -18,12 +18,9 @@
 
 | | |
 |---|---|
-| 📝 报名 / 获取参赛 UUID | _即将上线_ |
-| 📖 完整教程 | _即将上线_ |
-| 📜 官方规则 | _即将上线_ |
-| 💬 提问与支持 | _即将上线_ |
-
-> 以上链接将在比赛开始前补全。
+| 📝 报名 / 获取参赛 UUID | [robothon.ff.com](https://robothon.ff.com) |
+| 📜 官方规则 | [robothon.ff.com/official-rules](https://robothon.ff.com/official-rules) |
+| 💬 提问与支持 | [Discord](https://discord.gg/gSStjCWA) |
 
 ---
 
@@ -41,7 +38,7 @@ Robothon 2026 是 Faraday Future 面向所有人的机器人仿真黑客松。�
 
 1. **注册并获取你的参赛 UUID。** 在官方 Robothon 平台报名，复制系统发给你的**参赛 UUID**。
 2. **选用一款 AI 编程工具** —— Cursor、Claude Code、Kimi、Trae，或任何你习惯的 Agent。
-3. **Fork 本仓库**（[`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)），由 AI 配置运行环境。
+3. **Fork 本仓库**（[`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)），把你 fork 后的仓库 clone 到本地（`git clone https://github.com/<你的 GitHub 用户名>/Robothon-starter.git && cd Robothon-starter`），由 AI 配置运行环境。
 4. **提出构想**，让 AI 在 MuJoCo 中构建一个可运行的机器人仿真。
 5. **提交 Pull Request**，并在 [`registration.json`](submissions/SUBMISSION_TEMPLATE/registration.json) 与 PR 描述中填写**同一个 UUID**。
 6. **三位 AI 评审（GPT · Claude · Gemini）** 独立打分；公布获奖名单并发放奖金。
@@ -49,7 +46,7 @@ Robothon 2026 是 Faraday Future 面向所有人的机器人仿真黑客松。�
 ```mermaid
 flowchart TD
     S1["1 · 注册并获取参赛 UUID"] --> S2["2 · 选用 AI 编程工具<br/>Cursor · Claude Code · Kimi · Trae …"]
-    S2 --> S3["3 · Fork 本仓库<br/>由 AI 配置运行环境"]
+    S2 --> S3["3 · Fork 本仓库<br/>clone 到本地 + 由 AI 配置"]
     S3 --> S4["4 · 提出构想<br/>AI 构建可运行的 MuJoCo 机器人仿真"]
     S4 --> S5["5 · 提交 Pull Request<br/>registration.json 与 PR 描述填写同一 UUID"]
     S5 --> S6["6 · 三位 AI 评审独立打分<br/>GPT · Claude · Gemini"]
@@ -89,10 +86,13 @@ Registration UUID: 00000000-0000-0000-0000-000000000000
 
 ## ✅ 参赛资格
 
-- 面向美国五十（50）个州及哥伦比亚特区的合法居民。
-- 须年满 **18 周岁**（或所在州的法定成年年龄，以较高者为准）。
-- **不符合资格者：** Faraday Future 及其关联公司的员工、高管、董事、承包商、代理人，及其直系亲属／同住家庭成员。
-- 每人每天限提交 **一（1）** 份作品。法律禁止之地无效。
+报名时，参赛者须满足以下全部条件：
+
+- 须年满 **18 周岁**（或所在国家 / 地区的法定成年年龄，以较高者为准）。
+- 不得为古巴、伊朗、朝鲜、叙利亚或乌克兰的居民。
+- 不得为 Faraday Future 及其关联公司的员工、高管、董事、承包商、代理人，及其直系亲属 / 同住家庭成员。
+
+本比赛面向全球符合资格的参赛者开放；法律禁止或限制之地无效。
 
 完整且具约束力的条款请以**官方规则**为准。
 

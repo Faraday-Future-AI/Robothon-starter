@@ -18,12 +18,9 @@ Every entry is scored by an AI judge panel.
 
 | | |
 |---|---|
-| 📝 Register / get your contest UUID | _coming soon_ |
-| 📖 Full tutorial | _coming soon_ |
-| 📜 Official rules | _coming soon_ |
-| 💬 Questions & support | _coming soon_ |
-
-> These links will be finalized before the contest opens.
+| 📝 Register / get your contest UUID | [robothon.ff.com](https://robothon.ff.com) |
+| 📜 Official rules | [robothon.ff.com/official-rules](https://robothon.ff.com/official-rules) |
+| 💬 Questions & support | [Discord](https://discord.gg/gSStjCWA) |
 
 ---
 
@@ -43,7 +40,7 @@ You don't need to be a robotics expert. Bring an idea; let the AI help you build
 
 1. **Register and get your contest UUID.** Sign up on the official Robothon platform and copy the **registration UUID** issued to you.
 2. **Pick an AI coding tool** — Cursor, Claude Code, Kimi, Trae, or any agent you like.
-3. **Fork this repository** ([`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)) and let your AI set up the run environment.
+3. **Fork this repository** ([`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)), clone your fork locally (`git clone https://github.com/<your-github-username>/Robothon-starter.git && cd Robothon-starter`), and let your AI set up the run environment.
 4. **Propose an idea**, and have the AI build a runnable robot simulation in MuJoCo.
 5. **Open a Pull Request**, putting the **same UUID** in both [`registration.json`](submissions/SUBMISSION_TEMPLATE/registration.json) and the PR description.
 6. **Three AI judges (GPT · Claude · Gemini)** score every entry independently; winners are announced and prizes awarded.
@@ -51,7 +48,7 @@ You don't need to be a robotics expert. Bring an idea; let the AI help you build
 ```mermaid
 flowchart TD
     S1["1 · Register and get your contest UUID"] --> S2["2 · Pick an AI coding tool<br/>Cursor · Claude Code · Kimi · Trae …"]
-    S2 --> S3["3 · Fork this repository<br/>let your AI set up the environment"]
+    S2 --> S3["3 · Fork this repository<br/>clone locally + let AI set up"]
     S3 --> S4["4 · Propose an idea<br/>AI builds a runnable MuJoCo robot sim"]
     S4 --> S5["5 · Open a Pull Request<br/>same UUID in registration.json + PR description"]
     S5 --> S6["6 · 3 AI judges score independently<br/>GPT · Claude · Gemini"]
@@ -91,10 +88,13 @@ Use [`submissions/SUBMISSION_TEMPLATE/`](submissions/SUBMISSION_TEMPLATE) as you
 
 ## ✅ Eligibility
 
-- Open to legal residents of the fifty (50) United States and the District of Columbia.
-- Must be **18 or older** (or the age of majority in your state, whichever is greater).
-- **Not eligible:** employees, officers, directors, contractors, and agents of Faraday Future and its affiliates, and their immediate family / household members.
-- Limit **one (1) entry per person per day**. Void where prohibited.
+To enter, participants must meet all of the following requirements:
+
+- Must be **18 or older** (or the age of majority in your country/region, whichever is greater).
+- Must not be a resident of Cuba, Iran, North Korea, Syria, or Ukraine.
+- Must not be an employee, officer, director, contractor, or agent of Faraday Future and its affiliates, or an immediate family / household member of any such person.
+
+The contest is open to eligible participants worldwide; void where prohibited or restricted by law.
 
 See the **official rules** for the complete and binding terms.
 
