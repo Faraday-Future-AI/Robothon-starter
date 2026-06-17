@@ -1,0 +1,15 @@
+{
+  "robot": {
+    "name": "Aegis (Box Simulator)",
+    "type": "quadruped"
+  },
+  "scene": {
+    "name": "Mountain Terrain",
+    "features": ["hills", "rocks", "trees", "crash debris"]
+  },
+  "task": {
+    "name": "Black Box Search",
+    "description": "Autonomously locate a crashed aircraft's black box",
+    "target": "orange box at (2.8, 2.8)"
+  }
+}
