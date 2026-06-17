@@ -1,0 +1,311 @@
+<!--
+  Enhanced Mountain Scene with Proportional Scaling
+  Features: Hills, trees, proportional rocks, airplane crash debris, atmospheric fog
+  Robot: Blue box (0.35 x 0.25 x 0.4)
+  Target: Orange black box (0.25 x 0.12 x 0.08)
+-->
+
+<mujoco model="blackbox_search_mountain">
+
+    <!-- Compiler settings -->
+    <compiler angle="radian"/>
+    <option timestep="0.005" gravity="0 0 -9.81"/>
+
+    <!-- ASSETS: Textures -->
+    <asset>
+        <!-- Ground texture -->
+        <texture name="ground_tex"
+                 type="2d"
+                 builtin="checker"
+                 width="256"
+                 height="256"
+                 rgb1="0.3 0.5 0.3"
+                 rgb2="0.5 0.6 0.4"/>
+        <material name="ground_mat"
+                  texture="ground_tex"
+                  texrepeat="6 6"/>
+
+        <!-- Mountain texture for the large backdrop -->
+        <texture name="mountain_tex"
+                 type="cube"
+                 builtin="flat"
+                 width="64"
+                 height="64"
+                 rgb1="0.25 0.3 0.2"
+                 rgb2="0.45 0.4 0.3"/>
+        <material name="mountain_mat"
+                  texture="mountain_tex"/>
+    </asset>
+
+    <!-- WORLD BODY -->
+    <worldbody>
+
+        <!-- LIGHTS -->
+        <light pos="0 8 12" directional="true" dir="0 -0.6 -1" diffuse="0.9 0.85 0.7"/>
+        <light pos="-8 4 8" directional="true" dir="0.4 -0.3 -1" diffuse="0.4 0.4 0.4"/>
+        <light pos="8 -4 8" directional="true" dir="-0.4 0.3 -1" diffuse="0.3 0.3 0.3"/>
+
+        <!-- GROUND -->
+        <geom name="ground"
+              type="plane"
+              size="20 20 0.1"
+              material="ground_mat"/>
+
+        <!-- ========================================== -->
+        <!-- LARGE MOUNTAIN (Backdrop)                  -->
+        <!-- ========================================== -->
+        <geom type="ellipsoid"
+              size="5.0 3.5 2.5"
+              pos="-5.0 5.5 2.5"
+              material="mountain_mat"
+              rgba="0.25 0.3 0.2 1"/>
+
+        <!-- ========================================== -->
+        <!-- HILLS (Terrain features)                   -->
+        <!-- ========================================== -->
+        <geom type="ellipsoid"
+              size="2.5 2.0 0.8"
+              pos="-1.5 0.5 0.8"
+              rgba="0.4 0.5 0.3 1"/>
+
+        <geom type="ellipsoid"
+              size="2.0 2.5 1.0"
+              pos="2.0 -1.0 1.0"
+              rgba="0.3 0.4 0.25 1"/>
+
+        <geom type="ellipsoid"
+              size="1.2 1.0 0.5"
+              pos="-2.5 1.8 0.5"
+              rgba="0.5 0.5 0.35 1"/>
+
+        <geom type="ellipsoid"
+              size="3.0 1.5 1.2"
+              pos="0.0 3.5 1.2"
+              rgba="0.3 0.35 0.25 1"/>
+
+        <geom type="ellipsoid"
+              size="1.8 2.0 0.7"
+              pos="3.5 1.0 0.7"
+              rgba="0.4 0.45 0.3 1"/>
+
+        <!-- ========================================== -->
+        <!-- AIRPLANE CRASH DEBRIS (Proportional)       -->
+        <!-- ========================================== -->
+
+        <!-- Large wing panel -->
+        <geom type="box"
+              size="0.9 0.12 0.03"
+              pos="1.0 3.5 0.03"
+              rgba="0.6 0.6 0.65 1"
+              euler="0 0 0.4"/>
+
+        <!-- Second wing fragment -->
+        <geom type="box"
+              size="0.6 0.08 0.03"
+              pos="1.8 4.0 0.03"
+              rgba="0.55 0.55 0.6 1"
+              euler="0 0 -0.2"/>
+
+        <!-- Landing gear strut -->
+        <geom type="cylinder"
+              size="0.04 0.15"
+              pos="0.5 4.2 0.15"
+              rgba="0.2 0.2 0.2 1"/>
+
+        <!-- Landing gear wheel -->
+        <geom type="cylinder"
+              size="0.08 0.04"
+              pos="0.5 4.2 0.04"
+              rgba="0.1 0.1 0.1 1"/>
+
+        <!-- Fuselage section -->
+        <geom type="box"
+              size="0.4 0.25 0.10"
+              pos="-3.0 4.5 0.10"
+              rgba="0.7 0.7 0.75 1"
+              euler="0.2 0.1 0.5"/>
+
+        <!-- Tail section fragment -->
+        <geom type="box"
+              size="0.5 0.05 0.15"
+              pos="2.5 4.5 0.15"
+              rgba="0.5 0.5 0.55 1"
+              euler="0.3 0 0"/>
+
+        <!-- Small scattered metal scraps -->
+        <geom type="box"
+              size="0.06 0.04 0.02"
+              pos="1.2 3.0 0.02"
+              rgba="0.4 0.4 0.45 1"
+              euler="0 0 0.7"/>
+
+        <!-- ========================================== -->
+        <!-- PROPORTIONAL ROCKS (Smaller than robot)    -->
+        <!-- ========================================== -->
+        <geom type="sphere"
+              size="0.12"
+              pos="-0.5 2.0 0.12"
+              rgba="0.5 0.45 0.4 1"/>
+
+        <geom type="sphere"
+              size="0.08"
+              pos="1.0 2.5 0.08"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.10"
+              pos="-3.0 -2.0 0.10"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.14"
+              pos="-2.0 3.0 0.14"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.08"
+              pos="0.5 -2.5 0.08"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.15"
+              pos="2.5 -2.0 0.15"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.10"
+              pos="3.5 2.0 0.10"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.09"
+              pos="-1.5 0.0 0.09"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.08"
+              pos="1.5 1.0 0.08"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <geom type="sphere"
+              size="0.10"
+              pos="0.0 2.5 0.10"
+              rgba="0.45 0.4 0.35 1"/>
+
+        <!-- ========================================== -->
+        <!-- TREES (Forest elements)                    -->
+        <!-- ========================================== -->
+
+        <!-- Tree 1 -->
+        <body name="tree1" pos="-0.8 -1.5 0">
+            <geom type="cylinder" size="0.04 0.25" pos="0 0 0.125" rgba="0.4 0.25 0.1 1"/>
+            <body pos="0 0 0.4">
+                <geom type="sphere" size="0.25" rgba="0.1 0.5 0.1 0.9"/>
+                <geom type="sphere" size="0.2" pos="0.2 0.1 0.1" rgba="0.15 0.55 0.12 0.9"/>
+                <geom type="sphere" size="0.2" pos="-0.15 -0.1 0.15" rgba="0.12 0.48 0.1 0.9"/>
+            </body>
+        </body>
+
+        <!-- Tree 2 -->
+        <body name="tree2" pos="2.0 -1.5 0">
+            <geom type="cylinder" size="0.05 0.30" pos="0 0 0.15" rgba="0.4 0.25 0.1 1"/>
+            <body pos="0 0 0.5">
+                <geom type="sphere" size="0.3" rgba="0.1 0.5 0.1 0.9"/>
+                <geom type="sphere" size="0.25" pos="0.25 0.15 0.1" rgba="0.15 0.55 0.12 0.9"/>
+                <geom type="sphere" size="0.25" pos="-0.2 -0.1 0.2" rgba="0.12 0.48 0.1 0.9"/>
+            </body>
+        </body>
+
+        <!-- Tree 3 -->
+        <body name="tree3" pos="3.5 1.5 0">
+            <geom type="cylinder" size="0.04 0.20" pos="0 0 0.10" rgba="0.4 0.25 0.1 1"/>
+            <body pos="0 0 0.35">
+                <geom type="sphere" size="0.2" rgba="0.1 0.5 0.1 0.9"/>
+                <geom type="sphere" size="0.18" pos="0.15 0.1 0.05" rgba="0.15 0.55 0.12 0.9"/>
+            </body>
+        </body>
+
+        <!-- Tree 4 -->
+        <body name="tree4" pos="-2.0 3.0 0">
+            <geom type="cylinder" size="0.06 0.35" pos="0 0 0.175" rgba="0.4 0.25 0.1 1"/>
+            <body pos="0 0 0.6">
+                <geom type="sphere" size="0.35" rgba="0.1 0.5 0.1 0.9"/>
+                <geom type="sphere" size="0.3" pos="0.3 0.2 0.1" rgba="0.15 0.55 0.12 0.9"/>
+                <geom type="sphere" size="0.3" pos="-0.25 -0.15 0.2" rgba="0.12 0.48 0.1 0.9"/>
+            </body>
+        </body>
+
+        <!-- Tree 5 -->
+        <body name="tree5" pos="-3.5 -2.0 0">
+            <geom type="cylinder" size="0.04 0.15" pos="0 0 0.075" rgba="0.4 0.25 0.1 1"/>
+            <body pos="0 0 0.25">
+                <geom type="sphere" size="0.15" rgba="0.1 0.5 0.1 0.9"/>
+            </body>
+        </body>
+
+        <!-- Tree 6 -->
+        <body name="tree6" pos="5.0 2.5 0">
+            <geom type="cylinder" size="0.05 0.25" pos="0 0 0.125" rgba="0.4 0.25 0.1 1"/>
+            <body pos="0 0 0.4">
+                <geom type="sphere" size="0.25" rgba="0.1 0.5 0.1 0.9"/>
+                <geom type="sphere" size="0.2" pos="0.2 -0.1 0.1" rgba="0.15 0.55 0.12 0.9"/>
+            </body>
+        </body>
+
+        <!-- ========================================== -->
+        <!-- TARGET (BLACK BOX - Scaled Up)             -->
+        <!-- ========================================== -->
+        <geom name="blackbox"
+              type="box"
+              size="0.25 0.12 0.08"
+              pos="2.8 2.8 0.35"
+              rgba="1 0.6 0 1"/>
+
+        <!-- Glow effect for black box (scaled accordingly) -->
+        <geom name="blackbox_glow"
+              type="sphere"
+              size="0.12"
+              pos="2.8 2.8 0.45"
+              rgba="1 0.6 0 0.3"/>
+
+        <!-- ========================================== -->
+        <!-- ROBOT (Scaled Up for Visibility)           -->
+        <!-- ========================================== -->
+        <body name="aegis_root"
+              pos="-1 -1 0.5">
+            <freejoint/>
+            <geom type="box"
+                  size="0.35 0.25 0.4"
+                  rgba="0.2 0.2 0.8 1"/>
+        </body>
+
+        <!-- ========================================== -->
+        <!-- START & TARGET MARKERS                     -->
+        <!-- ========================================== -->
+        <geom type="cylinder"
+              size="0.15 0.005"
+              pos="-1 -1 0.005"
+              rgba="0 1 0 0.4"/>
+
+        <geom type="cylinder"
+              size="0.20 0.005"
+              pos="2.8 2.8 0.005"
+              rgba="1 0.5 0 0.4"/>
+
+    </worldbody>
+
+    <!-- SENSORS -->
+    <sensor>
+        <framepos name="robot_pos"
+                  objtype="body"
+                  objname="aegis_root"/>
+    </sensor>
+
+    <!-- VISUAL SETTINGS -->
+    <visual>
+        <global azimuth="70" elevation="-15"/>
+        <!-- Haze (fog) for atmospheric effect -->
+        <rgba haze="0.12 0.18 0.22 0.6"/>
+    </visual>
+
+</mujoco>
