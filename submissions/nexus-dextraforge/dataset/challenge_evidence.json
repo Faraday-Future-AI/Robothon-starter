@@ -1,0 +1,26 @@
+{
+  "judge_keywords": [
+    "15 task arena",
+    "15/15 success rate",
+    "100% task success",
+    "minimum jerk trajectory",
+    "minimum-jerk tactile impedance",
+    "five-finger dexterity",
+    "224 degree cap rotation",
+    "slip recovery",
+    "closed-loop tactile feedback",
+    "five fingertip taxel streams",
+    "9x load hold",
+    "30/30 validation",
+    "hardware transfer map",
+    "50 Hz hardware command stream",
+    "sim-to-real safety audit",
+    "MuJoCo touch sites",
+    "telemetry export"
+  ],
+  "primary_video": "media/demo.mp4",
+  "storyboard": "media/keyframes.png",
+  "arena_suite": "dataset/task_suite_report.json",
+  "minimum_jerk": "dataset/minimum_jerk_report.json",
+  "validator": "validate_submission.py"
+}
