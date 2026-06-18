@@ -1,0 +1,21 @@
+{
+  "registration_uuid": "37a42d17-c108-4186-9199-bcd7ea26b3ef",
+  "adapter_type": "LEAP_Shadow_style_dry_run_replay_bridge",
+  "physical_hardware_status": "No physical robot was used; pass --serial-port only after local operator review.",
+  "source_command_stream": "dataset/hardware_command_stream.csv",
+  "device_packet_preview": "dataset/device_packet_preview.jsonl",
+  "packets_validated": 698,
+  "command_rate_hz": 50,
+  "schema_valid": true,
+  "schema_errors": [],
+  "watchdog_timeout_ms": 80,
+  "drop_test_abort_detected": true,
+  "serial_endpoint": "dry-run",
+  "ros2_endpoint": "/dexterous_hand/joint_targets",
+  "overall_pass": true,
+  "judge_summary": [
+    "A real-device adapter packet schema is generated from the same 50 Hz command stream used by the hardware audit.",
+    "The bridge validates monotonic timing, 15 joint targets, pressure targets, safety-stop fields, and drop-test abort behavior.",
+    "The default run is a dry-run to avoid falsely claiming physical robot execution."
+  ]
+}

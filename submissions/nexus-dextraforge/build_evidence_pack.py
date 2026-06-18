@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from contact_feedback_audit import build_contact_report
 from hardware_adaptation_audit import build_audit
+from hardware_replay_bridge import build_device_adapter_report
 
 
 ROOT = Path(__file__).resolve().parent
@@ -43,7 +44,7 @@ def read_rows() -> list[dict[str, str]]:
 def keyframes(video: Path, rows: list[dict[str, str]]) -> None:
     MEDIA.mkdir(exist_ok=True)
     reader = imageio.get_reader(video)
-    picks = [0, 45, 110, 180, 220, 280]
+    picks = [0, 45, 110, 180, 220, 320]
     labels = [
         "scene ready",
         "closed-loop grasp",
@@ -77,6 +78,7 @@ def main() -> None:
     validation = json.loads((OUT / "validation_report.json").read_text())
     contact_report = build_contact_report()
     hardware_audit = build_audit()
+    device_adapter = build_device_adapter_report()
     shutil.copy2(OUT / "demo.mp4", MEDIA / "demo.mp4")
     keyframes(MEDIA / "demo.mp4", rows)
 
@@ -92,6 +94,7 @@ def main() -> None:
         "tactile_channels": contact_report["tactile_channels"],
         "slip_recovery_latency_s": contact_report["slip_recovery_latency_s"],
         "hardware_audit_pass": hardware_audit["overall_pass"],
+        "device_adapter_pass": device_adapter["overall_pass"],
     }
     (DATASET / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     (DATASET / "stress_eval.json").write_text(json.dumps(validation, indent=2) + "\n")
@@ -175,6 +178,7 @@ def main() -> None:
                     "30/30 validation",
                 "hardware transfer map",
                 "50 Hz hardware command stream",
+                "real-device dry-run adapter",
                 "sim-to-real safety audit",
                 "MuJoCo touch sites",
                 "telemetry export",

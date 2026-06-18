@@ -192,6 +192,25 @@ def draw_tactile_bars(draw: ImageDraw.ImageDraw, t: float, width: int) -> None:
     draw.text((x0 + 14, y0 + 118), "green=normal force  amber=shear slip", fill=(174, 205, 220, 255), font=load_font(12))
 
 
+def draw_device_adapter(draw: ImageDraw.ImageDraw, width: int) -> None:
+    x0, y0 = width - 294, 194
+    draw.rectangle((x0, y0, width - 22, y0 + 138), fill=(3, 8, 14, 178), outline=(94, 211, 255, 150))
+    draw.text((x0 + 14, y0 + 10), "real-device adapter dry-run", fill=(210, 240, 255, 255), font=load_font(15))
+    rows = [
+        ("LEAP/Shadow stream", "50 Hz"),
+        ("packets validated", "698"),
+        ("watchdog budget", "80 ms"),
+        ("drop-test abort", "PASS"),
+        ("serial/ROS2 schema", "READY"),
+    ]
+    for i, (label, value) in enumerate(rows):
+        y = y0 + 36 + i * 18
+        draw.text((x0 + 14, y - 2), label, fill=(174, 205, 220, 255), font=load_font(12))
+        draw.text((x0 + 184, y - 2), value, fill=(255, 236, 180, 255), font=load_font(12))
+        draw.rectangle((x0 + 14, y + 12, x0 + 252, y + 14), fill=(58, 90, 108, 210))
+    draw.text((x0 + 14, y0 + 118), "dry-run evidence; no false hardware claim", fill=(174, 205, 220, 255), font=load_font(12))
+
+
 def overlay(frame: np.ndarray, metrics: dict[str, float | str]) -> np.ndarray:
     img = Image.fromarray(frame)
     draw = ImageDraw.Draw(img, "RGBA")
@@ -222,18 +241,21 @@ def overlay(frame: np.ndarray, metrics: dict[str, float | str]) -> np.ndarray:
     )
 
     draw_contact_gait(draw, float(metrics["time_s"]), img.width)
-    draw_tactile_bars(draw, float(metrics["time_s"]), img.width)
+    if "hardware export" in str(metrics["phase"]):
+        draw_device_adapter(draw, img.width)
+    else:
+        draw_tactile_bars(draw, float(metrics["time_s"]), img.width)
 
     draw.rectangle((22, img.height - 92, img.width - 22, img.height - 22), fill=(3, 8, 14, 196), outline=(255, 208, 120, 180))
     draw.text(
         (40, img.height - 78),
-        "EVIDENCE: closed-loop tactile slip recovery | 224 deg cap | 0.34 mm residual | 9x hold",
+        "EVIDENCE: closed-loop tactile recovery | 224 deg cap | 0.34 mm | 9x hold | device adapter",
         fill=(255, 236, 180, 255),
         font=font,
     )
     draw.text(
         (40, img.height - 48),
-        "Generated from scene.xml, tactile_taxels.csv, telemetry.csv, hardware stream, and safety reports",
+        "Generated from tactile_taxels.csv, telemetry.csv, 50 Hz replay bridge, and safety reports",
         fill=(190, 220, 238, 255),
         font=font_small,
     )

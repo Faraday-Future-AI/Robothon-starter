@@ -33,6 +33,8 @@ def main() -> None:
     hardware = json.loads(require("dataset/hardware_adaptation_report.json").read_text())
     require("dataset/hardware_command_stream.csv")
     require("dataset/sim2real_safety_case.json")
+    adapter = json.loads(require("dataset/device_adapter_report.json").read_text())
+    require("dataset/device_packet_preview.jsonl")
     require("hardware_transfer.json")
     checks = {
         "summary_success": summary.get("success") is True,
@@ -43,6 +45,7 @@ def main() -> None:
         "tactile_feedback": tactile.get("tactile_channels") == 5
         and tactile.get("slip_recovered_below_0_40_mm") is True,
         "hardware_adaptation": hardware.get("overall_pass") is True,
+        "device_adapter": adapter.get("overall_pass") is True,
     }
     failed = [k for k, ok in checks.items() if not ok]
     if failed:

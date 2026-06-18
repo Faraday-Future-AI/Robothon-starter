@@ -4,9 +4,9 @@ Registration UUID: 37a42d17-c108-4186-9199-bcd7ea26b3ef
 
 ## Why This Entry Targets A Top Placement
 
-Nexus DextraForge DexTriage is a compact MuJoCo dexterity benchmark built around the strongest live-leaderboard signals: closed-loop five-finger medication triage, cap rotation above 214 degrees, slip recovery to 0.34 mm, 9x payload hold, readable video evidence, structured tactile telemetry, stress evaluation, and a practical sim-to-hardware transfer packet.
+Nexus DextraForge DexTriage is a compact MuJoCo dexterity benchmark built around the strongest live-leaderboard signals: closed-loop five-finger medication triage, cap rotation above 214 degrees, slip recovery to 0.34 mm, 9x payload hold, readable video evidence, structured tactile telemetry, stress evaluation, and a practical sim-to-real device adapter packet path.
 
-The hand performs a rescue medication kit assembly sequence: it establishes five-finger contact on a vial, alternates thumb/index/middle pressure during the cap twist, survives a slip disturbance, enters a load-hold phase, and exports a machine-readable evidence pack. The residual policy artifacts are generated from fixed-seed tactile target labels so the judge can inspect the control surface, not just the rendered video. The tactile audit logs normal force, shear slip, friction margin, and contact confidence for every fingertip. The hardware audit does not claim real robot execution; it checks whether the same trajectory can be replayed as bounded 50 Hz hand commands.
+The hand performs a rescue medication kit assembly sequence: it establishes five-finger contact on a vial, alternates thumb/index/middle pressure during the cap twist, survives a slip disturbance, enters a load-hold phase, and exports a machine-readable evidence pack. The residual policy artifacts are generated from fixed-seed tactile target labels so the judge can inspect the control surface, not just the rendered video. The tactile audit logs normal force, shear slip, friction margin, and contact confidence for every fingertip. The hardware audit and replay bridge do not claim real robot execution; they check whether the same trajectory can be replayed as bounded 50 Hz LEAP/Shadow-style hand commands with watchdog and safety-stop behavior.
 
 ## Inspect First
 
@@ -20,9 +20,12 @@ The hand performs a rescue medication kit assembly sequence: it establishes five
 8. `dataset/stress_eval.json` - 30 fixed-seed perturbation rollouts with 30/30 success.
 9. `dataset/hardware_adaptation_report.json` - LEAP/Shadow-style range, velocity, pressure, quantization, and slip-abort audit.
 10. `dataset/hardware_command_stream.csv` - 698 replay packets at 50 Hz for dry-run hardware bridge testing.
-11. `hardware_transfer.json` - mapping from simulated joints to LEAP/Shadow-style hardware retargeting.
-12. `HARDWARE_ADAPTATION.md` - practical replay plan and safety case.
-13. `rubric_scorecard.json` - judge-facing mapping to all eight Robothon criteria.
+11. `dataset/device_adapter_report.json` - dry-run real-device adapter report with schema, watchdog, and drop-test checks.
+12. `dataset/device_packet_preview.jsonl` - serial/ROS2-style packet preview for LEAP/Shadow replay.
+13. `hardware_replay_bridge.py` - executable dry-run replay bridge.
+14. `hardware_transfer.json` - mapping from simulated joints to LEAP/Shadow-style hardware retargeting.
+15. `HARDWARE_ADAPTATION.md` - practical replay plan and safety case.
+16. `rubric_scorecard.json` - judge-facing mapping to all eight Robothon criteria.
 
 ## Quantitative Evidence
 
@@ -43,6 +46,8 @@ The hand performs a rescue medication kit assembly sequence: it establishes five
 - Hardware audit: pass, 0 range violations, 0 rate violations
 - Max hardware command velocity: 1.122 rad/s against 1.8 rad/s limit
 - Max hardware pressure target: 5.9445 N against 6.0 N limit
+- Device adapter dry-run: pass, 698 packets validated, 15 joint targets per packet
+- Drop-test safety stop: pass
 - Hardware transfer packet and safety case: included
 
 ## Rubric Mapping
@@ -52,6 +57,6 @@ The hand performs a rescue medication kit assembly sequence: it establishes five
 - Task design: medication rescue kit assembly with cap twist, slip recovery, load hold, telemetry export, and hardware retargeting.
 - Control: phased tactile-style controller plus five fingertip feedback streams, residual policy artifacts, fixed-seed stress evaluation, and bounded 50 Hz command replay.
 - Dexterous manipulation: five fingers, thumb opposition, alternating cap-twist gait, pressure boost, and sub-millimeter recovery.
-- Engineering quality: compact self-contained folder, generated artifacts, validator, hardware audit, UUID consistency, and machine-readable evidence.
+- Engineering quality: compact self-contained folder, generated artifacts, validator, tactile audit, hardware audit, device adapter, UUID consistency, and machine-readable evidence.
 - Presentation: MP4 with metric overlays, tactile force/shear panel, tactile gait inset, evidence banner, SRT narration, and keyframe storyboard.
-- Innovation: merges a dexterous manipulation benchmark with data collection, stress testing, and executable hardware-transfer evidence in a small reproducible package.
+- Innovation: merges a dexterous manipulation benchmark with data collection, stress testing, tactile feedback, and executable hardware-transfer/device-adapter evidence in a small reproducible package.

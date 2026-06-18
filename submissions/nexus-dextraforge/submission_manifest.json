@@ -9,6 +9,7 @@
     "run_demo.py",
     "contact_feedback_audit.py",
     "hardware_adaptation_audit.py",
+    "hardware_replay_bridge.py",
     "validate_submission.py"
   ],
   "primary_artifacts": [
@@ -25,6 +26,8 @@
     "dataset/hardware_adaptation_report.json",
     "dataset/hardware_command_stream.csv",
     "dataset/sim2real_safety_case.json",
+    "dataset/device_adapter_report.json",
+    "dataset/device_packet_preview.jsonl",
     "dataset/contact_timeline.json",
     "dataset/episode_trace.json",
     "dataset/policy_card.json",
@@ -38,6 +41,7 @@
     "python3 train_dextraforge_policy.py",
     "python3 contact_feedback_audit.py",
     "python3 hardware_adaptation_audit.py",
+    "python3 hardware_replay_bridge.py",
     "python3 build_evidence_pack.py",
     "python3 validate_submission.py"
   ]
