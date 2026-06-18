@@ -1,0 +1,199 @@
+<mujoco model="aegis_course">
+    <visual>
+        <global offwidth="1920" offheight="1080"/>
+    </visual>
+    <option timestep="0.002" gravity="0 0 -9.81" iterations="50" solver="Newton">
+        <flag contact="enable"/>
+    </option>
+    
+    <default>
+        <joint armature="0.01" damping="2.0"/>
+        <geom condim="4" friction="2.0 0.01 0.001"/>
+        <motor ctrllimited="true" ctrlrange="-28 28"/>
+    </default>
+    
+    <asset>
+        <texture name="texplane" type="2d" builtin="checker" 
+                 rgb1="0.85 0.85 0.85" rgb2="0.7 0.7 0.7" width="512" height="512"/>
+        <material name="matplane" texture="texplane" texrepeat="20 20" reflectance="0.05"/>
+        <material name="body" rgba="0.35 0.35 0.4 1"/>
+        <material name="leg" rgba="0.4 0.5 0.6 1"/>
+        <material name="foot" rgba="0.9 0.3 0.1 1"/>
+        <material name="ramp" rgba="0.6 0.4 0.2 1"/>
+        <material name="step" rgba="0.4 0.6 0.4 1"/>
+        <material name="narrow" rgba="0.8 0.3 0.3 1"/>
+    </asset>
+    
+    <worldbody>
+        <!-- 地面 -->
+        <geom name="floor" type="plane" size="15 15 0.1" material="matplane"/>
+        <light pos="0 0 5" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+        <light pos="5 5 3" dir="-1 -1 -1" diffuse="0.3 0.3 0.3"/>
+        
+        <!-- ===== 赛道1: 坡道 ===== -->
+        <body name="ramp1" pos="2 0 0.05">
+            <geom type="box" size="0.5 0.3 0.05" material="ramp" euler="0 -15 0"/>
+        </body>
+        <body name="ramp2" pos="3 0 0.1">
+            <geom type="box" size="0.5 0.3 0.1" material="ramp" euler="0 -10 0"/>
+        </body>
+        
+        <!-- ===== 赛道2: 台阶 ===== -->
+        <body name="step1" pos="5 -0.2 0.03">
+            <geom type="box" size="0.15 0.3 0.03" material="step"/>
+        </body>
+        <body name="step2" pos="5.3 -0.2 0.06">
+            <geom type="box" size="0.15 0.3 0.06" material="step"/>
+        </body>
+        <body name="step3" pos="5.6 -0.2 0.09">
+            <geom type="box" size="0.15 0.3 0.09" material="step"/>
+        </body>
+        <body name="step4" pos="5.9 -0.2 0.12">
+            <geom type="box" size="0.15 0.3 0.12" material="step"/>
+        </body>
+        
+        <!-- ===== 赛道3: 狭窄通道 ===== -->
+        <body name="narrow_L" pos="8 -0.15 0.1">
+            <geom type="box" size="0.02 0.15 0.1" material="narrow"/>
+        </body>
+        <body name="narrow_R" pos="8 0.15 0.1">
+            <geom type="box" size="0.02 0.15 0.1" material="narrow"/>
+        </body>
+        <body name="narrow_L2" pos="8.5 -0.15 0.1">
+            <geom type="box" size="0.02 0.15 0.1" material="narrow"/>
+        </body>
+        <body name="narrow_R2" pos="8.5 0.15 0.1">
+            <geom type="box" size="0.02 0.15 0.1" material="narrow"/>
+        </body>
+        
+        <!-- ===== 赛道4: 障碍物群 ===== -->
+        <body name="obs1" pos="11 0 0.05">
+            <geom type="cylinder" size="0.08 0.05" rgba="0.9 0.5 0.1 1"/>
+        </body>
+        <body name="obs2" pos="11.5 0.3 0.04">
+            <geom type="cylinder" size="0.06 0.04" rgba="0.1 0.3 0.9 1"/>
+        </body>
+        <body name="obs3" pos="11.5 -0.3 0.04">
+            <geom type="cylinder" size="0.06 0.04" rgba="0.9 0.2 0.1 1"/>
+        </body>
+        <body name="obs4" pos="12 0 0.06">
+            <geom type="box" size="0.1 0.1 0.06" rgba="0.5 0.5 0.8 1"/>
+        </body>
+        
+        <!-- ===== 检查点 ===== -->
+        <body name="checkpoint1" pos="4 0 0.002">
+            <geom type="cylinder" size="0.2 0.002" rgba="0.1 0.8 0.3 0.6"/>
+        </body>
+        <body name="checkpoint2" pos="7 0 0.002">
+            <geom type="cylinder" size="0.2 0.002" rgba="0.9 0.8 0.1 0.6"/>
+        </body>
+        <body name="checkpoint3" pos="10 0 0.002">
+            <geom type="cylinder" size="0.2 0.002" rgba="0.1 0.8 0.3 0.6"/>
+        </body>
+        <body name="checkpoint4" pos="13 0 0.002">
+            <geom type="cylinder" size="0.2 0.002" rgba="0.9 0.8 0.1 0.6"/>
+        </body>
+        
+        <!-- ===== 机器人 ===== -->
+        <body name="base" pos="0 0 0.35">
+            <freejoint name="root"/>
+            <geom name="body_geom" type="box" size="0.18 0.07 0.04" material="body"/>
+            
+            <!-- ===== FL Leg ===== -->
+            <body name="FL_abad" pos="0.13 0.065 0">
+                <joint name="FL_abad" type="hinge" axis="1 0 0" range="-45 45"/>
+                <geom type="capsule" fromto="0 0 0 0 0.03 0" size="0.015" material="leg"/>
+                <body name="FL_hip" pos="0 0.03 0">
+                    <joint name="FL_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+                    <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.018" material="leg"/>
+                    <body name="FL_knee" pos="0 0 -0.1">
+                        <joint name="FL_knee" type="hinge" axis="0 1 0" range="-150 0"/>
+                        <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.015" material="leg"/>
+                        <body name="FL_foot" pos="0 0 -0.1">
+                            <geom name="FL_foot_geom" type="sphere" size="0.018" material="foot"/>
+                            <site name="FL_foot_site" pos="0 0 -0.02"/>
+                        </body>
+                    </body>
+                </body>
+            </body>
+            
+            <!-- ===== FR Leg ===== -->
+            <body name="FR_abad" pos="0.13 -0.065 0">
+                <joint name="FR_abad" type="hinge" axis="1 0 0" range="-45 45"/>
+                <geom type="capsule" fromto="0 0 0 0 -0.03 0" size="0.015" material="leg"/>
+                <body name="FR_hip" pos="0 -0.03 0">
+                    <joint name="FR_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+                    <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.018" material="leg"/>
+                    <body name="FR_knee" pos="0 0 -0.1">
+                        <joint name="FR_knee" type="hinge" axis="0 1 0" range="-150 0"/>
+                        <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.015" material="leg"/>
+                        <body name="FR_foot" pos="0 0 -0.1">
+                            <geom name="FR_foot_geom" type="sphere" size="0.018" material="foot"/>
+                            <site name="FR_foot_site" pos="0 0 -0.02"/>
+                        </body>
+                    </body>
+                </body>
+            </body>
+            
+            <!-- ===== RR Leg ===== -->
+            <body name="RR_abad" pos="-0.13 0.065 0">
+                <joint name="RR_abad" type="hinge" axis="1 0 0" range="-45 45"/>
+                <geom type="capsule" fromto="0 0 0 0 0.03 0" size="0.015" material="leg"/>
+                <body name="RR_hip" pos="0 0.03 0">
+                    <joint name="RR_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+                    <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.018" material="leg"/>
+                    <body name="RR_knee" pos="0 0 -0.1">
+                        <joint name="RR_knee" type="hinge" axis="0 1 0" range="-150 0"/>
+                        <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.015" material="leg"/>
+                        <body name="RR_foot" pos="0 0 -0.1">
+                            <geom name="RR_foot_geom" type="sphere" size="0.018" material="foot"/>
+                            <site name="RR_foot_site" pos="0 0 -0.02"/>
+                        </body>
+                    </body>
+                </body>
+            </body>
+            
+            <!-- ===== RL Leg ===== -->
+            <body name="RL_abad" pos="-0.13 -0.065 0">
+                <joint name="RL_abad" type="hinge" axis="1 0 0" range="-45 45"/>
+                <geom type="capsule" fromto="0 0 0 0 -0.03 0" size="0.015" material="leg"/>
+                <body name="RL_hip" pos="0 -0.03 0">
+                    <joint name="RL_hip" type="hinge" axis="0 1 0" range="-90 90"/>
+                    <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.018" material="leg"/>
+                    <body name="RL_knee" pos="0 0 -0.1">
+                        <joint name="RL_knee" type="hinge" axis="0 1 0" range="-150 0"/>
+                        <geom type="capsule" fromto="0 0 0 0 0 -0.1" size="0.015" material="leg"/>
+                        <body name="RL_foot" pos="0 0 -0.1">
+                            <geom name="RL_foot_geom" type="sphere" size="0.018" material="foot"/>
+                            <site name="RL_foot_site" pos="0 0 -0.02"/>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+    
+    <actuator>
+        <motor name="FL_abad_m" joint="FL_abad" ctrlrange="-28 28"/>
+        <motor name="FL_hip_m" joint="FL_hip" ctrlrange="-28 28"/>
+        <motor name="FL_knee_m" joint="FL_knee" ctrlrange="-28 28"/>
+        <motor name="FR_abad_m" joint="FR_abad" ctrlrange="-28 28"/>
+        <motor name="FR_hip_m" joint="FR_hip" ctrlrange="-28 28"/>
+        <motor name="FR_knee_m" joint="FR_knee" ctrlrange="-28 28"/>
+        <motor name="RR_abad_m" joint="RR_abad" ctrlrange="-28 28"/>
+        <motor name="RR_hip_m" joint="RR_hip" ctrlrange="-28 28"/>
+        <motor name="RR_knee_m" joint="RR_knee" ctrlrange="-28 28"/>
+        <motor name="RL_abad_m" joint="RL_abad" ctrlrange="-28 28"/>
+        <motor name="RL_hip_m" joint="RL_hip" ctrlrange="-28 28"/>
+        <motor name="RL_knee_m" joint="RL_knee" ctrlrange="-28 28"/>
+    </actuator>
+    
+    <sensor>
+        <framepos name="body_pos" objtype="body" objname="base"/>
+        <framequat name="body_quat" objtype="body" objname="base"/>
+        <framepos name="FL_foot_pos" objtype="body" objname="FL_foot"/>
+        <framepos name="FR_foot_pos" objtype="body" objname="FR_foot"/>
+        <framepos name="RR_foot_pos" objtype="body" objname="RR_foot"/>
+        <framepos name="RL_foot_pos" objtype="body" objname="RL_foot"/>
+    </sensor>
+</mujoco>
