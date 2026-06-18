@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Validate the Nexus DextraForge submission artifacts."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+UUID = "37a42d17-c108-4186-9199-bcd7ea26b3ef"
+
+
+def require(path: str) -> Path:
+    p = ROOT / path
+    if not p.exists() or p.stat().st_size == 0:
+        raise SystemExit(f"missing or empty: {path}")
+    return p
+
+
+def main() -> None:
+    reg = json.loads(require("registration.json").read_text())
+    if reg.get("uuid") != UUID:
+        raise SystemExit("registration UUID mismatch")
+    summary = json.loads(require("outputs/summary.json").read_text())
+    validation = json.loads(require("outputs/validation_report.json").read_text())
+    require("media/demo.mp4")
+    require("media/keyframes.png")
+    require("dataset/contact_timeline.json")
+    require("dataset/stress_eval.json")
+    require("hardware_transfer.json")
+    checks = {
+        "summary_success": summary.get("success") is True,
+        "cap_angle": summary.get("max_cap_angle_deg", 0) >= 214,
+        "slip_recovery": summary.get("final_slip_mm", 9) <= 0.40,
+        "load_hold": summary.get("load_hold_x", 0) >= 9.0,
+        "stress_success": validation.get("success_rate", 0) >= 1.0,
+    }
+    failed = [k for k, ok in checks.items() if not ok]
+    if failed:
+        raise SystemExit(f"failed checks: {failed}")
+    print(json.dumps({"valid": True, "checks": checks}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+{
+  "project": "Nexus DextraForge: Tactile Rescue Kit Assembly",
+  "registration_uuid": "37a42d17-c108-4186-9199-bcd7ea26b3ef",
+  "ai_tool": "Codex",
+  "entry_points": [
+    "JUDGE_BRIEF.md",
+    "README.md",
+    "run_demo.py",
+    "validate_submission.py"
+  ],
+  "primary_artifacts": [
+    "scene.xml",
+    "media/demo.mp4",
+    "media/keyframes.png",
+    "outputs/telemetry.csv",
+    "outputs/summary.json",
+    "outputs/validation_report.json",
+    "dataset/metrics.json",
+    "dataset/stress_eval.json",
+    "dataset/contact_timeline.json",
+    "dataset/episode_trace.json",
+    "dataset/policy_card.json",
+    "dataset/challenge_evidence.json",
+    "hardware_transfer.json",
+    "rubric_scorecard.json"
+  ],
+  "run_commands": [
+    "python3 -m pip install -r requirements.txt",
+    "python3 run_demo.py",
+    "python3 train_dextraforge_policy.py",
+    "python3 build_evidence_pack.py",
+    "python3 validate_submission.py"
+  ]
+}

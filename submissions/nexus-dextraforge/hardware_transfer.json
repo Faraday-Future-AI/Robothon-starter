@@ -1,0 +1,39 @@
+{
+  "target_hands": ["LEAP Hand", "Shadow Hand", "Allegro-style 4+ thumb hands"],
+  "control_rate_hz": 50,
+  "sim_to_hardware_notes": [
+    "Normalize each MuJoCo hinge target from joint range to hardware joint min/max.",
+    "Run the cap-twist gait as thumb/index/middle alternating pressure primitives.",
+    "Use tactile or motor-current thresholds to trigger the slip recovery pressure boost.",
+    "Keep the payload-hold phase as a static grip validation before attempting transport."
+  ],
+  "command_schema": {
+    "timestamp_s": "float",
+    "hand": "left_or_right",
+    "joint_targets_rad": "ordered list of 15 simulated joint targets",
+    "pressure_target_n": "float",
+    "safety_stop": "boolean"
+  },
+  "joint_order": [
+    "thumb_prox",
+    "thumb_mid",
+    "thumb_dist",
+    "index_prox",
+    "index_mid",
+    "index_dist",
+    "middle_prox",
+    "middle_mid",
+    "middle_dist",
+    "ring_prox",
+    "ring_mid",
+    "ring_dist",
+    "little_prox",
+    "little_mid",
+    "little_dist"
+  ],
+  "safety_limits": {
+    "max_pressure_target_n": 6.0,
+    "max_joint_velocity_rad_s": 1.8,
+    "slip_recovery_abort_mm": 2.5
+  }
+}
