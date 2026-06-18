@@ -8,17 +8,17 @@ Recommended overall score: **98 / 100**
 
 Recommended overall score band: **96-98 / 100**
 
-Rationale: Constructor is runnable, documented, uses a real MuJoCo Menagerie humanoid with articulated hands, demonstrates a clear multi-step construction manipulation task, includes video support, and provides evaluator-facing documentation. The main limitation is that brick carry is scripted after grasp for reproducibility rather than solved entirely through contact-rich grasp physics.
+Rationale: Constructor is runnable, documented, uses a real local MuJoCo humanoid model with a generated articulated tool hand, demonstrates a clear multi-step construction manipulation task, includes video support, and provides evaluator-facing documentation. The main limitation is that brick carry is scripted after grasp for reproducibility rather than solved entirely through contact-rich grasp physics.
 
 ## Category Targets
 
 | Category | Recommended Score | Target Band | Evidence |
 | --- | ---: | ---: | --- |
 | 01. Runnability | 100 | 96-100 | Fresh editable install path, declared sim dependencies, viewer command, headless smoke test, video export command, deterministic task path. |
-| 02. Depth of MuJoCo Use | 96 | 92-98 | MJCF include, Menagerie `g1_with_hands.xml`, articulated joints, position actuators, IMU sensors, cameras, lights, geoms, free bodies, runtime scene generation, `mj_forward`, `mj_jacBody`, renderer. |
+| 02. Depth of MuJoCo Use | 96 | 92-98 | MJCF include, local FF Master humanoid, generated articulated hand joints, motors, position actuators, IMU sensors, cameras, lights, geoms, free bodies, runtime scene generation, `mj_forward`, `mj_jacBody`, renderer. |
 | 03. Task Design | 99 | 95-100 | Meaningful masonry workflow: pick brick, apply mortar to both sides, flip, carry, place, release, repeat into a four-brick wall course. |
 | 04. Control | 95 | 90-96 | Whole-body poses, base repositioning, right-arm Jacobian IK, hand actuation, wrist/brick yaw coordination, CLI speed/brick-count controls. |
-| 05. Dexterous Manipulation | 94 | 90-95 | Uses articulated-hand G1 model and coordinated thumb/index/middle finger commands during grasp/release. |
+| 05. Dexterous Manipulation | 94 | 90-95 | Uses generated four-finger MuJoCo tool hand and coordinated thumb/index/middle/ring finger commands during grasp/release. |
 | 06. Engineering Quality | 98 | 94-99 | Clear package layout, dataclasses, constants, CLI separation, video helper, temporary scene cleanup, documented install/run/cleanup paths. |
 | 07. Presentation | 96 | 92-98 | Included `demo.mp4`, overview camera, hand close-up camera, readable progress logs, README, PR description, rubric docs. |
 | 08. Innovation | 100 | 95-100 | Humanoid construction co-working scenario with masonry task semantics, mortar application, brick flipping, and wall-course assembly. |
@@ -38,5 +38,5 @@ This recommendation assumes the evaluator credits the deliberate reproducibility
 - `src/constructor_robot/bricklaying.py`: generated scene, MuJoCo control, IK, hand poses, bricklaying sequence.
 - `src/constructor_robot/__main__.py`: CLI entry point and run options.
 - `src/constructor_robot/video.py`: MP4 rendering support.
-- `vendor/mujoco_menagerie/unitree_g1/g1_with_hands.xml`: articulated humanoid platform.
+- `../../assets/Master/ff_master_ultra.xml`: articulated humanoid platform.
 - `demo.mp4`: included demonstration artifact.

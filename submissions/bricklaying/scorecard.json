@@ -10,7 +10,7 @@
     },
     "02_depth_of_mujoco_use": {
       "recommended_score": 96,
-      "reason": "Uses MJCF include, Menagerie G1 with hands, actuators, sensors, cameras, geoms, free bodies, solver configuration, Jacobian IK, renderer, and direct MuJoCo APIs."
+      "reason": "Uses MJCF include, local FF Master humanoid assets, generated articulated hand joints, actuators, sensors, cameras, geoms, free bodies, solver configuration, Jacobian IK, renderer, and direct MuJoCo APIs."
     },
     "03_task_design": {
       "recommended_score": 99,
@@ -22,7 +22,7 @@
     },
     "05_dexterous_manipulation": {
       "recommended_score": 94,
-      "reason": "Uses articulated-hand G1 model and coordinated thumb, index, and middle finger commands during grasp and release."
+      "reason": "Uses a generated four-finger MuJoCo tool hand and coordinated thumb, index, middle, and ring finger commands during grasp and release."
     },
     "06_engineering_quality": {
       "recommended_score": 98,

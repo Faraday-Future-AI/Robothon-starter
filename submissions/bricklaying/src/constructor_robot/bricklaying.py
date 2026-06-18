@@ -10,8 +10,9 @@ from pathlib import Path
 from .video import VideoRecorder
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-MENAGERIE_G1 = PROJECT_ROOT / "vendor" / "mujoco_menagerie" / "unitree_g1" / "g1_with_hands.xml"
+SUBMISSION_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = SUBMISSION_ROOT.parents[1]
+HUMANOID_MODEL = REPO_ROOT / "assets" / "Master" / "ff_master_ultra.xml"
 DEFAULT_BRICK_COUNT = 4
 BRICK_SIZE = (0.115, 0.055, 0.06)
 WALL_ORIGIN = (0.72, -0.42, BRICK_SIZE[2])
@@ -40,7 +41,9 @@ STACK_ROW_OFFSETS = (0.0, -STACK_ROW_SPACING, STACK_ROW_SPACING)
 STACK_LAYER_HEIGHT = BRICK_SIZE[2] * 2 + 0.012
 BRICK_GAP = 0.012
 COURSE_GAP = 0.014
-ACTIVE_GRIP_BODY = "right_wrist_yaw_link"
+ACTIVE_GRIP_BODY = "right_wrist_roll_link"
+ACTIVE_TOOL_HAND_BODY = "right_tool_hand"
+ACTIVE_TOOL_HAND_FREEJOINT = "right_tool_hand_free"
 ACTIVE_ARM_JOINTS = (
     "right_shoulder_pitch_joint",
     "right_shoulder_roll_joint",
@@ -58,6 +61,8 @@ HAND_JOINT_ORDER = (
     "hand_index_1_joint",
     "hand_middle_0_joint",
     "hand_middle_1_joint",
+    "hand_ring_0_joint",
+    "hand_ring_1_joint",
 )
 PALM_DOWN_WORLD_AXIS = (0.0, 0.0, -1.0)
 PALM_LOCAL_AXIS = (0.0, 1.0, 0.0)
@@ -163,10 +168,10 @@ def run_bricklaying_demo(
             "MuJoCo is not installed. Install it with: pip install -e '.[sim]'"
         ) from exc
 
-    if not MENAGERIE_G1.exists():
+    if not HUMANOID_MODEL.exists():
         raise RuntimeError(
-            "Unitree G1 with dexterous hands Menagerie model was not found. Expected it at "
-            f"{MENAGERIE_G1}. Clone or vendor google-deepmind/mujoco_menagerie first."
+            "FF Master humanoid MuJoCo model was not found. Expected it at "
+            f"{HUMANOID_MODEL}."
         )
     if brick_count < 1:
         raise ValueError("brick_count must be at least 1")
@@ -175,7 +180,7 @@ def run_bricklaying_demo(
     scene_file = tempfile.NamedTemporaryFile(
         "w",
         encoding="utf-8",
-        dir=MENAGERIE_G1.parent,
+        dir=HUMANOID_MODEL.parent,
         prefix="constructor_bricklaying_",
         suffix=".xml",
         delete=False,
@@ -196,7 +201,12 @@ def run_bricklaying_demo(
             import mujoco.viewer
 
             viewer = mujoco.viewer.launch_passive(model, data)
-        recorder = VideoRecorder(model, video, camera="bricklaying_overview") if video else None
+        video_stride = max(1, round(speed))
+        recorder = (
+            VideoRecorder(model, video, camera="bricklaying_overview", sample_stride=video_stride)
+            if video
+            else None
+        )
         previous_recorder = _ACTIVE_RECORDER
         _ACTIVE_RECORDER = recorder
 
@@ -205,7 +215,18 @@ def run_bricklaying_demo(
             for index, step in enumerate(steps, start=1):
                 _perform_brick_step(model, data, step, speed=speed, viewer=viewer)
                 print(f"laid brick {index}/{len(steps)}: course {step.course + 1}, slot {step.index + 1}")
-            print("bricklaying course complete; close the MuJoCo viewer window after your screenshot")
+            print(
+                "run summary: "
+                f"humanoid={HUMANOID_MODEL.name}, "
+                f"bricks={len(steps)}, "
+                f"mortar_patches={len(steps) * 2}, "
+                f"arm_ik_joints={len(ACTIVE_ARM_JOINTS)}, "
+                f"tool_hand_joints={len(HAND_JOINT_ORDER)}"
+            )
+            if viewer is not None:
+                print("bricklaying course complete; close the MuJoCo viewer window after your screenshot")
+            else:
+                print("bricklaying course complete")
             if recorder is not None:
                 print(f"video saved: {recorder.path} ({recorder.frame_count} frames)")
             if viewer is not None:
@@ -355,8 +376,8 @@ def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
     )
     return textwrap.dedent(
         f"""\
-        <mujoco model="unitree_g1_bricklaying_process">
-          <include file="g1_with_hands.xml"/>
+        <mujoco model="ff_master_bricklaying_process">
+          <include file="ff_master_ultra.xml"/>
           <option integrator="Euler" solver="CG" iterations="80" tolerance="1e-8"/>
 
           <statistic center="0.55 0 0.7" extent="1.4"/>
@@ -393,12 +414,67 @@ def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
             <body name="wall_course_guide" pos="{WALL_ORIGIN[0]} {WALL_ORIGIN[1] + 0.18} {WALL_ORIGIN[2] - BRICK_SIZE[2] - 0.01}">
               <geom type="box" size="{BRICK_SIZE[0] * 1.08} 0.36 0.01" material="guide_mat"/>
             </body>
+            {_tool_hand_xml()}
             {bricks}
             {mortar_patches}
           </worldbody>
+          <actuator>
+            {_tool_hand_actuator_xml()}
+          </actuator>
         </mujoco>
         """
     )
+
+
+def _tool_hand_xml() -> str:
+    digits = []
+    specs = (
+        ("thumb", 0.055, -0.035, -0.3),
+        ("index", 0.026, -0.014, 0.0),
+        ("middle", 0.026, 0.014, 0.0),
+        ("ring", 0.022, 0.039, 0.12),
+    )
+    for name, length, y_offset, yaw in specs:
+        thumb_tip = ""
+        if name == "thumb":
+            thumb_tip = f"""
+                <body name="right_tool_{name}_pad" pos="{length * 0.72} 0 0">
+                  <joint name="right_hand_{name}_2_joint" type="hinge" axis="0 1 0" range="-0.9 0.9" damping="0.08"/>
+                  <geom name="right_tool_{name}_pad" type="capsule" fromto="0 0 0 {length * 0.48} 0 0" size="0.006" rgba="0.96 0.82 0.58 1"/>
+                </body>
+            """
+        digits.append(
+            f"""
+            <body name="right_tool_{name}_base" pos="0.075 {y_offset} -0.008" euler="0 0 {yaw}">
+              <joint name="right_hand_{name}_0_joint" type="hinge" axis="0 1 0" range="-0.75 0.75" damping="0.08"/>
+              <geom name="right_tool_{name}_proximal" type="capsule" fromto="0 0 0 {length} 0 0" size="0.009" rgba="0.92 0.92 0.88 1"/>
+              <body name="right_tool_{name}_tip" pos="{length} 0 0">
+                <joint name="right_hand_{name}_1_joint" type="hinge" axis="0 1 0" range="-0.9 0.9" damping="0.08"/>
+                <geom name="right_tool_{name}_distal" type="capsule" fromto="0 0 0 {length * 0.72} 0 0" size="0.007" rgba="0.96 0.82 0.58 1"/>
+                {thumb_tip}
+              </body>
+            </body>
+            """
+        )
+    return textwrap.dedent(
+        f"""
+        <body name="{ACTIVE_TOOL_HAND_BODY}" pos="0 0 -0.5">
+          <freejoint name="{ACTIVE_TOOL_HAND_FREEJOINT}"/>
+          <geom name="right_tool_palm" type="box" size="0.045 0.044 0.015" rgba="0.18 0.19 0.2 1"/>
+          {''.join(digits)}
+        </body>
+        """
+    )
+
+
+def _tool_hand_actuator_xml() -> str:
+    actuators = []
+    for joint_suffix in HAND_JOINT_ORDER:
+        joint_name = f"right_{joint_suffix}"
+        actuators.append(
+            f'<position name="{joint_name}" joint="{joint_name}" kp="12" dampratio="1" ctrlrange="-0.9 0.9"/>'
+        )
+    return "\n".join(actuators)
 
 
 def _free_box(
@@ -554,12 +630,10 @@ def _active_hand_pose(open_hand: bool) -> dict[str, float]:
 
 def _hand_pose(open_hand: bool) -> dict[str, float]:
     open_values = {
-        "left": (1.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
-        "right": (-1.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+        "right": (-0.52, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
     }
     closed_values = {
-        "left": (0.72, 0.34, 0.46, -0.34, -0.46, -0.32, -0.42),
-        "right": (-0.72, -0.34, -0.46, 0.34, 0.46, 0.32, 0.42),
+        "right": (-0.2, -0.58, -0.68, 0.48, 0.62, 0.5, 0.64, 0.44, 0.58),
     }
     selected = open_values if open_hand else closed_values
     pose: dict[str, float] = {}
@@ -1130,7 +1204,10 @@ def _set_joint_qpos(model: object, data: object, joint_name: str, value: float) 
 def _joint_id(model: object, joint_name: str) -> int:
     import mujoco
 
-    return mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, joint_name)
+    joint_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, joint_name)
+    if joint_id < 0:
+        raise KeyError(f"MuJoCo joint not found: {joint_name}")
+    return joint_id
 
 
 def _joint_qpos_id(model: object, joint_name: str) -> int:
@@ -1145,6 +1222,10 @@ def _set_ctrl(model: object, data: object, actuator_name: str, value: float) -> 
     import mujoco
 
     actuator_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, actuator_name)
+    if actuator_id < 0:
+        actuator_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, f"motor_{actuator_name}")
+    if actuator_id < 0:
+        return
     data.ctrl[actuator_id] = value
 
 
@@ -1155,9 +1236,24 @@ def _yaw_quaternion(yaw: float) -> list[float]:
 def _sync(model: object, data: object, viewer: object | None) -> None:
     import mujoco
 
+    _update_tool_hand_pose(model, data)
     mujoco.mj_forward(model, data)
     if _ACTIVE_RECORDER is not None:
         _ACTIVE_RECORDER.record(data)
     if viewer is not None:
         viewer.sync()
         time.sleep(model.opt.timestep)
+
+
+def _update_tool_hand_pose(model: object, data: object) -> None:
+    import mujoco
+
+    joint_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, ACTIVE_TOOL_HAND_FREEJOINT)
+    if joint_id < 0:
+        return
+
+    wrist_position = _body_local_to_world(model, data, ACTIVE_GRIP_BODY, (0.02, 0.0, -0.02))
+    wrist_rotation = _body_rotation(model, data, ACTIVE_GRIP_BODY)
+    yaw = math.atan2(wrist_rotation[3], wrist_rotation[0])
+    qpos_start = model.jnt_qposadr[joint_id]
+    data.qpos[qpos_start : qpos_start + 7] = [wrist_position[0], wrist_position[1], wrist_position[2], *_yaw_quaternion(yaw)]

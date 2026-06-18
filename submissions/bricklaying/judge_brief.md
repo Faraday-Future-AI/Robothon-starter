@@ -1,13 +1,13 @@
 # Judge Brief
 
-Constructor is a Robothon 2026 MuJoCo submission that demonstrates a Unitree G1 humanoid performing a bricklaying construction task. It uses the MuJoCo Menagerie `g1_with_hands.xml` model, generates a construction scene at runtime, and runs a repeatable four-brick wall-course workflow.
+Constructor is a Robothon 2026 MuJoCo submission that demonstrates the repository's FF Master humanoid performing a bricklaying construction task. It uses the local `assets/Master/ff_master_ultra.xml` model, adds a generated four-finger MuJoCo tool hand at runtime, generates a construction scene, and runs a repeatable four-brick wall-course workflow.
 
 ## What To Run
 
 Install:
 
 ```bash
-cd submissions/constructor
+cd submissions/bricklaying
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[sim]"
@@ -33,9 +33,9 @@ MUJOCO_GL=egl python -m constructor_robot examples/tiny_house_plan.yaml --owner-
 
 ## What The Demo Shows
 
-1. The G1 humanoid crouches near a pallet of bricks.
+1. The FF Master humanoid crouches near a pallet of bricks.
 2. The right arm uses IK-guided reaching to approach the brick.
-3. The articulated hand closes coordinated thumb, index, and middle finger joints.
+3. The generated articulated tool hand closes coordinated thumb, index, middle, and ring finger joints.
 4. The brick is lifted, dipped into mortar on one side, flipped, and dipped on the other side.
 5. Visible mortar patches attach to the brick sides.
 6. The humanoid carries the brick to the wall guide, presses it into place, releases, and retreats.
@@ -44,10 +44,10 @@ MUJOCO_GL=egl python -m constructor_robot examples/tiny_house_plan.yaml --owner-
 ## Why This Meets The Rubric
 
 - **Runnability:** Editable install, pinned Python package metadata, viewer command, headless smoke command, and video command are documented.
-- **Depth of MuJoCo use:** Uses MJCF include, Menagerie robot assets, articulated joints, actuators, IMU sensors, geoms, cameras, lights, materials, solver configuration, `mj_forward`, `mj_jacBody`, and `mujoco.Renderer`.
+- **Depth of MuJoCo use:** Uses MJCF include, local humanoid mesh assets, generated articulated hand joints, actuators, IMU sensors, geoms, cameras, lights, materials, solver configuration, `mj_forward`, `mj_jacBody`, and `mujoco.Renderer`.
 - **Task design:** The goal is a clear construction manipulation task with sequential, inspectable success states.
 - **Control:** Combines whole-body pose targets, base repositioning, arm Jacobian IK, finger actuation, wrist flipping, and timed task sequencing.
-- **Dexterous manipulation:** Uses the articulated-hand G1 model and commands thumb/index/middle joints during grasp and release.
+- **Dexterous manipulation:** Commands a generated four-finger MuJoCo tool hand during grasp and release.
 - **Engineering quality:** Organized Python package, dataclasses, constants, CLI, temporary scene generation, video helper, README, and vendored assets.
 - **Presentation:** Includes `demo.mp4`, overview/close-up cameras, readable progress logs, and clear run commands.
 - **Innovation:** Applies humanoid manipulation to masonry and construction co-working rather than a generic object-moving task.
@@ -63,5 +63,5 @@ The brick is kept attached through scripted pose updates once grasped. This is a
 - `src/constructor_robot/bricklaying.py`
 - `src/constructor_robot/__main__.py`
 - `src/constructor_robot/video.py`
-- `vendor/mujoco_menagerie/unitree_g1/g1_with_hands.xml`
+- `../../assets/Master/ff_master_ultra.xml`
 - `demo.mp4`

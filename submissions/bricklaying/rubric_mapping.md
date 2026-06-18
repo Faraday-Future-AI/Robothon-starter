@@ -24,8 +24,8 @@ Files:
 
 Target evidence:
 
-- Loads a real MuJoCo Menagerie robot through MJCF include: `g1_with_hands.xml`.
-- Uses articulated humanoid joints, hand joints, free bodies, collision meshes, visual meshes, inertial properties, cameras, lights, materials, geoms, position actuators, IMU sensors, and solver configuration.
+- Loads a real repository humanoid robot through MJCF include: `assets/Master/ff_master_ultra.xml`.
+- Uses articulated humanoid joints, generated hand joints, free bodies, collision meshes, visual meshes, inertial properties, cameras, lights, materials, geoms, motors, position actuators, IMU sensors, and solver configuration.
 - Generates a task-specific MJCF scene at runtime with construction floor, brick pallet, mortar tray, mortar bed, mortar patches, wall guide, overview camera, and hand close-up camera.
 - Uses MuJoCo APIs directly: `MjModel.from_xml_path`, `MjData`, `mj_resetDataKeyframe`, `mj_forward`, `mj_name2id`, `mj_jacBody`, and `mujoco.Renderer`.
 - Uses Jacobian-based IK over the right arm to move the active hand/grip point.
@@ -35,7 +35,7 @@ Files:
 
 - `src/constructor_robot/bricklaying.py`
 - `src/constructor_robot/video.py`
-- `vendor/mujoco_menagerie/unitree_g1/g1_with_hands.xml`
+- `../../assets/Master/ff_master_ultra.xml`
 
 ## 03. Task Design
 
@@ -61,7 +61,7 @@ Target evidence:
 - Whole-body pose control initializes crouch and task-ready postures.
 - Base repositioning moves the humanoid between pallet and wall locations.
 - Right-arm Jacobian IK controls the wrist/grip body toward target grasp, mortar, carry, and placement poses.
-- Position-actuated fingers open and close during grasp/release.
+- Position-actuated generated fingers open and close during grasp/release.
 - Wrist yaw/brick yaw are coordinated to flip the brick and apply mortar to both sides.
 - `--speed` scales the animation/control timing for reproducibility and quick validation.
 - CLI exposes task mode, render mode, video path, speed, and brick count.
@@ -75,8 +75,8 @@ Files:
 
 Target evidence:
 
-- Uses `g1_with_hands.xml`, not the simpler rubber-hand-only model.
-- Commands articulated thumb, index, and middle finger joints on the active hand.
+- Uses a generated four-finger MuJoCo tool hand rather than a static gripper.
+- Commands articulated thumb, index, middle, and ring finger joints on the active hand.
 - Uses coordinated open-hand and closed-hand poses for grasp and release.
 - Performs a multi-step manipulation sequence: top-down approach, finger closure, lift, mortar dip, flip, second dip, wall press, release, retreat.
 - The demo models the manipulation intent explicitly even though the brick attachment is scripted for stability and repeatability.
@@ -84,7 +84,7 @@ Target evidence:
 Files:
 
 - `src/constructor_robot/bricklaying.py`
-- `vendor/mujoco_menagerie/unitree_g1/g1_with_hands.xml`
+- `../../assets/Master/ff_master_ultra.xml`
 
 Important limitation:
 
@@ -145,4 +145,4 @@ Files:
 
 ## Suggested Evaluation Summary
 
-Constructor should be evaluated as a complete, runnable MuJoCo construction manipulation submission. Its strongest evidence is in task design, MuJoCo integration, control sequencing, engineering structure, and scenario novelty. The main known tradeoff is that brick transport is scripted for stability instead of being fully contact-rich. This choice improves runnability and reproducibility for judging while still using the articulated G1 model, actuated hand joints, MuJoCo IK, sensors, cameras, generated MJCF scene assets, and video export.
+Constructor should be evaluated as a complete, runnable MuJoCo construction manipulation submission. Its strongest evidence is in task design, MuJoCo integration, control sequencing, engineering structure, and scenario novelty. The main known tradeoff is that brick transport is scripted for stability instead of being fully contact-rich. This choice improves runnability and reproducibility for judging while still using an articulated humanoid model, generated actuated hand joints, MuJoCo IK, sensors, cameras, generated MJCF scene assets, and video export.

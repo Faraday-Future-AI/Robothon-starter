@@ -1,10 +1,10 @@
-# Unitree G1 Bricklaying MuJoCo Demo
+# FF Master Bricklaying MuJoCo Demo
 
-A MuJoCo robotics project focused on a humanoid bricklaying task. The main demo uses the articulated-hand Unitree G1 model from MuJoCo Menagerie to:
+A MuJoCo robotics project focused on a humanoid bricklaying task. The main demo uses the repository's FF Master humanoid model and a generated articulated MuJoCo tool hand to:
 
-1. Load a generated construction scene around the Menagerie G1-with-hands robot.
+1. Load a generated construction scene around the FF Master humanoid robot.
 2. Crouch the robot beside a pallet of full-scale bricks.
-3. Reach down with IK-guided arm motion and coordinated thumb/index/middle finger closure.
+3. Reach down with IK-guided arm motion and coordinated thumb/index/middle/ring finger closure.
 4. Lift each brick, dip both sides into a mortar tray, and attach visible mortar patches.
 5. Carry the cemented brick to a wall guide and place a four-brick course.
 
@@ -40,7 +40,7 @@ For a shorter validation run, reduce the task:
 .venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "hold a brick" --bricklaying --bricks 1 --speed 8
 ```
 
-The demo is a deterministic hybrid simulation: the humanoid uses MuJoCo bodies, joints, position actuators, inertial properties, IMU sensors, collision meshes, cameras, and solver settings from the Menagerie model, while brick attachment is scripted so the construction sequence remains reproducible for judging. The scene uses an explicit Euler/CG solve in the generated XML to keep the articulated hand model stable during close-range manipulation.
+The demo is a deterministic hybrid simulation: the humanoid uses MuJoCo bodies, joints, actuators, inertial properties, IMU sensors, collision meshes, cameras, and solver settings from `assets/Master/ff_master_ultra.xml`. The generated scene adds a four-finger position-actuated tool hand near the active wrist, while brick attachment is scripted so the construction sequence remains reproducible for judging. The scene uses an explicit Euler/CG solve in the generated XML to keep close-range manipulation stable.
 
 The command currently still accepts a YAML plan because the CLI was originally shared with a broader construction-planning demo. The bricklaying animation itself is driven by `src/constructor_robot/bricklaying.py`.
 
@@ -48,24 +48,24 @@ The command currently still accepts a YAML plan because the CLI was originally s
 
 The bricklaying scene is not a fixed image. It contains:
 
-- The Unitree G1 humanoid loaded from MuJoCo Menagerie.
-- Articulated thumb, index, and middle finger joints on both hands from `g1_with_hands.xml`.
+- The FF Master humanoid loaded from the repository's `assets/Master` folder.
+- A generated right-hand tool with articulated thumb, index, middle, and ring finger joints.
 - A brick pallet, mortar tray, mortar patches, wall guide, overview camera, and close-up hand camera.
 - Multi-stage control: base repositioning, crouch posture, right-arm Jacobian IK, position-actuated finger closure, wrist flip, mortar dipping, wall placement, and release.
 - A default four-brick course, configurable with `--bricks`.
 - Optional MP4 export through the shared video recorder.
 
-The bricklaying demo vendors the official Google DeepMind MuJoCo Menagerie `unitree_g1` folder under `vendor/mujoco_menagerie/unitree_g1`. The generated scene includes `g1_with_hands.xml` and its mesh assets at runtime.
+The bricklaying demo uses the robot assets already included at the repository root under `assets/Master`. The generated scene is written beside `ff_master_ultra.xml` at runtime so MuJoCo can resolve the model's mesh paths, then it is cleaned up before the program exits.
 
 ## Rubric Alignment
 
 For compact evaluator-oriented versions of this section, see `rubric_mapping.md`, `judge_brief.md`, `self_assessment.md`, and the machine-readable `scorecard.json`.
 
 - **Runnability:** `pyproject.toml` defines a reproducible editable install with `.[sim]`; the CLI supports viewer, headless video, single-brick smoke tests, and configurable speed.
-- **Depth of MuJoCo use:** the demo uses MJCF includes, free bodies, mesh/collision geoms, cameras, lights, position actuators, IMU sensors, Jacobian IK, solver configuration, and repeated `mj_forward` stepping.
+- **Depth of MuJoCo use:** the demo uses MJCF includes, free bodies, mesh/collision geoms, cameras, lights, motors, position actuators, IMU sensors, Jacobian IK, solver configuration, and repeated `mj_forward` stepping.
 - **Task design:** the robot performs a meaningful construction micro-task: pick, butter both sides with mortar, place, and repeat into a course.
 - **Control:** the script combines task planning from YAML, whole-body pose control, base motion, arm IK, wrist flipping, gripper/finger actuation, and video/data replay.
-- **Dexterous manipulation:** the right hand closes coordinated thumb, index, and middle finger joints around the brick before lift and release.
+- **Dexterous manipulation:** the generated right tool hand closes coordinated thumb, index, middle, and ring finger joints around the brick before lift and release.
 - **Engineering quality:** constants, dataclasses, pure scene generation helpers, CLI options, and video export keep the implementation inspectable.
 - **Presentation:** `demo.mp4` can be regenerated from the same command path; the overview and hand-closeup cameras make the manipulation legible.
 - **Innovation:** the scenario applies humanoid dexterity to masonry rather than a generic pick-and-place table task.
@@ -74,12 +74,12 @@ For compact evaluator-oriented versions of this section, see `rubric_mapping.md`
 
 Keep these files for the bricklaying task:
 
-- `src/constructor_robot/bricklaying.py` - main Unitree G1 bricklaying scene and animation.
+- `src/constructor_robot/bricklaying.py` - main FF Master bricklaying scene and animation.
 - `src/constructor_robot/video.py` - MP4 recording helper used by `--video`.
 - `src/constructor_robot/__main__.py` - command-line entry point.
 - `examples/tiny_house_plan.yaml` - still required by the current CLI.
-- `vendor/mujoco_menagerie/unitree_g1/g1_with_hands.xml` - Menagerie G1 model loaded by the demo.
-- `vendor/mujoco_menagerie/unitree_g1/assets/*.STL` - robot mesh assets required by `g1_with_hands.xml`.
+- `../../assets/Master/ff_master_ultra.xml` - humanoid model loaded by the demo.
+- `../../assets/Master/meshes/*.STL` - robot mesh assets required by `ff_master_ultra.xml`.
 - `pyproject.toml` - package metadata, dependencies, and console script.
 
 These files are not the core bricklaying demo, but are still imported by the current CLI and should only be removed after simplifying `src/constructor_robot/__main__.py`:
@@ -98,9 +98,9 @@ These files and directories are generated or local-only clutter and are safe to 
 - `src/constructor_robot.egg-info/`
 - `MUJOCO_LOG.TXT`
 - `bricklaying.mp4` if you do not need the rendered output
-- `vendor/mujoco_menagerie/unitree_g1/constructor_bricklaying_*.xml`
+- `../../assets/Master/constructor_bricklaying_*.xml`
 
-The `constructor_bricklaying_*.xml` files are temporary scene files created by `bricklaying.py`. If they remain in the vendor folder, a previous run likely exited before cleanup finished.
+The `constructor_bricklaying_*.xml` files are temporary scene files created by `bricklaying.py`. If they remain in `assets/Master`, a previous run likely exited before cleanup finished.
 
 ## Legacy Planner
 

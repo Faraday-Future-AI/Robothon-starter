@@ -19,7 +19,7 @@ def main() -> None:
     parser.add_argument(
         "--bricklaying",
         action="store_true",
-        help="Run the Unitree G1 Menagerie bricklaying demo",
+        help="Run the FF Master humanoid bricklaying demo",
     )
     parser.add_argument(
         "--bricks",
