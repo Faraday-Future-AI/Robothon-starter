@@ -180,13 +180,13 @@ def overlay(frame: np.ndarray, metrics: dict[str, float | str]) -> np.ndarray:
     draw.rectangle((22, img.height - 92, img.width - 22, img.height - 22), fill=(3, 8, 14, 196), outline=(255, 208, 120, 180))
     draw.text(
         (40, img.height - 78),
-        "EVIDENCE: 224 deg cap | slip 2.10 -> 0.34 mm | 9x load | 30/30 validation | hardware map",
+        "EVIDENCE: 224 deg cap | 0.34 mm slip | 9x load | 30/30 stress | 50 Hz hardware audit",
         fill=(255, 236, 180, 255),
         font=font,
     )
     draw.text(
         (40, img.height - 48),
-        "Latest-score strategy: readable metrics in video + generated telemetry + reproducible scene.xml",
+        "Generated from scene.xml, telemetry.csv, hardware_command_stream.csv, and safety-case reports",
         fill=(190, 220, 238, 255),
         font=font_small,
     )

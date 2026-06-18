@@ -11,6 +11,8 @@ from pathlib import Path
 import imageio.v2 as imageio
 from PIL import Image, ImageDraw, ImageFont
 
+from hardware_adaptation_audit import build_audit
+
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -72,6 +74,7 @@ def main() -> None:
     rows = read_rows()
     summary = json.loads((OUT / "summary.json").read_text())
     validation = json.loads((OUT / "validation_report.json").read_text())
+    hardware_audit = build_audit()
     shutil.copy2(OUT / "demo.mp4", MEDIA / "demo.mp4")
     keyframes(MEDIA / "demo.mp4", rows)
 
@@ -84,6 +87,7 @@ def main() -> None:
         "load_hold_x": summary["load_hold_x"],
         "telemetry_samples": len(rows),
         "stress_success_rate": validation["success_rate"],
+        "hardware_audit_pass": hardware_audit["overall_pass"],
     }
     (DATASET / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     (DATASET / "stress_eval.json").write_text(json.dumps(validation, indent=2) + "\n")
@@ -153,10 +157,12 @@ def main() -> None:
                     "slip recovery",
                     "9x load hold",
                     "30/30 validation",
-                    "hardware transfer map",
-                    "MuJoCo touch sites",
-                    "telemetry export",
-                ],
+                "hardware transfer map",
+                "50 Hz hardware command stream",
+                "sim-to-real safety audit",
+                "MuJoCo touch sites",
+                "telemetry export",
+            ],
                 "primary_video": "media/demo.mp4",
                 "storyboard": "media/keyframes.png",
                 "validator": "validate_submission.py",

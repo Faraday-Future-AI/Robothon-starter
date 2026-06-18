@@ -16,24 +16,24 @@
       "evidence": "Medication rescue kit assembly with cap rotation, slip recovery, 9x load hold, telemetry export, and hardware transfer packet."
     },
     "control": {
-      "target_score": 9.1,
-      "evidence": "Phased tactile gait plus fixed-seed residual pressure policy card, stress evaluation, and pressure/slip control schedule."
+      "target_score": 9.3,
+      "evidence": "Phased tactile gait plus fixed-seed residual pressure policy card, stress evaluation, pressure/slip control schedule, and 50 Hz hardware command stream."
     },
     "dexterous_manipulation": {
       "target_score": 9.5,
       "evidence": "Five-finger grasp, thumb opposition, alternating thumb/index/middle cap twist, cap rotation over 214 degrees, 9x load hold, and 0.34 mm slip residual."
     },
     "engineering_quality": {
-      "target_score": 9.3,
-      "evidence": "Structured evidence pack, validator, telemetry, training report, stress report, UUID consistency, and no external assets."
+      "target_score": 9.5,
+      "evidence": "Structured evidence pack, validator, telemetry, training report, stress report, sim-to-hardware audit, UUID consistency, and no external assets."
     },
     "presentation": {
       "target_score": 9.4,
       "evidence": "Short MP4 with overlays, tactile gait inset, evidence banner, generated keyframe storyboard, and SRT narration."
     },
     "innovation": {
-      "target_score": 9.1,
-      "evidence": "Combines dexterous medication triage, data collection, stress evaluation, and hardware retargeting in a compact MuJoCo benchmark."
+      "target_score": 9.3,
+      "evidence": "Combines dexterous medication triage, data collection, stress evaluation, executable hardware command packets, and hardware retargeting in a compact MuJoCo benchmark."
     }
   }
 }

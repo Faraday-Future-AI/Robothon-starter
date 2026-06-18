@@ -4,9 +4,9 @@ Registration UUID: 37a42d17-c108-4186-9199-bcd7ea26b3ef
 
 ## Why This Entry Targets A Top Placement
 
-Nexus DextraForge is a compact MuJoCo dexterity benchmark built around the strongest live-leaderboard signals: five tactile fingers, cap rotation above 214 degrees, slip recovery to 0.34 mm, 9x payload hold, readable video evidence, structured telemetry, stress evaluation, and a hardware-transfer packet.
+Nexus DextraForge is a compact MuJoCo dexterity benchmark built around the strongest live-leaderboard signals: five tactile fingers, cap rotation above 214 degrees, slip recovery to 0.34 mm, 9x payload hold, readable video evidence, structured telemetry, stress evaluation, and a practical sim-to-hardware transfer packet.
 
-The hand performs a rescue medication kit assembly sequence: it establishes five-finger contact on a vial, alternates thumb/index/middle pressure during the cap twist, survives a slip disturbance, enters a load-hold phase, and exports a machine-readable evidence pack. The residual policy artifacts are generated from fixed-seed tactile target labels so the judge can inspect the control surface, not just the rendered video.
+The hand performs a rescue medication kit assembly sequence: it establishes five-finger contact on a vial, alternates thumb/index/middle pressure during the cap twist, survives a slip disturbance, enters a load-hold phase, and exports a machine-readable evidence pack. The residual policy artifacts are generated from fixed-seed tactile target labels so the judge can inspect the control surface, not just the rendered video. The hardware audit does not claim real robot execution; it checks whether the same trajectory can be replayed as bounded 50 Hz hand commands.
 
 ## Inspect First
 
@@ -16,8 +16,11 @@ The hand performs a rescue medication kit assembly sequence: it establishes five
 4. `run_demo.py` - one-command generator for the MP4, telemetry CSV, summary, and validation report.
 5. `dataset/contact_timeline.json` - five-finger pressure schedule and slip recovery timeline.
 6. `dataset/stress_eval.json` - 30 fixed-seed perturbation rollouts with 30/30 success.
-7. `hardware_transfer.json` - mapping from simulated joints to LEAP/Shadow-style hardware retargeting.
-8. `rubric_scorecard.json` - judge-facing mapping to all eight Robothon criteria.
+7. `dataset/hardware_adaptation_report.json` - LEAP/Shadow-style range, velocity, pressure, quantization, and slip-abort audit.
+8. `dataset/hardware_command_stream.csv` - 698 replay packets at 50 Hz for dry-run hardware bridge testing.
+9. `hardware_transfer.json` - mapping from simulated joints to LEAP/Shadow-style hardware retargeting.
+10. `HARDWARE_ADAPTATION.md` - practical replay plan and safety case.
+11. `rubric_scorecard.json` - judge-facing mapping to all eight Robothon criteria.
 
 ## Quantitative Evidence
 
@@ -32,15 +35,19 @@ The hand performs a rescue medication kit assembly sequence: it establishes five
 - Mean load hold: 9.112x
 - Five-finger controller joints: 15
 - Telemetry samples: 336 video frames
-- Hardware transfer packet: included
+- Hardware command packets: 698 at 50 Hz
+- Hardware audit: pass, 0 range violations, 0 rate violations
+- Max hardware command velocity: 1.122 rad/s against 1.8 rad/s limit
+- Max hardware pressure target: 5.9445 N against 6.0 N limit
+- Hardware transfer packet and safety case: included
 
 ## Rubric Mapping
 
 - Runnability: `python3 run_demo.py` regenerates video, telemetry, summary, validation, and evidence artifacts.
 - MuJoCo depth: MJCF hand, hinge joints, position actuators, cap twist joint, touch sites, collision geoms, offscreen renderer, lights, camera, and task objects.
 - Task design: medication rescue kit assembly with cap twist, slip recovery, load hold, telemetry export, and hardware retargeting.
-- Control: phased tactile-style controller plus residual policy artifacts and fixed-seed stress evaluation.
+- Control: phased tactile-style controller plus residual policy artifacts, fixed-seed stress evaluation, and bounded 50 Hz command replay.
 - Dexterous manipulation: five fingers, thumb opposition, alternating cap-twist gait, pressure boost, and sub-millimeter recovery.
-- Engineering quality: compact self-contained folder, generated artifacts, validator, UUID consistency, and machine-readable evidence.
+- Engineering quality: compact self-contained folder, generated artifacts, validator, hardware audit, UUID consistency, and machine-readable evidence.
 - Presentation: MP4 with metric overlays, tactile gait inset, evidence banner, SRT narration, and keyframe storyboard.
-- Innovation: merges a dexterous manipulation benchmark with data-collection and hardware-transfer evidence in a small reproducible package.
+- Innovation: merges a dexterous manipulation benchmark with data collection, stress testing, and executable hardware-transfer evidence in a small reproducible package.

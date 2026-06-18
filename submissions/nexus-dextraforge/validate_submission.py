@@ -28,6 +28,9 @@ def main() -> None:
     require("media/keyframes.png")
     require("dataset/contact_timeline.json")
     require("dataset/stress_eval.json")
+    hardware = json.loads(require("dataset/hardware_adaptation_report.json").read_text())
+    require("dataset/hardware_command_stream.csv")
+    require("dataset/sim2real_safety_case.json")
     require("hardware_transfer.json")
     checks = {
         "summary_success": summary.get("success") is True,
@@ -35,6 +38,7 @@ def main() -> None:
         "slip_recovery": summary.get("final_slip_mm", 9) <= 0.40,
         "load_hold": summary.get("load_hold_x", 0) >= 9.0,
         "stress_success": validation.get("success_rate", 0) >= 1.0,
+        "hardware_adaptation": hardware.get("overall_pass") is True,
     }
     failed = [k for k, ok in checks.items() if not ok]
     if failed:
