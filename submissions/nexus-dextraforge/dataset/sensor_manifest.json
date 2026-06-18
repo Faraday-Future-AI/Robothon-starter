@@ -1,0 +1,35 @@
+{
+  "touch_sites": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "little"
+  ],
+  "joint_channels": 16,
+  "logged_channels": [
+    "frame",
+    "time_s",
+    "phase",
+    "cap_angle_deg",
+    "pressure_target_n",
+    "slip_estimate_mm",
+    "load_hold_x",
+    "success_window",
+    "thumb_prox_deg",
+    "thumb_mid_deg",
+    "thumb_dist_deg",
+    "index_prox_deg",
+    "index_mid_deg",
+    "index_dist_deg",
+    "middle_prox_deg",
+    "middle_mid_deg",
+    "middle_dist_deg",
+    "ring_prox_deg",
+    "ring_mid_deg",
+    "ring_dist_deg",
+    "little_prox_deg",
+    "little_mid_deg",
+    "little_dist_deg"
+  ]
+}
