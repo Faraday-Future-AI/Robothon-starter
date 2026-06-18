@@ -82,6 +82,20 @@ python scripts/run_demo.py --headless
 
 Prints the phase trajectory and final half-separation distance.
 
+### 3b. Teleop mode (interactive control)
+
+```bash
+python scripts/run_demo.py --mode teleop
+```
+
+Arrow keys (focus the **terminal** window):
+- `← →` — move carriage ±5 mm
+- `↑` — trigger swing once aligned
+- `↓` — reset to home
+- `q` — quit
+
+Terminal prints live sensor readings: `j_lateral`, `lat_err`, `blade_speed`, `touch_force`, `swing_frc` (actuatorfrc), `lat_frc`.
+
 ### 4. Record benchmark video (sensor-driven AI)
 
 ```bash
@@ -149,11 +163,15 @@ robothon-mujoco/
 | `framepos` sensors (blade tip, watermelon, halves) | `scene.xml` |
 | `velocimeter` sensor (blade speed) | `scene.xml` |
 | `touch` sensor (blade contact force) | `scene.xml` |
+| **`actuatorfrc` sensors** (swing torque, lateral force) | `scene.xml` |
+| **`equality` weld constraint** (watermelon locked pre-cut, released on contact) | `scene.xml` + `cut_trigger.py` |
+| **`data.eq_active`** runtime constraint toggle | `src/cut_trigger.py` |
 | Contact detection (`data.contact`) | `src/cut_trigger.py` |
 | Runtime model mutation (`geom_rgba`, `geom_contype`) | `src/cut_trigger.py` |
 | Sensor-driven control loop (`data.sensordata`) | `src/phase_controller.py` |
 | Offscreen renderer (`mujoco.Renderer`) | `scripts/record_*.py` |
 | Passive viewer | `scripts/run_demo.py` |
+| **Teleop mode** (arrow-key live control + sensor readout) | `scripts/run_demo.py --mode teleop` |
 
 ---
 

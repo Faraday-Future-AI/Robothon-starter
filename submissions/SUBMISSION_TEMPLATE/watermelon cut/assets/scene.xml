@@ -206,6 +206,17 @@
 
   </worldbody>
 
+  <!--
+    Equality constraint: weld fixes the watermelon to the world at startup.
+    CutTrigger disables this (data.eq_active[wm_weld]=0) the instant the blade
+    makes contact, so the halves fly freely under gravity + contact forces.
+    After mj_resetDataKeyframe the weld is automatically re-enabled
+    (data.eq_active is reset to model.eq_active0).
+  -->
+  <equality>
+    <weld name="wm_weld" body1="world" body2="watermelon"/>
+  </equality>
+
   <sensor>
     <!-- touch: total normal contact force on blade body -->
     <touch       name="blade_touch" site="blade_tip"/>
@@ -216,6 +227,9 @@
     <framepos    name="wm_pos"      objtype="site" objname="wm_center"/>
     <framepos    name="left_pos"    objtype="site" objname="left_center"/>
     <framepos    name="right_pos"   objtype="site" objname="right_center"/>
+    <!-- actuatorfrc: constraint force applied by each actuator (N·m / N) -->
+    <actuatorfrc name="swing_frc"   actuator="act_swing"/>
+    <actuatorfrc name="lateral_frc" actuator="act_lateral"/>
   </sensor>
 
   <actuator>

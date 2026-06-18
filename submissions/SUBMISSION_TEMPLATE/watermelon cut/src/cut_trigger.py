@@ -78,6 +78,17 @@ class CutTrigger:
         j_lat = jid('j_lateral')
         self._qa_lat = model.jnt_qposadr[j_lat]
 
+        # Equality constraint (weld) — released at cut time so halves move freely.
+        # -1 if scene.xml has no weld (safe to check).
+        eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, 'wm_weld')
+        self._eq_weld = int(eq_id)
+
+        # Actuator-force sensors (P4) — indices are -1 if absent.
+        _sf = sid('swing_frc')
+        _lf = sid('lateral_frc')
+        self._adr_sfrc = int(model.sensor_adr[_sf]) if _sf >= 0 else -1
+        self._adr_lfrc = int(model.sensor_adr[_lf]) if _lf >= 0 else -1
+
         self.cut_done  = False
         self.cut_time  = None
         self.cut_gate  = {}   # gate readings captured at cut moment
@@ -133,6 +144,11 @@ class CutTrigger:
                      data: mujoco.MjData) -> None:
         self.cut_done = True
         self.cut_time = float(data.time)
+
+        # Release weld constraint so the watermelon body moves freely.
+        # mj_resetDataKeyframe re-enables it for the next episode.
+        if self._eq_weld >= 0:
+            data.eq_active[self._eq_weld] = 0
 
         # Watermelon centre at impact (world frame)
         cx, cy, cz = data.xpos[self._b_wm].copy()

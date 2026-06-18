@@ -98,7 +98,7 @@ def make_card(H: int, W: int, lines: list,
 
 def draw_hud(frame_rgb: np.ndarray, gate: dict, t: float,
              cut_fired: bool, ep_idx: int, n_ep: int,
-             wm_x: float) -> np.ndarray:
+             wm_x: float, swing_frc: float = 0.0) -> np.ndarray:
     """
     Three-row decision overlay:
       [SENSOR]  what the AI is reading
@@ -116,7 +116,7 @@ def draw_hud(frame_rgb: np.ndarray, gate: dict, t: float,
     px      = max(H // 34, 9)
     lh      = px + 4
     margin  = 8
-    panel_h = lh * 10 + 12
+    panel_h = lh * 11 + 12
     panel_w = min(W - 2 * margin, int(W * 0.58))
     x0, y0 = margin, H - panel_h - margin
 
@@ -140,6 +140,7 @@ def draw_hud(frame_rgb: np.ndarray, gate: dict, t: float,
     lat_ok    = gate.get('lat_ok', False)
     speed_ok  = gate.get('speed_ok', False)
     gate_pass = gate.get('gate_pass', False)
+    sfrc      = swing_frc   # actuatorfrc sensor (Nm)
 
     GREEN  = (70,  210, 90)
     RED    = (235, 70,  70)
@@ -198,6 +199,11 @@ def draw_hud(frame_rgb: np.ndarray, gate: dict, t: float,
     y += lh
     sensor_row('SENSOR', 'blade_vel→speed',
                f"{spd:.2f}m/s", speed_ok, f"{GATE_SPEED_MIN:.1f}-{GATE_SPEED_MAX:.1f}")
+    y += lh
+    draw.text((cx, y), "[SENSOR]", fill=CYAN, font=fn)
+    draw.text((cx + panel_w // 6, y), "swing_frc",
+              fill=WHITE, font=fn)
+    draw.text((col_v, y), f"{sfrc:+.1f}Nm", fill=YELLOW, font=fn)
     y += lh + 2
 
     draw.line([(cx, y), (cx + panel_w - 10, y)], fill=(50, 55, 75), width=1)
@@ -262,6 +268,11 @@ def _geom_restore(model, ids, snap):
 def reset_episode(model, data, key_id, geom_ids, snap, wm_x: float):
     _geom_restore(model, geom_ids, snap)
     mujoco.mj_resetDataKeyframe(model, data, key_id)
+    # Disable weld before mutating wm_x: the constraint targets x=0 (model default),
+    # so it would fight any randomised offset if left active.
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, 'wm_weld')
+    if eq_id >= 0:
+        data.eq_active[eq_id] = 0
     j_wm = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'wm_free')
     qa   = model.jnt_qposadr[j_wm]
     data.qpos[qa]       = wm_x
@@ -345,6 +356,10 @@ def main():
             writer.append_data(title_card)
             frame_count += 1
 
+        # Actuatorfrc sensor address
+        sf_sid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SENSOR, 'swing_frc')
+        adr_sfrc = int(model.sensor_adr[sf_sid]) if sf_sid >= 0 else -1
+
         # ── Episodes
         for ep, wm_x in enumerate(offsets):
             cut, ctrl = reset_episode(model, data, key_id, geom_ids,
@@ -353,6 +368,7 @@ def main():
             cut_fired    = False
             align_done_t = None
             last_gate: dict = {}
+            last_sfrc    = 0.0
 
             while data.time <= EPISODE_DURATION:
                 c = ctrl.ctrl(data.time, data)
@@ -366,6 +382,8 @@ def main():
 
                 if not cut_fired:
                     last_gate = ctrl.last_gate
+                    if adr_sfrc >= 0:
+                        last_sfrc = float(data.sensordata[adr_sfrc])
 
                 did_cut = cut.check_and_cut(model, data)
                 if did_cut:
@@ -378,7 +396,8 @@ def main():
                     renderer.update_scene(data, camera=cam)
                     raw   = renderer.render()
                     frame = draw_hud(raw, last_gate, data.time,
-                                     cut_fired, ep, n_ep, float(wm_x))
+                                     cut_fired, ep, n_ep, float(wm_x),
+                                     swing_frc=last_sfrc)
                     writer.append_data(frame)
                     frame_count += 1
                     next_frame_t += render_dt
