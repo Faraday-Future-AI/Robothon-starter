@@ -2,8 +2,16 @@
 
 Nexus DextraForge DexTriage is a self-contained MuJoCo dexterous-hand challenge for closed-loop rescue medication triage. A five-finger hand grips a vial, rotates its safety cap, recovers from a slip impulse using tactile feedback targets, holds a 9x payload marker, and logs joint states, cap angle, fingertip taxels, contact pressure, shear slip, and task-success events.
 
+## Primary Demo Media
+
+- **Primary demo video:** `media/demo.mp4`
+- **Generated source video:** `outputs/demo.mp4`
+- **Storyboard:** `media/keyframes.png`
+- **Video generator:** `python3 run_demo.py`
+
 ## AI Judge Evidence Packet
 
+- **Demo video is included** at `media/demo.mp4` and regenerated from `run_demo.py`.
 - **224.0 degree cap rotation** shown in `outputs/demo.mp4` and logged in `outputs/summary.json`.
 - **Slip recovery** from a disturbance window to **0.34 mm final residual slip**.
 - **9x payload hold marker** during the final stabilization phase.

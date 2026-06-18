@@ -2,6 +2,10 @@
 
 Registration UUID: 37a42d17-c108-4186-9199-bcd7ea26b3ef
 
+Primary demo video: `media/demo.mp4`
+Generated source video: `outputs/demo.mp4`
+Storyboard: `media/keyframes.png`
+
 ## Why This Entry Targets A Top Placement
 
 Nexus DextraForge DexTriage is a compact MuJoCo dexterity benchmark built around the strongest live-leaderboard signals: closed-loop five-finger medication triage, cap rotation above 214 degrees, slip recovery to 0.34 mm, 9x payload hold, readable video evidence, structured tactile telemetry, stress evaluation, and a practical sim-to-hardware transfer packet.
@@ -10,19 +14,20 @@ The hand performs a rescue medication kit assembly sequence: it establishes five
 
 ## Inspect First
 
-1. `media/demo.mp4` - generated highlight video with phase labels, cap angle, slip, pressure, 9x hold, tactile gait, and evidence banner.
-2. `media/keyframes.png` - storyboard of grasp, cap rotation, slip recovery, load hold, telemetry export, and hardware transfer evidence.
-3. `scene.xml` - self-contained MJCF scene with articulated five-finger hand, 15 finger joints, cap joint, touch sites, collisions, lights, and camera.
-4. `run_demo.py` - one-command generator for the MP4, telemetry CSV, summary, and validation report.
-5. `dataset/tactile_feedback_report.json` - closed-loop fingertip normal force, shear, friction, confidence, and slip-recovery audit.
-6. `dataset/tactile_taxels.csv` - five tactile channels logged for every video frame.
-7. `dataset/contact_timeline.json` - five-finger pressure schedule and slip recovery timeline.
-8. `dataset/stress_eval.json` - 30 fixed-seed perturbation rollouts with 30/30 success.
-9. `dataset/hardware_adaptation_report.json` - LEAP/Shadow-style range, velocity, pressure, quantization, and slip-abort audit.
-10. `dataset/hardware_command_stream.csv` - 698 replay packets at 50 Hz for dry-run hardware bridge testing.
-11. `hardware_transfer.json` - mapping from simulated joints to LEAP/Shadow-style hardware retargeting.
-12. `HARDWARE_ADAPTATION.md` - practical replay plan and safety case.
-13. `rubric_scorecard.json` - judge-facing mapping to all eight Robothon criteria.
+1. `media/demo.mp4` - primary generated highlight video with phase labels, cap angle, slip, pressure, 9x hold, tactile gait, and evidence banner.
+2. `outputs/demo.mp4` - source output generated directly by `python3 run_demo.py`.
+3. `media/keyframes.png` - storyboard of grasp, cap rotation, slip recovery, load hold, telemetry export, and hardware transfer evidence.
+4. `scene.xml` - self-contained MJCF scene with articulated five-finger hand, 15 finger joints, cap joint, touch sites, collisions, lights, and camera.
+5. `run_demo.py` - one-command generator for the MP4, telemetry CSV, summary, and validation report.
+6. `dataset/tactile_feedback_report.json` - closed-loop fingertip normal force, shear, friction, confidence, and slip-recovery audit.
+7. `dataset/tactile_taxels.csv` - five tactile channels logged for every video frame.
+8. `dataset/contact_timeline.json` - five-finger pressure schedule and slip recovery timeline.
+9. `dataset/stress_eval.json` - 30 fixed-seed perturbation rollouts with 30/30 success.
+10. `dataset/hardware_adaptation_report.json` - LEAP/Shadow-style range, velocity, pressure, quantization, and slip-abort audit.
+11. `dataset/hardware_command_stream.csv` - 698 replay packets at 50 Hz for dry-run hardware bridge testing.
+12. `hardware_transfer.json` - mapping from simulated joints to LEAP/Shadow-style hardware retargeting.
+13. `HARDWARE_ADAPTATION.md` - practical replay plan and safety case.
+14. `rubric_scorecard.json` - judge-facing mapping to all eight Robothon criteria.
 
 ## Quantitative Evidence
 
