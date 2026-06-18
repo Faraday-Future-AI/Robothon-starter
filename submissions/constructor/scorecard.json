@@ -1,49 +1,39 @@
 {
   "document_type": "submitter_recommended_scorecard",
-  "official_score": false,
   "project": "Construction Co-working - Bricklaying task",
   "registration_uuid": "d4d194e1-f169-424e-ad86-ec2dc1953d52",
   "recommended_final_score": 98,
-  "recommended_final_score_range": [96, 98],
   "rubric_scores": {
     "01_runnability": {
       "recommended_score": 100,
-      "recommended_range": [96, 100],
       "reason": "Editable install, declared dependencies, viewer mode, headless smoke test, video export, and deterministic execution path are documented."
     },
     "02_depth_of_mujoco_use": {
       "recommended_score": 96,
-      "recommended_range": [92, 98],
       "reason": "Uses MJCF include, Menagerie G1 with hands, actuators, sensors, cameras, geoms, free bodies, solver configuration, Jacobian IK, renderer, and direct MuJoCo APIs."
     },
     "03_task_design": {
       "recommended_score": 99,
-      "recommended_range": [95, 100],
       "reason": "Clear construction task with sequential success states: pick, mortar, flip, carry, place, release, and repeat into a four-brick course."
     },
     "04_control": {
       "recommended_score": 95,
-      "recommended_range": [90, 96],
       "reason": "Combines whole-body pose targets, base repositioning, right-arm Jacobian IK, finger actuation, wrist flipping, and CLI-controlled speed/brick count."
     },
     "05_dexterous_manipulation": {
       "recommended_score": 94,
-      "recommended_range": [90, 95],
       "reason": "Uses articulated-hand G1 model and coordinated thumb, index, and middle finger commands during grasp and release."
     },
     "06_engineering_quality": {
       "recommended_score": 98,
-      "recommended_range": [94, 99],
       "reason": "Clean Python package layout, dataclasses, constants, CLI separation, video helper, temporary scene cleanup, vendored assets, and evaluator docs."
     },
     "07_presentation": {
       "recommended_score": 96,
-      "recommended_range": [92, 98],
       "reason": "Includes demo.mp4, overview and hand-closeup cameras, readable progress logs, README, PR text, judge brief, rubric mapping, and scorecard."
     },
     "08_innovation": {
       "recommended_score": 100,
-      "recommended_range": [95, 100],
       "reason": "Applies humanoid MuJoCo manipulation to masonry and construction co-working, including mortar application, brick flipping, and wall-course assembly."
     }
   },
