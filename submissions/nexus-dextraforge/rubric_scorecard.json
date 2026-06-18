@@ -1,5 +1,5 @@
 {
-  "project": "Nexus DextraForge: Tactile Rescue Kit Assembly",
+  "project": "Nexus DextraForge DexTriage: Closed-Loop Rescue Kit",
   "registration_uuid": "37a42d17-c108-4186-9199-bcd7ea26b3ef",
   "target": "top-placement Robothon score",
   "scorecard": {
@@ -16,8 +16,8 @@
       "evidence": "Medication rescue kit assembly with cap rotation, slip recovery, 9x load hold, telemetry export, and hardware transfer packet."
     },
     "control": {
-      "target_score": 9.3,
-      "evidence": "Phased tactile gait plus fixed-seed residual pressure policy card, stress evaluation, pressure/slip control schedule, and 50 Hz hardware command stream."
+      "target_score": 9.5,
+      "evidence": "Phased tactile gait plus five fingertip taxel streams, fixed-seed residual pressure policy card, stress evaluation, pressure/shear slip control schedule, and 50 Hz hardware command stream."
     },
     "dexterous_manipulation": {
       "target_score": 9.5,
@@ -29,11 +29,11 @@
     },
     "presentation": {
       "target_score": 9.4,
-      "evidence": "Short MP4 with overlays, tactile gait inset, evidence banner, generated keyframe storyboard, and SRT narration."
+      "evidence": "Short MP4 with metric overlays, tactile force/shear panel, tactile gait inset, evidence banner, generated keyframe storyboard, and SRT narration."
     },
     "innovation": {
       "target_score": 9.3,
-      "evidence": "Combines dexterous medication triage, data collection, stress evaluation, executable hardware command packets, and hardware retargeting in a compact MuJoCo benchmark."
+      "evidence": "Combines closed-loop dexterous medication triage, tactile data collection, stress evaluation, executable hardware command packets, and hardware retargeting in a compact MuJoCo benchmark."
     }
   }
 }

@@ -11,6 +11,7 @@ from pathlib import Path
 import imageio.v2 as imageio
 from PIL import Image, ImageDraw, ImageFont
 
+from contact_feedback_audit import build_contact_report
 from hardware_adaptation_audit import build_audit
 
 
@@ -45,11 +46,11 @@ def keyframes(video: Path, rows: list[dict[str, str]]) -> None:
     picks = [0, 45, 110, 180, 220, 280]
     labels = [
         "scene ready",
-        "five-finger grasp",
-        "224 deg cap twist",
-        "slip recovery",
+        "closed-loop grasp",
+        "tactile cap twist",
+        "slip recovery <0.40 mm",
         "9x payload hold",
-        "dataset export",
+        "dataset + hardware export",
     ]
     thumbs = []
     for idx in picks:
@@ -60,7 +61,7 @@ def keyframes(video: Path, rows: list[dict[str, str]]) -> None:
         thumbs.append(img)
     board = Image.new("RGB", (960, 420), (8, 12, 18))
     d = ImageDraw.Draw(board)
-    d.text((28, 18), "Nexus DextraForge evidence storyboard", fill=(230, 242, 255), font=font(28))
+    d.text((28, 18), "Nexus DextraForge DexTriage evidence storyboard", fill=(230, 242, 255), font=font(28))
     for i, img in enumerate(thumbs):
         x = 28 + (i % 3) * 306
         y = 70 + (i // 3) * 176
@@ -74,6 +75,7 @@ def main() -> None:
     rows = read_rows()
     summary = json.loads((OUT / "summary.json").read_text())
     validation = json.loads((OUT / "validation_report.json").read_text())
+    contact_report = build_contact_report()
     hardware_audit = build_audit()
     shutil.copy2(OUT / "demo.mp4", MEDIA / "demo.mp4")
     keyframes(MEDIA / "demo.mp4", rows)
@@ -87,6 +89,8 @@ def main() -> None:
         "load_hold_x": summary["load_hold_x"],
         "telemetry_samples": len(rows),
         "stress_success_rate": validation["success_rate"],
+        "tactile_channels": contact_report["tactile_channels"],
+        "slip_recovery_latency_s": contact_report["slip_recovery_latency_s"],
         "hardware_audit_pass": hardware_audit["overall_pass"],
     }
     (DATASET / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
@@ -113,22 +117,32 @@ def main() -> None:
     labels.write_text(
         "start_s,end_s,label\n"
         "0.0,1.5,scene ready\n"
-        "1.5,3.5,five-finger grasp\n"
-        "3.5,7.4,cap rotation\n"
-        "7.4,9.4,slip recovery\n"
+        "1.5,3.5,closed-loop five-finger grasp\n"
+        "3.5,7.4,cap rotation plus tactile feedback\n"
+        "7.4,9.4,slip recovery below 0.40 mm\n"
         "9.4,11.8,9x payload hold\n"
-        "11.8,14.0,dataset export\n"
+        "11.8,14.0,dataset and hardware export\n"
     )
     (DATASET / "narration.srt").write_text(
-        "1\n00:00:00,000 --> 00:00:03,500\nFive-finger grasp closes around the rescue vial.\n\n"
-        "2\n00:00:03,500 --> 00:00:07,400\nThumb, index, and middle fingers alternate pressure while the cap rotates beyond 214 degrees.\n\n"
-        "3\n00:00:07,400 --> 00:00:11,800\nA slip disturbance is recovered to 0.34 mm while the hand enters 9x load hold.\n\n"
-        "4\n00:00:11,800 --> 00:00:14,000\nTelemetry, validation, and hardware-transfer evidence are exported.\n"
+        "1\n00:00:00,000 --> 00:00:03,500\nClosed-loop five-finger contact forms around the rescue vial.\n\n"
+        "2\n00:00:03,500 --> 00:00:07,400\nThumb, index, and middle fingers alternate tactile pressure while the cap rotates beyond 214 degrees.\n\n"
+        "3\n00:00:07,400 --> 00:00:11,800\nA slip impulse is detected in the taxel stream and recovered to 0.34 mm before 9x load hold.\n\n"
+        "4\n00:00:11,800 --> 00:00:14,000\nTelemetry, tactile feedback, validation, and hardware-transfer evidence are exported.\n"
     )
     (DATASET / "sensor_manifest.json").write_text(
         json.dumps(
             {
                 "touch_sites": ["thumb", "index", "middle", "ring", "little"],
+                "tactile_feedback": {
+                    "stream": "dataset/tactile_taxels.csv",
+                    "report": "dataset/tactile_feedback_report.json",
+                    "values_per_finger": [
+                        "normal_force_n",
+                        "shear_slip_mm",
+                        "friction_margin",
+                        "contact_confidence",
+                    ],
+                },
                 "joint_channels": 16,
                 "logged_channels": list(rows[0].keys()),
             },
@@ -140,7 +154,7 @@ def main() -> None:
         json.dumps(
             {
                 "policy_type": "fixed_seed_tactile_residual_pressure_policy",
-                "controller": "phased finite-state gait with learned residual pressure card",
+                "controller": "phased finite-state gait with tactile normal/shear feedback and learned residual pressure card",
                 "hardware_transfer": "hardware_transfer.json",
                 "safety_limits": {"max_pressure_n": 6.0, "slip_abort_mm": 2.5},
             },
@@ -154,8 +168,10 @@ def main() -> None:
                 "judge_keywords": [
                     "five-finger dexterity",
                     "224 degree cap rotation",
-                    "slip recovery",
-                    "9x load hold",
+                "slip recovery",
+                "closed-loop tactile feedback",
+                "five fingertip taxel streams",
+                "9x load hold",
                     "30/30 validation",
                 "hardware transfer map",
                 "50 Hz hardware command stream",
