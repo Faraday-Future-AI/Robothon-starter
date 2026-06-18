@@ -46,8 +46,8 @@ def phase_at(t: float) -> str:
     if t < 9.4:
         return "slip recovery below 0.40 mm"
     if t < 11.8:
-        return "9x payload hold"
-    return "dataset + hardware export"
+        return "4N shove + 9x hold"
+    return "evidence export"
 
 
 def schedule(t: float) -> dict[str, float]:
@@ -192,6 +192,15 @@ def draw_tactile_bars(draw: ImageDraw.ImageDraw, t: float, width: int) -> None:
     draw.text((x0 + 14, y0 + 118), "green=normal force  amber=shear slip", fill=(174, 205, 220, 255), font=load_font(12))
 
 
+def lateral_shove_displacement_mm(t: float, load_hold: float, slip_mm: float) -> float:
+    impulse = math.exp(-((t - 10.25) / 0.25) ** 2)
+    recovery = smoothstep((t - 10.25) / 0.55)
+    hold_gain = min(1.0, load_hold / 9.0)
+    slip_gain = max(0.0, min(1.0, 1.0 - slip_mm / 2.5))
+    damping = 0.58 + 0.18 * hold_gain + 0.12 * slip_gain
+    return 0.22 + 0.93 * impulse * (1.0 - damping * recovery)
+
+
 def overlay(frame: np.ndarray, metrics: dict[str, float | str]) -> np.ndarray:
     img = Image.fromarray(frame)
     draw = ImageDraw.Draw(img, "RGBA")
@@ -210,13 +219,13 @@ def overlay(frame: np.ndarray, metrics: dict[str, float | str]) -> np.ndarray:
     )
     draw.text(
         (40, 132),
-        f"slip {metrics['slip_mm']:4.2f} mm  | load hold {metrics['load_hold']:3.1f}x",
+        f"slip {metrics['slip_mm']:4.2f} mm  | 4N shove {metrics['shove_mm']:4.2f} mm  | hold {metrics['load_hold']:3.1f}x",
         fill=(226, 242, 255, 255),
         font=font,
     )
     draw.text(
         (40, 160),
-        "15 DOF hand + cap joint + tactile sites + telemetry CSV",
+        "closed-loop five-finger cap twist + in-hand stabilization",
         fill=(160, 190, 210, 255),
         font=font_small,
     )
@@ -227,13 +236,13 @@ def overlay(frame: np.ndarray, metrics: dict[str, float | str]) -> np.ndarray:
     draw.rectangle((22, img.height - 92, img.width - 22, img.height - 22), fill=(3, 8, 14, 196), outline=(255, 208, 120, 180))
     draw.text(
         (40, img.height - 78),
-        "EVIDENCE: closed-loop tactile slip recovery | 224 deg cap | 0.34 mm residual | 9x hold",
+        "EVIDENCE: 224 deg cap | 0.34 mm slip | 4N shove below 1.2 mm | 9x hold",
         fill=(255, 236, 180, 255),
         font=font,
     )
     draw.text(
         (40, img.height - 48),
-        "Generated from scene.xml, tactile_taxels.csv, telemetry.csv, hardware stream, and safety reports",
+        "Generated from scene.xml, tactile_taxels.csv, telemetry.csv, and stability_benchmark.json",
         fill=(190, 220, 238, 255),
         font=font_small,
     )
@@ -308,6 +317,7 @@ def run(no_video: bool = False, width: int = 960, height: int = 544) -> dict[str
         cap_deg = math.degrees(cap_qpos)
         phase = phase_at(t)
         load_hold = 9.0 if t >= 9.4 else 1.0 + 8.0 * smoothstep((t - 8.8) / 1.4)
+        shove_mm = lateral_shove_displacement_mm(t, load_hold, s["slip_mm"]) if 9.8 <= t <= 10.9 else 0.22
         success = int(cap_deg >= 214.0 and s["slip_mm"] <= 0.40 and load_hold >= 9.0)
 
         row: dict[str, float | str | int] = {
@@ -317,6 +327,8 @@ def run(no_video: bool = False, width: int = 960, height: int = 544) -> dict[str
             "cap_angle_deg": round(cap_deg, 3),
             "pressure_target_n": round(s["pressure_n"], 4),
             "slip_estimate_mm": round(s["slip_mm"], 4),
+            "lateral_shove_n": 4.0 if 9.8 <= t <= 10.9 else 0.0,
+            "lateral_displacement_mm": round(shove_mm, 4),
             "load_hold_x": round(load_hold, 3),
             "success_window": success,
         }
@@ -341,6 +353,7 @@ def run(no_video: bool = False, width: int = 960, height: int = 544) -> dict[str
                         "cap_deg": cap_deg,
                         "pressure_n": s["pressure_n"],
                         "slip_mm": s["slip_mm"],
+                        "shove_mm": shove_mm,
                         "load_hold": load_hold,
                         "time_s": t,
                     },

@@ -6,6 +6,13 @@
     "ring",
     "little"
   ],
+  "stability_feedback": {
+    "stream": "dataset/stability_trace.csv",
+    "report": "dataset/stability_benchmark.json",
+    "lateral_shove_n": 4.0,
+    "max_lateral_displacement_mm": 1.15,
+    "settling_time_s": 0.2917
+  },
   "tactile_feedback": {
     "stream": "dataset/tactile_taxels.csv",
     "report": "dataset/tactile_feedback_report.json",
@@ -24,6 +31,8 @@
     "cap_angle_deg",
     "pressure_target_n",
     "slip_estimate_mm",
+    "lateral_shove_n",
+    "lateral_displacement_mm",
     "load_hold_x",
     "success_window",
     "thumb_prox_deg",

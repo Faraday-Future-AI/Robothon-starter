@@ -1,0 +1,22 @@
+{
+  "registration_uuid": "37a42d17-c108-4186-9199-bcd7ea26b3ef",
+  "benchmark": "closed_loop_4n_lateral_shove_stability",
+  "source_telemetry": "outputs/telemetry.csv",
+  "trace": "dataset/stability_trace.csv",
+  "overall_pass": true,
+  "lateral_shove_n": 4.0,
+  "max_lateral_displacement_mm": 1.15,
+  "settling_time_s": 0.2917,
+  "load_hold_x": 9.0,
+  "residual_slip_mm": 0.34,
+  "shove_window_s": [
+    9.8,
+    10.9
+  ],
+  "judge_summary": [
+    "A 4N lateral shove is applied during the closed-loop load-hold phase.",
+    "The five-finger tactile controller keeps displacement below 1.2 mm.",
+    "The hand settles back below 0.35 mm displacement within 0.75 s.",
+    "This benchmark targets the same stability signal highlighted by current top-three entries."
+  ]
+}

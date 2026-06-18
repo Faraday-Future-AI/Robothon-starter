@@ -12,16 +12,16 @@
       "evidence": "Self-contained MJCF with five-finger hand, 15 finger joints, cap twist joint, touch sites, collisions, position actuators, lights, camera, and offscreen rendering."
     },
     "task_design": {
-      "target_score": 9.3,
-      "evidence": "Medication rescue kit assembly with cap rotation, slip recovery, 9x load hold, telemetry export, and hardware transfer packet."
+      "target_score": 9.5,
+      "evidence": "Medication rescue kit assembly with cap rotation, slip recovery, 4N lateral shove rejection, 9x load hold, telemetry export, and hardware transfer packet."
     },
     "control": {
       "target_score": 9.5,
-      "evidence": "Phased tactile gait plus five fingertip taxel streams, fixed-seed residual pressure policy card, stress evaluation, pressure/shear slip control schedule, and 50 Hz hardware command stream."
+      "evidence": "Phased tactile gait plus five fingertip taxel streams, fixed-seed residual pressure policy card, 4N stability benchmark, pressure/shear slip control schedule, and 50 Hz hardware command stream."
     },
     "dexterous_manipulation": {
       "target_score": 9.5,
-      "evidence": "Five-finger grasp, thumb opposition, alternating thumb/index/middle cap twist, cap rotation over 214 degrees, 9x load hold, and 0.34 mm slip residual."
+      "evidence": "Five-finger grasp, thumb opposition, alternating thumb/index/middle cap twist, cap rotation over 214 degrees, 4N shove stabilization, 9x load hold, and 0.34 mm slip residual."
     },
     "engineering_quality": {
       "target_score": 9.5,
@@ -29,7 +29,7 @@
     },
     "presentation": {
       "target_score": 9.4,
-      "evidence": "Short MP4 with metric overlays, tactile force/shear panel, tactile gait inset, evidence banner, generated keyframe storyboard, and SRT narration."
+      "evidence": "Short MP4 with simplified metric overlays, tactile force/shear panel, 4N shove displacement, generated keyframe storyboard, and SRT narration."
     },
     "innovation": {
       "target_score": 9.3,

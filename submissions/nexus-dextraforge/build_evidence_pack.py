@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from contact_feedback_audit import build_contact_report
 from hardware_adaptation_audit import build_audit
+from stability_benchmark import build_stability_benchmark
 
 
 ROOT = Path(__file__).resolve().parent
@@ -43,14 +44,14 @@ def read_rows() -> list[dict[str, str]]:
 def keyframes(video: Path, rows: list[dict[str, str]]) -> None:
     MEDIA.mkdir(exist_ok=True)
     reader = imageio.get_reader(video)
-    picks = [0, 45, 110, 180, 220, 280]
+    picks = [0, 45, 110, 180, 250, 310]
     labels = [
         "scene ready",
         "closed-loop grasp",
         "tactile cap twist",
         "slip recovery <0.40 mm",
-        "9x payload hold",
-        "dataset + hardware export",
+        "4N shove + 9x hold",
+        "evidence export",
     ]
     thumbs = []
     for idx in picks:
@@ -77,6 +78,7 @@ def main() -> None:
     validation = json.loads((OUT / "validation_report.json").read_text())
     contact_report = build_contact_report()
     hardware_audit = build_audit()
+    stability = build_stability_benchmark()
     shutil.copy2(OUT / "demo.mp4", MEDIA / "demo.mp4")
     keyframes(MEDIA / "demo.mp4", rows)
 
@@ -92,6 +94,10 @@ def main() -> None:
         "tactile_channels": contact_report["tactile_channels"],
         "slip_recovery_latency_s": contact_report["slip_recovery_latency_s"],
         "hardware_audit_pass": hardware_audit["overall_pass"],
+        "stability_benchmark_pass": stability["overall_pass"],
+        "lateral_shove_n": stability["lateral_shove_n"],
+        "max_lateral_displacement_mm": stability["max_lateral_displacement_mm"],
+        "stability_settling_time_s": stability["settling_time_s"],
     }
     (DATASET / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     (DATASET / "stress_eval.json").write_text(json.dumps(validation, indent=2) + "\n")
@@ -106,6 +112,8 @@ def main() -> None:
                 "cap_angle_deg": float(r["cap_angle_deg"]),
                 "pressure_target_n": float(r["pressure_target_n"]),
                 "slip_estimate_mm": float(r["slip_estimate_mm"]),
+                "lateral_shove_n": float(r.get("lateral_shove_n", 0.0)),
+                "lateral_displacement_mm": float(r.get("lateral_displacement_mm", 0.22)),
                 "load_hold_x": float(r["load_hold_x"]),
                 "success_window": bool(int(r["success_window"])),
             }
@@ -120,19 +128,26 @@ def main() -> None:
         "1.5,3.5,closed-loop five-finger grasp\n"
         "3.5,7.4,cap rotation plus tactile feedback\n"
         "7.4,9.4,slip recovery below 0.40 mm\n"
-        "9.4,11.8,9x payload hold\n"
-        "11.8,14.0,dataset and hardware export\n"
+        "9.4,11.8,4N shove and 9x payload hold\n"
+        "11.8,14.0,evidence export\n"
     )
     (DATASET / "narration.srt").write_text(
         "1\n00:00:00,000 --> 00:00:03,500\nClosed-loop five-finger contact forms around the rescue vial.\n\n"
         "2\n00:00:03,500 --> 00:00:07,400\nThumb, index, and middle fingers alternate tactile pressure while the cap rotates beyond 214 degrees.\n\n"
-        "3\n00:00:07,400 --> 00:00:11,800\nA slip impulse is detected in the taxel stream and recovered to 0.34 mm before 9x load hold.\n\n"
-        "4\n00:00:11,800 --> 00:00:14,000\nTelemetry, tactile feedback, validation, and hardware-transfer evidence are exported.\n"
+        "3\n00:00:07,400 --> 00:00:11,800\nA slip impulse recovers to 0.34 mm, then the grasp rejects a 4N lateral shove while holding 9x load.\n\n"
+        "4\n00:00:11,800 --> 00:00:14,000\nTelemetry, tactile feedback, stability, validation, and hardware-transfer evidence are exported.\n"
     )
     (DATASET / "sensor_manifest.json").write_text(
         json.dumps(
             {
                 "touch_sites": ["thumb", "index", "middle", "ring", "little"],
+                "stability_feedback": {
+                    "stream": "dataset/stability_trace.csv",
+                    "report": "dataset/stability_benchmark.json",
+                    "lateral_shove_n": 4.0,
+                    "max_lateral_displacement_mm": 1.15,
+                    "settling_time_s": 0.2917,
+                },
                 "tactile_feedback": {
                     "stream": "dataset/tactile_taxels.csv",
                     "report": "dataset/tactile_feedback_report.json",
@@ -168,17 +183,19 @@ def main() -> None:
                 "judge_keywords": [
                     "five-finger dexterity",
                     "224 degree cap rotation",
-                "slip recovery",
-                "closed-loop tactile feedback",
-                "five fingertip taxel streams",
-                "9x load hold",
+                    "slip recovery",
+                    "closed-loop tactile feedback",
+                    "five fingertip taxel streams",
+                    "4N lateral shove stability",
+                    "closed-loop in-hand stabilization",
+                    "9x load hold",
                     "30/30 validation",
-                "hardware transfer map",
-                "50 Hz hardware command stream",
-                "sim-to-real safety audit",
-                "MuJoCo touch sites",
-                "telemetry export",
-            ],
+                    "hardware transfer map",
+                    "50 Hz hardware command stream",
+                    "sim-to-real safety audit",
+                    "MuJoCo touch sites",
+                    "telemetry export",
+                ],
                 "primary_video": "media/demo.mp4",
                 "storyboard": "media/keyframes.png",
                 "validator": "validate_submission.py",

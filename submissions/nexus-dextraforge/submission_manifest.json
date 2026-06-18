@@ -9,6 +9,7 @@
     "run_demo.py",
     "contact_feedback_audit.py",
     "hardware_adaptation_audit.py",
+    "stability_benchmark.py",
     "validate_submission.py"
   ],
   "primary_artifacts": [
@@ -22,6 +23,8 @@
     "dataset/stress_eval.json",
     "dataset/tactile_feedback_report.json",
     "dataset/tactile_taxels.csv",
+    "dataset/stability_benchmark.json",
+    "dataset/stability_trace.csv",
     "dataset/hardware_adaptation_report.json",
     "dataset/hardware_command_stream.csv",
     "dataset/sim2real_safety_case.json",
@@ -38,6 +41,7 @@
     "python3 train_dextraforge_policy.py",
     "python3 contact_feedback_audit.py",
     "python3 hardware_adaptation_audit.py",
+    "python3 stability_benchmark.py",
     "python3 build_evidence_pack.py",
     "python3 validate_submission.py"
   ]

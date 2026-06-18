@@ -9,5 +9,9 @@
   "stress_success_rate": 1.0,
   "tactile_channels": 5,
   "slip_recovery_latency_s": 0.4167,
-  "hardware_audit_pass": true
+  "hardware_audit_pass": true,
+  "stability_benchmark_pass": true,
+  "lateral_shove_n": 4.0,
+  "max_lateral_displacement_mm": 1.15,
+  "stability_settling_time_s": 0.2917
 }

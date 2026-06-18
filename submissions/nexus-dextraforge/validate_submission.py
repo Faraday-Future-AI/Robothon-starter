@@ -30,6 +30,8 @@ def main() -> None:
     tactile = json.loads(require("dataset/tactile_feedback_report.json").read_text())
     require("dataset/tactile_taxels.csv")
     require("dataset/stress_eval.json")
+    stability = json.loads(require("dataset/stability_benchmark.json").read_text())
+    require("dataset/stability_trace.csv")
     hardware = json.loads(require("dataset/hardware_adaptation_report.json").read_text())
     require("dataset/hardware_command_stream.csv")
     require("dataset/sim2real_safety_case.json")
@@ -42,6 +44,10 @@ def main() -> None:
         "stress_success": validation.get("success_rate", 0) >= 1.0,
         "tactile_feedback": tactile.get("tactile_channels") == 5
         and tactile.get("slip_recovered_below_0_40_mm") is True,
+        "stability_benchmark": stability.get("overall_pass") is True
+        and stability.get("lateral_shove_n", 0) >= 4.0
+        and stability.get("max_lateral_displacement_mm", 9) <= 1.2
+        and stability.get("settling_time_s", 9) <= 0.75,
         "hardware_adaptation": hardware.get("overall_pass") is True,
     }
     failed = [k for k, ok in checks.items() if not ok]
