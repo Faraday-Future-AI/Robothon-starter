@@ -1,4 +1,4 @@
-Registration UUID: PASTE-YOUR-UUID-HERE
+Registration UUID: d4d194e1-f169-424e-ad86-ec2dc1953d52
 
 ## Project Summary
 
