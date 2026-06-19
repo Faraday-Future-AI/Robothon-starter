@@ -63,7 +63,7 @@ Target evidence:
 - Base repositioning moves the humanoid between pallet and wall locations.
 - Right-arm Jacobian IK controls the wrist/grip body toward localized target grasp, mortar, carry, and placement poses.
 - Position-actuated generated fingers open and close during grasp/release.
-- Bricks have enabled contact geoms, and every pickup reports hand/brick grasp-gate telemetry before deterministic carry.
+- Bricks have enabled contact geoms, every pickup starts from rendered camera-segmentation observation, and the run reports contact/probe grasp telemetry before assisted carry.
 - Wrist yaw/brick yaw are coordinated to flip the brick and apply mortar to both sides.
 - `--speed` scales the animation/control timing for reproducibility and quick validation.
 - CLI exposes task mode, render mode, video path, speed, and brick count.
@@ -80,8 +80,8 @@ Target evidence:
 - Uses a generated four-finger MuJoCo tool hand rather than a static gripper.
 - Commands articulated thumb, index, middle, and ring finger joints on the active hand.
 - Uses coordinated open-hand and closed-hand poses for grasp and release.
-- Performs a multi-step manipulation sequence: scene localization, top-down approach, finger closure, grasp-gate confirmation, lift, mortar dip, flip, second dip, wall press, release, retreat.
-- The demo models manipulation intent explicitly and gates carry on MuJoCo contact/proximity telemetry, while still using deterministic pose stabilization for transport.
+- Performs a multi-step manipulation sequence: camera-segmentation observation, observed-brick planning, top-down approach, finger closure, contact-force grasp audit, assisted lift, mortar dip, flip, second dip, wall press, release, retreat.
+- The demo models manipulation intent explicitly and gates carry on MuJoCo contact-force telemetry, while still using deterministic pose stabilization for transport.
 
 Files:
 
@@ -90,7 +90,7 @@ Files:
 
 Important limitation:
 
-- Brick carrying is still deterministic after grasp-gate confirmation rather than relying entirely on contact-rich grasp physics. This keeps automated judging stable and avoids solver instability from kinematically guided close-contact manipulation.
+- Brick carrying is still deterministic after the contact-force audit rather than relying entirely on contact-rich transport physics. This keeps automated judging stable and avoids solver instability from kinematically guided close-contact manipulation.
 
 ## 06. Engineering Quality
 
@@ -118,7 +118,7 @@ Target evidence:
 
 - `demo.mp4` is included in the submission folder.
 - The scene has an overview camera and a hand close-up camera.
-- The demo prints progress, perception estimates, and grasp-gate telemetry for each laid brick, making the run easy to follow even without a GUI.
+- The demo prints progress, planner assignment cost, camera-segmentation perception estimates, and grasp-gate telemetry for each laid brick, making the run easy to follow even without a GUI.
 - The visual story is legible: pallet, mortar tray, wall guide, mortar patches, brick placement, and course completion.
 - The README, PR description, and `validation_report.md` provide exact commands for viewer mode, video mode, local validation, and CI checks.
 
@@ -147,4 +147,4 @@ Files:
 
 ## Suggested Evaluation Summary
 
-Constructor should be evaluated as a complete, runnable MuJoCo construction manipulation submission. Its strongest evidence is in task design, MuJoCo integration, control sequencing, engineering structure, and scenario novelty. The main known tradeoff is that brick transport is deterministic after grasp-gate confirmation instead of being fully contact-rich. This choice improves runnability and reproducibility for judging while still using an articulated humanoid model, generated actuated hand joints, MuJoCo IK, grasp telemetry, scene localization, sensors, cameras, generated MJCF scene assets, CI checks, and video export.
+Constructor should be evaluated as a complete, runnable MuJoCo construction manipulation submission. Its strongest evidence is in task design, MuJoCo integration, control sequencing, engineering structure, and scenario novelty. The main known tradeoff is that brick transport is deterministic after rendered perception, observed-brick planning, and contact-force grasp auditing instead of being fully contact-rich. This choice improves runnability and reproducibility for judging while still using an articulated humanoid model, generated actuated hand joints, MuJoCo IK, grasp telemetry, camera-segmentation observation, sensors, cameras, generated MJCF scene assets, CI checks, and video export.

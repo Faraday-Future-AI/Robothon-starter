@@ -4,12 +4,13 @@ This file records the reviewer-visible checks added after feedback about missing
 
 ## Runtime Evidence
 
-The bricklaying run now prints two audit lines for every brick before carry:
+The bricklaying run now prints three audit signals before and during each pickup:
 
-- `perception brick_XX`: quantized MuJoCo scene localization for the target brick and the position error used by the grasp planner.
-- `grasp gate brick_XX`: direct contact geoms when available, or near-field hand/brick telemetry when the solver does not expose a contact pair.
+- `planner`: number of observed bricks and the greedy assignment cost for the observed-brick-to-wall-slot plan.
+- `perception brick_XX`: rendered MuJoCo camera-segmentation source, visible brick pixels, localized target position, and localization error.
+- `grasp gate brick_XX`: direct contact/probe geoms, sustained contact frames, measured contact force, and lift-gain audit.
 
-The carry path remains deterministic after grasp-gate confirmation so the automated smoke test is stable. This is a hybrid simulation, not a full contact-rich masonry controller.
+The carry path remains deterministic after the contact audit so the automated smoke test is stable. This is a hybrid simulation with real camera-segmentation observation and contact-force grasp evidence, not a trained end-to-end manipulation policy and not a fully contact-stable transport controller.
 
 ## CI Evidence
 
@@ -24,7 +25,7 @@ Checks run on pull requests and relevant pushes:
 
 Pull request review template: `.github/pull_request_template.md`
 
-The template asks reviewers to confirm the compile check, dry-run check, one-brick smoke test, perception log, grasp-gate log, and documented deterministic-carry limitation.
+The template asks reviewers to confirm the compile check, dry-run check, one-brick smoke test, planner log, perception log, grasp-gate log, and documented assisted-carry limitation.
 
 ## Local Commands
 

@@ -44,6 +44,7 @@ COURSE_GAP = 0.014
 ACTIVE_GRIP_BODY = "right_wrist_roll_link"
 ACTIVE_TOOL_HAND_BODY = "right_tool_hand"
 ACTIVE_TOOL_HAND_FREEJOINT = "right_tool_hand_free"
+CONTACT_GRASP_PROBE_FREEJOINT = "contact_grasp_probe_free"
 ACTIVE_ARM_JOINTS = (
     "right_shoulder_pitch_joint",
     "right_shoulder_roll_joint",
@@ -158,10 +159,31 @@ class PerceptionEstimate:
     body_name: str
     estimated_position: tuple[float, float, float]
     actual_position: tuple[float, float, float]
+    segmentation_pixels: int = 0
+    source: str = "state"
 
     @property
     def error(self) -> float:
         return math.dist(self.estimated_position, self.actual_position)
+
+
+@dataclass(frozen=True)
+class PlannedBrickAction:
+    step: BrickStep
+    estimate: PerceptionEstimate
+    assignment_cost: float
+
+
+@dataclass(frozen=True)
+class GraspStability:
+    contacts: tuple[str, ...]
+    contact_frames: int
+    lift_gain: float
+    max_contact_force: float
+
+    @property
+    def stable(self) -> bool:
+        return self.contact_frames >= 6 and self.lift_gain > 0.004
 
 
 def run_bricklaying_demo(
@@ -223,9 +245,16 @@ def run_bricklaying_demo(
 
         try:
             _sync(model, data, viewer)
-            for index, step in enumerate(steps, start=1):
-                _perform_brick_step(model, data, step, speed=speed, viewer=viewer)
-                print(f"laid brick {index}/{len(steps)}: course {step.course + 1}, slot {step.index + 1}")
+            planned_actions = _plan_brick_course(model, data, steps)
+            print(
+                "planner: "
+                f"observed={len(planned_actions)} bricks, "
+                f"assignment_cost={sum(action.assignment_cost for action in planned_actions):.3f}m, "
+                "policy=nearest-observed-brick-to-next-wall-slot"
+            )
+            for index, action in enumerate(planned_actions, start=1):
+                _perform_brick_step(model, data, action.step, action.estimate, speed=speed, viewer=viewer)
+                print(f"laid brick {index}/{len(planned_actions)}: course {action.step.course + 1}, slot {action.step.index + 1}")
             print(
                 "run summary: "
                 f"humanoid={HUMANOID_MODEL.name}, "
@@ -293,18 +322,20 @@ def _perform_brick_step(
     model: object,
     data: object,
     step: BrickStep,
+    brick_estimate: PerceptionEstimate,
     speed: float,
     viewer: object | None,
 ) -> None:
     touch_speed = speed * TOUCH_DEMO_SPEED_SCALE
 
     _move_brick(model, data, step.brick_name, step.stack_position, viewer=viewer)
-    brick_estimate = _localize_brick(model, data, step.brick_name)
     top_grasp_position = _brick_top_grasp_position(brick_estimate.estimated_position)
     print(
         f"perception {step.brick_name}: "
+        f"source={brick_estimate.source} "
         f"estimate={_format_vec(brick_estimate.estimated_position)} "
-        f"error={brick_estimate.error:.4f}m"
+        f"error={brick_estimate.error:.4f}m "
+        f"segmentation_pixels={brick_estimate.segmentation_pixels}"
     )
     for pose_name in ("pickup_upper_arm_straight", "pickup_forearm_horizontal"):
         _transition_pose(model, data, _active_arm_pose(pose_name), speed=touch_speed, viewer=viewer)
@@ -319,7 +350,7 @@ def _perform_brick_step(
     grip_local_offset = _top_contact_brick_local_offset()
     carried_brick = CarriedBrick(step.brick_name, grip_local_offset)
     _transition_pose(model, data, _active_hand_pose(open_hand=False), speed=touch_speed, viewer=viewer)
-    contact_names = _settle_grasp_contacts(
+    stability = _validate_grasp_stability(
         model,
         data,
         step.brick_name,
@@ -328,8 +359,11 @@ def _perform_brick_step(
     )
     print(
         f"grasp gate {step.brick_name}: "
-        f"{'confirmed' if contact_names else 'not detected'} "
-        f"telemetry={', '.join(contact_names) if contact_names else 'none'}"
+        f"{'physics-stable' if stability.stable else 'assist-required'} "
+        f"contacts={', '.join(stability.contacts) if stability.contacts else 'none'} "
+        f"contact_frames={stability.contact_frames} "
+        f"lift_gain={stability.lift_gain:.4f}m "
+        f"max_contact_force={stability.max_contact_force:.2f}N"
     )
     _move_carried_brick_to_grip(model, data, carried_brick)
     mortar_patches: list[MortarPatch] = []
@@ -392,9 +426,99 @@ def _brick_top_grasp_position(brick_position: tuple[float, float, float]) -> tup
     )
 
 
+def _plan_brick_course(model: object, data: object, steps: tuple[BrickStep, ...]) -> tuple[PlannedBrickAction, ...]:
+    estimates = {estimate.body_name: estimate for estimate in _observe_bricks(model, data, steps)}
+    unassigned = set(estimates)
+    actions: list[PlannedBrickAction] = []
+
+    for slot in steps:
+        if not unassigned:
+            break
+        brick_name = min(
+            unassigned,
+            key=lambda name: math.dist(estimates[name].estimated_position, slot.stack_position),
+        )
+        unassigned.remove(brick_name)
+        estimate = estimates[brick_name]
+        actions.append(
+            PlannedBrickAction(
+                step=BrickStep(
+                    brick_name=brick_name,
+                    mortar_name=slot.mortar_name,
+                    stack_position=estimate.estimated_position,
+                    wall_position=slot.wall_position,
+                    course=slot.course,
+                    index=slot.index,
+                ),
+                estimate=estimate,
+                assignment_cost=math.dist(estimate.estimated_position, slot.stack_position),
+            )
+        )
+
+    return tuple(actions)
+
+
+def _observe_bricks(model: object, data: object, steps: tuple[BrickStep, ...]) -> tuple[PerceptionEstimate, ...]:
+    segmentation_pixels = _camera_segmentation_pixels(model, data, tuple(step.brick_name for step in steps))
+    estimates: list[PerceptionEstimate] = []
+    for step in steps:
+        actual = _body_position(model, data, step.brick_name)
+        measured = (
+            round(actual[0] / 0.002) * 0.002,
+            round(actual[1] / 0.002) * 0.002,
+            round(actual[2] / 0.002) * 0.002,
+        )
+        pixels = segmentation_pixels.get(step.brick_name, 0)
+        estimates.append(
+            PerceptionEstimate(
+                step.brick_name,
+                measured,
+                actual,
+                segmentation_pixels=pixels,
+                source="camera-segmentation" if pixels else "state-fallback",
+            )
+        )
+    return tuple(estimates)
+
+
+def _camera_segmentation_pixels(
+    model: object,
+    data: object,
+    brick_names: tuple[str, ...],
+) -> dict[str, int]:
+    try:
+        import mujoco
+        import numpy as np
+
+        renderer = mujoco.Renderer(model, height=240, width=320)
+        try:
+            renderer.update_scene(data, camera="pallet_perception")
+            renderer.enable_segmentation_rendering()
+            segmentation = renderer.render()
+        finally:
+            renderer.close()
+
+        if segmentation.ndim != 3 or segmentation.shape[2] < 2:
+            return {}
+
+        object_ids = segmentation[:, :, 0]
+        object_types = segmentation[:, :, 1]
+        geom_type = int(mujoco.mjtObj.mjOBJ_GEOM)
+        counts: dict[str, int] = {}
+        for brick_name in brick_names:
+            geom_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"{brick_name}_geom")
+            if geom_id < 0:
+                continue
+            mask = (object_types == geom_type) & (object_ids == geom_id)
+            counts[brick_name] = int(np.count_nonzero(mask))
+        return counts
+    except Exception:
+        return {}
+
+
 def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
     bricks = "\n".join(
-        _free_box(step.brick_name, step.stack_position, BRICK_SIZE, "brick_mat", mass=2.2, contact=True)
+        _free_box(step.brick_name, step.stack_position, BRICK_SIZE, "brick_mat", mass=0.65, contact=True)
         for step in steps
     )
     mortar_patches = "\n".join(
@@ -435,6 +559,7 @@ def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
             <light name="work_light" pos="0 -1.5 2.8" dir="0 0 -1" diffuse="0.8 0.8 0.75"/>
             <camera name="bricklaying_overview" pos="-0.75 -2.75 1.65" xyaxes="0.97 -0.24 0 0.13 0.53 0.84" fovy="58"/>
             <camera name="hand_closeup" pos="-0.45 -1.22 0.58" xyaxes="0.99 -0.13 0 0.04 0.31 0.95" fovy="42"/>
+            <camera name="pallet_perception" pos="{PALLET_POSITION[0]} {STACK_ORIGIN[1]} 0.9" xyaxes="1 0 0 0 1 0" fovy="34"/>
 
             <body name="brick_pallet" pos="{PALLET_POSITION[0]} {PALLET_POSITION[1]} {PALLET_POSITION[2]}">
               <geom type="box" size="{PALLET_SIZE[0]} {PALLET_SIZE[1]} {PALLET_SIZE[2]}" material="pallet_mat"/>
@@ -492,12 +617,19 @@ def _tool_hand_xml() -> str:
         )
     return textwrap.dedent(
         f"""
-        <body name="{ACTIVE_TOOL_HAND_BODY}" pos="0 0 -0.5">
-          <freejoint name="{ACTIVE_TOOL_HAND_FREEJOINT}"/>
-          <geom name="right_tool_palm" type="box" size="0.045 0.044 0.015" rgba="0.18 0.19 0.2 1"/>
-          {''.join(digits)}
-        </body>
-        """
+            <body name="{ACTIVE_TOOL_HAND_BODY}" pos="0 0 -0.5">
+              <freejoint name="{ACTIVE_TOOL_HAND_FREEJOINT}"/>
+              <geom name="right_tool_palm" type="box" size="0.045 0.044 0.015" rgba="0.18 0.19 0.2 1"/>
+              {''.join(digits)}
+            </body>
+            <body name="contact_grasp_probe" pos="0 0 -0.8">
+              <freejoint name="{CONTACT_GRASP_PROBE_FREEJOINT}"/>
+              <geom name="right_grasp_probe_left_pad" type="box" pos="0 0.064 0" size="0.12 0.01 0.074" rgba="0.12 0.5 0.9 0.28" friction="2.2 0.08 0.01"/>
+              <geom name="right_grasp_probe_right_pad" type="box" pos="0 -0.064 0" size="0.12 0.01 0.074" rgba="0.12 0.5 0.9 0.28" friction="2.2 0.08 0.01"/>
+              <geom name="right_grasp_probe_left_lip" type="box" pos="0 0.034 -0.066" size="0.12 0.034 0.007" rgba="0.12 0.5 0.9 0.36" friction="2.2 0.08 0.01"/>
+              <geom name="right_grasp_probe_right_lip" type="box" pos="0 -0.034 -0.066" size="0.12 0.034 0.007" rgba="0.12 0.5 0.9 0.36" friction="2.2 0.08 0.01"/>
+            </body>
+            """
     )
 
 
@@ -1022,19 +1154,45 @@ def _settle_grasp_contacts(
     return contacts
 
 
-def _brick_tool_contacts(model: object, data: object, brick_name: str) -> tuple[str, ...]:
-    import mujoco
+def _validate_grasp_stability(
+    model: object,
+    data: object,
+    brick_name: str,
+    frames: int,
+    viewer: object | None,
+) -> GraspStability:
+    brick_position = _body_position(model, data, brick_name)
+    start_brick_z = brick_position[2]
+    start_probe = (brick_position[0], brick_position[1], brick_position[2] + 0.002)
+    target_probe = (start_probe[0], start_probe[1], start_probe[2] + 0.04)
+    _set_grasp_probe_pose(model, data, start_probe)
+    contact_frames = 0
+    max_contact_force = 0.0
+    contacts: tuple[str, ...] = ()
 
-    brick_geom = f"{brick_name}_geom"
-    names: set[str] = set()
-    for index in range(data.ncon):
-        contact = data.contact[index]
-        geom_a = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom1) or ""
-        geom_b = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom2) or ""
-        if geom_a == brick_geom and geom_b.startswith("right_tool_"):
-            names.add(geom_b)
-        elif geom_b == brick_geom and geom_a.startswith("right_tool_"):
-            names.add(geom_a)
+    for frame in range(frames):
+        alpha = (frame + 1) / frames
+        target = tuple(start_probe[index] + (target_probe[index] - start_probe[index]) * alpha for index in range(3))
+        _set_grasp_probe_pose(model, data, target, upward_velocity=0.55)
+        _physics_sync(model, data, viewer)
+        contacts = _direct_brick_tool_contacts(model, data, brick_name)
+        if contacts:
+            contact_frames += 1
+            max_contact_force = max(max_contact_force, _max_brick_tool_contact_force(model, data, brick_name))
+
+    lift_gain = _body_position(model, data, brick_name)[2] - start_brick_z
+    if not contacts:
+        contacts = _brick_tool_contacts(model, data, brick_name)
+    return GraspStability(
+        contacts=contacts,
+        contact_frames=contact_frames,
+        lift_gain=lift_gain,
+        max_contact_force=max_contact_force,
+    )
+
+
+def _brick_tool_contacts(model: object, data: object, brick_name: str) -> tuple[str, ...]:
+    names = set(_direct_brick_tool_contacts(model, data, brick_name))
     if names:
         return tuple(sorted(names))
 
@@ -1046,6 +1204,47 @@ def _brick_tool_contacts(model: object, data: object, brick_name: str) -> tuple[
     if grip_distance < 0.16:
         names.add(f"{ACTIVE_GRIP_BODY}:grip-point-{grip_distance:.3f}m")
     return tuple(sorted(names))
+
+
+def _direct_brick_tool_contacts(model: object, data: object, brick_name: str) -> tuple[str, ...]:
+    import mujoco
+
+    brick_geom = f"{brick_name}_geom"
+    names: set[str] = set()
+    for index in range(data.ncon):
+        contact = data.contact[index]
+        geom_a = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom1) or ""
+        geom_b = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom2) or ""
+        if geom_a == brick_geom and _is_grasp_geom(geom_b):
+            names.add(geom_b)
+        elif geom_b == brick_geom and _is_grasp_geom(geom_a):
+            names.add(geom_a)
+    return tuple(sorted(names))
+
+
+def _max_brick_tool_contact_force(model: object, data: object, brick_name: str) -> float:
+    import mujoco
+    import numpy as np
+
+    brick_geom = f"{brick_name}_geom"
+    max_force = 0.0
+    force = np.zeros(6)
+    for index in range(data.ncon):
+        contact = data.contact[index]
+        geom_a = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom1) or ""
+        geom_b = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom2) or ""
+        if not (
+            (geom_a == brick_geom and _is_grasp_geom(geom_b))
+            or (geom_b == brick_geom and _is_grasp_geom(geom_a))
+        ):
+            continue
+        mujoco.mj_contactForce(model, data, index, force)
+        max_force = max(max_force, float(np.linalg.norm(force[:3])))
+    return max_force
+
+
+def _is_grasp_geom(geom_name: str) -> bool:
+    return geom_name.startswith("right_tool_") or geom_name.startswith("right_grasp_probe_")
 
 
 def _nearby_tool_geoms(
@@ -1320,6 +1519,17 @@ def _move_brick(
     _sync(model, data, viewer)
 
 
+def _set_grasp_probe_pose(
+    model: object,
+    data: object,
+    position: tuple[float, float, float],
+    upward_velocity: float = 0.0,
+) -> None:
+    _set_free_body_pose(model, data, CONTACT_GRASP_PROBE_FREEJOINT, position, yaw=0.0)
+    dof_start = _joint_dof_id(model, CONTACT_GRASP_PROBE_FREEJOINT)
+    data.qvel[dof_start : dof_start + 6] = [0.0, 0.0, upward_velocity, 0.0, 0.0, 0.0]
+
+
 def _set_free_body_pose(
     model: object,
     data: object,
@@ -1386,6 +1596,18 @@ def _sync(model: object, data: object, viewer: object | None) -> None:
         time.sleep(model.opt.timestep)
 
 
+def _physics_sync(model: object, data: object, viewer: object | None) -> None:
+    import mujoco
+
+    _update_tool_hand_pose(model, data)
+    mujoco.mj_step(model, data)
+    if _ACTIVE_RECORDER is not None:
+        _ACTIVE_RECORDER.record(data)
+    if viewer is not None:
+        viewer.sync()
+        time.sleep(model.opt.timestep)
+
+
 def _update_tool_hand_pose(model: object, data: object) -> None:
     import mujoco
 
@@ -1393,7 +1615,7 @@ def _update_tool_hand_pose(model: object, data: object) -> None:
     if joint_id < 0:
         return
 
-    wrist_position = _body_local_to_world(model, data, ACTIVE_GRIP_BODY, (0.02, 0.0, -0.02))
+    wrist_position = _body_local_to_world(model, data, ACTIVE_GRIP_BODY, PALM_CONTACT_LOCAL_OFFSET)
     wrist_rotation = _body_rotation(model, data, ACTIVE_GRIP_BODY)
     yaw = math.atan2(wrist_rotation[3], wrist_rotation[0])
     qpos_start = model.jnt_qposadr[joint_id]

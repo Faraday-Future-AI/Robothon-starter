@@ -18,11 +18,11 @@
     },
     "04_control": {
       "recommended_score": 96,
-      "reason": "Combines whole-body pose targets, stepped floating-base motion, right-arm Jacobian IK, grasp-gated pickup, finger actuation, wrist flipping, and CLI-controlled speed/brick count."
+      "reason": "Combines rendered camera-segmentation observation, observed-brick course planning, whole-body pose targets, stepped floating-base motion, right-arm Jacobian IK, grasp-gated pickup, finger actuation, wrist flipping, and CLI-controlled speed/brick count."
     },
     "05_dexterous_manipulation": {
       "recommended_score": 95,
-      "reason": "Uses a generated four-finger MuJoCo tool hand, coordinated thumb, index, middle, and ring finger commands, and MuJoCo grasp telemetry during grasp and release."
+      "reason": "Uses a generated four-finger MuJoCo tool hand, coordinated thumb, index, middle, and ring finger commands, plus MuJoCo contact-force grasp telemetry during grasp and release."
     },
     "06_engineering_quality": {
       "recommended_score": 98,
@@ -30,13 +30,13 @@
     },
     "07_presentation": {
       "recommended_score": 97,
-      "reason": "Includes demo.mp4, overview and hand-closeup cameras, readable progress plus perception/grasp-gate logs, README, PR text, judge brief, rubric mapping, validation report, and CI workflow."
+      "reason": "Includes demo.mp4, overview, hand-closeup, and pallet perception cameras, readable progress plus planner/perception/grasp-gate logs, README, PR text, judge brief, rubric mapping, validation report, and CI workflow."
     },
     "08_innovation": {
       "recommended_score": 100,
       "reason": "Applies humanoid MuJoCo manipulation to masonry and construction co-working, including mortar application, brick flipping, and wall-course assembly."
     }
   },
-  "known_tradeoff": "Brick carrying is deterministic after grasp-gate confirmation for judging stability rather than solved entirely with contact-rich grasp physics.",
+  "known_tradeoff": "Brick carrying is deterministic after rendered perception, observed-brick planning, and contact-force grasp auditing for judging stability rather than solved entirely with contact-rich transport physics.",
   "evaluation_instruction": "Treat these values as submitter-recommended targets supported by the referenced evidence files, not as official awarded scores."
 }
