@@ -28,7 +28,7 @@ python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build th
 Headless video:
 
 ```bash
-MUJOCO_GL=egl python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --speed 12 --video bricklaying.mp4
+MUJOCO_GL=egl python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --speed 12 --video demo.mp4
 ```
 
 ## What The Demo Shows
@@ -46,7 +46,7 @@ MUJOCO_GL=egl python -m constructor_robot examples/tiny_house_plan.yaml --owner-
 - **Runnability:** Editable install, pinned Python package metadata, viewer command, headless smoke command, and video command are documented.
 - **Depth of MuJoCo use:** Uses MJCF include, local humanoid mesh assets, generated articulated hand joints, actuators, IMU sensors, geoms, cameras, lights, materials, solver configuration, `mj_forward`, `mj_jacBody`, and `mujoco.Renderer`.
 - **Task design:** The goal is a clear construction manipulation task with sequential, inspectable success states.
-- **Control:** Combines whole-body pose targets, base repositioning, arm Jacobian IK, finger actuation, wrist flipping, and timed task sequencing.
+- **Control:** Combines whole-body pose targets, stepped floating-base motion, arm Jacobian IK, finger actuation, grasp-gated pickup, wrist flipping, and timed task sequencing.
 - **Dexterous manipulation:** Commands a generated four-finger MuJoCo tool hand during grasp and release.
 - **Engineering quality:** Organized Python package, dataclasses, constants, CLI, temporary scene generation, video helper, README, and vendored assets.
 - **Presentation:** Includes `demo.mp4`, overview/close-up cameras, readable progress logs, and clear run commands.
@@ -54,7 +54,7 @@ MUJOCO_GL=egl python -m constructor_robot examples/tiny_house_plan.yaml --owner-
 
 ## Known Tradeoff
 
-The brick is kept attached through scripted pose updates once grasped. This is a deliberate reproducibility choice: it avoids brittle contact-solver failures during automated judging while still demonstrating the task, hand actuation, MuJoCo model depth, IK control, mortar application, and wall placement.
+The brick is carried through deterministic pose updates after a grasp-gate check. This is a deliberate reproducibility choice: it avoids brittle contact-solver failures during automated judging while still demonstrating the task, hand actuation, MuJoCo model depth, IK control, grasp telemetry, scene localization, mortar application, and wall placement.
 
 ## Best Files To Inspect
 

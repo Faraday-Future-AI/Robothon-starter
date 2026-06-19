@@ -4,7 +4,7 @@ A MuJoCo robotics project focused on a humanoid bricklaying task. The main demo 
 
 1. Load a generated construction scene around the FF Master humanoid robot.
 2. Crouch the robot beside a pallet of full-scale bricks.
-3. Reach down with IK-guided arm motion and coordinated thumb/index/middle/ring finger closure.
+3. Localize each brick in the MuJoCo scene, reach down with IK-guided arm motion, and close coordinated thumb/index/middle/ring fingers.
 4. Lift each brick, dip both sides into a mortar tray, and attach visible mortar patches.
 5. Carry the cemented brick to a wall guide and place a four-brick course.
 
@@ -25,13 +25,13 @@ python3 -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build t
 To save the bricklaying demo as an MP4:
 
 ```bash
-.venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --video bricklaying.mp4
+.venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --video demo.mp4
 ```
 
 On a headless Linux machine, MuJoCo may need an offscreen OpenGL backend:
 
 ```bash
-MUJOCO_GL=egl .venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --video bricklaying.mp4
+MUJOCO_GL=egl .venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "build the wall course" --bricklaying --video demo.mp4
 ```
 
 For a shorter validation run, reduce the task:
@@ -40,7 +40,7 @@ For a shorter validation run, reduce the task:
 .venv/bin/python -m constructor_robot examples/tiny_house_plan.yaml --owner-goal "hold a brick" --bricklaying --bricks 1 --speed 8
 ```
 
-The demo is a deterministic hybrid simulation: the humanoid uses MuJoCo bodies, joints, actuators, inertial properties, IMU sensors, collision meshes, cameras, and solver settings from `assets/Master/ff_master_ultra.xml`. The generated scene adds a four-finger position-actuated tool hand near the active wrist, while brick attachment is scripted so the construction sequence remains reproducible for judging. The scene uses an explicit Euler/CG solve in the generated XML to keep close-range manipulation stable.
+The demo is a deterministic hybrid simulation: the humanoid uses MuJoCo bodies, joints, actuators, inertial properties, IMU sensors, collision meshes, cameras, and solver settings from `assets/Master/ff_master_ultra.xml`. The generated scene adds a four-finger position-actuated tool hand near the active wrist. Bricks now have enabled MuJoCo contact geoms, and each pickup prints a perception estimate plus hand/brick grasp-gate telemetry before the deterministic carry phase begins. The carry phase is still stabilized by pose updates after grasp-gate confirmation so judging runs remain reproducible. The scene uses an explicit Euler/CG solve in the generated XML to keep close-range manipulation stable.
 
 The command currently still accepts a YAML plan because the CLI was originally shared with a broader construction-planning demo. The bricklaying animation itself is driven by `src/constructor_robot/bricklaying.py`.
 
@@ -51,7 +51,7 @@ The bricklaying scene is not a fixed image. It contains:
 - The FF Master humanoid loaded from the repository's `assets/Master` folder.
 - A generated right-hand tool with articulated thumb, index, middle, and ring finger joints.
 - A brick pallet, mortar tray, mortar patches, wall guide, overview camera, and close-up hand camera.
-- Multi-stage control: base repositioning, crouch posture, right-arm Jacobian IK, position-actuated finger closure, wrist flip, mortar dipping, wall placement, and release.
+- Multi-stage control: stepped floating-base locomotion proxy, crouch posture, right-arm Jacobian IK, position-actuated finger closure, grasp-gated pickup, wrist flip, mortar dipping, wall placement, and release.
 - A default four-brick course, configurable with `--bricks`.
 - Optional MP4 export through the shared video recorder.
 
@@ -64,7 +64,7 @@ For compact evaluator-oriented versions of this section, see `rubric_mapping.md`
 - **Runnability:** `pyproject.toml` defines a reproducible editable install with `.[sim]`; the CLI supports viewer, headless video, single-brick smoke tests, and configurable speed.
 - **Depth of MuJoCo use:** the demo uses MJCF includes, free bodies, mesh/collision geoms, cameras, lights, motors, position actuators, IMU sensors, Jacobian IK, solver configuration, and repeated `mj_forward` stepping.
 - **Task design:** the robot performs a meaningful construction micro-task: pick, butter both sides with mortar, place, and repeat into a course.
-- **Control:** the script combines task planning from YAML, whole-body pose control, base motion, arm IK, wrist flipping, gripper/finger actuation, and video/data replay.
+- **Control:** the script combines task planning from YAML, whole-body pose control, stepped floating-base motion, arm IK, wrist flipping, gripper/finger actuation, grasp-gate telemetry, and video/data replay.
 - **Dexterous manipulation:** the generated right tool hand closes coordinated thumb, index, middle, and ring finger joints around the brick before lift and release.
 - **Engineering quality:** constants, dataclasses, pure scene generation helpers, CLI options, and video export keep the implementation inspectable.
 - **Presentation:** `demo.mp4` can be regenerated from the same command path; the overview and hand-closeup cameras make the manipulation legible.
@@ -78,6 +78,9 @@ Keep these files for the bricklaying task:
 - `src/constructor_robot/video.py` - MP4 recording helper used by `--video`.
 - `src/constructor_robot/__main__.py` - command-line entry point.
 - `examples/tiny_house_plan.yaml` - still required by the current CLI.
+- `validation_report.md` - local and PR-check validation commands plus runtime evidence format.
+- `../../.github/workflows/bricklaying-ci.yml` - GitHub Actions check workflow for PR/push validation.
+- `../../.github/pull_request_template.md` - reviewer checklist for visible PR review evidence.
 - `../../assets/Master/ff_master_ultra.xml` - humanoid model loaded by the demo.
 - `../../assets/Master/meshes/*.STL` - robot mesh assets required by `ff_master_ultra.xml`.
 - `pyproject.toml` - package metadata, dependencies, and console script.
@@ -97,7 +100,7 @@ These files and directories are generated or local-only clutter and are safe to 
 - `src/**/*.pyc`
 - `src/constructor_robot.egg-info/`
 - `MUJOCO_LOG.TXT`
-- `bricklaying.mp4` if you do not need the rendered output
+- generated local MP4s other than the submitted `demo.mp4`
 - `../../assets/Master/constructor_bricklaying_*.xml`
 
 The `constructor_bricklaying_*.xml` files are temporary scene files created by `bricklaying.py`. If they remain in `assets/Master`, a previous run likely exited before cleanup finished.

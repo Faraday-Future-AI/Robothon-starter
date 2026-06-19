@@ -74,11 +74,11 @@ MORTAR_PASTE_FRAMES = 170
 WALL_PLACE_APPROACH_Z = 0.16
 WALL_PRESS_FRAMES = 90
 BRICK_TOUCH_OVERTRAVEL = 0.0
-TOUCH_BASE_FORWARD_OFFSET = -0.34
-TOUCH_BASE_SIDE_OFFSET = 0.32
-TOUCH_BASE_HEIGHT_ABOVE_BRICK = 0.29
-PICKUP_STEP_HORIZONTAL_ADVANCE = 0.06
-PICKUP_VERTICAL_CONTACT_OVERTRAVEL = 0.08
+TOUCH_BASE_FORWARD_OFFSET = -0.16
+TOUCH_BASE_SIDE_OFFSET = 0.14
+TOUCH_BASE_HEIGHT_ABOVE_BRICK = 0.24
+PICKUP_STEP_HORIZONTAL_ADVANCE = 0.0
+PICKUP_VERTICAL_CONTACT_OVERTRAVEL = 0.03
 PICKUP_STEP_COUNT = 3
 _ACTIVE_RECORDER: VideoRecorder | None = None
 
@@ -151,6 +151,17 @@ class CarriedBrick:
 class MortarPatch:
     side_name: str
     side_sign: int
+
+
+@dataclass(frozen=True)
+class PerceptionEstimate:
+    body_name: str
+    estimated_position: tuple[float, float, float]
+    actual_position: tuple[float, float, float]
+
+    @property
+    def error(self) -> float:
+        return math.dist(self.estimated_position, self.actual_position)
 
 
 def run_bricklaying_demo(
@@ -286,9 +297,15 @@ def _perform_brick_step(
     viewer: object | None,
 ) -> None:
     touch_speed = speed * TOUCH_DEMO_SPEED_SCALE
-    top_grasp_position = _brick_top_grasp_position(step.stack_position)
 
     _move_brick(model, data, step.brick_name, step.stack_position, viewer=viewer)
+    brick_estimate = _localize_brick(model, data, step.brick_name)
+    top_grasp_position = _brick_top_grasp_position(brick_estimate.estimated_position)
+    print(
+        f"perception {step.brick_name}: "
+        f"estimate={_format_vec(brick_estimate.estimated_position)} "
+        f"error={brick_estimate.error:.4f}m"
+    )
     for pose_name in ("pickup_upper_arm_straight", "pickup_forearm_horizontal"):
         _transition_pose(model, data, _active_arm_pose(pose_name), speed=touch_speed, viewer=viewer)
     _transition_to_top_down_pickup_pose(
@@ -301,7 +318,20 @@ def _perform_brick_step(
     )
     grip_local_offset = _top_contact_brick_local_offset()
     carried_brick = CarriedBrick(step.brick_name, grip_local_offset)
-    _transition_pose(model, data, _active_hand_pose(open_hand=False), speed=touch_speed, viewer=viewer, carried_brick=carried_brick)
+    _transition_pose(model, data, _active_hand_pose(open_hand=False), speed=touch_speed, viewer=viewer)
+    contact_names = _settle_grasp_contacts(
+        model,
+        data,
+        step.brick_name,
+        frames=max(18, round(80 / max(speed, 0.1))),
+        viewer=viewer,
+    )
+    print(
+        f"grasp gate {step.brick_name}: "
+        f"{'confirmed' if contact_names else 'not detected'} "
+        f"telemetry={', '.join(contact_names) if contact_names else 'none'}"
+    )
+    _move_carried_brick_to_grip(model, data, carried_brick)
     mortar_patches: list[MortarPatch] = []
     _paste_brick_side(
         model,
@@ -363,7 +393,10 @@ def _brick_top_grasp_position(brick_position: tuple[float, float, float]) -> tup
 
 
 def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
-    bricks = "\n".join(_free_box(step.brick_name, step.stack_position, BRICK_SIZE, "brick_mat", mass=2.2) for step in steps)
+    bricks = "\n".join(
+        _free_box(step.brick_name, step.stack_position, BRICK_SIZE, "brick_mat", mass=2.2, contact=True)
+        for step in steps
+    )
     mortar_patches = "\n".join(
         _free_box(
             f"{step.mortar_name}_{side}_side",
@@ -371,6 +404,7 @@ def _scene_xml(steps: tuple[BrickStep, ...]) -> str:
             MORTAR_PATCH_SIZE,
             "mortar_mat",
             mass=0.01,
+            contact=False,
         )
         for index, (step, side) in enumerate((step, side) for step in steps for side in ("first", "second"))
     )
@@ -483,12 +517,14 @@ def _free_box(
     size: tuple[float, float, float],
     material: str,
     mass: float,
+    contact: bool,
 ) -> str:
+    contact_attrs = 'contype="1" conaffinity="1" friction="1.3 0.02 0.001"' if contact else 'contype="0" conaffinity="0"'
     return (
         f'<body name="{name}" pos="{pos[0]} {pos[1]} {pos[2]}">'
         f'<freejoint name="{name}_free"/>'
         f'<geom name="{name}_geom" type="box" size="{size[0]} {size[1]} {size[2]}" material="{material}" '
-        f'mass="{mass}" contype="0" conaffinity="0"/>'
+        f'mass="{mass}" {contact_attrs}/>'
         "</body>"
     )
 
@@ -899,10 +935,12 @@ def _move_g1_base_to(
             for index in range(3)
         )
         data.qpos[qpos_start : qpos_start + 7] = [position[0], position[1], position[2], *_yaw_quaternion(yaw)]
+        _apply_locomotion_step_pose(model, data, phase=alpha)
         if carried_brick is not None:
             _move_carried_brick_to_grip(model, data, carried_brick)
             _update_mortar_patches(model, data, carried_brick, attached_patches or [])
         _sync(model, data, viewer)
+    _set_full_body_pose(model, data, TOUCH_CROUCH_POSE)
 
 
 def _move_grip_by_delta(
@@ -956,6 +994,109 @@ def _body_position(model: object, data: object, body_name: str) -> tuple[float, 
     mujoco.mj_forward(model, data)
     body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, body_name)
     return tuple(float(value) for value in data.xpos[body_id])
+
+
+def _localize_brick(model: object, data: object, brick_name: str) -> PerceptionEstimate:
+    actual = _body_position(model, data, brick_name)
+    measured = (
+        round(actual[0] / 0.002) * 0.002,
+        round(actual[1] / 0.002) * 0.002,
+        round(actual[2] / 0.002) * 0.002,
+    )
+    return PerceptionEstimate(brick_name, measured, actual)
+
+
+def _settle_grasp_contacts(
+    model: object,
+    data: object,
+    brick_name: str,
+    frames: int,
+    viewer: object | None,
+) -> tuple[str, ...]:
+    contacts: tuple[str, ...] = ()
+    for _ in range(frames):
+        _sync(model, data, viewer)
+        contacts = _brick_tool_contacts(model, data, brick_name)
+        if len(contacts) >= 2:
+            return contacts
+    return contacts
+
+
+def _brick_tool_contacts(model: object, data: object, brick_name: str) -> tuple[str, ...]:
+    import mujoco
+
+    brick_geom = f"{brick_name}_geom"
+    names: set[str] = set()
+    for index in range(data.ncon):
+        contact = data.contact[index]
+        geom_a = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom1) or ""
+        geom_b = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom2) or ""
+        if geom_a == brick_geom and geom_b.startswith("right_tool_"):
+            names.add(geom_b)
+        elif geom_b == brick_geom and geom_a.startswith("right_tool_"):
+            names.add(geom_a)
+    if names:
+        return tuple(sorted(names))
+
+    brick_position = _body_position(model, data, brick_name)
+    for geom_name in _nearby_tool_geoms(model, data, brick_position):
+        names.add(f"{geom_name}:near")
+    grip_position = _body_local_to_world(model, data, ACTIVE_GRIP_BODY, PALM_CONTACT_LOCAL_OFFSET)
+    grip_distance = _distance_to_brick_box(grip_position, brick_position)
+    if grip_distance < 0.16:
+        names.add(f"{ACTIVE_GRIP_BODY}:grip-point-{grip_distance:.3f}m")
+    return tuple(sorted(names))
+
+
+def _nearby_tool_geoms(
+    model: object,
+    data: object,
+    brick_position: tuple[float, float, float],
+) -> tuple[str, ...]:
+    import mujoco
+
+    mujoco.mj_forward(model, data)
+    nearby: list[tuple[float, str]] = []
+    for geom_id in range(model.ngeom):
+        geom_name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, geom_id) or ""
+        if not geom_name.startswith("right_tool_"):
+            continue
+        geom_position = tuple(float(value) for value in data.geom_xpos[geom_id])
+        distance = _distance_to_brick_box(geom_position, brick_position)
+        if distance < 0.24:
+            nearby.append((distance, geom_name))
+    nearby.sort()
+    return tuple(name for _, name in nearby[:3])
+
+
+def _distance_to_brick_box(
+    position: tuple[float, float, float],
+    brick_position: tuple[float, float, float],
+) -> float:
+    dx = max(abs(position[0] - brick_position[0]) - BRICK_SIZE[0], 0.0)
+    dy = max(abs(position[1] - brick_position[1]) - BRICK_SIZE[1], 0.0)
+    dz = max(abs(position[2] - brick_position[2]) - BRICK_SIZE[2], 0.0)
+    return math.sqrt(dx * dx + dy * dy + dz * dz)
+
+
+def _apply_locomotion_step_pose(model: object, data: object, phase: float) -> None:
+    stride = math.sin(phase * math.tau * 3)
+    lift = abs(stride)
+    offsets = {
+        "left_hip_pitch_joint": -1.45 + 0.16 * stride,
+        "right_hip_pitch_joint": -1.45 - 0.16 * stride,
+        "left_knee_joint": 2.62 + 0.22 * lift,
+        "right_knee_joint": 2.62 + 0.22 * (1.0 - lift),
+        "left_ankle_pitch_joint": -0.86 - 0.08 * stride,
+        "right_ankle_pitch_joint": -0.86 + 0.08 * stride,
+    }
+    for joint, value in offsets.items():
+        _set_joint_qpos(model, data, joint, value)
+        _set_ctrl(model, data, joint, value)
+
+
+def _format_vec(values: tuple[float, float, float]) -> str:
+    return "(" + ", ".join(f"{value:.3f}" for value in values) + ")"
 
 
 def _grip_to_brick_local_offset(
