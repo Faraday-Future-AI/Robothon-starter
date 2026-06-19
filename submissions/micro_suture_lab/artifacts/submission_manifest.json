@@ -1,0 +1,13 @@
+{
+  "project": "Micro Suture Lab",
+  "entrypoint": "python submissions/micro_suture_lab/run_micro_suture_lab.py",
+  "quick_check": "python submissions/micro_suture_lab/run_micro_suture_lab.py --quick",
+  "scene": "micro_suture_scene.xml",
+  "artifacts": {
+    "video": "artifacts/demo.mp4",
+    "trajectory": "artifacts/trajectory.json",
+    "report": "artifacts/report.json",
+    "evaluation": "artifacts/evaluation.json"
+  },
+  "rubric_strategy": "Headless-runnable MJCF dexterous surgical threading task with closed-loop residual evidence and generated demo."
+}

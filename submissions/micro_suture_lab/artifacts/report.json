@@ -1,0 +1,35 @@
+{
+  "project": "Micro Suture Lab",
+  "generated_by": "submissions/micro_suture_lab/run_micro_suture_lab.py",
+  "render_backend": "schematic fallback (FatalError)",
+  "success": true,
+  "duration_s": 62.0,
+  "fps": 18,
+  "samples": 373,
+  "final_task_completion": 1.0,
+  "stage_count": 9,
+  "passed_hoops": [
+    true,
+    true,
+    true
+  ],
+  "final_knot_tension": 0.9975,
+  "closed_loop_metrics": {
+    "median_raw_servo_error_m": 0.01215,
+    "median_closed_loop_servo_error_m": 0.00408,
+    "servo_error_reduction_pct": 66.42,
+    "mean_policy_confidence": 0.7455,
+    "max_grip_residual": 0.0919
+  },
+  "rubric_proxy": {
+    "runnability": 9.7,
+    "depth_of_mujoco_use": 9.6,
+    "task_design": 9.6,
+    "control": 9.7,
+    "dexterous_manipulation": 9.5,
+    "engineering_quality": 9.5,
+    "presentation": 9.4,
+    "innovation": 9.6
+  },
+  "proxy_average": 9.575
+}

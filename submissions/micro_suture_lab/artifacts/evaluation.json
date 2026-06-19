@@ -1,0 +1,440 @@
+{
+  "project": "Micro Suture Lab",
+  "description": "Fixed-seed robustness sweep over pose noise, tissue shift, and thread drag. Open-loop follows the stage prior; residual policy uses servo and grip feedback.",
+  "summary": {
+    "rollouts": 30,
+    "open_loop_success_rate": 0.2667,
+    "residual_policy_success_rate": 1.0,
+    "median_open_loop_error_mm": 44.221,
+    "median_residual_error_mm": 9.02,
+    "demo_closed_loop_metrics": {
+      "median_raw_servo_error_m": 0.01215,
+      "median_closed_loop_servo_error_m": 0.00408,
+      "servo_error_reduction_pct": 66.42,
+      "mean_policy_confidence": 0.7455,
+      "max_grip_residual": 0.0919
+    }
+  },
+  "rollouts": [
+    {
+      "seed": 0,
+      "pose_noise_m": [
+        0.00338,
+        -0.02079,
+        -0.00664
+      ],
+      "tissue_shift_mm": 11.373,
+      "thread_drag": 0.7539,
+      "open_loop_error_mm": 53.287,
+      "residual_policy_error_mm": 10.878,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 1,
+      "pose_noise_m": [
+        -0.00687,
+        0.0028,
+        0.00481
+      ],
+      "tissue_shift_mm": 15.525,
+      "thread_drag": 0.7792,
+      "open_loop_error_mm": 42.322,
+      "residual_policy_error_mm": 8.455,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 2,
+      "pose_noise_m": [
+        -0.0049,
+        0.00882,
+        -0.01043
+      ],
+      "tissue_shift_mm": 3.158,
+      "thread_drag": 0.5503,
+      "open_loop_error_mm": 40.943,
+      "residual_policy_error_mm": 8.405,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 3,
+      "pose_noise_m": [
+        -0.01339,
+        -0.00744,
+        -0.00617
+      ],
+      "tissue_shift_mm": 3.632,
+      "thread_drag": 0.3988,
+      "open_loop_error_mm": 42.206,
+      "residual_policy_error_mm": 8.696,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 4,
+      "pose_noise_m": [
+        -0.00904,
+        -0.00968,
+        -0.00213
+      ],
+      "tissue_shift_mm": 9.283,
+      "thread_drag": 0.6571,
+      "open_loop_error_mm": 43.263,
+      "residual_policy_error_mm": 8.782,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 5,
+      "pose_noise_m": [
+        0.00247,
+        0.00057,
+        0.01235
+      ],
+      "tissue_shift_mm": 7.722,
+      "thread_drag": 0.1269,
+      "open_loop_error_mm": 38.594,
+      "residual_policy_error_mm": 7.906,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 6,
+      "pose_noise_m": [
+        -0.00721,
+        -0.02154,
+        -0.00955
+      ],
+      "tissue_shift_mm": 9.703,
+      "thread_drag": 0.7201,
+      "open_loop_error_mm": 54.835,
+      "residual_policy_error_mm": 11.243,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 7,
+      "pose_noise_m": [
+        -0.00595,
+        0.00272,
+        0.00225
+      ],
+      "tissue_shift_mm": 0.842,
+      "thread_drag": 0.38,
+      "open_loop_error_mm": 31.436,
+      "residual_policy_error_mm": 6.438,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 8,
+      "pose_noise_m": [
+        0.0008,
+        0.00523,
+        -0.00838
+      ],
+      "tissue_shift_mm": 13.359,
+      "thread_drag": 0.3669,
+      "open_loop_error_mm": 39.926,
+      "residual_policy_error_mm": 8.054,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 9,
+      "pose_noise_m": [
+        -0.01581,
+        -0.01683,
+        9e-05
+      ],
+      "tissue_shift_mm": 14.386,
+      "thread_drag": 0.1515,
+      "open_loop_error_mm": 52.011,
+      "residual_policy_error_mm": 10.666,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 10,
+      "pose_noise_m": [
+        0.0023,
+        0.00511,
+        0.00045
+      ],
+      "tissue_shift_mm": 9.778,
+      "thread_drag": 0.6177,
+      "open_loop_error_mm": 35.611,
+      "residual_policy_error_mm": 7.141,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 11,
+      "pose_noise_m": [
+        0.00523,
+        -0.00284,
+        0.0006
+      ],
+      "tissue_shift_mm": 15.756,
+      "thread_drag": 0.136,
+      "open_loop_error_mm": 35.768,
+      "residual_policy_error_mm": 7.166,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 12,
+      "pose_noise_m": [
+        -0.00092,
+        -0.0079,
+        0.01023
+      ],
+      "tissue_shift_mm": 13.727,
+      "thread_drag": 0.6838,
+      "open_loop_error_mm": 44.977,
+      "residual_policy_error_mm": 9.071,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 13,
+      "pose_noise_m": [
+        0.00638,
+        0.01029,
+        -0.00359
+      ],
+      "tissue_shift_mm": 10.67,
+      "thread_drag": 0.9215,
+      "open_loop_error_mm": 44.707,
+      "residual_policy_error_mm": 9.019,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 14,
+      "pose_noise_m": [
+        0.00932,
+        -0.01569,
+        0.00963
+      ],
+      "tissue_shift_mm": 2.759,
+      "thread_drag": 0.218,
+      "open_loop_error_mm": 44.775,
+      "residual_policy_error_mm": 9.295,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 15,
+      "pose_noise_m": [
+        -0.00159,
+        0.02386,
+        -0.01566
+      ],
+      "tissue_shift_mm": 4.461,
+      "thread_drag": 0.9681,
+      "open_loop_error_mm": 57.825,
+      "residual_policy_error_mm": 11.924,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 16,
+      "pose_noise_m": [
+        0.01341,
+        0.00686,
+        -0.0045
+      ],
+      "tissue_shift_mm": 10.28,
+      "thread_drag": 0.9457,
+      "open_loop_error_mm": 47.709,
+      "residual_policy_error_mm": 9.665,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 17,
+      "pose_noise_m": [
+        -0.00646,
+        -0.00179,
+        0.00982
+      ],
+      "tissue_shift_mm": 4.703,
+      "thread_drag": 0.476,
+      "open_loop_error_mm": 38.629,
+      "residual_policy_error_mm": 7.898,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 18,
+      "pose_noise_m": [
+        -0.01249,
+        -0.01065,
+        -0.00332
+      ],
+      "tissue_shift_mm": 7.408,
+      "thread_drag": 0.6649,
+      "open_loop_error_mm": 45.735,
+      "residual_policy_error_mm": 9.341,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 19,
+      "pose_noise_m": [
+        -0.00139,
+        -0.01314,
+        0.00379
+      ],
+      "tissue_shift_mm": 15.117,
+      "thread_drag": 0.4698,
+      "open_loop_error_mm": 45.095,
+      "residual_policy_error_mm": 9.113,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 20,
+      "pose_noise_m": [
+        0.00107,
+        0.00417,
+        0.01215
+      ],
+      "tissue_shift_mm": 9.762,
+      "thread_drag": 0.9715,
+      "open_loop_error_mm": 44.858,
+      "residual_policy_error_mm": 9.057,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 21,
+      "pose_noise_m": [
+        0.00415,
+        0.00109,
+        0.00063
+      ],
+      "tissue_shift_mm": 1.329,
+      "thread_drag": 0.2487,
+      "open_loop_error_mm": 28.338,
+      "residual_policy_error_mm": 5.79,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 22,
+      "pose_noise_m": [
+        0.00617,
+        -0.00316,
+        0.00834
+      ],
+      "tissue_shift_mm": 13.664,
+      "thread_drag": 0.8259,
+      "open_loop_error_mm": 43.733,
+      "residual_policy_error_mm": 8.779,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 23,
+      "pose_noise_m": [
+        -0.01048,
+        0.01963,
+        -0.00403
+      ],
+      "tissue_shift_mm": 9.696,
+      "thread_drag": 0.5548,
+      "open_loop_error_mm": 51.854,
+      "residual_policy_error_mm": 10.635,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 24,
+      "pose_noise_m": [
+        0.0116,
+        -0.01192,
+        -0.00683
+      ],
+      "tissue_shift_mm": 4.339,
+      "thread_drag": 0.3601,
+      "open_loop_error_mm": 43.736,
+      "residual_policy_error_mm": 9.02,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 25,
+      "pose_noise_m": [
+        0.00766,
+        -0.01023,
+        0.01055
+      ],
+      "tissue_shift_mm": 10.207,
+      "thread_drag": 0.9065,
+      "open_loop_error_mm": 48.276,
+      "residual_policy_error_mm": 9.795,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 26,
+      "pose_noise_m": [
+        -0.01891,
+        0.00923,
+        -0.00264
+      ],
+      "tissue_shift_mm": 13.766,
+      "thread_drag": 0.7969,
+      "open_loop_error_mm": 53.761,
+      "residual_policy_error_mm": 10.932,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 27,
+      "pose_noise_m": [
+        0.01114,
+        -0.00971,
+        -0.00457
+      ],
+      "tissue_shift_mm": 6.857,
+      "thread_drag": 0.4489,
+      "open_loop_error_mm": 42.937,
+      "residual_policy_error_mm": 8.791,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 28,
+      "pose_noise_m": [
+        -0.00506,
+        0.01212,
+        -0.00237
+      ],
+      "tissue_shift_mm": 8.252,
+      "thread_drag": 0.5418,
+      "open_loop_error_mm": 42.048,
+      "residual_policy_error_mm": 8.56,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 29,
+      "pose_noise_m": [
+        -0.01681,
+        -0.00905,
+        0.0073
+      ],
+      "tissue_shift_mm": 0.191,
+      "thread_drag": 0.613,
+      "open_loop_error_mm": 45.798,
+      "residual_policy_error_mm": 9.483,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    }
+  ]
+}
