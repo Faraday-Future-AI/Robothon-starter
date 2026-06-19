@@ -40,7 +40,7 @@ The 90+ evidence upgrade adds `CAP_KNOB_ROTATION_224`. A visible marker on the c
 
 ## Tactile Evidence
 
-Five fingertip channels are logged: thumb, index, middle, ring, and little. Each channel includes contact active, contact object, normal force proxy, shear slip proxy, friction margin, contact confidence, pressure target, fingertip position, and role. These are deterministic MuJoCo/contact-controller proxies, not physical tactile sensor readings.
+Five fingertip channels are logged: thumb, index, middle, ring, and little. The MJCF scene includes one MuJoCo touch sensor per fingertip pad, and each logged channel includes the touch sensor value, contact active flag, contact object, normal force proxy, shear slip proxy, friction margin, contact confidence, pressure target, fingertip position, and role. The force fields are still simulation/controller evidence, not physical hardware tactile readings.
 
 ## Minimum-Jerk Tactile Control
 
@@ -97,12 +97,12 @@ python submissions/dexhand_lab/validate_submission.py
 
 ## Outputs
 
-Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/minimum_jerk_report.json`, `dataset/stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
+Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `outputs/judge_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/minimum_jerk_report.json`, `dataset/stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
 
 ## Limitations
 
-DexHand Lab does not claim real-world deployment, real camera vision, perfect contact physics, learned reinforcement learning, or physical tactile sensors. Hybrid carry and cap rotation are used only after verified contact to keep the benchmark deterministic and reproducible.
+DexHand Lab does not claim real-world deployment, real camera vision, perfect contact physics, learned reinforcement learning, or physical hardware tactile sensors. Hybrid carry and cap rotation are used only after verified contact to keep the benchmark deterministic and reproducible.
 
 ## Future Improvements
 
-Future work could replace proxy tactile channels with MuJoCo touch sensors, tune contacts with richer dynamics, add learned residual controllers, and replay the bounded command stream on a real dexterous hand platform.
+Future work could replace the remaining pressure proxies with calibrated force/contact sensors, tune contacts with richer dynamics, add learned residual controllers, and replay the bounded command stream on a real dexterous hand platform.

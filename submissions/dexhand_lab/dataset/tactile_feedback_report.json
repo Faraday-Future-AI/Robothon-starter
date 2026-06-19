@@ -1,11 +1,14 @@
 {
   "project": "DexHand Lab",
   "tactile_channels": 5,
+  "touch_sensor_count": 5,
+  "mujoco_touch_sensors_present": true,
   "fingertip_streams_present": true,
-  "mean_contact_confidence": 0.90888,
-  "mean_friction_margin": 0.59464,
-  "max_shear_slip_mm": 3.60795,
+  "mean_contact_confidence": 0.92112,
+  "mean_friction_margin": 0.81157,
+  "mean_mujoco_touch_sensor_value": 19.801639,
+  "max_shear_slip_mm": 3.59799,
   "slip_recovery_success": true,
-  "contact_source": "mujoco_contact_parser_and_controller_pressure_proxy",
-  "honest_note": "Forces are deterministic MuJoCo/contact-controller proxies, not physical tactile sensor readings."
+  "contact_source": "mujoco_touch_sensor_plus_controller_pressure_proxy",
+  "honest_note": "The audit includes MuJoCo fingertip touch sensor channels and deterministic controller pressure proxies; it is not a physical hardware tactile log."
 }

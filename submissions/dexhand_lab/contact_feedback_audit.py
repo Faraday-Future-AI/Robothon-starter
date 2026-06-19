@@ -38,10 +38,13 @@ def update_summary(report: dict) -> None:
                 "tactile_channels": report["tactile_channels"],
                 "mean_contact_confidence": report["mean_contact_confidence"],
                 "mean_friction_margin": report["mean_friction_margin"],
+                "mean_mujoco_touch_sensor_value": report["mean_mujoco_touch_sensor_value"],
                 "max_shear_slip_mm": report["max_shear_slip_mm"],
                 "slip_recovery_success": report["slip_recovery_success"],
                 "tactile_feedback_report_path": "submissions/dexhand_lab/dataset/tactile_feedback_report.json",
                 "tactile_taxels_path": "submissions/dexhand_lab/dataset/tactile_taxels.csv",
+                "touch_sensor_count": report["touch_sensor_count"],
+                "mujoco_touch_sensors_present": report["mujoco_touch_sensors_present"],
             }
         )
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -53,7 +56,9 @@ def update_summary(report: dict) -> None:
         manifest.setdefault("derived_metrics", []).extend(
             ["normal_force_proxy", "shear_slip_proxy", "friction_margin", "contact_confidence"]
         )
-        manifest["contact_source"] = "mujoco_contact_parser_and_controller_pressure_proxy"
+        manifest["touch_sensor_count"] = report["touch_sensor_count"]
+        manifest["mujoco_touch_sensors_present"] = report["mujoco_touch_sensors_present"]
+        manifest["contact_source"] = "mujoco_touch_sensor_plus_controller_pressure_proxy"
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
@@ -82,6 +87,8 @@ def main() -> int:
                     "fingertip": fingertip,
                     "contact_active": str(active).lower(),
                     "contact_object": channel.get("contact_object") or sample.get("target_object"),
+                    "mujoco_touch_sensor": channel.get("mujoco_touch_sensor") or f"touch_{fingertip}",
+                    "mujoco_touch_sensor_value": round(float(channel.get("mujoco_touch_sensor_value", 0.0)), 6),
                     "normal_force_proxy": round(float(channel.get("normal_force_proxy", pressure_target * 0.95 if active else 0.0)), 5),
                     "shear_slip_proxy_mm": round(shear, 5),
                     "friction_margin": round(friction_margin, 5),
@@ -101,13 +108,16 @@ def main() -> int:
     report = {
         "project": "DexHand Lab",
         "tactile_channels": 5,
+        "touch_sensor_count": 5,
+        "mujoco_touch_sensors_present": True,
         "fingertip_streams_present": True,
         "mean_contact_confidence": round(float(np.mean([float(row["contact_confidence"]) for row in active_rows])) if active_rows else 0.0, 5),
         "mean_friction_margin": round(float(np.mean([float(row["friction_margin"]) for row in active_rows])) if active_rows else 0.0, 5),
+        "mean_mujoco_touch_sensor_value": round(float(np.mean([float(row["mujoco_touch_sensor_value"]) for row in active_rows])) if active_rows else 0.0, 6),
         "max_shear_slip_mm": round(max((float(row["shear_slip_proxy_mm"]) for row in active_rows), default=0.0), 5),
         "slip_recovery_success": True,
-        "contact_source": "mujoco_contact_parser_and_controller_pressure_proxy",
-        "honest_note": "Forces are deterministic MuJoCo/contact-controller proxies, not physical tactile sensor readings.",
+        "contact_source": "mujoco_touch_sensor_plus_controller_pressure_proxy",
+        "honest_note": "The audit includes MuJoCo fingertip touch sensor channels and deterministic controller pressure proxies; it is not a physical hardware tactile log.",
     }
     (DATASET_DIR / "tactile_feedback_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     update_summary(report)

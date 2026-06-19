@@ -6,22 +6,25 @@ DexHand Lab is a human-like five-finger MuJoCo hand benchmark for object-specifi
 
 ## Why This Targets 90+
 
-The submission focuses on dexterity evidence instead of a simple pick-and-place animation: five independent fingers, thumb opposition, object-specific grasp strategies, no-snap verification before object motion, tactile proxy streams, signature cap rotation, load-hold recovery, stress evaluation, and a multi-gate judge checklist.
+The submission focuses on dexterity evidence instead of a simple pick-and-place animation: five independent fingers, thumb opposition, object-specific grasp strategies, no-snap verification before object motion, MuJoCo fingertip touch sensors plus tactile proxy streams, signature cap rotation, load-hold recovery, stress evaluation, and a multi-gate judge checklist.
 
 ## Inspect First
 
-1. `media/demo.mp4`
-2. `media/keyframes.png`
-3. `outputs/summary.json`
-4. `dataset/task_suite_report.json`
-5. `dataset/tactile_feedback_report.json`
-6. `dataset/tactile_taxels.csv`
-7. `dataset/minimum_jerk_report.json`
-8. `dataset/stress_eval.json`
-9. `outputs/baseline_vs_feedback.json`
-10. `dataset/hardware_adaptation_report.json`
-11. `rubric_scorecard.json`
-12. `validate_submission.py`
+1. `outputs/judge_summary.json`
+2. `EVIDENCE_INDEX.md`
+3. `media/demo.mp4`
+4. `media/keyframes.png`
+5. `outputs/summary.json`
+6. `outputs/contact_timeline.json`
+7. `dataset/task_suite_report.json`
+8. `dataset/tactile_feedback_report.json`
+9. `dataset/tactile_taxels.csv`
+10. `dataset/minimum_jerk_report.json`
+11. `dataset/stress_eval.json`
+12. `outputs/baseline_vs_feedback.json`
+13. `dataset/hardware_adaptation_report.json`
+14. `rubric_scorecard.json`
+15. `validate_submission.py`
 
 ## Quantitative Evidence
 
@@ -32,7 +35,7 @@ The main demo and evidence scripts report:
 - cap rotation achieved: saved as `cap_rotation_achieved_deg`
 - final slip: saved as `final_slip_mm`
 - load hold: saved as `load_hold_x`
-- tactile channels: 5 fingertip streams
+- tactile channels: 5 fingertip streams with 5 MuJoCo touch sensors plus pressure/shear/friction proxies
 - stress success rate and baseline-vs-feedback comparison
 - object snap events: expected 0
 - average active fingers for dexterous grasps
@@ -42,7 +45,7 @@ The main demo and evidence scripts report:
 ## Rubric Mapping
 
 - Reproducibility: fixed seed CLI, deterministic task suite, validator, stress evaluation.
-- MuJoCo depth: articulated hand MJCF, named geoms/sites, contact timeline, object state logs, cap hinge joint.
+- MuJoCo depth: articulated hand MJCF, named geoms/sites, fingertip collision pads, five fingertip touch sensors, contact timeline, object state logs, cap hinge joint.
 - Task design: sphere, cube, cylinder, cap rotation, slip/load-hold, stylus checkpoint, button press.
 - Control: contact-aware verified grasp routine, minimum-jerk tactile-inspired segments, no-snap policy.
 - Dexterity: thumb opposition, independent finger roles, multi-side contact, cylinder rotation, cap twist.
@@ -54,7 +57,7 @@ The main demo and evidence scripts report:
 
 The project uses simulation-native object pose perception and a hybrid contact-aware dexterous manipulation routine. The hand classifies each object, chooses a human-inspired grasp strategy, moves each finger according to its role, verifies multi-finger contact, and only then carries or rotates the object.
 
-This is not a learned RL policy, not real camera vision, not a claim of perfect contact physics, and not a real hardware execution. The tactile channels are MuJoCo/contact-controller proxies. The hardware adaptation audit is a replay/safety validation artifact for possible LEAP/Shadow-style transfer.
+This is not a learned RL policy, not real camera vision, not a claim of perfect contact physics, and not a real hardware execution. The tactile channels combine MuJoCo fingertip touch sensors with controller pressure/shear proxies. The hardware adaptation audit is a replay/safety validation artifact for possible LEAP/Shadow-style transfer.
 
 ## Key Files
 

@@ -67,6 +67,13 @@
       "ring_tip",
       "little_tip"
     ],
+    "mujoco_touch_sensors": [
+      "touch_thumb_tip",
+      "touch_index_tip",
+      "touch_middle_tip",
+      "touch_ring_tip",
+      "touch_little_tip"
+    ],
     "fingertip_sites": [
       "thumb_tip_site",
       "index_tip_site",
@@ -77,10 +84,14 @@
     "contact_timeline": "outputs/contact_timeline.json",
     "tactile_taxels": "dataset/tactile_taxels.csv",
     "video_cameras": [
+      "grasp_camera",
       "front_camera",
       "top_camera"
     ]
   },
+  "touch_sensor_count": 5,
+  "mujoco_touch_sensors_present": true,
+  "contact_source": "mujoco_touch_sensor_plus_controller_pressure_proxy",
   "derived_metrics": [
     "object_center_inside_finger_envelope",
     "grasp_centroid_error_m",
@@ -91,6 +102,7 @@
     "rotation_error_deg",
     "cap_rotation_error_deg",
     "friction_margin",
+    "mujoco_touch_sensor_value",
     "shear_slip_proxy",
     "load_hold_x",
     "normal_force_proxy",
@@ -102,6 +114,5 @@
     "real camera images used for perception",
     "real force-torque hardware measurements",
     "learned policy weights"
-  ],
-  "contact_source": "mujoco_contact_parser_and_controller_pressure_proxy"
+  ]
 }

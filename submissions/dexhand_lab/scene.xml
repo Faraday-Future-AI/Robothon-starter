@@ -38,6 +38,7 @@
     <light name="fill_light" pos="-1.0 1.1 1.5" dir="0.5 -0.4 -1" diffuse="0.35 0.40 0.48"/>
 
     <camera name="front_camera" pos="0.36 -0.84 0.70" xyaxes="0.94 0.34 0 -0.16 0.45 0.88" fovy="36"/>
+    <camera name="grasp_camera" pos="0.30 -0.55 0.62" xyaxes="0.94 0.34 0 -0.18 0.46 0.87" fovy="28"/>
     <camera name="top_camera" pos="0.0 0.0 1.32" xyaxes="1 0 0 0 1 0" fovy="42"/>
 
     <body name="table" pos="0 0 0.36">
@@ -51,16 +52,25 @@
     <body name="sphere_object" pos="-0.22 -0.01 0.447">
       <freejoint name="sphere_object_joint"/>
       <geom name="sphere_object_geom" type="sphere" size="0.052" material="sphere_mat" mass="0.060"/>
+      <geom name="sphere_contact_thumb_marker" type="sphere" pos="-0.052 0 0" size="0.006" rgba="1 0.86 0.20 1" contype="0" conaffinity="0"/>
+      <geom name="sphere_contact_finger_marker" type="sphere" pos="0.052 0 0" size="0.006" rgba="1 1 1 1" contype="0" conaffinity="0"/>
+      <geom name="sphere_contact_lower_marker" type="sphere" pos="0 -0.030 -0.035" size="0.005" rgba="0.05 0.05 0.05 1" contype="0" conaffinity="0"/>
     </body>
 
     <body name="cube_object" pos="0.00 -0.01 0.440">
       <freejoint name="cube_object_joint"/>
       <geom name="cube_object_geom" type="box" size="0.045 0.045 0.045" material="cube_mat" mass="0.065"/>
+      <geom name="cube_thumb_face_marker" type="sphere" pos="-0.046 0 0" size="0.0055" rgba="1 0.86 0.20 1" contype="0" conaffinity="0"/>
+      <geom name="cube_opposing_face_marker" type="sphere" pos="0.046 0 0" size="0.0055" rgba="1 1 1 1" contype="0" conaffinity="0"/>
+      <geom name="cube_lower_support_marker" type="sphere" pos="0 -0.026 -0.046" size="0.005" rgba="0.05 0.05 0.05 1" contype="0" conaffinity="0"/>
     </body>
 
     <body name="cylinder_object" pos="0.22 -0.01 0.438">
       <freejoint name="cylinder_object_joint"/>
       <geom name="cylinder_object_geom" type="cylinder" euler="90 0 0" size="0.043 0.060" material="cylinder_mat" mass="0.065"/>
+      <geom name="cylinder_thumb_side_marker" type="sphere" pos="-0.044 0 0" size="0.0055" rgba="1 0.86 0.20 1" contype="0" conaffinity="0"/>
+      <geom name="cylinder_opposing_side_marker" type="sphere" pos="0.044 0 0" size="0.0055" rgba="1 1 1 1" contype="0" conaffinity="0"/>
+      <geom name="cylinder_lower_support_marker" type="sphere" pos="0 0 -0.044" size="0.005" rgba="0.05 0.05 0.05 1" contype="0" conaffinity="0"/>
     </body>
 
     <body name="stylus_tool" pos="-0.28 0.28 0.425">
@@ -207,6 +217,14 @@
       </body>
     </body>
   </worldbody>
+
+  <sensor>
+    <touch name="touch_thumb_tip" site="thumb_tip_site"/>
+    <touch name="touch_index_tip" site="index_tip_site"/>
+    <touch name="touch_middle_tip" site="middle_tip_site"/>
+    <touch name="touch_ring_tip" site="ring_tip_site"/>
+    <touch name="touch_little_tip" site="little_tip_site"/>
+  </sensor>
 
   <actuator>
     <position name="act_hand_x" joint="hand_x" kp="160" ctrlrange="-0.40 0.40"/>

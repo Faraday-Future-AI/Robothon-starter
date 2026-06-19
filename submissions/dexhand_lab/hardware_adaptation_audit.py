@@ -78,6 +78,7 @@ def update_summary(report: dict) -> None:
             f"Final slip: {float(summary.get('final_slip_mm', 0.0)):.2f} mm",
             f"Load hold: {float(summary.get('load_hold_x', 0.0)):.1f} x",
             f"Tactile channels: {int(summary.get('tactile_channels', 0))}",
+            f"MuJoCo fingertip touch sensors: {int(summary.get('touch_sensor_count', 0))}",
             f"Stress success: {float(summary.get('stress_success_rate', 0.0)) * 100.0:.1f}%",
             f"Feedback vs baseline: {float(summary.get('feedback_success_rate', 0.0)):.2f} vs {float(summary.get('baseline_success_rate', 0.0)):.2f}",
             f"Object snap events: {int(summary.get('object_snap_events', 0))}",

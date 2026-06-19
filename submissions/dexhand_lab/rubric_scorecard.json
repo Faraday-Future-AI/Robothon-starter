@@ -20,12 +20,14 @@
       "evidence": [
         "custom articulated five-finger MJCF hand",
         "named fingertip pads and sites",
+        "five MuJoCo fingertip touch sensors",
         "cap_knob hinge joint with visible marker",
-        "MuJoCo state/contact proxy logging"
+        "MuJoCo state/contact plus pressure-proxy logging"
       ],
       "files": [
         "scene.xml",
         "outputs/contact_timeline.json",
+        "outputs/sensor_manifest.json",
         "dataset/tactile_taxels.csv"
       ]
     },
@@ -87,6 +89,8 @@
       "evidence": [
         "long demo video",
         "media/keyframes.png",
+        "outputs/judge_summary.json",
+        "EVIDENCE_INDEX.md",
         "outputs/narration.srt",
         "final report with judge-facing metrics"
       ],

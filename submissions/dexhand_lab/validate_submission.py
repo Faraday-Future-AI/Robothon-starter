@@ -22,6 +22,7 @@ def main() -> int:
         PROJECT_DIR / "registration.json",
         PROJECT_DIR / "README.md",
         PROJECT_DIR / "JUDGE_BRIEF.md",
+        PROJECT_DIR / "EVIDENCE_INDEX.md",
         PROJECT_DIR / "run_demo.py",
         PROJECT_DIR / "run_stress_eval.py",
         PROJECT_DIR / "arena_task_suite.py",
@@ -42,6 +43,7 @@ def main() -> int:
         OUTPUT_DIR / "narration.srt",
         OUTPUT_DIR / "policy_card.json",
         OUTPUT_DIR / "sensor_manifest.json",
+        OUTPUT_DIR / "judge_summary.json",
         OUTPUT_DIR / "stress_eval.json",
         OUTPUT_DIR / "baseline_vs_feedback.json",
         OUTPUT_DIR / "stress_eval_summary.csv",
@@ -71,6 +73,7 @@ def main() -> int:
         OUTPUT_DIR / "contact_timeline.json",
         OUTPUT_DIR / "policy_card.json",
         OUTPUT_DIR / "sensor_manifest.json",
+        OUTPUT_DIR / "judge_summary.json",
         OUTPUT_DIR / "stress_eval.json",
         OUTPUT_DIR / "baseline_vs_feedback.json",
         DATASET_DIR / "task_suite_report.json",
@@ -116,6 +119,9 @@ def main() -> int:
         "index_only_button_press_success",
         "stress_eval_available",
         "tactile_channels",
+        "touch_sensor_count",
+        "mujoco_touch_sensors_present",
+        "sensorized_fingertip_count",
         "cap_rotation_target_deg",
         "cap_rotation_achieved_deg",
         "cap_rotation_error_deg",
@@ -140,6 +146,8 @@ def main() -> int:
         "hardware_audit_pass",
         "object_center_between_fingers_rate",
         "contact_timeline_path",
+        "judge_summary_path",
+        "evidence_index_path",
         "overall_task_success",
     ]
     missing_metrics = [metric for metric in required_metrics if metric not in summary]
@@ -186,6 +194,12 @@ def main() -> int:
         bad_values.append("stress_eval_available expected true; run run_stress_eval.py --seeds 32")
     if int(summary.get("tactile_channels", 0)) != 5:
         bad_values.append("tactile_channels expected 5")
+    if int(summary.get("touch_sensor_count", 0)) != 5:
+        bad_values.append("touch_sensor_count expected 5")
+    if not bool(summary.get("mujoco_touch_sensors_present", False)):
+        bad_values.append("mujoco_touch_sensors_present expected true")
+    if int(summary.get("sensorized_fingertip_count", 0)) != 5:
+        bad_values.append("sensorized_fingertip_count expected 5")
     if float(summary.get("cap_rotation_target_deg", 0.0)) != 224.0:
         bad_values.append("cap_rotation_target_deg expected 224")
     if float(summary.get("cap_rotation_achieved_deg", 0.0)) < 214.0:

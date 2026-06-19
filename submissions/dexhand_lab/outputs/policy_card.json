@@ -8,7 +8,7 @@
   "hybrid_cap_rotation_used": true,
   "hybrid_carry_condition": "only after stable_grasp_verified and required finger contacts are active",
   "cap_rotation_policy": "224 degree tactile-inspired minimum-jerk twist after five-finger contact verification",
-  "tactile_controller": "five-fingertip MuJoCo contact parser plus controller pressure proxy",
+  "tactile_controller": "five MuJoCo fingertip touch sensors plus contact parser and controller pressure proxy",
   "no_snap_policy": {
     "object_moves_before_stability_verify": false,
     "attach_before_verification_allowed": false,
@@ -53,7 +53,7 @@
   ],
   "limitations": [
     "The policy is not trained with reinforcement learning.",
-    "Contact measurements are reproducible controller/MuJoCo state proxies.",
+    "Contact measurements combine MuJoCo fingertip touch sensors with reproducible controller pressure proxies.",
     "Hybrid carry and rotation are used for visual stability after verification."
   ]
 }

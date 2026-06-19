@@ -25,6 +25,7 @@
   "documentation": [
     "README.md",
     "JUDGE_BRIEF.md",
+    "EVIDENCE_INDEX.md",
     "HARDWARE_ADAPTATION.md",
     "rubric_scorecard.json",
     "submission_manifest.json",
@@ -34,6 +35,7 @@
     "outputs/demo.mp4",
     "media/demo.mp4",
     "media/keyframes.png",
+    "outputs/judge_summary.json",
     "outputs/summary.json",
     "outputs/contact_timeline.json",
     "outputs/final_report.txt",
@@ -57,6 +59,7 @@
     "cap_rotation_target_deg = 224",
     "cap_rotation_achieved_deg >= 214",
     "tactile_channels = 5",
+    "touch_sensor_count = 5",
     "object_snap_events = 0",
     "load_hold_x >= 5",
     "task_gate_success_rate >= 0.9",
@@ -65,7 +68,7 @@
   "honest_limitations": [
     "simulation-native object pose perception",
     "heuristic/contact-aware controller rather than learned RL",
-    "tactile values are MuJoCo/contact-controller proxies",
+    "tactile values combine MuJoCo fingertip touch sensors with controller pressure proxies",
     "hardware audit is replay validation, not a physical trial"
   ]
 }

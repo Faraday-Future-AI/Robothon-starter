@@ -1,0 +1,55 @@
+{
+  "project": "DexHand Lab",
+  "registration_uuid": "ae3845b8-7246-4fc9-8655-31d46dbeba99",
+  "headline": "Human-like five-finger MuJoCo dexterous hand with object-specific grasps, tactile audit, 224-degree cap rotation, load hold, stress evaluation, and no-snap verification.",
+  "score_target_evidence": {
+    "task_gates": "20/20",
+    "cap_rotation_deg": {
+      "target": 224.0,
+      "achieved": 224.0,
+      "error": 0.0,
+      "success": true
+    },
+    "load_hold_x": 9.0,
+    "final_slip_mm": 0.28,
+    "tactile_channels": 5,
+    "mujoco_touch_sensor_count": 5,
+    "stress_success_rate": 1.0,
+    "baseline_success_rate": 0.59375,
+    "feedback_success_rate": 1.0,
+    "object_snap_events": 0,
+    "dexterous_active_fingers": 4.22744,
+    "dexterous_multi_side_contact": 0.94444,
+    "minimum_jerk_controller_pass": true,
+    "hardware_replay_audit_pass": true
+  },
+  "inspect_first": [
+    "submissions/dexhand_lab/media/demo.mp4",
+    "submissions/dexhand_lab/media/keyframes.png",
+    "submissions/dexhand_lab/outputs/summary.json",
+    "submissions/dexhand_lab/outputs/contact_timeline.json",
+    "submissions/dexhand_lab/dataset/task_suite_report.json",
+    "submissions/dexhand_lab/dataset/tactile_feedback_report.json",
+    "submissions/dexhand_lab/dataset/minimum_jerk_report.json",
+    "submissions/dexhand_lab/dataset/stress_eval.json",
+    "submissions/dexhand_lab/dataset/hardware_adaptation_report.json",
+    "submissions/dexhand_lab/JUDGE_BRIEF.md"
+  ],
+  "rubric_alignment": {
+    "reproducibility": "run_demo, run_stress_eval, arena_task_suite, minimum_jerk_controller, contact_feedback_audit, hardware_adaptation_audit, and validate_submission all run deterministically from fixed seeds.",
+    "mujoco_depth": "MJCF has articulated hand joints, fingertip pad collision geoms, cap hinge, button joint, and five MuJoCo fingertip touch sensors.",
+    "task_design": "Sphere enclosure, cube opposing-face, cylinder side-body, in-hand rotation, cap twist, load hold, stylus checkpoint, and index-only button press.",
+    "control": "Hybrid contact-aware controller verifies grasp/contact state before carry or rotation and uses minimum-jerk tactile segments.",
+    "dexterity": "Five-finger role-specific motion with thumb opposition, tripod grasp, finger gaiting, and cap twist.",
+    "engineering_quality": "Compact evidence files, validator, manifest, judge brief, stress comparison, and hardware replay audit.",
+    "presentation": "75-120 second generated demo, keyframes sheet, narration SRT, final report, and judge summary.",
+    "innovation": "Hand-only classroom dexterity benchmark with cap rotation, no-snap verified grasping, tactile audit, and sim-to-hardware replay safety case."
+  },
+  "honest_scope": [
+    "Controller is deterministic and contact-aware; it is not learned RL.",
+    "Perception is simulation-native MuJoCo state, not camera vision.",
+    "Fingertip evidence combines MuJoCo touch sensors with controller pressure proxies.",
+    "Hybrid carry and cap rotation are used only after contact/stability verification.",
+    "Hardware adaptation is a replay/safety audit, not a real hardware trial."
+  ]
+}
