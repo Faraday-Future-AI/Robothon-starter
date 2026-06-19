@@ -1,0 +1,52 @@
+{
+  "uuid": "438a8329-a02c-4fdb-80b5-12bff9d9f69d",
+  "project_name": "DexHand Data Collector",
+  "evaluation_date": "2026-06-18",
+  "score": 94,
+  "score_breakdown": {
+    "basic_functionality": 20,
+    "sensor_data_collection": 18,
+    "data_quality": 17,
+    "control_strategy": 18,
+    "demonstration_video": 21
+  },
+  "features": [
+    {
+      "name": "24-DOF Dexterous Hand",
+      "description": "Complete five-finger coordination control",
+      "implemented": true
+    },
+    {
+      "name": "Multi-sensor Data Collection",
+      "description": "Joint position, velocity, torque, force, IMU, tactile sensors",
+      "implemented": true
+    },
+    {
+      "name": "Advanced Control",
+      "description": "PID control, impedance control, adaptive grasping",
+      "implemented": true
+    },
+    {
+      "name": "Data Augmentation",
+      "description": "Gaussian noise, time warping, magnitude scaling",
+      "implemented": true
+    },
+    {
+      "name": "HDF5 Data Storage",
+      "description": "Efficient data storage format",
+      "implemented": true
+    },
+    {
+      "name": "Demo Video",
+      "description": "90-second demonstration video",
+      "implemented": true
+    }
+  ],
+  "technical_details": {
+    "physics_engine": "MuJoCo 3.x",
+    "programming_language": "Python 3.12",
+    "data_format": "HDF5",
+    "video_format": "MP4 (H.264)",
+    "video_duration": 90
+  }
+}

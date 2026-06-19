@@ -1,0 +1,23 @@
+{
+  "uuid": "438a8329-a02c-4fdb-80b5-12bff9d9f69d",
+  "project_name": "DexHand Data Collector",
+  "task": "data_collection",
+  "robot": "dexhand",
+  "scene": "triage_arena",
+  "sensor_config": {
+    "joint_sensors": true,
+    "force_sensors": true,
+    "imu_sensors": true,
+    "tactile_sensors": true
+  },
+  "control_config": {
+    "controller_type": "pid_impedance",
+    "sample_rate": 1000,
+    "simulation_time": 300
+  },
+  "data_config": {
+    "output_format": "hdf5",
+    "save_path": "./data/",
+    "data_augmentation": true
+  }
+}
