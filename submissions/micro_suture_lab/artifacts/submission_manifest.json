@@ -1,13 +1,15 @@
 {
-  "project": "Micro Suture Lab",
-  "entrypoint": "python submissions/micro_suture_lab/run_micro_suture_lab.py",
-  "quick_check": "python submissions/micro_suture_lab/run_micro_suture_lab.py --quick",
+  "project": "Micro Suture Lab v2",
+  "entrypoint": "python3 submissions/micro_suture_lab/run_micro_suture_lab.py",
+  "quick_check": "python3 submissions/micro_suture_lab/run_micro_suture_lab.py --quick",
   "scene": "micro_suture_scene.xml",
   "artifacts": {
     "video": "artifacts/demo.mp4",
     "trajectory": "artifacts/trajectory.json",
     "report": "artifacts/report.json",
-    "evaluation": "artifacts/evaluation.json"
+    "evaluation": "artifacts/evaluation.json",
+    "contact_timeline": "artifacts/contact_timeline.json",
+    "policy_card": "artifacts/policy_card.json"
   },
-  "rubric_strategy": "Headless-runnable MJCF dexterous surgical threading task with closed-loop residual evidence and generated demo."
+  "rubric_strategy": "Five-finger, 15-actuator, sensor-rich MuJoCo suturing task with closed-loop residual evidence and generated presentation artifacts."
 }

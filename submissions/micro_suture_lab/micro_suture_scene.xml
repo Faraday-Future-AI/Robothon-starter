@@ -1,4 +1,4 @@
-<mujoco model="micro_suture_lab">
+<mujoco model="micro_suture_lab_v2">
   <compiler angle="degree"/>
   <option timestep="0.004" gravity="0 0 -9.81">
     <flag contact="enable"/>
@@ -6,31 +6,34 @@
 
   <visual>
     <global offwidth="960" offheight="544"/>
-    <headlight ambient="0.45 0.45 0.45" diffuse="0.7 0.7 0.7"/>
+    <headlight ambient="0.42 0.42 0.42" diffuse="0.72 0.72 0.72" specular="0.25 0.25 0.25"/>
   </visual>
 
   <asset>
-    <texture name="grid" type="2d" builtin="checker" rgb1="0.72 0.78 0.80" rgb2="0.48 0.55 0.58" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.76 0.80 0.80" rgb2="0.48 0.56 0.58" width="256" height="256"/>
     <material name="floor_mat" texture="grid" texrepeat="6 6" reflectance="0.08"/>
-    <material name="steel" rgba="0.62 0.66 0.70 1" specular="0.5"/>
-    <material name="palm" rgba="0.15 0.42 0.70 1"/>
-    <material name="finger" rgba="0.05 0.72 0.64 1"/>
-    <material name="needle" rgba="0.9 0.93 0.98 1" specular="0.8"/>
-    <material name="thread" rgba="0.95 0.22 0.32 1"/>
-    <material name="gel" rgba="0.96 0.76 0.62 1"/>
-    <material name="target" rgba="0.15 0.75 0.25 1"/>
-    <material name="alert" rgba="0.9 0.15 0.12 1"/>
-    <material name="ring" rgba="0.35 0.38 0.42 1"/>
+    <material name="steel" rgba="0.60 0.64 0.68 1" specular="0.55"/>
+    <material name="palm" rgba="0.12 0.36 0.68 1"/>
+    <material name="finger" rgba="0.04 0.68 0.62 1"/>
+    <material name="tip" rgba="0.98 0.95 0.68 1"/>
+    <material name="needle" rgba="0.92 0.95 0.98 1" specular="0.85"/>
+    <material name="thread" rgba="0.94 0.18 0.30 1"/>
+    <material name="gel" rgba="0.96 0.74 0.62 1"/>
+    <material name="target" rgba="0.12 0.72 0.28 1"/>
+    <material name="alert" rgba="0.90 0.14 0.10 1"/>
+    <material name="ring" rgba="0.32 0.36 0.42 1"/>
+    <material name="zone" rgba="0.18 0.50 0.90 0.38"/>
   </asset>
 
   <worldbody>
-    <light pos="0 -0.8 2.2" dir="0.15 0.25 -1" diffuse="0.8 0.8 0.8"/>
-    <light pos="-0.8 0.6 1.4" dir="0.6 -0.4 -1" diffuse="0.35 0.38 0.42"/>
-    <geom name="floor" type="plane" size="1.6 1.2 0.05" material="floor_mat"/>
+    <light pos="0 -0.8 2.2" dir="0.15 0.25 -1" diffuse="0.82 0.82 0.82"/>
+    <light pos="-0.8 0.6 1.4" dir="0.6 -0.4 -1" diffuse="0.34 0.37 0.42"/>
+    <geom name="floor" type="plane" size="1.7 1.25 0.05" material="floor_mat"/>
 
     <body name="bench" pos="0 0 0.42">
-      <geom name="bench_top" type="box" size="0.92 0.48 0.035" material="steel" friction="1.2"/>
-      <geom name="sterile_pad" type="box" pos="-0.18 0 0.038" size="0.62 0.30 0.006" material="gel" friction="1.5"/>
+      <geom name="bench_top" type="box" size="0.94 0.50 0.035" material="steel" friction="1.2"/>
+      <geom name="sterile_pad" type="box" pos="-0.18 0 0.038" size="0.64 0.32 0.006" material="gel" friction="1.5"/>
+      <geom name="safe_corridor" type="box" pos="-0.03 0.005 0.046" size="0.55 0.030 0.002" material="zone" contype="0" conaffinity="0"/>
     </body>
 
     <body name="entry_hoop" pos="-0.32 -0.04 0.51">
@@ -83,29 +86,63 @@
     </body>
 
     <body name="gantry" pos="0 0 0.56">
-      <joint name="gantry_x" type="slide" axis="1 0 0" range="-0.72 0.58" damping="3"/>
-      <joint name="gantry_y" type="slide" axis="0 1 0" range="-0.32 0.32" damping="3"/>
-      <joint name="gantry_z" type="slide" axis="0 0 1" range="-0.08 0.22" damping="3"/>
+      <joint name="gantry_x" type="slide" axis="1 0 0" range="-0.72 0.58" damping="4"/>
+      <joint name="gantry_y" type="slide" axis="0 1 0" range="-0.32 0.32" damping="4"/>
+      <joint name="gantry_z" type="slide" axis="0 0 1" range="-0.08 0.22" damping="4"/>
       <geom name="gantry_rail" type="box" size="0.08 0.035 0.025" material="steel"/>
       <body name="palm" pos="0 0 0">
-        <joint name="wrist_yaw" type="hinge" axis="0 0 1" range="-95 95" damping="0.9"/>
-        <geom name="palm_geom" type="box" size="0.055 0.038 0.026" material="palm" friction="1.0"/>
+        <joint name="wrist_yaw" type="hinge" axis="0 0 1" range="-95 95" damping="1.0"/>
+        <geom name="palm_geom" type="box" size="0.058 0.046 0.026" material="palm" friction="1.2"/>
         <site name="palm_site" pos="0.07 0 0" size="0.010" rgba="0 1 1 0.45"/>
 
-        <body name="index_finger" pos="0.058 0.030 0.004">
-          <joint name="index_flex" type="hinge" axis="0 0 1" range="-15 75" damping="0.5"/>
-          <geom name="index_link" type="capsule" fromto="0 0 0 0.075 0 0" size="0.010" material="finger" friction="2.0"/>
-          <site name="index_tip_site" pos="0.082 0 0" size="0.010" rgba="0 1 0 0.3"/>
+        <body name="thumb" pos="0.030 -0.052 -0.004">
+          <joint name="thumb_opp" type="hinge" axis="0 0 1" range="-68 50" damping="0.5"/>
+          <geom name="thumb_prox" type="capsule" fromto="0 0 0 0.048 0 0" size="0.011" material="finger" friction="2.0"/>
+          <body name="thumb_tip" pos="0.048 0 0">
+            <joint name="thumb_distal" type="hinge" axis="0 0 1" range="-8 72" damping="0.35"/>
+            <geom name="thumb_distal_geom" type="capsule" fromto="0 0 0 0.042 0 0" size="0.009" material="tip" friction="2.2"/>
+            <site name="thumb_tip_site" pos="0.048 0 0" size="0.010" rgba="0 1 0 0.3"/>
+          </body>
         </body>
-        <body name="middle_finger" pos="0.064 0 0.000">
-          <joint name="middle_flex" type="hinge" axis="0 0 1" range="-10 82" damping="0.5"/>
-          <geom name="middle_link" type="capsule" fromto="0 0 0 0.083 0 0" size="0.011" material="finger" friction="2.0"/>
-          <site name="middle_tip_site" pos="0.090 0 0" size="0.010" rgba="0 1 0 0.3"/>
+
+        <body name="index_finger" pos="0.058 0.038 0.004">
+          <joint name="index_flex" type="hinge" axis="0 0 1" range="-15 78" damping="0.5"/>
+          <geom name="index_prox" type="capsule" fromto="0 0 0 0.052 0 0" size="0.010" material="finger" friction="2.0"/>
+          <body name="index_tip" pos="0.052 0 0">
+            <joint name="index_distal" type="hinge" axis="0 0 1" range="-5 82" damping="0.35"/>
+            <geom name="index_distal_geom" type="capsule" fromto="0 0 0 0.040 0 0" size="0.008" material="tip" friction="2.2"/>
+            <site name="index_tip_site" pos="0.046 0 0" size="0.010" rgba="0 1 0 0.3"/>
+          </body>
         </body>
-        <body name="thumb" pos="0.032 -0.044 -0.004">
-          <joint name="thumb_opp" type="hinge" axis="0 0 1" range="-65 48" damping="0.5"/>
-          <geom name="thumb_link" type="capsule" fromto="0 0 0 0.068 0 0" size="0.011" material="finger" friction="2.0"/>
-          <site name="thumb_tip_site" pos="0.075 0 0" size="0.010" rgba="0 1 0 0.3"/>
+
+        <body name="middle_finger" pos="0.064 0.012 0.000">
+          <joint name="middle_flex" type="hinge" axis="0 0 1" range="-10 84" damping="0.5"/>
+          <geom name="middle_prox" type="capsule" fromto="0 0 0 0.058 0 0" size="0.011" material="finger" friction="2.0"/>
+          <body name="middle_tip" pos="0.058 0 0">
+            <joint name="middle_distal" type="hinge" axis="0 0 1" range="-5 84" damping="0.35"/>
+            <geom name="middle_distal_geom" type="capsule" fromto="0 0 0 0.044 0 0" size="0.008" material="tip" friction="2.2"/>
+            <site name="middle_tip_site" pos="0.050 0 0" size="0.010" rgba="0 1 0 0.3"/>
+          </body>
+        </body>
+
+        <body name="ring_finger" pos="0.060 -0.014 0.000">
+          <joint name="ring_flex" type="hinge" axis="0 0 1" range="-10 78" damping="0.5"/>
+          <geom name="ring_prox" type="capsule" fromto="0 0 0 0.052 0 0" size="0.010" material="finger" friction="2.0"/>
+          <body name="ring_tip" pos="0.052 0 0">
+            <joint name="ring_distal" type="hinge" axis="0 0 1" range="-5 78" damping="0.35"/>
+            <geom name="ring_distal_geom" type="capsule" fromto="0 0 0 0.038 0 0" size="0.008" material="tip" friction="2.2"/>
+            <site name="ring_tip_site" pos="0.044 0 0" size="0.010" rgba="0 1 0 0.3"/>
+          </body>
+        </body>
+
+        <body name="little_finger" pos="0.052 -0.038 0.002">
+          <joint name="little_flex" type="hinge" axis="0 0 1" range="-12 72" damping="0.5"/>
+          <geom name="little_prox" type="capsule" fromto="0 0 0 0.046 0 0" size="0.009" material="finger" friction="2.0"/>
+          <body name="little_tip" pos="0.046 0 0">
+            <joint name="little_distal" type="hinge" axis="0 0 1" range="-5 72" damping="0.35"/>
+            <geom name="little_distal_geom" type="capsule" fromto="0 0 0 0.034 0 0" size="0.007" material="tip" friction="2.2"/>
+            <site name="little_tip_site" pos="0.040 0 0" size="0.009" rgba="0 1 0 0.3"/>
+          </body>
         </body>
       </body>
     </body>
@@ -121,19 +158,33 @@
     <framepos name="tray_pos" objtype="site" objname="tray_site"/>
     <jointpos name="button_depth" joint="button_slide"/>
     <jointpos name="wrist_yaw_pos" joint="wrist_yaw"/>
+    <jointpos name="thumb_opp_pos" joint="thumb_opp"/>
+    <jointpos name="index_flex_pos" joint="index_flex"/>
+    <jointpos name="middle_flex_pos" joint="middle_flex"/>
+    <jointpos name="ring_flex_pos" joint="ring_flex"/>
+    <jointpos name="little_flex_pos" joint="little_flex"/>
+    <touch name="thumb_touch" site="thumb_tip_site"/>
     <touch name="index_touch" site="index_tip_site"/>
     <touch name="middle_touch" site="middle_tip_site"/>
-    <touch name="thumb_touch" site="thumb_tip_site"/>
+    <touch name="ring_touch" site="ring_tip_site"/>
+    <touch name="little_touch" site="little_tip_site"/>
   </sensor>
 
   <actuator>
-    <position name="x_servo" joint="gantry_x" kp="180" ctrlrange="-0.72 0.58"/>
-    <position name="y_servo" joint="gantry_y" kp="180" ctrlrange="-0.32 0.32"/>
-    <position name="z_servo" joint="gantry_z" kp="180" ctrlrange="-0.08 0.22"/>
-    <position name="wrist_servo" joint="wrist_yaw" kp="45" ctrlrange="-1.65 1.65"/>
-    <position name="index_servo" joint="index_flex" kp="35" ctrlrange="-0.26 1.30"/>
-    <position name="middle_servo" joint="middle_flex" kp="35" ctrlrange="-0.18 1.43"/>
-    <position name="thumb_servo" joint="thumb_opp" kp="35" ctrlrange="-1.13 0.84"/>
-    <position name="button_servo" joint="button_slide" kp="80" ctrlrange="-0.035 0"/>
+    <position name="x_servo" joint="gantry_x" kp="200" ctrlrange="-0.72 0.58"/>
+    <position name="y_servo" joint="gantry_y" kp="200" ctrlrange="-0.32 0.32"/>
+    <position name="z_servo" joint="gantry_z" kp="200" ctrlrange="-0.08 0.22"/>
+    <position name="wrist_servo" joint="wrist_yaw" kp="55" ctrlrange="-1.65 1.65"/>
+    <position name="thumb_opp_servo" joint="thumb_opp" kp="42" ctrlrange="-1.18 0.87"/>
+    <position name="thumb_distal_servo" joint="thumb_distal" kp="35" ctrlrange="-0.14 1.26"/>
+    <position name="index_flex_servo" joint="index_flex" kp="42" ctrlrange="-0.26 1.36"/>
+    <position name="index_distal_servo" joint="index_distal" kp="35" ctrlrange="-0.09 1.43"/>
+    <position name="middle_flex_servo" joint="middle_flex" kp="42" ctrlrange="-0.18 1.47"/>
+    <position name="middle_distal_servo" joint="middle_distal" kp="35" ctrlrange="-0.09 1.47"/>
+    <position name="ring_flex_servo" joint="ring_flex" kp="38" ctrlrange="-0.18 1.36"/>
+    <position name="ring_distal_servo" joint="ring_distal" kp="32" ctrlrange="-0.09 1.36"/>
+    <position name="little_flex_servo" joint="little_flex" kp="34" ctrlrange="-0.21 1.26"/>
+    <position name="little_distal_servo" joint="little_distal" kp="30" ctrlrange="-0.09 1.26"/>
+    <position name="button_servo" joint="button_slide" kp="90" ctrlrange="-0.035 0"/>
   </actuator>
 </mujoco>

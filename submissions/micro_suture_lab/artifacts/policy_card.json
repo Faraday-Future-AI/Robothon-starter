@@ -1,0 +1,37 @@
+{
+  "policy_name": "Micro Suture Residual Policy v2",
+  "controller_type": "deterministic stage planner plus closed-loop residual servo/contact/slip controller",
+  "actuated_channels": 15,
+  "actuator_order": [
+    "gantry_x",
+    "gantry_y",
+    "gantry_z",
+    "wrist_yaw",
+    "thumb_opp",
+    "thumb_distal",
+    "index_flex",
+    "index_distal",
+    "middle_flex",
+    "middle_distal",
+    "ring_flex",
+    "ring_distal",
+    "little_flex",
+    "little_distal",
+    "button_slide"
+  ],
+  "sensor_modalities": [
+    "framepos",
+    "jointpos",
+    "touch"
+  ],
+  "dexterous_topology": "five-finger hand with thumb, index, middle, ring, and little fingers; 10 finger joints plus wrist/gantry/button",
+  "closed_loop_evidence": {
+    "median_raw_servo_error_m": 0.01176,
+    "median_closed_loop_servo_error_m": 0.0039,
+    "servo_error_reduction_pct": 66.84,
+    "mean_policy_confidence": 0.7465,
+    "max_grip_residual": 0.1155,
+    "peak_slip_observer_mm": 18.186
+  },
+  "reproducibility": "fixed seed, no external assets, generated video and JSON artifacts from one command"
+}
