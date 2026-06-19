@@ -1,78 +1,168 @@
-<mujoco model="dual_arm_cooperative_handover">
-    <compiler angle="degree" coordinate="local"/>
-    <option timestep="0.002" gravity="0 0 -9.81"/>
+<mujoco model="dual_arm_cooperative_factory">
 
-    <worldbody>
-        <geom name="floor" type="plane" size="5 5 0.1" rgba="0.15 0.15 0.15 1"/>
-        <light directional="true" diffuse="1 1 1" specular="0.3 0.3 0.3" pos="0 0 4" dir="0 0 -1"/>
+  <compiler angle="degree" coordinate="local"/>
 
-        <geom name="table" type="box" size="0.4 0.6 0.2" pos="0 0 0.2" rgba="0.35 0.25 0.2 1" mass="10"/>
+  <option timestep="0.002" gravity="0 0 -9.81" iterations="50" solver="Newton"/>
 
-        <geom name="target_bin" type="box" size="0.12 0.12 0.02" pos="0 0.3 0.41" rgba="0.2 0.8 0.2 0.5" contype="0" conaffinity="0"/>
+  <default>
+    <geom contype="1" conaffinity="1" condim="3" friction="0.8 0.005 0.0001"/>
+    <joint damping="1.0" limited="true"/>
+  </default>
 
-        <body name="cargo" pos="0 -0.3 0.42">
-            <joint name="cargo_free" type="free"/>
-            <geom name="cargo_geom" type="box" size="0.025 0.025 0.025" rgba="0.9 0.1 0.1 1" mass="0.05" friction="2.0 0.05 0.001" contype="1" conaffinity="1"/>
-        </body>
+  <asset>
+    <material name="table_mat"   rgba="0.35 0.22 0.10 1"/>
+    <material name="floor_mat"   rgba="0.75 0.75 0.75 1"/>
+    <material name="arm_mat"     rgba="0.55 0.55 0.60 1"/>
+    <material name="finger_mat"  rgba="0.80 0.80 0.85 1"/>
+    <material name="cube_mat"    rgba="0.90 0.15 0.10 1"/>
+    <material name="bin_mat"     rgba="0.10 0.80 0.20 0.30"/>
+  </asset>
 
-        <body name="arm_a_base" pos="-0.35 -0.1 0.4">
-            <geom name="link_a0" type="cylinder" size="0.05 0.05" rgba="0.8 0.4 0.4 1" mass="2"/>
-            <body name="link_a1" pos="0 0 0.1">
-                <joint name="joint_a1" type="hinge" axis="0 0 1" range="-180 180"/>
-                <geom type="capsule" size="0.035" fromto="0 0 0 0 0 0.25" rgba="0.8 0.4 0.4 1" mass="1"/>
-                <body name="link_a2" pos="0 0 0.25">
-                    <joint name="joint_a2" type="hinge" axis="0 1 0" range="-90 90"/>
-                    <geom type="capsule" size="0.03" fromto="0 0 0 0 0.25 0" rgba="0.8 0.4 0.4 1" mass="1"/>
-                    
-                    <body name="gripper_a_palm" pos="0 0.25 0">
-                        <geom type="box" size="0.035 0.01 0.02" rgba="0.2 0.2 0.2 1"/>
-                        <body name="left_finger_a" pos="-0.025 0.02 0">
-                            <joint name="joint_a_finger_l" type="slide" axis="1 0 0" range="0 0.025" limited="true" damping="20"/>
-                            <geom type="box" size="0.005 0.02 0.015" rgba="0.3 0.3 0.3 1" friction="2.5 0.05 0.001"/>
-                        </body>
-                        <body name="right_finger_a" pos="0.025 0.02 0">
-                            <joint name="joint_a_finger_r" type="slide" axis="-1 0 0" range="0 0.025" limited="true" damping="20"/>
-                            <geom type="box" size="0.005 0.02 0.015" rgba="0.3 0.3 0.3 1" friction="2.5 0.05 0.001"/>
-                        </body>
-                    </body>
-                </body>
-            </body>
-        </body>
+  <worldbody>
 
-        <body name="arm_b_base" pos="0.35 -0.1 0.4">
-            <geom name="link_b0" type="cylinder" size="0.05 0.05" rgba="0.4 0.4 0.8 1" mass="2"/>
-            <body name="link_b1" pos="0 0 0.1">
-                <joint name="joint_b1" type="hinge" axis="0 0 1" range="-180 180"/>
-                <geom type="capsule" size="0.035" fromto="0 0 0 0 0 0.25" rgba="0.4 0.4 0.8 1" mass="1"/>
-                <body name="link_b2" pos="0 0 0.25">
-                    <joint name="joint_b2" type="hinge" axis="0 1 0" range="-90 90"/>
-                    <geom type="capsule" size="0.03" fromto="0 0 0 0 0.25 0" rgba="0.4 0.4 0.8 1" mass="1"/>
-                    
-                    <body name="gripper_b_palm" pos="0 0.25 0">
-                        <geom type="box" size="0.035 0.01 0.02" rgba="0.2 0.2 0.2 1"/>
-                        <body name="left_finger_b" pos="-0.025 0.02 0">
-                            <joint name="joint_b_finger_l" type="slide" axis="1 0 0" range="0 0.025" limited="true" damping="20"/>
-                            <geom type="box" size="0.005 0.02 0.015" rgba="0.3 0.3 0.3 1" friction="2.5 0.05 0.001"/>
-                        </body>
-                        <body name="right_finger_b" pos="0.025 0.02 0">
-                            <joint name="joint_b_finger_r" type="slide" axis="-1 0 0" range="0 0.025" limited="true" damping="20"/>
-                            <geom type="box" size="0.005 0.02 0.015" rgba="0.3 0.3 0.3 1" friction="2.5 0.05 0.001"/>
-                        </body>
-                    </body>
-                </body>
-            </body>
-        </body>
-    </worldbody>
+    <!-- Ground -->
+    <geom name="floor" type="plane" size="5 5 0.1" pos="0 0 0"
+          material="floor_mat" contype="1" conaffinity="1"/>
 
-    <actuator>
-        <position name="motor_a1" joint="joint_a1" kp="50"/>
-        <position name="motor_a2" joint="joint_a2" kp="50"/>
-        <position name="motor_a_finger_l" joint="joint_a_finger_l" kp="40"/>
-        <position name="motor_a_finger_r" joint="joint_a_finger_r" kp="40"/>
+    <!-- Overhead light -->
+    <light name="overhead" directional="true" pos="0 0 3" dir="0 0 -1"
+           diffuse="1 1 1" specular="0.3 0.3 0.3" castshadow="true"/>
 
-        <position name="motor_b1" joint="joint_b1" kp="50"/>
-        <position name="motor_b2" joint="joint_b2" kp="50"/>
-        <position name="motor_b_finger_l" joint="joint_b_finger_l" kp="40"/>
-        <position name="motor_b_finger_r" joint="joint_b_finger_r" kp="40"/>
-    </actuator>
+    <!-- Central workspace table -->
+    <body name="table" pos="0 0 0.2">
+      <geom name="table_geom" type="box" size="0.4 0.6 0.2"
+            mass="10" material="table_mat" contype="1" conaffinity="1"/>
+    </body>
+
+    <!-- Target bin (visual only, no collision) -->
+    <body name="target_bin" pos="0 0.4 0.41">
+      <geom name="bin_geom" type="box" size="0.12 0.12 0.02"
+            material="bin_mat" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Red cargo cube (free-floating) -->
+    <body name="cube" pos="0 -0.4 0.42">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.02 0.02 0.02"
+            mass="0.05" material="cube_mat"
+            friction="1.5 0.005 0.0001"
+            contype="1" conaffinity="1"/>
+    </body>
+
+    <!-- ═══════════════════════════════════════════════
+         ARM A  –  mounted at front of table (y = -0.5)
+         ═══════════════════════════════════════════════ -->
+    <body name="armA_base" pos="0 -0.5 0.4">
+
+      <!-- Link 0: rotating base -->
+      <joint name="armA_base_rot" type="hinge" axis="0 0 1"
+             range="-90 90" damping="5" limited="true"/>
+      <geom type="cylinder" size="0.04 0.05" pos="0 0 0.05"
+            material="arm_mat" mass="0.5"/>
+
+      <!-- Link 1: shoulder / upper arm -->
+      <body name="armA_shoulder" pos="0 0 0.10">
+        <joint name="armA_shoulder_lift" type="hinge" axis="0 1 0"
+               range="-90 60" damping="5" limited="true"/>
+        <geom type="capsule" size="0.03" fromto="0 0 0 0 0 0.18"
+              material="arm_mat" mass="0.4"/>
+
+        <!-- Palm / wrist -->
+        <body name="armA_palm" pos="0 0 0.18">
+          <geom type="box" size="0.04 0.04 0.025" pos="0 0 0.012"
+                material="arm_mat" mass="0.15"/>
+
+          <!-- Left finger -->
+          <body name="armA_finger_L" pos="-0.03 0 0.04">
+            <joint name="armA_fing_L" type="slide" axis="1 0 0"
+                   range="0 0.02" limited="true" damping="20"/>
+            <geom type="box" size="0.008 0.012 0.025"
+                  material="finger_mat" mass="0.02"
+                  friction="1.5 0.005 0.0001"/>
+          </body>
+
+          <!-- Right finger -->
+          <body name="armA_finger_R" pos="0.03 0 0.04">
+            <joint name="armA_fing_R" type="slide" axis="-1 0 0"
+                   range="0 0.02" limited="true" damping="20"/>
+            <geom type="box" size="0.008 0.012 0.025"
+                  material="finger_mat" mass="0.02"
+                  friction="1.5 0.005 0.0001"/>
+          </body>
+
+        </body><!-- armA_palm -->
+      </body><!-- armA_shoulder -->
+    </body><!-- armA_base -->
+
+    <!-- ═══════════════════════════════════════════════
+         ARM B  –  mounted at back of table (y = +0.5)
+         ═══════════════════════════════════════════════ -->
+    <body name="armB_base" pos="0 0.5 0.4">
+
+      <!-- Link 0: rotating base -->
+      <joint name="armB_base_rot" type="hinge" axis="0 0 1"
+             range="-90 90" damping="5" limited="true"/>
+      <geom type="cylinder" size="0.04 0.05" pos="0 0 0.05"
+            material="arm_mat" mass="0.5"/>
+
+      <!-- Link 1: shoulder / upper arm -->
+      <body name="armB_shoulder" pos="0 0 0.10">
+        <joint name="armB_shoulder_lift" type="hinge" axis="0 1 0"
+               range="-90 60" damping="5" limited="true"/>
+        <geom type="capsule" size="0.03" fromto="0 0 0 0 0 0.18"
+              material="arm_mat" mass="0.4"/>
+
+        <!-- Palm / wrist -->
+        <body name="armB_palm" pos="0 0 0.18">
+          <geom type="box" size="0.04 0.04 0.025" pos="0 0 0.012"
+                material="arm_mat" mass="0.15"/>
+
+          <!-- Left finger -->
+          <body name="armB_finger_L" pos="-0.03 0 0.04">
+            <joint name="armB_fing_L" type="slide" axis="1 0 0"
+                   range="0 0.02" limited="true" damping="20"/>
+            <geom type="box" size="0.008 0.012 0.025"
+                  material="finger_mat" mass="0.02"
+                  friction="1.5 0.005 0.0001"/>
+          </body>
+
+          <!-- Right finger -->
+          <body name="armB_finger_R" pos="0.03 0 0.04">
+            <joint name="armB_fing_R" type="slide" axis="-1 0 0"
+                   range="0 0.02" limited="true" damping="20"/>
+            <geom type="box" size="0.008 0.012 0.025"
+                  material="finger_mat" mass="0.02"
+                  friction="1.5 0.005 0.0001"/>
+          </body>
+
+        </body><!-- armB_palm -->
+      </body><!-- armB_shoulder -->
+    </body><!-- armB_base -->
+
+  </worldbody>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ACTUATORS
+       Index map (data.ctrl):
+         0  armA_base_rot_act
+         1  armA_shoulder_act
+         2  armA_fing_L_act
+         3  armA_fing_R_act
+         4  armB_base_rot_act
+         5  armB_shoulder_act
+         6  armB_fing_L_act
+         7  armB_fing_R_act
+       ═══════════════════════════════════════════════════════ -->
+  <actuator>
+    <position name="armA_base_rot_act"   joint="armA_base_rot"      kp="40"/>
+    <position name="armA_shoulder_act"   joint="armA_shoulder_lift"  kp="40"/>
+    <position name="armA_fing_L_act"     joint="armA_fing_L"         kp="20"/>
+    <position name="armA_fing_R_act"     joint="armA_fing_R"         kp="20"/>
+
+    <position name="armB_base_rot_act"   joint="armB_base_rot"      kp="40"/>
+    <position name="armB_shoulder_act"   joint="armB_shoulder_lift"  kp="40"/>
+    <position name="armB_fing_L_act"     joint="armB_fing_L"         kp="20"/>
+    <position name="armB_fing_R_act"     joint="armB_fing_R"         kp="20"/>
+  </actuator>
+
 </mujoco>
