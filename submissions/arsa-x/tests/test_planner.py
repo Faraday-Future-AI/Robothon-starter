@@ -33,7 +33,7 @@ class TestPredefinedWorkflows:
         assert len(DOUBLE_SUTURE_WORKFLOW) == 9
 
     def test_skill_map_has_all_skills(self):
-        assert len(SKILL_MAP) == 8
+        assert len(SKILL_MAP) == 9
 
     def test_skill_map_values_are_classes(self):
         for name, cls in SKILL_MAP.items():

@@ -118,7 +118,7 @@ class SensorSuite:
         """Read raw sensor data by name from the sensordata array.
 
         Returns None if the sensor is not found.  Supports force, torque,
-        and joint-position sensors.
+        joint-position, joint-velocity, and touch sensors.
         """
         sid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, name)
         if sid < 0:
@@ -134,6 +134,77 @@ class SensorSuite:
     def wrist_torque(self) -> np.ndarray | None:
         """Return the 3-axis torque at the wrist (Nm)."""
         return self.raw_sensor("sensor_wrist_torque")
+
+    # ---- tactile sensing -----------------------------------------------------
+
+    FINGER_NAMES = ("index", "middle", "ring", "thumb")
+
+    def tactile_force(self, finger: str) -> float:
+        """Return the scalar touch magnitude for a fingertip (0-1 scale).
+
+        Uses the mjSENS_TOUCH sensor on the fingertip collision geom.
+        A value of 0 means no contact; 1 means maximum contact pressure.
+        """
+        data = self.raw_sensor(f"tactile_{finger}")
+        if data is None or len(data) == 0:
+            return 0.0
+        return float(data[0])
+
+    def finger_force(self, finger: str) -> np.ndarray | None:
+        """Return the 3-axis force vector at a fingertip site (N).
+
+        Uses the mjSENS_FORCE sensor on the fingertip site.
+        """
+        return self.raw_sensor(f"finger_force_{finger}")
+
+    def finger_torque(self, finger: str) -> np.ndarray | None:
+        """Return the 3-axis torque vector at a fingertip site (Nm)."""
+        return self.raw_sensor(f"finger_torque_{finger}")
+
+    def all_tactile(self) -> dict[str, float]:
+        """Return touch magnitude for all four fingertips."""
+        return {f: self.tactile_force(f) for f in self.FINGER_NAMES}
+
+    def all_finger_forces(self) -> dict[str, np.ndarray | None]:
+        """Return 3-axis force vectors for all four fingertips."""
+        return {f: self.finger_force(f) for f in self.FINGER_NAMES}
+
+    def grasp_force_distribution(self) -> dict[str, float]:
+        """Compute normalized force distribution across fingertips.
+
+        Returns a dict mapping finger names to their fraction of total
+        fingertip force.  Useful for detecting grip imbalance (e.g.,
+        thumb applying more force than index during pinch).
+        """
+        forces = {}
+        for f in self.FINGER_NAMES:
+            fvec = self.finger_force(f)
+            if fvec is not None:
+                forces[f] = float(np.linalg.norm(fvec))
+            else:
+                forces[f] = 0.0
+        total = sum(forces.values())
+        if total < 1e-6:
+            return {f: 0.0 for f in self.FINGER_NAMES}
+        return {f: v / total for f, v in forces.items()}
+
+    def joint_vel(self, name: str) -> float:
+        """Read joint velocity by name."""
+        jid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, name)
+        if jid < 0:
+            return 0.0
+        dof_adr = int(self.model.jnt_dofadr[jid])
+        return float(self.data.qvel[dof_adr])
+
+    def all_joint_velocities(self) -> dict[str, float]:
+        """Return velocities for all joints."""
+        velocities = {}
+        for i in range(self.model.njnt):
+            name = mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_JOINT, i)
+            if name:
+                dof_adr = int(self.model.jnt_dofadr[i])
+                velocities[name] = float(self.data.qvel[dof_adr])
+        return velocities
 
     # ---- tissue state --------------------------------------------------------
 

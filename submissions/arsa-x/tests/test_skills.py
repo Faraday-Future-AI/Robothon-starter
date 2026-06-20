@@ -8,7 +8,7 @@ import pytest
 
 from src.skills import (
     GraspNeedle, OrientNeedle, InsertNeedle, PullSuture,
-    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject,
+    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject, FingerGait,
     SkillStatus,
 )
 
@@ -237,6 +237,60 @@ class TestReleaseObject:
         assert result.status == SkillStatus.SUCCESS
 
 
+class TestFingerGait:
+    """Alternating finger contact phases for in-hand needle reorientation."""
+
+    def test_initialize_sets_cycle_params(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        skill.initialize(rotation_rad=np.pi / 6, n_cycles=3, duration=3.0)
+        assert skill._phase == "A"
+        assert skill._cycle_count == 0
+        assert skill._n_cycles == 3
+        assert skill.status == SkillStatus.RUNNING
+
+    def test_completes_successfully(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        skill.initialize(rotation_rad=np.pi / 6, n_cycles=2, duration=4.0)
+        for _ in range(2000):
+            result = skill.tick(0.002)
+            if result and result.status == SkillStatus.SUCCESS:
+                break
+        assert result is not None
+        assert result.status == SkillStatus.SUCCESS
+        assert "gait" in result.message.lower()
+
+    def test_phase_transitions(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        skill.initialize(rotation_rad=np.pi / 6, n_cycles=2, duration=4.0)
+        # First tick should be in phase A
+        skill.tick(0.002)
+        assert skill._phase == "A"
+        # Run through first phase (~1s)
+        for _ in range(500):
+            skill.tick(0.002)
+        # Should have transitioned to phase B
+        assert skill._phase == "B" or skill._cycle_count >= 1
+
+    def test_wrist_rotation_applies(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "joint7")
+        qpos_addr = int(model.jnt_qposadr[jid])
+        start_j7 = float(data.qpos[qpos_addr])
+        skill.initialize(rotation_rad=np.pi / 4, n_cycles=1, duration=2.0)
+        # Run to completion
+        for _ in range(1000):
+            result = skill.tick(0.002)
+            if result and result.status == SkillStatus.SUCCESS:
+                break
+        end_j7 = float(data.qpos[qpos_addr])
+        # Wrist should have rotated (sympathetic rotation)
+        assert end_j7 != start_j7
+
+
 class TestSkillRegistry:
     def test_get_skill_returns_correct_class(self):
         from src.skills import get_skill, SKILL_REGISTRY
@@ -248,7 +302,8 @@ class TestSkillRegistry:
         assert get_skill("regrasp_needle") == RegraspNeedle
         assert get_skill("stabilize_tissue") == StabilizeTissue
         assert get_skill("release_object") == ReleaseObject
-        assert len(SKILL_REGISTRY) == 8
+        assert get_skill("finger_gait") == FingerGait
+        assert len(SKILL_REGISTRY) == 9
 
     def test_get_skill_raises_on_unknown(self):
         from src.skills import get_skill

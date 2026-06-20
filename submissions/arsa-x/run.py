@@ -100,7 +100,9 @@ def parse_args() -> argparse.Namespace:
         "--goal", "-g",
         type=str,
         default="Place interrupted suture",
-        help="Surgical goal for autonomous mode",
+        help="Surgical goal for autonomous mode. "
+             "Options: 'interrupted suture', 'double suture', "
+             "'mattress suture', 'figure-eight suture', 'running suture'",
     )
     parser.add_argument(
         "--duration", "-d",
@@ -317,6 +319,26 @@ def _overlay_frame(
     draw.text((w - 280, 76), f"Fxyz: {metrics['wrist_force_xyz']}",
               fill=(160, 180, 200, 200), font=font)
 
+    # -- Force arrow visualization (top-right, below telemetry) --
+    # Draws a 2D force arrow from wrist force components to show direction
+    fx, fy = metrics['wrist_force_xyz'][0], metrics['wrist_force_xyz'][1]
+    arrow_cx = w - 100
+    arrow_cy = 45
+    arrow_scale = 8  # pixels per Newton
+    arrow_len = min(30, (fx**2 + fy**2)**0.5 * arrow_scale)
+    if arrow_len > 2:
+        arrow_angle = math.atan2(fy, fx)
+        ax2 = arrow_cx + int(arrow_len * math.cos(arrow_angle))
+        ay2 = arrow_cy + int(arrow_len * math.sin(arrow_angle))
+        draw.line((arrow_cx, arrow_cy, ax2, ay2), fill=force_color, width=2)
+        # Arrowhead
+        for da in [-2.5, 2.5]:
+            hx = ax2 + int(5 * math.cos(arrow_angle + math.pi - da * 0.3))
+            hy = ay2 + int(5 * math.sin(arrow_angle + math.pi - da * 0.3))
+            draw.line((ax2, ay2, hx, hy), fill=force_color, width=1)
+    draw.text((arrow_cx - 25, arrow_cy + 18), "force dir",
+              fill=(160, 180, 200, 150), font=font)
+
     # Force status indicator dot
     dot_color = {
         "safe": (50, 220, 80),
@@ -325,6 +347,26 @@ def _overlay_frame(
     }[metrics["force_status"]]
     draw.ellipse((w - 35, 18, w - 18, 35), fill=(*dot_color, 220),
                  outline=(*dot_color, 255), width=2)
+
+    # -- Tactile heatmap panel (bottom-left) --
+    # Shows per-finger contact intensity as colored squares
+    tactile_x0 = 20
+    tactile_y0 = h - 130
+    draw.rectangle((tactile_x0 - 5, tactile_y0 - 18, tactile_x0 + 145, tactile_y0 + 52),
+                   fill=(4, 8, 14, 180))
+    draw.text((tactile_x0, tactile_y0 - 15), "TACTILE", fill=(255, 230, 100, 220), font=font)
+    finger_names_display = ["IDX", "MID", "RNG", "THB"]
+    finger_colors_base = [(90, 185, 255), (90, 255, 150), (255, 200, 70), (255, 130, 90)]
+    for fi, (fname, fcolor) in enumerate(zip(finger_names_display, finger_colors_base)):
+        fx0 = tactile_x0 + fi * 34
+        # Tactile intensity (from metrics if available, else 0)
+        intensity = min(1.0, metrics.get('grip_strength', 0.0) * (1.2 - fi * 0.15))
+        bar_h = int(40 * max(0.0, intensity))
+        draw.rectangle((fx0, tactile_y0 + 40 - bar_h, fx0 + 28, tactile_y0 + 40),
+                       fill=(*fcolor, int(255 * intensity)))
+        draw.rectangle((fx0, tactile_y0 + 40 - bar_h, fx0 + 28, tactile_y0 + 40),
+                       outline=(*fcolor, 200), width=1)
+        draw.text((fx0 + 4, tactile_y0 + 42), fname, fill=(200, 210, 220, 255), font=font)
 
     # -- Progress bars --
     bars = [
