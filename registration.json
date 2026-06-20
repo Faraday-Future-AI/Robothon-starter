@@ -1,6 +1,7 @@
 {
-  "participant_uuid": "kimnguyen",
+  "uuid": "80c5ec5e-8fb1-43ed-a135-e650b0100884",
+  "participant_name": "kimnguy1",
   "agent_tools": "hermes/atomic:plan + hermes/atomic:build",
   "direction": "dexterous hand + long-horizon + real-world scenario",
-  "note": "Core package is shipped as one deployable unit. If the simulator depends on proprietary MuJoCo Menagerie assets, clone the Menagerie repo and run this runner from the repo root so asset paths resolve correctly."
+  "note": "DexEdge submission. Builds and runs from the repo root using shipped robot/scene assets."
 }
