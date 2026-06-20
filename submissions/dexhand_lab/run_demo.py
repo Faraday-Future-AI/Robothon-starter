@@ -2291,7 +2291,7 @@ def write_sensor_manifest(output_dir: Path) -> str:
             "blind_tactile_exploration_trace": "dataset/tactile_exploration_trace.csv",
             "tactile_classifier_report": "dataset/tactile_classifier_report.json",
             "adaptive_regrasp_report": "dataset/adaptive_regrasp_report.json",
-            "video_cameras": ["grasp_camera", "front_camera", "top_camera"],
+            "video_cameras": ["grasp_camera", "front_camera", "cap_camera", "top_camera"],
         },
         "touch_sensor_count": 5,
         "mujoco_touch_sensors_present": True,
