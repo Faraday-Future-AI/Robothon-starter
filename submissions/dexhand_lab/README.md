@@ -38,6 +38,20 @@ The cylinder is rotated in-hand by a contact-aware hybrid routine. The index fin
 
 The 90+ evidence upgrade adds `CAP_KNOB_ROTATION_224`. A visible marker on the cap shows a 224-degree twist after five-finger contact verification. The cap task logs target angle, achieved angle, angle error, active/counterhold fingers, cap slip, contact balance, pressure targets, and whether hybrid rotation was used.
 
+## Blind Tactile Active Perception
+
+The 95+ differentiator adds an optional blind tactile mode. When `--blind-tactile` is enabled, object labels are hidden from the controller decision path. The hand performs active probing with the index fingertip, thumb, and middle finger, estimates tactile features such as curvature, edge response, flat-face response, long-axis signal, twist affordance, and press displacement, then classifies the unknown object before choosing a grasp strategy.
+
+This is a deterministic tactile classifier and adaptive heuristic controller, not learned RL. Ground-truth labels are used only after classification for evaluation. The main outputs are `outputs/blind_tactile_summary.json`, `dataset/tactile_exploration_trace.csv`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, and `dataset/unknown_arena_report.json`.
+
+## Unknown Object Arena
+
+The command `python submissions/dexhand_lab/run_demo.py --episodes 1 --seed 42 --difficulty medium --arena unknown --blind-tactile` runs the unknown-object arena. Object order is randomized by seed, the controller probes each unknown object, predicts the object type, selects the grasp from tactile evidence, and logs whether adaptive regrasp was needed.
+
+## Adaptive Regrasp
+
+`adaptive_regrasp_policy.py` records recovery actions for low confidence, contact imbalance, slip, suspected wrong shape, cap torque failure, stylus misalignment, cube one-face contact, cylinder end/top grasp risk, and non-index button contact risk. Actions include adding thumb opposition, ring/little support, recentering, switching to cylinder side-body grasp, increasing pressure target, and controlled release/retry.
+
 ## Tactile Evidence
 
 Five fingertip channels are logged: thumb, index, middle, ring, and little. The MJCF scene includes one MuJoCo touch sensor per fingertip pad, and each logged channel includes the touch sensor value, contact active flag, contact object, normal force proxy, shear slip proxy, friction margin, contact confidence, pressure target, fingertip position, and role. The force fields are still simulation/controller evidence, not physical hardware tactile readings.
@@ -92,12 +106,17 @@ python submissions/dexhand_lab/arena_task_suite.py
 python submissions/dexhand_lab/minimum_jerk_controller.py
 python submissions/dexhand_lab/contact_feedback_audit.py
 python submissions/dexhand_lab/hardware_adaptation_audit.py
+python submissions/dexhand_lab/run_demo.py --episodes 1 --seed 42 --difficulty medium --blind-tactile
+python submissions/dexhand_lab/run_demo.py --episodes 1 --seed 42 --difficulty medium --arena unknown --blind-tactile --no-video
+python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --blind-tactile
+python submissions/dexhand_lab/tactile_active_perception.py
+python submissions/dexhand_lab/adaptive_regrasp_policy.py
 python submissions/dexhand_lab/validate_submission.py
 ```
 
 ## Outputs
 
-Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `outputs/judge_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/minimum_jerk_report.json`, `dataset/stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
+Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `media/blind_tactile_keyframes.png`, `media/tactile_classifier_panel.png`, `outputs/judge_summary.json`, `outputs/blind_tactile_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, `dataset/unknown_arena_report.json`, `dataset/minimum_jerk_report.json`, `dataset/stress_eval.json`, `dataset/blind_tactile_stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
 
 ## Limitations
 

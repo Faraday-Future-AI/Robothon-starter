@@ -1,0 +1,41 @@
+probe_id,unknown_object_id,phase,probing_finger,target_region,fingertip_position,contact_active,contact_normal_proxy,penetration_or_distance_proxy,local_surface_response,edge_detected,curvature_proxy,long_axis_proxy,contact_confidence,object_motion_before_grasp,exploration_disturbed_object,probe_success
+unknown_00_probe_00,unknown_00,EXPLORATION_START,index,approach envelope,"[0.12, 0.0, 0.456]",False,"[0.95106, 0.10816, 0.42055]",0.01,0.37437,False,0.49191,0.24675,0.571,False,False,True
+unknown_00_probe_01,unknown_00,INDEX_PROBE_FRONT,index,front surface,"[0.128, 0.00337, 0.45324]",True,"[0.80902, 0.20572, 0.42055]",0.0088,0.37437,False,0.49191,0.24675,0.60272,False,False,True
+unknown_00_probe_02,unknown_00,INDEX_PROBE_SIDE,index,lateral surface,"[0.136, 0.00364, 0.4475]",True,"[0.58779, 0.28316, 0.60092]",0.0076,0.52194,False,0.81985,0.24675,0.63444,False,False,True
+unknown_00_probe_03,unknown_00,THUMB_COUNTER_PROBE,thumb,opposing side,"[0.144, 0.00056, 0.44406]",True,"[0.30902, 0.33287, 0.42055]",0.0064,0.37437,False,0.49191,0.24675,0.66616,False,False,True
+unknown_00_probe_04,unknown_00,MIDDLE_SUPPORT_PROBE,middle,secondary support,"[0.152, -0.00303, 0.44608]",True,"[0.0, 0.35, 0.42055]",0.0052,0.37437,False,0.49191,0.24675,0.69788,False,False,True
+unknown_00_probe_05,unknown_00,EDGE_OR_CURVATURE_TEST,index,edge curvature sweep,"[0.16, -0.00384, 0.4517]",True,"[-0.30902, 0.33287, 0.60092]",0.004,0.55798,False,0.81985,0.24675,0.72961,False,False,True
+unknown_00_probe_06,unknown_00,LONG_AXIS_TEST,middle,long-axis sweep,"[0.168, -0.00112, 0.45576]",True,"[-0.58779, 0.28316, 0.42055]",0.0028,0.37437,False,0.49191,0.54833,0.76133,False,False,True
+unknown_00_probe_07,unknown_00,SHAPE_HYPOTHESIS_UPDATE,thumb,hypothesis confirmation,"[0.176, 0.00263, 0.45452]",True,"[-0.80902, 0.20572, 0.42055]",0.0016,0.37437,False,0.49191,0.24675,0.79305,False,False,True
+unknown_00_probe_08,unknown_00,CLASSIFICATION_CONFIDENCE_CHECK,index,confidence check,"[0.184, 0.00396, 0.44913]",True,"[-0.95106, 0.10816, 0.42055]",0.0004,0.37437,False,0.49191,0.24675,0.82477,False,False,True
+unknown_00_probe_09,unknown_00,GRASP_SELECTION,thumb,grasp strategy handoff,"[0.192, 0.00165, 0.44453]",True,"[-1.0, 0.0, 0.42055]",0.0,0.37437,False,0.49191,0.24675,0.85649,False,False,True
+unknown_01_probe_00,unknown_01,EXPLORATION_START,index,approach envelope,"[0.18, 0.01, 0.456]",False,"[0.95106, 0.10816, 0.41109]",0.01,0.32735,False,0.4747,0.34997,0.57572,False,False,True
+unknown_01_probe_01,unknown_01,INDEX_PROBE_FRONT,index,front surface,"[0.188, 0.01337, 0.45324]",True,"[0.80902, 0.20572, 0.41109]",0.0088,0.32735,False,0.4747,0.34997,0.6077,False,False,True
+unknown_01_probe_02,unknown_01,INDEX_PROBE_SIDE,index,lateral surface,"[0.196, 0.01364, 0.4475]",True,"[0.58779, 0.28316, 0.58514]",0.0076,0.46976,False,0.79117,0.34997,0.63969,False,False,True
+unknown_01_probe_03,unknown_01,THUMB_COUNTER_PROBE,thumb,opposing side,"[0.204, 0.01056, 0.44406]",True,"[0.30902, 0.33287, 0.41109]",0.0064,0.32735,False,0.4747,0.34997,0.67167,False,False,True
+unknown_01_probe_04,unknown_01,MIDDLE_SUPPORT_PROBE,middle,secondary support,"[0.212, 0.00697, 0.44608]",True,"[0.0, 0.35, 0.41109]",0.0052,0.32735,False,0.4747,0.34997,0.70366,False,False,True
+unknown_01_probe_05,unknown_01,EDGE_OR_CURVATURE_TEST,index,edge curvature sweep,"[0.22, 0.00616, 0.4517]",True,"[-0.30902, 0.33287, 0.58514]",0.004,0.5038,False,0.79117,0.34997,0.73564,False,False,True
+unknown_01_probe_06,unknown_01,LONG_AXIS_TEST,middle,long-axis sweep,"[0.228, 0.00888, 0.45576]",True,"[-0.58779, 0.28316, 0.41109]",0.0028,0.32735,False,0.4747,0.77771,0.76763,False,False,True
+unknown_01_probe_07,unknown_01,SHAPE_HYPOTHESIS_UPDATE,thumb,hypothesis confirmation,"[0.236, 0.01263, 0.45452]",True,"[-0.80902, 0.20572, 0.41109]",0.0016,0.32735,False,0.4747,0.34997,0.79961,False,False,True
+unknown_01_probe_08,unknown_01,CLASSIFICATION_CONFIDENCE_CHECK,index,confidence check,"[0.244, 0.01396, 0.44913]",True,"[-0.95106, 0.10816, 0.41109]",0.0004,0.32735,False,0.4747,0.34997,0.83159,False,False,True
+unknown_01_probe_09,unknown_01,GRASP_SELECTION,thumb,grasp strategy handoff,"[0.252, 0.01165, 0.44453]",True,"[-1.0, 0.0, 0.41109]",0.0,0.32735,False,0.4747,0.34997,0.86358,False,False,True
+unknown_02_probe_00,unknown_02,EXPLORATION_START,index,approach envelope,"[0.24, 0.02, 0.456]",False,"[0.95106, 0.10816, 0.21387]",0.01,0.36517,False,0.11614,0.03967,0.6585,False,False,True
+unknown_02_probe_01,unknown_02,INDEX_PROBE_FRONT,index,front surface,"[0.248, 0.02337, 0.45324]",True,"[0.80902, 0.20572, 0.21387]",0.0088,0.36517,False,0.11614,0.03967,0.69509,False,False,True
+unknown_02_probe_02,unknown_02,INDEX_PROBE_SIDE,index,lateral surface,"[0.256, 0.02364, 0.4475]",True,"[0.58779, 0.28316, 0.25646]",0.0076,0.40001,False,0.19356,0.03967,0.73167,False,False,True
+unknown_02_probe_03,unknown_02,THUMB_COUNTER_PROBE,thumb,opposing side,"[0.264, 0.02056, 0.44406]",True,"[0.30902, 0.33287, 0.21387]",0.0064,0.36517,False,0.11614,0.03967,0.76826,False,False,True
+unknown_02_probe_04,unknown_02,MIDDLE_SUPPORT_PROBE,middle,secondary support,"[0.272, 0.01697, 0.44608]",True,"[0.0, 0.35, 0.21387]",0.0052,0.36517,False,0.11614,0.03967,0.80484,False,False,True
+unknown_02_probe_05,unknown_02,EDGE_OR_CURVATURE_TEST,index,edge curvature sweep,"[0.28, 0.01616, 0.4517]",True,"[-0.30902, 0.33287, 0.25646]",0.004,0.44183,False,0.19356,0.03967,0.84142,False,False,True
+unknown_02_probe_06,unknown_02,LONG_AXIS_TEST,middle,long-axis sweep,"[0.288, 0.01888, 0.45576]",True,"[-0.58779, 0.28316, 0.21387]",0.0028,0.36517,False,0.11614,0.08816,0.87801,False,False,True
+unknown_02_probe_07,unknown_02,SHAPE_HYPOTHESIS_UPDATE,thumb,hypothesis confirmation,"[0.296, 0.02263, 0.45452]",True,"[-0.80902, 0.20572, 0.21387]",0.0016,0.36517,False,0.11614,0.03967,0.91459,False,False,True
+unknown_02_probe_08,unknown_02,CLASSIFICATION_CONFIDENCE_CHECK,index,confidence check,"[0.304, 0.02396, 0.44913]",True,"[-0.95106, 0.10816, 0.21387]",0.0004,0.36517,False,0.11614,0.03967,0.95117,False,False,True
+unknown_02_probe_09,unknown_02,GRASP_SELECTION,thumb,grasp strategy handoff,"[0.312, 0.02165, 0.44453]",True,"[-1.0, 0.0, 0.21387]",0.0,0.36517,False,0.11614,0.03967,0.98,False,False,True
+unknown_03_probe_00,unknown_03,EXPLORATION_START,index,approach envelope,"[0.0, 0.0, 0.456]",False,"[0.95106, 0.10816, 0.33921]",0.01,0.20132,False,0.34401,0.44951,0.60453,False,False,True
+unknown_03_probe_01,unknown_03,INDEX_PROBE_FRONT,index,front surface,"[0.008, 0.00337, 0.45324]",True,"[0.80902, 0.20572, 0.33921]",0.0088,0.20132,False,0.34401,0.44951,0.63812,False,False,True
+unknown_03_probe_02,unknown_03,INDEX_PROBE_SIDE,index,lateral surface,"[0.016, 0.00364, 0.4475]",True,"[0.58779, 0.28316, 0.46534]",0.0076,0.30452,False,0.57335,0.44951,0.6717,False,False,True
+unknown_03_probe_03,unknown_03,THUMB_COUNTER_PROBE,thumb,opposing side,"[0.024, 0.00056, 0.44406]",True,"[0.30902, 0.33287, 0.33921]",0.0064,0.20132,False,0.34401,0.44951,0.70529,False,False,True
+unknown_03_probe_04,unknown_03,MIDDLE_SUPPORT_PROBE,middle,secondary support,"[0.032, -0.00303, 0.44608]",True,"[0.0, 0.35, 0.33921]",0.0052,0.20132,False,0.34401,0.44951,0.73887,False,False,True
+unknown_03_probe_05,unknown_03,EDGE_OR_CURVATURE_TEST,index,edge curvature sweep,"[0.04, -0.00384, 0.4517]",True,"[-0.30902, 0.33287, 0.46534]",0.004,0.31526,False,0.57335,0.44951,0.77246,False,False,True
+unknown_03_probe_06,unknown_03,LONG_AXIS_TEST,middle,long-axis sweep,"[0.048, -0.00112, 0.45576]",True,"[-0.58779, 0.28316, 0.33921]",0.0028,0.20132,False,0.34401,0.99892,0.80604,False,False,True
+unknown_03_probe_07,unknown_03,SHAPE_HYPOTHESIS_UPDATE,thumb,hypothesis confirmation,"[0.056, 0.00263, 0.45452]",True,"[-0.80902, 0.20572, 0.33921]",0.0016,0.20132,False,0.34401,0.44951,0.83963,False,False,True
+unknown_03_probe_08,unknown_03,CLASSIFICATION_CONFIDENCE_CHECK,index,confidence check,"[0.064, 0.00396, 0.44913]",True,"[-0.95106, 0.10816, 0.33921]",0.0004,0.20132,False,0.34401,0.44951,0.87322,False,False,True
+unknown_03_probe_09,unknown_03,GRASP_SELECTION,thumb,grasp strategy handoff,"[0.072, 0.00165, 0.44453]",True,"[-1.0, 0.0, 0.33921]",0.0,0.20132,False,0.34401,0.44951,0.9068,False,False,True

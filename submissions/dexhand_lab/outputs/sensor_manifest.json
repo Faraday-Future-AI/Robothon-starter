@@ -83,6 +83,9 @@
     ],
     "contact_timeline": "outputs/contact_timeline.json",
     "tactile_taxels": "dataset/tactile_taxels.csv",
+    "blind_tactile_exploration_trace": "dataset/tactile_exploration_trace.csv",
+    "tactile_classifier_report": "dataset/tactile_classifier_report.json",
+    "adaptive_regrasp_report": "dataset/adaptive_regrasp_report.json",
     "video_cameras": [
       "grasp_camera",
       "front_camera",
@@ -105,10 +108,9 @@
     "mujoco_touch_sensor_value",
     "shear_slip_proxy",
     "load_hold_x",
-    "normal_force_proxy",
-    "shear_slip_proxy",
-    "friction_margin",
-    "contact_confidence"
+    "tactile_classifier_accuracy",
+    "adaptive_regrasp_success_rate",
+    "average_probes_per_object"
   ],
   "not_included": [
     "real camera images used for perception",

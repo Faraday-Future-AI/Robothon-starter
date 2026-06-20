@@ -19,6 +19,10 @@ This is the shortest path through the submission evidence for judges and automat
 8. `dataset/minimum_jerk_report.json` - tactile-inspired minimum-jerk controller report.
 9. `dataset/stress_eval.json` and `outputs/baseline_vs_feedback.json` - fixed-seed stress comparison.
 10. `dataset/hardware_adaptation_report.json` - simulation-to-hardware replay audit.
+11. `outputs/blind_tactile_summary.json` - blind tactile active perception summary.
+12. `dataset/tactile_classifier_report.json` - tactile shape classifier evidence.
+13. `dataset/adaptive_regrasp_report.json` - adaptive regrasp recovery evidence.
+14. `media/blind_tactile_keyframes.png` - visual proof of probing/classification/regrasp.
 
 ## Current Metrics
 
@@ -31,6 +35,17 @@ This is the shortest path through the submission evidence for judges and automat
 - Object snap events: 0
 - Stress success: 100.0%
 - Feedback vs baseline: 1.00 vs 0.59
+- Blind tactile classifier accuracy: 1.00
+- Blind tactile success rate: 1.00
+- Adaptive regrasp success rate: 1.00
+
+## New 95+ Differentiator: Blind Tactile Active Perception
+
+- Object labels are hidden from the controller when `--blind-tactile` is enabled.
+- The hand probes unknown objects with index, thumb, and middle fingertips.
+- A deterministic tactile classifier estimates curvature, edge response, long-axis signal, twist affordance, and press displacement.
+- The selected grasp strategy comes from tactile classification, then adaptive regrasp corrects low-confidence or unstable contact.
+- Evidence files: `dataset/tactile_exploration_trace.csv`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, `dataset/unknown_arena_report.json`, and `outputs/blind_tactile_summary.json`.
 
 ## Honest Scope
 

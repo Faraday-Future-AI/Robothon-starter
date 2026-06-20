@@ -51,11 +51,16 @@
         "no-snap verified grasp routine",
         "object motion only after contact verification",
         "minimum-jerk tactile-inspired trajectory segments",
-        "baseline vs feedback stress comparison"
+        "baseline vs feedback stress comparison",
+        "blind tactile probing, confidence thresholding, and adaptive regrasp"
       ],
       "files": [
         "minimum_jerk_controller.py",
+        "tactile_active_perception.py",
+        "adaptive_regrasp_policy.py",
         "dataset/minimum_jerk_report.json",
+        "dataset/tactile_classifier_report.json",
+        "dataset/adaptive_regrasp_report.json",
         "outputs/baseline_vs_feedback.json"
       ]
     },
@@ -65,11 +70,14 @@
         "independent finger timing and roles",
         "multi-side object contact",
         "finger gaiting during cylinder/cap manipulation",
-        "five-fingertip tactile evidence"
+        "five-fingertip tactile evidence",
+        "active tactile exploration of unknown objects"
       ],
       "files": [
         "outputs/contact_timeline.json",
-        "dataset/tactile_feedback_report.json"
+        "dataset/tactile_feedback_report.json",
+        "dataset/tactile_exploration_trace.csv",
+        "dataset/tactile_confusion_matrix.json"
       ]
     },
     "engineering_quality": {
@@ -91,6 +99,8 @@
         "media/keyframes.png",
         "outputs/judge_summary.json",
         "EVIDENCE_INDEX.md",
+        "media/blind_tactile_keyframes.png",
+        "media/tactile_classifier_panel.png",
         "outputs/narration.srt",
         "final report with judge-facing metrics"
       ],
@@ -104,6 +114,8 @@
     "innovation": {
       "evidence": [
         "signature cap/knob 224-degree rotation task",
+        "blind tactile active perception arena",
+        "adaptive regrasp after low-confidence probing or unstable contact",
         "tactile feedback audit",
         "load-hold recovery evidence",
         "hardware replay safety audit"

@@ -1,0 +1,21 @@
+{
+  "project": "DexHand Lab",
+  "validation_passed": true,
+  "blind_tactile_evidence": {
+    "status": "pass",
+    "blind_tactile_mode_available": true,
+    "unknown_object_arena_available": true,
+    "tactile_classifier_accuracy": 1.0,
+    "blind_tactile_success_rate": 1.0,
+    "adaptive_regrasp_success_rate": 1.0,
+    "average_probes_per_object": 5.40625,
+    "object_snap_events": 0
+  },
+  "core_evidence": {
+    "cap_rotation_success": true,
+    "load_hold_success": true,
+    "task_gate_success_rate": 1.0,
+    "feedback_success_rate": 1.0,
+    "baseline_success_rate": 0.59375
+  }
+}

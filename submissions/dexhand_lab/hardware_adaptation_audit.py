@@ -86,6 +86,10 @@ def update_summary(report: dict) -> None:
             f"Multi-side contact score: {float(summary.get('average_multi_side_contact_score_dexterous_grasps', 0.0)):.2f}",
             f"Minimum-jerk controller: {'pass' if bool(summary.get('minimum_jerk_controller_pass')) else 'pending'}",
             f"Hardware replay audit: {'pass' if bool(summary.get('hardware_audit_pass')) else 'pending'}",
+            f"Blind tactile mode: {'available' if bool(summary.get('blind_tactile_mode_available')) else 'pending'}",
+            f"Tactile classifier accuracy: {float(summary.get('tactile_classifier_accuracy', 0.0)):.2f}",
+            f"Blind tactile success: {float(summary.get('blind_tactile_success_rate', 0.0)):.2f}",
+            f"Adaptive regrasp success: {float(summary.get('adaptive_regrasp_success_rate', 0.0)):.2f}",
             f"Overall success: {str(bool(summary.get('overall_task_success'))).lower()}",
             "",
         ]

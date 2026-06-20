@@ -51,6 +51,31 @@
     "SPHERICAL_ENCLOSURE_GRASP",
     "TRIPOD_PRECISION_GRASP"
   ],
+  "active_tactile_perception_policy": {
+    "policy_type": "deterministic tactile classifier + adaptive heuristic controller",
+    "available_via_cli": "--blind-tactile",
+    "unknown_arena_cli": "--arena unknown --blind-tactile",
+    "input_signals": [
+      "fingertip contacts",
+      "MuJoCo touch sensor values",
+      "contact normal proxies",
+      "normal force/shear proxies",
+      "finger joint state",
+      "slip estimate",
+      "curvature proxy",
+      "edge response",
+      "long-axis proxy"
+    ],
+    "output_actions": [
+      "next_probe",
+      "grasp_strategy",
+      "pressure_correction",
+      "regrasp_action"
+    ],
+    "not_learned_rl": true,
+    "no_camera_vision": true,
+    "simulation_native_validation": true
+  },
   "limitations": [
     "The policy is not trained with reinforcement learning.",
     "Contact measurements combine MuJoCo fingertip touch sensors with reproducible controller pressure proxies.",

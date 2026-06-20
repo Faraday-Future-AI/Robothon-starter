@@ -135,6 +135,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run DexHand Lab deterministic stress evaluation.")
     parser.add_argument("--seeds", type=int, default=32)
     parser.add_argument("--seed-start", type=int, default=42)
+    parser.add_argument("--blind-tactile", action="store_true", help="Also run blind tactile classifier/adaptive regrasp stress evaluation.")
     args = parser.parse_args()
     if args.seeds < 1:
         raise SystemExit("--seeds must be at least 1")
@@ -162,12 +163,23 @@ def main() -> int:
         for key, value in stress["summary"].items():
             handle.write(f"{key},{value}\n")
     update_demo_evidence_files(stress["summary"])
+    if args.blind_tactile:
+        from tactile_active_perception import run_blind_tactile_stress_eval
+
+        blind_stress = run_blind_tactile_stress_eval(seeds=args.seeds, seed_start=args.seed_start)
+        comparison["blind_tactile_success_rate"] = blind_stress["blind_tactile_success_rate"]
+        comparison["tactile_classifier_accuracy"] = blind_stress["tactile_classifier_accuracy"]
+        comparison["adaptive_regrasp_success_rate"] = blind_stress["adaptive_regrasp_success_rate"]
+        (OUTPUT_DIR / "baseline_vs_feedback.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
     print("DexHand stress evaluation")
     print("-------------------------")
     print(f"Seeds: {args.seeds}")
     print(f"Baseline success rate: {comparison['baseline_success_rate'] * 100.0:.1f}%")
     print(f"Feedback success rate: {comparison['feedback_success_rate'] * 100.0:.1f}%")
     print(f"Object snap events: {comparison['object_snap_events']}")
+    if args.blind_tactile:
+        print(f"Blind tactile success rate: {comparison['blind_tactile_success_rate'] * 100.0:.1f}%")
+        print(f"Tactile classifier accuracy: {comparison['tactile_classifier_accuracy'] * 100.0:.1f}%")
     print("Saved: submissions/dexhand_lab/outputs/stress_eval.json")
     return 0
 

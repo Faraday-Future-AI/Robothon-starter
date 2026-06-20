@@ -29,6 +29,9 @@ def main() -> int:
         PROJECT_DIR / "minimum_jerk_controller.py",
         PROJECT_DIR / "contact_feedback_audit.py",
         PROJECT_DIR / "hardware_adaptation_audit.py",
+        PROJECT_DIR / "tactile_active_perception.py",
+        PROJECT_DIR / "tactile_shape_classifier.py",
+        PROJECT_DIR / "adaptive_regrasp_policy.py",
         PROJECT_DIR / "scene.xml",
         PROJECT_DIR / "human_grasp_library.py",
         PROJECT_DIR / "object_classifier.py",
@@ -44,15 +47,26 @@ def main() -> int:
         OUTPUT_DIR / "policy_card.json",
         OUTPUT_DIR / "sensor_manifest.json",
         OUTPUT_DIR / "judge_summary.json",
+        OUTPUT_DIR / "blind_tactile_summary.json",
         OUTPUT_DIR / "stress_eval.json",
         OUTPUT_DIR / "baseline_vs_feedback.json",
         OUTPUT_DIR / "stress_eval_summary.csv",
         PROJECT_DIR / "media" / "keyframes.png",
+        PROJECT_DIR / "media" / "blind_tactile_keyframes.png",
+        PROJECT_DIR / "media" / "tactile_classifier_panel.png",
         PROJECT_DIR / "media" / "demo.mp4",
         DATASET_DIR / "task_suite_report.json",
         DATASET_DIR / "task_suite.csv",
         DATASET_DIR / "tactile_feedback_report.json",
         DATASET_DIR / "tactile_taxels.csv",
+        DATASET_DIR / "tactile_exploration_trace.csv",
+        DATASET_DIR / "tactile_classifier_report.json",
+        DATASET_DIR / "tactile_confusion_matrix.json",
+        DATASET_DIR / "adaptive_regrasp_report.json",
+        DATASET_DIR / "adaptive_regrasp_trace.csv",
+        DATASET_DIR / "unknown_arena_report.json",
+        DATASET_DIR / "blind_tactile_stress_eval.json",
+        DATASET_DIR / "blind_tactile_baseline_comparison.json",
         DATASET_DIR / "minimum_jerk_report.json",
         DATASET_DIR / "minimum_jerk_trace.csv",
         DATASET_DIR / "stress_eval.json",
@@ -74,10 +88,17 @@ def main() -> int:
         OUTPUT_DIR / "policy_card.json",
         OUTPUT_DIR / "sensor_manifest.json",
         OUTPUT_DIR / "judge_summary.json",
+        OUTPUT_DIR / "blind_tactile_summary.json",
         OUTPUT_DIR / "stress_eval.json",
         OUTPUT_DIR / "baseline_vs_feedback.json",
         DATASET_DIR / "task_suite_report.json",
         DATASET_DIR / "tactile_feedback_report.json",
+        DATASET_DIR / "tactile_classifier_report.json",
+        DATASET_DIR / "tactile_confusion_matrix.json",
+        DATASET_DIR / "adaptive_regrasp_report.json",
+        DATASET_DIR / "unknown_arena_report.json",
+        DATASET_DIR / "blind_tactile_stress_eval.json",
+        DATASET_DIR / "blind_tactile_baseline_comparison.json",
         DATASET_DIR / "minimum_jerk_report.json",
         DATASET_DIR / "stress_eval.json",
         DATASET_DIR / "hardware_adaptation_report.json",
@@ -149,6 +170,15 @@ def main() -> int:
         "judge_summary_path",
         "evidence_index_path",
         "overall_task_success",
+        "blind_tactile_mode_available",
+        "unknown_object_arena_available",
+        "tactile_classifier_accuracy",
+        "classification_confidence_mean",
+        "average_probes_per_object",
+        "blind_tactile_success_rate",
+        "adaptive_regrasp_success_rate",
+        "unknown_arena_success_rate",
+        "blind_tactile_summary_path",
     ]
     missing_metrics = [metric for metric in required_metrics if metric not in summary]
     if missing_metrics:
@@ -216,12 +246,46 @@ def main() -> int:
         bad_values.append("average_active_fingers_dexterous_grasps expected >= 4.0")
     if float(summary.get("average_multi_side_contact_score_dexterous_grasps", 0.0)) < 0.80:
         bad_values.append("average_multi_side_contact_score_dexterous_grasps expected >= 0.80")
+    if not bool(summary.get("blind_tactile_mode_available", False)):
+        bad_values.append("blind_tactile_mode_available expected true")
+    if not bool(summary.get("unknown_object_arena_available", False)):
+        bad_values.append("unknown_object_arena_available expected true")
+    if float(summary.get("tactile_classifier_accuracy", 0.0)) < 0.90:
+        bad_values.append("tactile_classifier_accuracy expected >= 0.90")
+    if float(summary.get("blind_tactile_success_rate", 0.0)) < 0.80:
+        bad_values.append("blind_tactile_success_rate expected >= 0.80")
+    if float(summary.get("adaptive_regrasp_success_rate", 0.0)) < 0.80:
+        bad_values.append("adaptive_regrasp_success_rate expected >= 0.80")
+    if float(summary.get("average_probes_per_object", 0.0)) <= 0.0:
+        bad_values.append("average_probes_per_object expected > 0")
     if bad_values:
         print("DexHand validation failed")
         print("Unexpected summary values:")
         for item in bad_values:
             print(f"- {item}")
         return 1
+    validator_report = {
+        "project": "DexHand Lab",
+        "validation_passed": True,
+        "blind_tactile_evidence": {
+            "status": "pass",
+            "blind_tactile_mode_available": bool(summary.get("blind_tactile_mode_available")),
+            "unknown_object_arena_available": bool(summary.get("unknown_object_arena_available")),
+            "tactile_classifier_accuracy": summary.get("tactile_classifier_accuracy"),
+            "blind_tactile_success_rate": summary.get("blind_tactile_success_rate"),
+            "adaptive_regrasp_success_rate": summary.get("adaptive_regrasp_success_rate"),
+            "average_probes_per_object": summary.get("average_probes_per_object"),
+            "object_snap_events": summary.get("object_snap_events"),
+        },
+        "core_evidence": {
+            "cap_rotation_success": summary.get("cap_rotation_success"),
+            "load_hold_success": summary.get("load_hold_success"),
+            "task_gate_success_rate": summary.get("task_gate_success_rate"),
+            "feedback_success_rate": summary.get("feedback_success_rate"),
+            "baseline_success_rate": summary.get("baseline_success_rate"),
+        },
+    }
+    (OUTPUT_DIR / "validator_report.json").write_text(json.dumps(validator_report, indent=2), encoding="utf-8")
     print("DexHand validation passed")
     print(f"Summary: {OUTPUT_DIR / 'summary.json'}")
     return 0

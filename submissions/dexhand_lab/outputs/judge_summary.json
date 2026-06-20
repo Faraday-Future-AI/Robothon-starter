@@ -21,9 +21,19 @@
     "dexterous_active_fingers": 4.22744,
     "dexterous_multi_side_contact": 0.94444,
     "minimum_jerk_controller_pass": true,
-    "hardware_replay_audit_pass": true
+    "hardware_replay_audit_pass": true,
+    "blind_tactile_mode_available": true,
+    "unknown_object_arena_available": true,
+    "tactile_classifier_accuracy": 1.0,
+    "blind_tactile_success_rate": 1.0,
+    "adaptive_regrasp_success_rate": 1.0,
+    "average_probes_per_object": 5.40625
   },
   "inspect_first": [
+    "submissions/dexhand_lab/outputs/blind_tactile_summary.json",
+    "submissions/dexhand_lab/dataset/tactile_classifier_report.json",
+    "submissions/dexhand_lab/dataset/adaptive_regrasp_report.json",
+    "submissions/dexhand_lab/media/blind_tactile_keyframes.png",
     "submissions/dexhand_lab/media/demo.mp4",
     "submissions/dexhand_lab/media/keyframes.png",
     "submissions/dexhand_lab/outputs/summary.json",
@@ -40,10 +50,10 @@
     "mujoco_depth": "MJCF has articulated hand joints, fingertip pad collision geoms, cap hinge, button joint, and five MuJoCo fingertip touch sensors.",
     "task_design": "Sphere enclosure, cube opposing-face, cylinder side-body, in-hand rotation, cap twist, load hold, stylus checkpoint, and index-only button press.",
     "control": "Hybrid contact-aware controller verifies grasp/contact state before carry or rotation and uses minimum-jerk tactile segments.",
-    "dexterity": "Five-finger role-specific motion with thumb opposition, tripod grasp, finger gaiting, and cap twist.",
+    "dexterity": "Five-finger role-specific motion with thumb opposition, tripod grasp, finger gaiting, cap twist, active probing, and adaptive regrasp.",
     "engineering_quality": "Compact evidence files, validator, manifest, judge brief, stress comparison, and hardware replay audit.",
     "presentation": "75-120 second generated demo, keyframes sheet, narration SRT, final report, and judge summary.",
-    "innovation": "Hand-only classroom dexterity benchmark with cap rotation, no-snap verified grasping, tactile audit, and sim-to-hardware replay safety case."
+    "innovation": "Blind tactile active perception arena: labels are hidden, the hand probes unknown objects, classifies tactile features, selects a grasp, and adapts regrasp actions."
   },
   "honest_scope": [
     "Controller is deterministic and contact-aware; it is not learned RL.",
