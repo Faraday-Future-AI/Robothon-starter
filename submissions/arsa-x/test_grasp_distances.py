@@ -22,7 +22,7 @@ mujoco.mj_forward(model, data)
 
 # Initialize skill
 skill = GraspNeedle(model, data)
-skill.initialize(target_pos=(0.38, -0.08, 0.42), duration=4.0)
+skill.initialize(target_pos=(0.38, -0.08, 0.48), duration=4.0)
 
 print("\nRunning GraspNeedle skill...")
 print("="*80)

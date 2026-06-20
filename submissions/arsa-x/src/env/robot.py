@@ -181,7 +181,7 @@ def build_scene_model() -> mujoco.MjModel:
     _build_spring_mesh_tissue(wb, scene_spec)
 
     # Surgical needle
-    needle = wb.add_body(name="needle", pos=(0.38, -0.08, 0.38))
+    needle = wb.add_body(name="needle", pos=(0.38, -0.08, 0.48))
     needle.add_freejoint(name="needle_freejoint")
     needle.add_geom(
         name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,

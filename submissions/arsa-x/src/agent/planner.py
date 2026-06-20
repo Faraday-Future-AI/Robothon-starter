@@ -16,7 +16,7 @@ from ..skills import (
 # Predefined skill sequences for known surgical procedures.
 SUTURE_WORKFLOW = [
     ("stabilize_tissue", {"target_pos": (0.45, -0.02, 0.38)}),
-    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.42)}),
+    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.48)}),
     ("orient_needle", {"target_angle_deg": 45.0}),
     ("insert_needle", {}),
     ("pull_suture", {"pull_distance": 0.04}),
@@ -26,7 +26,7 @@ SUTURE_WORKFLOW = [
 
 DOUBLE_SUTURE_WORKFLOW = [
     ("stabilize_tissue", {"target_pos": (0.45, -0.02, 0.38)}),
-    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.42)}),
+    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.48)}),
     ("orient_needle", {"target_angle_deg": 45.0}),
     ("insert_needle", {}),
     ("pull_suture", {"pull_distance": 0.04}),

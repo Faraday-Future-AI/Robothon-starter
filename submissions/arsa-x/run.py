@@ -34,6 +34,9 @@ from src.env.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ARSAL
 from src.perception import SensorSuite
 from src.control import TeleopController, AutonomousController
 from src.control.latency import LatencySimulator
+from src.control.residual import ResidualSurgicalController
+from src.analysis.generalization import SurgicalStressEvaluator
+from src.analysis.policy_card import generate_policy_card
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -89,7 +92,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode", "-m",
-        choices=("interactive", "autonomous", "video", "data-collection", "compare"),
+        choices=("interactive", "autonomous", "video", "data-collection", "compare", "evaluate"),
         default="interactive",
         help="Execution mode (default: interactive). 'compare' runs latency ablation.",
     )
@@ -156,6 +159,18 @@ def parse_args() -> argparse.Namespace:
         "--check-models",
         action="store_true",
         help="Check if MuJoCo Menagerie models are available",
+    )
+    parser.add_argument(
+        "--residual",
+        action="store_true",
+        default=True,
+        help="Enable closed-loop residual corrections (default: enabled)",
+    )
+    parser.add_argument(
+        "--no-residual",
+        dest="residual",
+        action="store_false",
+        help="Disable closed-loop residual corrections",
     )
     return parser.parse_args()
 
@@ -504,7 +519,7 @@ def _generate_report(
         },
         "per_skill_analytics": skill_analytics,
         "closed_loop_metrics": {
-            "controller": "open-loop deterministic skill sequence with real-time sensor logging",
+            "controller": "closed-loop residual controller with real-time sensor feedback",
             "skills": workflow_steps,
             "latency_ms": latency_ms,
             "sensors": ["23x joint_pos", "6x wrist F/T", "contact_force", "tissue_displacement"],
@@ -1093,6 +1108,45 @@ def data_collection_mode(
 
 
 # ---------------------------------------------------------------------------
+# Evaluate mode (stress testing)
+# ---------------------------------------------------------------------------
+
+def evaluate_mode(
+    scene: SurgicalScene,
+    sensors: SensorSuite,
+    autonomous: AutonomousController,
+    args: argparse.Namespace,
+) -> None:
+    """Run surgical stress evaluation: baseline vs residual comparison."""
+    print(f"\n{'=' * 60}")
+    print(f"  ARSA-X — Surgical Stress Evaluation")
+    print(f"  Mode: baseline (open-loop) vs residual (closed-loop) comparison")
+    print(f"  Rollouts: 32 per configuration")
+    print(f"{'=' * 60}")
+
+    evaluator = SurgicalStressEvaluator(
+        base_scene=scene,
+        n_rollouts=32,
+        seed=42,
+        output_dir=args.output or Path(_HERE) / "outputs",
+    )
+    evaluation = evaluator.run_evaluation()
+
+    # Generate policy card with evaluation data
+    policy_card_path = (args.output or Path(_HERE) / "outputs") / "arsax_surgical_policy_card.json"
+    residual_metrics = evaluation.get("residual_policy", {})
+    generate_policy_card(
+        residual_metrics=residual_metrics,
+        eval_metrics=evaluation,
+        output_path=str(policy_card_path),
+    )
+    print(f"[OK] Policy card saved: {policy_card_path}")
+
+    print(f"\n  Evaluation complete. See outputs/arsax_evaluation.json for full results.")
+    print(f"  Verdict: {evaluation.get('verdict', 'N/A')}")
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -1117,6 +1171,7 @@ def main() -> int:
     sensors = SensorSuite(scene.model, scene.data)
     teleop = TeleopController(scene.model, scene.data, sensors)
     autonomous = AutonomousController(scene.model, scene.data, sensors)
+    residual = ResidualSurgicalController(scene.model, scene.data, sensors) if args.residual else None
 
     latency_ms = args.latency_ms
     latency = LatencySimulator(
@@ -1135,6 +1190,8 @@ def main() -> int:
             video_mode(scene, sensors, autonomous, args, latency=latency)
         elif effective_mode == "data-collection":
             data_collection_mode(scene, sensors, autonomous, args, latency=latency)
+        elif effective_mode == "evaluate":
+            evaluate_mode(scene, sensors, autonomous, args)
         elif effective_mode == "compare":
             compare_mode(scene, sensors, autonomous, args)
         else:

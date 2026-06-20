@@ -1,58 +1,54 @@
 {
-  "project_name": "ARSA-X — Agentic Robotic Surgery Assistant eXtended",
+  "project": "ARSA-X — Agentic Robotic Surgery Assistant eXtended",
   "registration_uuid": "8ca6327c-22be-45ea-a613-f590da407cac",
-  "participant_name": "ARSA-X Team",
-  "version": "v2-enhanced",
-  "summary": "23-DOF surgical robot (Franka Panda arm + Allegro Hand) with agentic skill abstraction layer. Autonomous interrupted suture execution with spring-mesh deformable tissue, 6-axis wrist F/T sensing, latency simulation, and multi-camera demo video with overlays and SRT subtitles.",
-  "robot_platform": {
-    "arm": "Franka Emika Panda (7 DOF)",
-    "hand": "Wonik Allegro Hand (16 DOF)",
-    "total_dof": 23,
-    "sensors": ["23x joint position", "3-axis wrist force", "3-axis wrist torque", "contact force", "tissue displacement"],
-    "actuators": "22 position actuators (7 arm + 15 hand)"
+  "participant": "Temitope Olajide",
+  "version": "2.0.0",
+  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. Combines deterministic 8-skill surgical sequence with closed-loop residual controller using 6-axis wrist F/T feedback, slip detection, and needle position servo for robust autonomous execution.",
+  "architecture": {
+    "controller": "closed-loop residual policy",
+    "base_policy": "deterministic skill sequence (8 atomic skills)",
+    "residual_policy": "proportional gain + EMA smoothing from wrist F/T, needle error, slip detection",
+    "skill_count": 8,
+    "actuated_channels": 23,
+    "hand_dof": 16
   },
-  "task": "Autonomous interrupted suture placement in MuJoCo simulation",
-  "features": [
-    "Agentic skill abstraction layer (8 atomic surgical skills)",
-    "Spring-mesh deformable tissue with mjEQ_CONNECT equality constraints",
-    "6-axis wrist force-torque sensor (mjSENS_FORCE + mjSENS_TORQUE)",
-    "Two surgical workflows: single suture (7 steps) and double suture (9 steps)",
-    "Failure detection and recovery (slip, force overload, timeout)",
-    "Configurable latency simulation (--latency-ms 50-300ms)",
-    "Multi-camera demo video with PIL overlays and SRT subtitles",
-    "Data collection mode (joint CSV + diagnostic frames + JSON metadata)"
-  ],
+  "headline_metrics": {
+    "skills": 8,
+    "tests": 134,
+    "cameras": 4,
+    "sensors": 25,
+    "hand_dof": 16,
+    "controller": "closed-loop residual",
+    "mode": "autonomous + teleop + evaluation + data-collection + compare"
+  },
   "primary_artifacts": {
+    "scene": "src/env/robot.py (programmatic MjSpec)",
     "runner": "run.py",
-    "demo_video": "outputs/arsax_demo.mp4",
     "trajectory": "outputs/arsax_trajectory.json",
     "report": "outputs/arsax_report.json",
-    "contact_timeline": "outputs/arsax_contact_timeline.json",
+    "policy_card": "outputs/arsax_surgical_policy_card.json",
+    "evaluation": "outputs/arsax_evaluation.json",
+    "video": "outputs/arsax_demo.mp4",
     "narration": "outputs/arsax_narration.srt",
-    "latency_comparison": "outputs/arsax_latency_comparison.json",
-    "evaluation_guide": "EVALUATION_GUIDE.md",
+    "contact_timeline": "outputs/arsax_contact_timeline.json",
+    "latency_comparison": "outputs/arsax_latency_comparison.json"
+  },
+  "documentation": {
     "readme": "README.md",
     "technical_overview": "TECHNICAL_OVERVIEW.md",
-    "rubric_scorecard": "rubric_scorecard.json",
-    "validator": "validate_submission.py"
+    "evaluation_guide": "EVALUATION_GUIDE.md",
+    "handoff": "handoff.md",
+    "rubric_scorecard": "rubric_scorecard.json"
   },
-  "test_suite": {
-    "total_tests": 119,
-    "test_files": [
-      "tests/test_skill_base.py",
-      "tests/test_skills.py",
-      "tests/test_planner.py",
-      "tests/test_executor.py",
-      "tests/test_latency.py"
-    ]
-  },
-  "run": {
+  "run_commands": {
     "install": "pip install -r requirements.txt && python setup.py",
-    "autonomous": "python run.py --mode autonomous",
-    "video": "python run.py --mode video --duration 120",
-    "data_collection": "python run.py --mode data-collection --duration 60",
-    "latency_demo": "python run.py --mode autonomous --latency-ms 200",
-    "validate": "python submissions/arsa-x/validate_submission.py",
+    "demo": "python run.py --mode video --duration 120",
+    "smoke_test": "python run.py --mode video --duration 10 --fps 10",
+    "evaluate": "python run.py --mode evaluate",
+    "compare": "python run.py --mode compare --latency-ms 200",
+    "interactive": "python run.py",
+    "validate": "python validate_submission.py",
     "tests": "python -m pytest tests/ -v"
-  }
+  },
+  "pr_url": "https://github.com/Faraday-Future-AI/Robothon-starter/pull/NUMBER"
 }

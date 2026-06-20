@@ -52,7 +52,7 @@ class TestGraspNeedle:
         model, data = model_and_data
         skill = GraspNeedle(model, data)
         skill.initialize()
-        assert np.allclose(skill._target, [0.38, -0.08, 0.42])
+        assert np.allclose(skill._target, [0.38, -0.08, 0.48])
 
 
 class TestOrientNeedle:
