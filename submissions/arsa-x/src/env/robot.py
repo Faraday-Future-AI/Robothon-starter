@@ -1,0 +1,492 @@
+"""Combined ARSA-X robot: Franka Emika Panda arm + Allegro Hand.
+
+Uses MuJoCo 3.x MjSpec.attach() to compose the two models.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
+# ---------------------------------------------------------------------------
+# Joint name lists
+# ---------------------------------------------------------------------------
+# Prefixes — only needed for Allegro Hand (material name conflicts)
+HAND_PREFIX = "hand_"
+
+PANDA_JOINTS = ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint7"]
+ALLEGRO_JOINTS = [
+    f"{HAND_PREFIX}ffj0", f"{HAND_PREFIX}ffj1", f"{HAND_PREFIX}ffj2", f"{HAND_PREFIX}ffj3",
+    f"{HAND_PREFIX}mfj0", f"{HAND_PREFIX}mfj1", f"{HAND_PREFIX}mfj2", f"{HAND_PREFIX}mfj3",
+    f"{HAND_PREFIX}rfj0", f"{HAND_PREFIX}rfj1", f"{HAND_PREFIX}rfj2", f"{HAND_PREFIX}rfj3",
+    f"{HAND_PREFIX}thj0", f"{HAND_PREFIX}thj1", f"{HAND_PREFIX}thj2", f"{HAND_PREFIX}thj3",
+]
+
+# ---------------------------------------------------------------------------
+# Predefined hand poses (keys must include HAND_PREFIX)
+# ---------------------------------------------------------------------------
+def _hp(name): return f"{HAND_PREFIX}{name}"
+
+ALLEGRO_OPEN = {_hp("ffj0"): 0.0, _hp("ffj1"): 0.0, _hp("ffj2"): 0.0, _hp("ffj3"): 0.0,
+                _hp("mfj0"): 0.0, _hp("mfj1"): 0.0, _hp("mfj2"): 0.0, _hp("mfj3"): 0.0,
+                _hp("rfj0"): 0.0, _hp("rfj1"): 0.0, _hp("rfj2"): 0.0, _hp("rfj3"): 0.0,
+                _hp("thj0"): 0.8, _hp("thj1"): 0.2, _hp("thj2"): 0.0, _hp("thj3"): 0.0}
+
+ALLEGRO_CLOSE = {_hp("ffj0"): 0.0, _hp("ffj1"): 1.2, _hp("ffj2"): 1.2, _hp("ffj3"): 1.2,
+                 _hp("mfj0"): 0.0, _hp("mfj1"): 1.2, _hp("mfj2"): 1.2, _hp("mfj3"): 1.2,
+                 _hp("rfj0"): 0.0, _hp("rfj1"): 1.2, _hp("rfj2"): 1.2, _hp("rfj3"): 1.2,
+                 _hp("thj0"): 0.8, _hp("thj1"): 0.8, _hp("thj2"): 1.0, _hp("thj3"): 1.2}
+
+ALLEGRO_PINCH = {_hp("ffj0"): 0.0, _hp("ffj1"): 0.8, _hp("ffj2"): 0.8, _hp("ffj3"): 0.8,
+                 _hp("mfj0"): 0.0, _hp("mfj1"): 0.0, _hp("mfj2"): 0.0, _hp("mfj3"): 0.0,
+                 _hp("rfj0"): 0.0, _hp("rfj1"): 0.0, _hp("rfj2"): 0.0, _hp("rfj3"): 0.0,
+                 _hp("thj0"): 0.6, _hp("thj1"): 0.6, _hp("thj2"): 0.8, _hp("thj3"): 0.8}
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+_HERE = Path(__file__).resolve().parent.parent.parent
+_VENDOR = _HERE / "vendor" / "mujoco_menagerie"
+PANDA_DIR = _VENDOR / "franka_emika_panda"
+ALLEGRO_DIR = _VENDOR / "wonik_allegro"
+MANAGERIE_MISSING = not (PANDA_DIR.exists() and ALLEGRO_DIR.exists())
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _camera_xyaxes(
+    pos: tuple[float, float, float],
+    target: tuple[float, float, float],
+) -> tuple[float, float, float, float, float, float]:
+    """Compute xyaxes so the camera at *pos* looks at *target*.
+
+    The result is a 6-tuple ``(x1, x2, x3, y1, y2, y3)`` suitable for
+    ``MjSpec.body.add_camera(xyaxes=...)``.  The camera's y-axis (image "up")
+    is aligned as closely as possible to the world +z direction.
+    """
+    pos_a = np.array(pos, dtype=float)
+    tgt_a = np.array(target, dtype=float)
+
+    # z-axis = direction from target → camera (camera looks along -z)
+    z = pos_a - tgt_a
+    zn = np.linalg.norm(z)
+    if zn < 1e-10:
+        z = np.array([0.0, 0.0, 1.0])
+    else:
+        z /= zn
+
+    # x-axis = cross(up, z) — "right" in the image
+    up = np.array([0.0, 0.0, 1.0])
+    x = np.cross(up, z)
+    xn = np.linalg.norm(x)
+    if xn < 1e-10:
+        # Camera pointing straight up/down — use world-y as up
+        up = np.array([0.0, 1.0, 0.0])
+        x = np.cross(up, z)
+        xn = np.linalg.norm(x)
+        if xn < 1e-10:
+            x = np.array([1.0, 0.0, 0.0])
+        else:
+            x /= xn
+    else:
+        x /= xn
+
+    # y-axis = cross(z, x) — "up" in the image (orthogonal to z and x)
+    y = np.cross(z, x)
+    return (float(x[0]), float(x[1]), float(x[2]), float(y[0]), float(y[1]), float(y[2]))
+
+
+# ---------------------------------------------------------------------------
+# Model building
+# ---------------------------------------------------------------------------
+
+def build_combined_model() -> mujoco.MjModel:
+    """Build the combined Panda arm + Allegro Hand model.
+
+    Uses MjSpec.attach() to compose the two Menagerie models.
+    The Allegro Hand is attached at the Panda end-effector attachment site.
+    """
+    panda_xml = str((PANDA_DIR / "panda_nohand.xml").resolve())
+    allegro_xml = str((ALLEGRO_DIR / "right_hand.xml").resolve())
+
+    panda_spec = mujoco.MjSpec.from_file(panda_xml)
+    allegro_spec = mujoco.MjSpec.from_file(allegro_xml)
+
+    # Find the attachment site on the Panda
+    attach_body = panda_spec.body("attachment")
+    if attach_body is None:
+        raise RuntimeError("Could not find 'attachment' body in Panda model")
+
+    attach_site = attach_body.first_site()
+    if attach_site is None:
+        raise RuntimeError("No site found on Panda attachment body")
+
+    # Attach the Allegro Hand at the Panda attachment site (no prefix)
+    panda_spec.attach(allegro_spec, prefix=HAND_PREFIX, site=attach_site)
+
+    # Compile
+    model = panda_spec.compile()
+    if model is None:
+        raise RuntimeError("Failed to compile combined Panda+Allegro model")
+    return model
+
+
+def build_scene_model() -> mujoco.MjModel:
+    """Build the complete surgical scene with robot, table, tissue, needle.
+
+    Uses a two-step approach:
+      1. Build the scene spec with all environment elements.
+      2. Load the combined robot model and add it via attach().
+    """
+    # ----- Step 1: Build the scene spec ------------------------------------
+    scene_spec = mujoco.MjSpec()
+    scene_spec.option.timestep = 0.002
+    scene_spec.option.gravity = (0.0, 0.0, -9.81)
+    scene_spec.option.iterations = 100
+    scene_spec.compiler.balanceinertia = 1
+    scene_spec.visual.global_.offwidth = 1280
+    scene_spec.visual.global_.offheight = 720
+
+    wb = scene_spec.worldbody
+
+    # Floor
+    wb.add_geom(
+        name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE,
+        size=(0, 0, 0.05), rgba=(0.08, 0.10, 0.12, 1.0),
+        contype=1, conaffinity=1,
+    )
+
+    # Surgical table
+    table = wb.add_body(name="table", pos=(0.5, 0.0, 0.0))
+    table.add_geom(
+        name="table_top", type=mujoco.mjtGeom.mjGEOM_BOX,
+        size=(0.35, 0.25, 0.015), pos=(0, 0, 0.35),
+        rgba=(0.55, 0.55, 0.58, 1.0),
+        contype=3, conaffinity=3,
+    )
+    for leg_pos in [(-0.30, -0.20), (-0.30, 0.20), (0.30, -0.20), (0.30, 0.20)]:
+        table.add_geom(
+            name=f"table_leg_{leg_pos[0]}_{leg_pos[1]}",
+            type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+            size=(0.015, 0.35), pos=(*leg_pos, 0.35),
+            rgba=(0.4, 0.4, 0.42, 1.0),
+            contype=3, conaffinity=3,
+        )
+
+    # ----- Tissue: spring-mass grid (deformable) -----
+    _build_spring_mesh_tissue(wb, scene_spec)
+
+    # Surgical needle
+    needle = wb.add_body(name="needle", pos=(0.38, -0.08, 0.38))
+    needle.add_freejoint(name="needle_freejoint")
+    needle.add_geom(
+        name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+        size=(0.003, 0.020), pos=(0.0, 0.0, 0.0),
+        quat=(0.7071, 0.0, 0.7071, 0.0),
+        rgba=(0.85, 0.85, 0.88, 1.0), condim=6,
+        friction=(0.8, 0.05, 0.005),
+    )
+    # Suture thread (visual-only)
+    needle.add_geom(
+        name="suture_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+        size=(0.0008, 0.08), pos=(-0.025, 0.0, 0.0),
+        rgba=(0.9, 0.9, 0.2, 0.8), contype=0, conaffinity=0,
+    )
+
+    # Instruments tray
+    tray = wb.add_body(name="tray", pos=(0.75, -0.18, 0.36))
+    tray.add_geom(
+        name="tray_base", type=mujoco.mjtGeom.mjGEOM_BOX,
+        size=(0.08, 0.04, 0.005), rgba=(0.25, 0.25, 0.28, 1.0),
+    )
+
+    # Lights
+    wb.add_light(
+        name="light_dome", pos=(0.5, -0.8, 1.5),
+        dir=(0.0, 0.6, -1.0),
+    )
+    wb.add_light(
+        name="light_surgical", pos=(0.4, 0.0, 1.2),
+        dir=(0.0, 0.0, -1.0),
+    )
+    wb.add_light(
+        name="light_fill", pos=(-0.3, 0.6, 0.8),
+        dir=(0.5, -0.3, -1.0),
+    )
+
+    # ----- Cameras (compute xyaxes so all point at surgical area) -----
+    table_center = (0.5, 0.0, 0.35)
+    tissue_center = (0.45, -0.02, 0.37)
+    wide_target = (0.4, -0.3, 0.55)  # higher and left-of-center to frame the full robot + table
+
+    wb.add_camera(
+        name="cam_wide", pos=(0.0, -1.0, 0.8),
+        xyaxes=_camera_xyaxes((0.0, -1.0, 0.8), wide_target),
+    )
+    wb.add_camera(
+        name="cam_overhead", pos=(0.5, -0.5, 0.85),
+        xyaxes=_camera_xyaxes((0.5, -0.5, 0.85), table_center),
+    )
+    wb.add_camera(
+        name="cam_endoscopic", pos=(0.35, -0.35, 0.65),
+        xyaxes=_camera_xyaxes((0.35, -0.35, 0.65), tissue_center),
+    )
+    wb.add_camera(
+        name="cam_side", pos=(0.85, 0.40, 0.70),
+        xyaxes=_camera_xyaxes((0.85, 0.40, 0.70), table_center),
+    )
+
+    # ----- Step 2: Attach the robot -----------------------------------------
+    panda_xml = str((PANDA_DIR / "panda_nohand.xml").resolve())
+    allegro_xml = str((ALLEGRO_DIR / "right_hand.xml").resolve())
+
+    panda_spec = mujoco.MjSpec.from_file(panda_xml)
+    allegro_spec = mujoco.MjSpec.from_file(allegro_xml)
+
+    # Attach Allegro Hand to Panda end-effector
+    attach_body = panda_spec.body("attachment")
+    if attach_body is None:
+        raise RuntimeError("Could not find 'attachment' body")
+    attach_site = attach_body.first_site()
+    if attach_site is None:
+        raise RuntimeError("No site on attachment body")
+    panda_spec.attach(allegro_spec, prefix=HAND_PREFIX, site=attach_site)
+
+    # --- Add explicit fingertip collision geometry (for pinch grasp detection) ---
+    fingertip_configs = [
+        ("hand_ff_distal", (0.0, 0.0, 0.010)),  # Index fingertip
+        ("hand_th_distal", (0.0, 0.0, 0.010)),  # Thumb tip
+    ]
+    for body_name, geom_offset in fingertip_configs:
+        ft_body = panda_spec.body(body_name)
+        if ft_body is not None:
+            ft_body.add_geom(
+                name=f"{body_name}_collision",
+                type=mujoco.mjtGeom.mjGEOM_SPHERE,
+                size=(0.008,),
+                pos=geom_offset,
+                rgba=(0.9, 0.7, 0.5, 0.3),
+                contype=3,
+                conaffinity=3,
+                condim=6,
+                friction=(0.8, 0.05, 0.005),
+            )
+
+    # Create an attachment point in the scene and attach the Panda (no prefix)
+    root = wb.add_body(name="robot_root", pos=(0.08, 0.0, 0.0))
+    root.add_site(name="robot_attach_site")
+    robot_site = root.first_site()
+    scene_spec.attach(panda_spec, prefix="", site=robot_site)
+
+    # ----- Step 3: Add sensors ----------------------------------------------
+    _add_sensors(scene_spec, PANDA_JOINTS + ALLEGRO_JOINTS)
+
+    # Compile
+    model = scene_spec.compile()
+    if model is None:
+        raise RuntimeError("Failed to compile scene model")
+    return model
+
+
+def _build_spring_mesh_tissue(wb: mujoco.MjsBody, spec: mujoco.MjSpec) -> None:
+    """Build a deformable spring-mesh tissue from sphere geoms + equality constraints.
+
+    Creates a grid of small sphere bodies with free joints so each can move
+    independently.  Adjacent spheres are linked by ``mjEQ_CONNECT`` equality
+    constraints with compliance (solref/solimp), creating a spring-like mesh.
+    Corner spheres are welded to the table to anchor the mesh.
+
+    Uses ``mujoco.MjSpecEquality`` objects appended to ``spec.equality`` list.
+    """
+    rows, cols = 5, 4
+    spacing_x = 0.038
+    spacing_y = 0.032
+    center_x = 0.45
+    center_y = -0.02
+    z_surface = 0.370
+    sphere_r = 0.007
+
+    # Cache table body reference for anchor constraints
+    table_body = spec.body("table")
+
+    bodies: list[list[mujoco.MjsBody]] = []
+    for r in range(rows):
+        row_bodies: list[mujoco.MjsBody] = []
+        for c in range(cols):
+            x = center_x + (c - (cols - 1) / 2) * spacing_x
+            y = center_y + (r - (rows - 1) / 2) * spacing_y
+
+            body = wb.add_body(
+                name=f"tissue_s_{r}_{c}",
+                pos=(x, y, z_surface),
+            )
+            body.add_freejoint(name=f"tissue_j_{r}_{c}")
+            body.add_geom(
+                name=f"tissue_g_{r}_{c}",
+                type=mujoco.mjtGeom.mjGEOM_SPHERE,
+                size=(sphere_r,),
+                rgba=(0.75, 0.35, 0.28, 0.92),
+                condim=6,
+                friction=(0.5, 0.01, 0.01),
+            )
+            row_bodies.append(body)
+        bodies.append(row_bodies)
+
+    # Helper: create a connect constraint between two bodies
+    def _connect(b1: mujoco.MjsBody, b2: mujoco.MjsBody, name: str,
+                 solref: tuple[float, float] = (0.02, 0.8),
+                 solimp: tuple[float, float, float, float, float] = (0.1, 0.95, 0.05, 0.5, 0.5)) -> None:
+        eq = spec.add_equality()
+        eq.name = name
+        eq.type = mujoco.mjtEq.mjEQ_CONNECT
+        eq.objtype = mujoco.mjtObj.mjOBJ_BODY
+        eq.name1 = b1.name
+        eq.name2 = b2.name
+        eq.data = [0.0] * 11
+        eq.solref = list(solref)
+        eq.solimp = list(solimp)
+
+    # Helper: create a weld constraint (for anchors)
+    def _weld(b1: mujoco.MjsBody, b2: mujoco.MjsBody | None, name: str,
+              solref: tuple[float, float] = (0.01, 1.0),
+              solimp: tuple[float, float, float, float, float] = (0.8, 0.95, 0.01, 0.5, 0.5)) -> None:
+        eq = spec.add_equality()
+        eq.name = name
+        eq.type = mujoco.mjtEq.mjEQ_WELD
+        eq.objtype = mujoco.mjtObj.mjOBJ_BODY
+        eq.name1 = b1.name
+        if b2 is not None:
+            eq.name2 = b2.name
+        eq.data = [0.0] * 11
+        eq.solref = list(solref)
+        eq.solimp = list(solimp)
+
+    # --- Link adjacent spheres with CONNECT equality constraints ---
+    for r in range(rows):
+        for c in range(cols):
+            # Right neighbour
+            if c + 1 < cols:
+                _connect(bodies[r][c], bodies[r][c + 1], f"tissue_eq_r{r}_{c}")
+            # Down neighbour
+            if r + 1 < rows:
+                _connect(bodies[r][c], bodies[r + 1][c], f"tissue_eq_d{r}_{c}")
+            # Diagonal (stability)
+            if r + 1 < rows and c + 1 < cols:
+                _connect(bodies[r][c], bodies[r + 1][c + 1], f"tissue_eq_diag{r}_{c}",
+                         solref=(0.03, 0.6))
+
+    # --- Corner spheres: weld to the table to anchor the mesh ---
+    if table_body is not None:
+        for r, c in [(0, 0), (0, cols - 1), (rows - 1, 0), (rows - 1, cols - 1)]:
+            _weld(bodies[r][c], table_body, f"tissue_anchor_{r}_{c}")
+
+
+def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
+    """Add joint position sensors for all robot joints and wrist F/T sensors.
+
+    Creates MuJoCo JOINT_POS sensor elements that track every joint angle
+    in the robot arm and dexterous hand.  Also adds a 6-axis force-torque
+    sensor at the wrist (attachment site between arm and hand) to enable
+    force-aware perception.
+    """
+    # 23 joint position sensors
+    for jn in all_joints:
+        s = spec.add_sensor(f"sensor_{jn}", type=mujoco.mjtSensor.mjSENS_JOINTPOS)
+        s.objtype = mujoco.mjtObj.mjOBJ_JOINT
+        s.objname = jn
+
+    # Wrist 6-axis force-torque sensor (at the Panda attachment site)
+    wrist_force = spec.add_sensor(
+        "sensor_wrist_force", type=mujoco.mjtSensor.mjSENS_FORCE,
+    )
+    wrist_force.objtype = mujoco.mjtObj.mjOBJ_SITE
+    wrist_force.objname = "attachment_site"
+
+    wrist_torque = spec.add_sensor(
+        "sensor_wrist_torque", type=mujoco.mjtSensor.mjSENS_TORQUE,
+    )
+    wrist_torque.objtype = mujoco.mjtObj.mjOBJ_SITE
+    wrist_torque.objname = "attachment_site"
+
+
+# ---------------------------------------------------------------------------
+# Utility
+# ---------------------------------------------------------------------------
+
+def get_joint_qposadr(model: mujoco.MjModel, name: str) -> int:
+    jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+    if jid < 0:
+        raise KeyError(f"Joint {name!r} not found")
+    return int(model.jnt_qposadr[jid])
+
+
+# ---------------------------------------------------------------------------
+# Robot interface
+# ---------------------------------------------------------------------------
+
+class ARSALRobot:
+    """High-level interface for the combined Panda + Allegro Hand robot."""
+
+    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData):
+        self.model = model
+        self.data = data
+        self._cache_addrs()
+
+    def _cache_addrs(self):
+        self._panda_qpos: dict[str, int] = {}
+        self._allegro_qpos: dict[str, int] = {}
+        for jn in PANDA_JOINTS:
+            try:
+                self._panda_qpos[jn] = get_joint_qposadr(self.model, jn)
+            except KeyError:
+                pass
+        for jn in ALLEGRO_JOINTS:
+            try:
+                self._allegro_qpos[jn] = get_joint_qposadr(self.model, jn)
+            except KeyError:
+                pass
+
+    def set_panda_joint(self, name: str, value: float) -> None:
+        if name in self._panda_qpos:
+            self.data.qpos[self._panda_qpos[name]] = float(value)
+
+    def set_panda_pose(self, joint_values: dict[str, float]) -> None:
+        for n, v in joint_values.items():
+            self.set_panda_joint(n, v)
+
+    def get_panda_joints(self) -> dict[str, float]:
+        return {jn: float(self.data.qpos[self._panda_qpos[jn]])
+                for jn in PANDA_JOINTS if jn in self._panda_qpos}
+
+    def set_allegro_joint(self, name: str, value: float) -> None:
+        if name in self._allegro_qpos:
+            self.data.qpos[self._allegro_qpos[name]] = float(value)
+
+    def set_allegro_pose(self, pose: dict[str, float]) -> None:
+        for n, v in pose.items():
+            self.set_allegro_joint(n, v)
+
+    def set_allegro_open(self) -> None:
+        self.set_allegro_pose(ALLEGRO_OPEN)
+
+    def set_allegro_close(self) -> None:
+        self.set_allegro_pose(ALLEGRO_CLOSE)
+
+    def set_allegro_pinch(self) -> None:
+        self.set_allegro_pose(ALLEGRO_PINCH)
+
+    def end_effector_pos(self) -> np.ndarray:
+        bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "attachment")
+        if bid < 0:
+            return np.zeros(3)
+        return self.data.xpos[bid].copy()
+
+    def end_effector_quat(self) -> np.ndarray:
+        bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "attachment")
+        if bid < 0:
+            return np.array([1.0, 0.0, 0.0, 0.0])
+        return self.data.xquat[bid].copy()

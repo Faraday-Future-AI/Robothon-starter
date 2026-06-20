@@ -46,5 +46,12 @@
     "license": "Apache-2.0",
     "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand",
     "good_for": ["high-DOF hand control", "fine manipulation", "teleoperation"]
+  },
+  {
+    "name": "ARSA-X",
+    "type": "surgical robot (Franka Panda + Allegro Hand)",
+    "license": "MIT",
+    "source": "submissions/arsa-x/",
+    "good_for": ["robotic surgery simulation", "dexterous manipulation", "autonomous suturing", "force-aware manipulation"]
   }
 ]
