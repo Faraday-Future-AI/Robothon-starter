@@ -1,0 +1,265 @@
+<mujoco model="hand_on_piano_v2">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse="0.4 0.4 0.4" ambient="0.3 0.3 0.3"/>
+    <global azimuth="120" elevation="-20" offwidth="1280" offheight="720"/>
+  </visual>
+
+  <default>
+    <!-- finger phalanx links -->
+    <default class="phalanx">
+      <geom type="capsule" size="0.008" rgba="0.85 0.7 0.6 1"
+            friction="1.2 0.02 0.001" condim="4"/>
+      <joint type="hinge" axis="1 0 0" range="-1.7 0.3"
+             damping="0.05" stiffness="0.3" armature="0.001"/>
+    </default>
+    <!-- finger position actuators -->
+    <default class="finger_act">
+      <position kp="3" ctrlrange="-1.7 0.3"/>
+    </default>
+    <!-- piano keys: hinge that pivots down about its back edge, spring-return -->
+    <default class="key">
+      <joint type="hinge" axis="1 0 0" pos="0 0 0"
+             range="-0.12 0.0" stiffness="40" damping="1.2" armature="0.002"/>
+      <geom type="box" friction="1.2 0.02 0.001" condim="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker"
+             rgb1="0.2 0.3 0.4" rgb2="0.25 0.35 0.45"
+             width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="8 8"
+              reflectance="0.2"/>
+    <material name="palm_mat" rgba="0.3 0.3 0.35 1"/>
+    <material name="rail_mat" rgba="0.15 0.15 0.18 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="sun" directional="true" diffuse="0.8 0.8 0.8"
+           pos="0 -0.5 1.5" dir="0 0.3 -1"/>
+
+    <!-- Fixed demo camera: in front of the keyboard (the +y side where the
+         key fronts dip), above, looking back and down. The keyboard is wider
+         now (7 keys) so the camera sits a little further back / wider FOV than
+         v1 to frame the whole keyboard + the sliding wrist. -->
+    <camera name="overview" pos="0 0.74 0.5" fovy="58"
+            xyaxes="-1 0 0 0 -0.5 0.866"/>
+
+    <geom name="floor" type="plane" size="3 3 0.1" material="grid"/>
+
+    <!-- A thin static rail behind the keys, purely to read as the slide track
+         the wrist carriage travels along (visual context for the prismatic
+         joint). -->
+    <geom name="slide_rail" type="box" pos="0 -0.06 0.085"
+          size="0.20 0.012 0.006" material="rail_mat"/>
+
+    <!-- =============== PIANO KEYBOARD (7 keys) =============== -->
+    <!-- Seven color-coded keys (a rainbow, low->high = C..B). Each is a hinge
+         pivoting about its back edge that springs back up; a touch sensor sits
+         on each key top. Key spacing P = 0.045 m matches the finger spacing so
+         the 5 fingers line up one-per-key at any slide offset. -->
+    <body name="keyboard" pos="0 0 0">
+      <!-- key0 C  red -->
+      <body name="key0" pos="-0.135 0 0.02">
+        <joint name="key0_joint" class="key"/>
+        <geom name="key0_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.85 0.20 0.20 1"/>
+        <site name="key0_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+      <!-- key1 D  orange -->
+      <body name="key1" pos="-0.090 0 0.02">
+        <joint name="key1_joint" class="key"/>
+        <geom name="key1_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.95 0.55 0.15 1"/>
+        <site name="key1_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+      <!-- key2 E  yellow -->
+      <body name="key2" pos="-0.045 0 0.02">
+        <joint name="key2_joint" class="key"/>
+        <geom name="key2_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.90 0.85 0.20 1"/>
+        <site name="key2_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+      <!-- key3 F  green -->
+      <body name="key3" pos="0.000 0 0.02">
+        <joint name="key3_joint" class="key"/>
+        <geom name="key3_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.20 0.75 0.30 1"/>
+        <site name="key3_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+      <!-- key4 G  blue -->
+      <body name="key4" pos="0.045 0 0.02">
+        <joint name="key4_joint" class="key"/>
+        <geom name="key4_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.20 0.40 0.90 1"/>
+        <site name="key4_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+      <!-- key5 A  indigo -->
+      <body name="key5" pos="0.090 0 0.02">
+        <joint name="key5_joint" class="key"/>
+        <geom name="key5_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.35 0.30 0.80 1"/>
+        <site name="key5_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+      <!-- key6 B  violet -->
+      <body name="key6" pos="0.135 0 0.02">
+        <joint name="key6_joint" class="key"/>
+        <geom name="key6_geom" class="key" pos="0 0.1 0" size="0.018 0.1 0.008" rgba="0.70 0.30 0.85 1"/>
+        <site name="key6_touch" type="box" pos="0 0.1 0.012" size="0.018 0.1 0.005" rgba="0 0 0 0"/>
+      </body>
+    </body>
+
+    <!-- =============== DEXTEROUS HAND ON A SLIDING WRIST =============== -->
+    <!-- The hand hangs from a "carriage" that rides a PRISMATIC (slide) joint
+         along x, so the whole hand can translate sideways to reach any of the
+         7 keys. 5 fingers, each a 3-link capsule chain on 3 hinge flexion
+         joints => 15 finger DOF + 1 slide DOF = 16 DOF total. Finger spacing
+         (0.045) equals key spacing, so at any slide the 5 fingers line up over
+         5 adjacent keys. -->
+    <body name="carriage" pos="0 -0.06 0.18">
+      <joint name="wrist_slide" type="slide" axis="1 0 0" range="-0.18 0.18"
+             damping="6" armature="0.01"/>
+      <geom name="palm_geom" type="box" size="0.10 0.04 0.012" material="palm_mat"/>
+
+      <!-- finger 1 (home over key1) -->
+      <body name="f1_prox" pos="-0.090 0.04 0">
+        <joint name="f1_j1" class="phalanx"/>
+        <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+        <body name="f1_mid" pos="0 0.06 0">
+          <joint name="f1_j2" class="phalanx"/>
+          <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+          <body name="f1_dist" pos="0 0.06 0">
+            <joint name="f1_j3" class="phalanx"/>
+            <geom class="phalanx" fromto="0 0 0 0 0.055 0"/>
+            <site name="f1_tip" pos="0 0.055 0" size="0.009"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- finger 2 (home over key2) -->
+      <body name="f2_prox" pos="-0.045 0.04 0">
+        <joint name="f2_j1" class="phalanx"/>
+        <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+        <body name="f2_mid" pos="0 0.06 0">
+          <joint name="f2_j2" class="phalanx"/>
+          <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+          <body name="f2_dist" pos="0 0.06 0">
+            <joint name="f2_j3" class="phalanx"/>
+            <geom class="phalanx" fromto="0 0 0 0 0.055 0"/>
+            <site name="f2_tip" pos="0 0.055 0" size="0.009"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- finger 3 (home over key3, center) -->
+      <body name="f3_prox" pos="0.000 0.04 0">
+        <joint name="f3_j1" class="phalanx"/>
+        <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+        <body name="f3_mid" pos="0 0.06 0">
+          <joint name="f3_j2" class="phalanx"/>
+          <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+          <body name="f3_dist" pos="0 0.06 0">
+            <joint name="f3_j3" class="phalanx"/>
+            <geom class="phalanx" fromto="0 0 0 0 0.055 0"/>
+            <site name="f3_tip" pos="0 0.055 0" size="0.009"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- finger 4 (home over key4) -->
+      <body name="f4_prox" pos="0.045 0.04 0">
+        <joint name="f4_j1" class="phalanx"/>
+        <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+        <body name="f4_mid" pos="0 0.06 0">
+          <joint name="f4_j2" class="phalanx"/>
+          <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+          <body name="f4_dist" pos="0 0.06 0">
+            <joint name="f4_j3" class="phalanx"/>
+            <geom class="phalanx" fromto="0 0 0 0 0.055 0"/>
+            <site name="f4_tip" pos="0 0.055 0" size="0.009"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- finger 5 (home over key5) -->
+      <body name="f5_prox" pos="0.090 0.04 0">
+        <joint name="f5_j1" class="phalanx"/>
+        <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+        <body name="f5_mid" pos="0 0.06 0">
+          <joint name="f5_j2" class="phalanx"/>
+          <geom class="phalanx" fromto="0 0 0 0 0.06 0"/>
+          <body name="f5_dist" pos="0 0.06 0">
+            <joint name="f5_j3" class="phalanx"/>
+            <geom class="phalanx" fromto="0 0 0 0 0.055 0"/>
+            <site name="f5_tip" pos="0 0.055 0" size="0.009"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Fixed tendons: per finger, couple the middle + distal flexion joints into
+       one "flexor cable" length. They are read back through tendonpos sensors
+       below (the controller logs them); actuation itself stays per-joint
+       position control for clean independent testing. -->
+  <tendon>
+    <fixed name="f1_flexor"><joint joint="f1_j2" coef="1.0"/><joint joint="f1_j3" coef="1.0"/></fixed>
+    <fixed name="f2_flexor"><joint joint="f2_j2" coef="1.0"/><joint joint="f2_j3" coef="1.0"/></fixed>
+    <fixed name="f3_flexor"><joint joint="f3_j2" coef="1.0"/><joint joint="f3_j3" coef="1.0"/></fixed>
+    <fixed name="f4_flexor"><joint joint="f4_j2" coef="1.0"/><joint joint="f4_j3" coef="1.0"/></fixed>
+    <fixed name="f5_flexor"><joint joint="f5_j2" coef="1.0"/><joint joint="f5_j3" coef="1.0"/></fixed>
+  </tendon>
+
+  <!-- 15 finger position actuators (one per finger joint) + 1 wrist-slide
+       position actuator (16 actuated DOF total). -->
+  <actuator>
+    <position name="f1_j1_act" joint="f1_j1" class="finger_act"/>
+    <position name="f1_j2_act" joint="f1_j2" class="finger_act"/>
+    <position name="f1_j3_act" joint="f1_j3" class="finger_act"/>
+
+    <position name="f2_j1_act" joint="f2_j1" class="finger_act"/>
+    <position name="f2_j2_act" joint="f2_j2" class="finger_act"/>
+    <position name="f2_j3_act" joint="f2_j3" class="finger_act"/>
+
+    <position name="f3_j1_act" joint="f3_j1" class="finger_act"/>
+    <position name="f3_j2_act" joint="f3_j2" class="finger_act"/>
+    <position name="f3_j3_act" joint="f3_j3" class="finger_act"/>
+
+    <position name="f4_j1_act" joint="f4_j1" class="finger_act"/>
+    <position name="f4_j2_act" joint="f4_j2" class="finger_act"/>
+    <position name="f4_j3_act" joint="f4_j3" class="finger_act"/>
+
+    <position name="f5_j1_act" joint="f5_j1" class="finger_act"/>
+    <position name="f5_j2_act" joint="f5_j2" class="finger_act"/>
+    <position name="f5_j3_act" joint="f5_j3" class="finger_act"/>
+
+    <!-- wrist slide: higher kp so it tracks the commanded sideways target -->
+    <position name="wrist_act" joint="wrist_slide" kp="120" ctrlrange="-0.18 0.18"/>
+  </actuator>
+
+  <!-- Sensors: a touch sensor per key top (7), the wrist-slide position
+       (prismatic feedback), each finger's proximal flexion angle (5), and each
+       finger's flexor-tendon length (5). The controller reads the touch
+       sensors to confirm presses (closed loop) and logs the rest. -->
+  <sensor>
+    <touch name="key0_sensor" site="key0_touch"/>
+    <touch name="key1_sensor" site="key1_touch"/>
+    <touch name="key2_sensor" site="key2_touch"/>
+    <touch name="key3_sensor" site="key3_touch"/>
+    <touch name="key4_sensor" site="key4_touch"/>
+    <touch name="key5_sensor" site="key5_touch"/>
+    <touch name="key6_sensor" site="key6_touch"/>
+
+    <jointpos name="wrist_pos" joint="wrist_slide"/>
+
+    <jointpos name="f1_j1_pos" joint="f1_j1"/>
+    <jointpos name="f2_j1_pos" joint="f2_j1"/>
+    <jointpos name="f3_j1_pos" joint="f3_j1"/>
+    <jointpos name="f4_j1_pos" joint="f4_j1"/>
+    <jointpos name="f5_j1_pos" joint="f5_j1"/>
+
+    <tendonpos name="f1_flexor_pos" tendon="f1_flexor"/>
+    <tendonpos name="f2_flexor_pos" tendon="f2_flexor"/>
+    <tendonpos name="f3_flexor_pos" tendon="f3_flexor"/>
+    <tendonpos name="f4_flexor_pos" tendon="f4_flexor"/>
+    <tendonpos name="f5_flexor_pos" tendon="f5_flexor"/>
+  </sensor>
+</mujoco>
