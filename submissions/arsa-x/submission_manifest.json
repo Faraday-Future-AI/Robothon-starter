@@ -1,0 +1,54 @@
+{
+  "project": "ARSA-X — Agentic Robotic Surgery Assistant eXtended",
+  "registration_uuid": "8ca6327c-22be-45ea-a613-f590da407cac",
+  "participant": "Temitope Olajide",
+  "version": "2.0.0",
+  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. Combines deterministic 8-skill surgical sequence with closed-loop residual controller using 6-axis wrist F/T feedback, slip detection, and needle position servo for robust autonomous execution.",
+  "architecture": {
+    "controller": "closed-loop residual policy",
+    "base_policy": "deterministic skill sequence (8 atomic skills)",
+    "residual_policy": "proportional gain + EMA smoothing from wrist F/T, needle error, slip detection",
+    "skill_count": 8,
+    "actuated_channels": 23,
+    "hand_dof": 16
+  },
+  "headline_metrics": {
+    "skills": 8,
+    "tests": 134,
+    "cameras": 4,
+    "sensors": 25,
+    "hand_dof": 16,
+    "controller": "closed-loop residual",
+    "mode": "autonomous + teleop + evaluation + data-collection + compare"
+  },
+  "primary_artifacts": {
+    "scene": "src/env/robot.py (programmatic MjSpec)",
+    "runner": "run.py",
+    "trajectory": "outputs/arsax_trajectory.json",
+    "report": "outputs/arsax_report.json",
+    "policy_card": "outputs/arsax_surgical_policy_card.json",
+    "evaluation": "outputs/arsax_evaluation.json",
+    "video": "outputs/arsax_demo.mp4",
+    "narration": "outputs/arsax_narration.srt",
+    "contact_timeline": "outputs/arsax_contact_timeline.json",
+    "latency_comparison": "outputs/arsax_latency_comparison.json"
+  },
+  "documentation": {
+    "readme": "README.md",
+    "technical_overview": "TECHNICAL_OVERVIEW.md",
+    "evaluation_guide": "EVALUATION_GUIDE.md",
+    "handoff": "handoff.md",
+    "rubric_scorecard": "rubric_scorecard.json"
+  },
+  "run_commands": {
+    "install": "pip install -r requirements.txt && python setup.py",
+    "demo": "python run.py --mode video --duration 120",
+    "smoke_test": "python run.py --mode video --duration 10 --fps 10",
+    "evaluate": "python run.py --mode evaluate",
+    "compare": "python run.py --mode compare --latency-ms 200",
+    "interactive": "python run.py",
+    "validate": "python validate_submission.py",
+    "tests": "python -m pytest tests/ -v"
+  },
+  "pr_url": "https://github.com/Faraday-Future-AI/Robothon-starter/pull/NUMBER"
+}

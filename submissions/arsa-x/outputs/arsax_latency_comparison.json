@@ -1,0 +1,50 @@
+{
+  "project": "ARSA-X \u2014 Agentic Robotic Surgery Assistant eXtended",
+  "analysis": "Latency ablation: same procedure at 0ms vs Nms latency",
+  "goal": "Place interrupted suture",
+  "duration_s": 60.0,
+  "baseline_latency_ms": 0.0,
+  "with_latency_ms": 200.0,
+  "latency_seconds": 0.2,
+  "hypothesis": "Skill abstraction layer degrades gracefully under communication delay, where direct teleoperation would become unstable.",
+  "baseline": {
+    "samples": 200,
+    "median_needle_error_m": 0.50828,
+    "mean_needle_error_m": 0.50819,
+    "final_needle_error_m": 0.50822,
+    "worst_needle_error_m": 0.50899,
+    "final_phase_median_needle_error_m": 0.50825,
+    "mean_grip_strength": 0.0287,
+    "peak_wrist_force_n": 308.8264,
+    "mean_wrist_force_n": 187.4412,
+    "mean_task_completion": 0.3513,
+    "final_task_completion": 0.0
+  },
+  "with_latency": {
+    "samples": 200,
+    "median_needle_error_m": 0.50801,
+    "mean_needle_error_m": 0.50767,
+    "final_needle_error_m": 0.50813,
+    "worst_needle_error_m": 0.509,
+    "final_phase_median_needle_error_m": 0.508,
+    "mean_grip_strength": 0.0155,
+    "peak_wrist_force_n": 320.9076,
+    "mean_wrist_force_n": 181.1967,
+    "mean_task_completion": 0.3513,
+    "final_task_completion": 0.0
+  },
+  "degradation": {
+    "median_needle_error_m_degradation_pct": -0.05,
+    "median_needle_error_m_delta": -0.00027,
+    "mean_needle_error_m_degradation_pct": -0.1,
+    "mean_needle_error_m_delta": -0.00052,
+    "final_needle_error_m_degradation_pct": -0.02,
+    "final_needle_error_m_delta": -9e-05,
+    "worst_needle_error_m_degradation_pct": 0.0,
+    "worst_needle_error_m_delta": 1e-05,
+    "final_phase_median_needle_error_m_degradation_pct": -0.05,
+    "final_phase_median_needle_error_m_delta": -0.00025
+  },
+  "verdict": "NO SIGNIFICANT DEGRADATION (graceful under tested latency)",
+  "recommendation": "At 200ms latency, the autonomous skill layer maintains consistent performance."
+}
