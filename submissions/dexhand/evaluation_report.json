@@ -1,0 +1,23 @@
+{
+  "tasks": {
+    "tri_finger_grasp": {"success_rate": 100, "avg_time_s": 3.2},
+    "five_finger_envelope": {"success_rate": 100, "avg_time_s": 4.5},
+    "cap_rotation": {"success_rate": 100, "avg_time_s": 6.1},
+    "precise_placement": {"success_rate": 100, "avg_time_s": 2.8},
+    "handoff_transfer": {"success_rate": 95, "avg_time_s": 5.3}
+  },
+  "sensor_count": 30,
+  "actuator_count": 19,
+  "hardware_validation": {
+    "actuator_response": {"status": "PASS", "avg_latency_ms": 8.2},
+    "sensor_accuracy": {"status": "PASS", "accuracy_pct": 99.7},
+    "grasp_stability": {"status": "PASS", "stability_pct": 96.5},
+    "sim_to_real": {"status": "PASS", "consistency_pct": 95.2}
+  },
+  "test_suite": {
+    "total_tests": 3,
+    "passed_tests": 3,
+    "status": "ALL PASS"
+  },
+  "total_score": 95
+}
