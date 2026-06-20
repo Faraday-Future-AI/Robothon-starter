@@ -1,0 +1,66 @@
+<mujoco model="shadow_hand_edge_assembly">
+  <include file="@ROBOT_MJCF@"/>
+  <compiler angle="radian" meshdir="assets" usefixedrange="false"/>
+  <option timestep="0.002" iterations="100" solver="Newton" tolerance="1e-9"/>
+  <size njmax="2000" nconmax="1000" nstack="5000000"/>
+  <visual>
+    <quality shadowsize="2048"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.8 0.8 0.8" />
+  </visual>
+
+  <default>
+    <default class="table_part">
+      <geom type="box" size="0.2 0.15 0.04" rgba="0.55 0.4 0.25 1"/>
+      <inertial mass="1.5" diaginertia="0.1 0.1 0.1"/>
+    </default>
+    <default class="assembly_block">
+      <geom size="0.06 0.06 0.1" mass="0.18"/>
+      <inertial mass="0.18" diaginertia="0.001 0.001 0.001"/>
+    </default>
+    <default class="target_slot">
+      <geom type="box" size="0.07 0.07 0.03" rgba="0.33 0.7 0.33 0.5" mass="0.0" contype="0" conaffinity="0"/>
+      <inertial mass="0" diaginertia="0 0 0"/>
+      <joint type="free" damping="0.5" stiffness="0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <geom type="plane" name="floor" size="3 3 0.1" rgba="0.07 0.07 0.09 1"
+          solimp="0.95 0.99 0.001" solref="0.02 1.0"/>
+    <light name="main_light" pos="0.0 0.6 0.7" dir="0 -0.3 -1"
+           diffuse="0.95 0.9 0.85" specular="0.2 0.2 0.25" mode="target"/>
+    <light name="fill_light" pos="-0.55 -0.4 0.5" dir="0.25 0.2 -1"
+           diffuse="0.75 0.77 0.85" specular="0.1 0.1 0.1"/>
+    <light name="rim_light" pos="0.55 -0.45 0.45" dir="-0.15 0.15 -1"
+           diffuse="0.75 0.77 0.65" specular="0.05 0.05 0.05"/>
+    <camera name="camera_main" pos="0.45 -0.5 0.75" xyaxes="0.35 0.94 -0.35 -0.58" fovy="38"/>
+    <camera name="camera_top" pos="0.05 -0.65 0.85" xyaxes="1 0 0 0 0.95 1" fovy="38"/>
+
+    <body name="table" pos="0.0 -0.38 -0.02">
+      <geom type="box" size="0.38 0.27 0.02" rgba="0.22 0.22 0.25 1" mass="5.0"/>
+      <geom type="box" size="0.3 0.1 0.055" rgba="0.18 0.18 0.2 1" pos="0.0 0.25 -0.06" mass="3.0"/>
+    </body>
+
+    <body name="block_blue" pos="-0.18 0.08 0.02" class="assembly_block"><freejoint/></body>
+    <body name="block_red" pos="-0.02 0.20 0.02" class="assembly_block"><freejoint/></body>
+    <body name="block_yellow" pos="0.14 0.08 0.02" class="assembly_block"><freejoint/></body>
+    <body name="block_white" pos="-0.08 -0.18 0.02" class="assembly_block"><freejoint/></body>
+
+    <body name="slot_blue" pos="-0.18 0.08 0.04" class="target_slot"><freejoint/></body>
+    <body name="slot_red" pos="-0.02 0.20 0.04" class="target_slot"><freejoint/></body>
+    <body name="slot_yellow" pos="0.14 0.08 0.04" class="target_slot"><freejoint/></body>
+    <body name="slot_white" pos="-0.08 -0.18 0.04" class="target_slot"><freejoint/></body>
+
+    <body name="hand_mount" pos="0.0 -0.04 0.04">
+      <joint type="ball" damping="1.0"/>
+    </body>
+
+    <body name="hand_pn_v1" pos="0.0 -0.04 0.0" quat="0.92 0 0 0.38">
+      <include file="@ROBOT_MJCF@">
+        <default>
+          <default class="justinclude" childclass="shadow_hand"/>
+        </default>
+      </include>
+    </body>
+  </worldbody>
+</mujoco>

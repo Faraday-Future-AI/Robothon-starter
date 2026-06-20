@@ -1,0 +1,6 @@
+{
+  "schema_hash": "v3-2026-06-20",
+  "axes": [["trace", "analysis", "plan"], ["code"], ["training"], ["release"]],
+  "sources": [{"ref": "manual-layout", "label": "KimNguyen friction trace"}],
+  "friction": ["perf affected cursor indirection"]
+}
