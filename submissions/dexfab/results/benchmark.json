@@ -1,0 +1,312 @@
+{
+  "summary": {
+    "n_trials": 23,
+    "regulate_mean_rmse_N": 0.017,
+    "regulate_mean_settle_s": 1.411,
+    "fragile_crush_avoid_rate": 1.0,
+    "fragile_min_margin_N": 2.3,
+    "track_mean_rmse_N": 0.074,
+    "disturb_mean_recovery_s": 0.068,
+    "disturb_mean_max_dev_N": 1.1
+  },
+  "trials": [
+    {
+      "task": "regulate",
+      "workpiece": "rigid_block",
+      "target": 3.0,
+      "seed": 0,
+      "rmse_N": 0.006,
+      "settle_s": 1.38,
+      "peak_N": 3.02,
+      "final_force": {
+        "if": 2.99,
+        "mf": 2.99,
+        "rf": 2.99
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "rigid_block",
+      "target": 5.0,
+      "seed": 0,
+      "rmse_N": 0.009,
+      "settle_s": 1.39,
+      "peak_N": 5.02,
+      "final_force": {
+        "if": 4.99,
+        "mf": 4.99,
+        "rf": 4.99
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "rigid_block",
+      "target": 8.0,
+      "seed": 0,
+      "rmse_N": 0.014,
+      "settle_s": 1.5,
+      "peak_N": 8.0,
+      "final_force": {
+        "if": 7.99,
+        "mf": 7.99,
+        "rf": 7.99
+      }
+    },
+    {
+      "task": "track",
+      "workpiece": "rigid_block",
+      "seed": 0,
+      "schedule": [
+        3.0,
+        6.5,
+        4.0
+      ],
+      "segment_rmse_N": [
+        0.015,
+        0.013,
+        0.118
+      ],
+      "mean_track_rmse_N": 0.049
+    },
+    {
+      "task": "disturb",
+      "workpiece": "rigid_block",
+      "target": 5.0,
+      "seed": 0,
+      "max_dev_N": 1.16,
+      "recovery_s": 0.1,
+      "residual_err_N": 0.005
+    },
+    {
+      "task": "regulate",
+      "workpiece": "pcb_module",
+      "target": 3.0,
+      "seed": 0,
+      "rmse_N": 0.008,
+      "settle_s": 1.29,
+      "peak_N": 2.99,
+      "final_force": {
+        "if": 2.99,
+        "mf": 2.99,
+        "rf": 2.99
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "pcb_module",
+      "target": 5.0,
+      "seed": 0,
+      "rmse_N": 0.012,
+      "settle_s": 1.4,
+      "peak_N": 5.04,
+      "final_force": {
+        "if": 4.99,
+        "mf": 4.99,
+        "rf": 4.99
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "pcb_module",
+      "target": 8.0,
+      "seed": 0,
+      "rmse_N": 0.019,
+      "settle_s": 1.44,
+      "peak_N": 8.05,
+      "final_force": {
+        "if": 7.98,
+        "mf": 7.98,
+        "rf": 7.98
+      }
+    },
+    {
+      "task": "track",
+      "workpiece": "pcb_module",
+      "seed": 0,
+      "schedule": [
+        3.0,
+        6.5,
+        4.0
+      ],
+      "segment_rmse_N": [
+        0.011,
+        0.017,
+        0.383
+      ],
+      "mean_track_rmse_N": 0.137
+    },
+    {
+      "task": "disturb",
+      "workpiece": "pcb_module",
+      "target": 5.0,
+      "seed": 0,
+      "max_dev_N": 1.34,
+      "recovery_s": 0.02,
+      "residual_err_N": 0.007
+    },
+    {
+      "task": "regulate",
+      "workpiece": "glass_lens",
+      "target": 3.0,
+      "seed": 0,
+      "rmse_N": 0.011,
+      "settle_s": 1.36,
+      "peak_N": 3.08,
+      "final_force": {
+        "if": 2.99,
+        "mf": 2.99,
+        "rf": 2.99
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "glass_lens",
+      "target": 5.0,
+      "seed": 0,
+      "rmse_N": 0.019,
+      "settle_s": 1.3,
+      "peak_N": 4.98,
+      "final_force": {
+        "if": 4.98,
+        "mf": 4.98,
+        "rf": 4.98
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "glass_lens",
+      "target": 8.0,
+      "seed": 0,
+      "rmse_N": 0.028,
+      "settle_s": 1.41,
+      "peak_N": 8.06,
+      "final_force": {
+        "if": 7.97,
+        "mf": 7.97,
+        "rf": 7.97
+      }
+    },
+    {
+      "task": "track",
+      "workpiece": "glass_lens",
+      "seed": 0,
+      "schedule": [
+        3.0,
+        6.5,
+        4.0
+      ],
+      "segment_rmse_N": [
+        0.013,
+        0.021,
+        0.2
+      ],
+      "mean_track_rmse_N": 0.078
+    },
+    {
+      "task": "disturb",
+      "workpiece": "glass_lens",
+      "target": 5.0,
+      "seed": 0,
+      "max_dev_N": 1.32,
+      "recovery_s": 0.07,
+      "residual_err_N": 0.017
+    },
+    {
+      "task": "regulate",
+      "workpiece": "foam_seal",
+      "target": 3.0,
+      "seed": 0,
+      "rmse_N": 0.013,
+      "settle_s": 1.57,
+      "peak_N": 3.13,
+      "final_force": {
+        "if": 2.99,
+        "mf": 2.99,
+        "rf": 2.99
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "foam_seal",
+      "target": 5.0,
+      "seed": 0,
+      "rmse_N": 0.021,
+      "settle_s": 1.49,
+      "peak_N": 5.22,
+      "final_force": {
+        "if": 4.98,
+        "mf": 4.98,
+        "rf": 4.98
+      }
+    },
+    {
+      "task": "regulate",
+      "workpiece": "foam_seal",
+      "target": 8.0,
+      "seed": 0,
+      "rmse_N": 0.038,
+      "settle_s": 1.4,
+      "peak_N": 7.96,
+      "final_force": {
+        "if": 7.96,
+        "mf": 7.96,
+        "rf": 7.96
+      }
+    },
+    {
+      "task": "track",
+      "workpiece": "foam_seal",
+      "seed": 0,
+      "schedule": [
+        3.0,
+        6.5,
+        4.0
+      ],
+      "segment_rmse_N": [
+        0.043,
+        0.043,
+        0.003
+      ],
+      "mean_track_rmse_N": 0.03
+    },
+    {
+      "task": "disturb",
+      "workpiece": "foam_seal",
+      "target": 5.0,
+      "seed": 0,
+      "max_dev_N": 0.58,
+      "recovery_s": 0.08,
+      "residual_err_N": 0.018
+    },
+    {
+      "task": "fragile",
+      "workpiece": "pcb_module",
+      "target": 7.2,
+      "seed": 0,
+      "crush_N": 12.0,
+      "peak_N": 7.23,
+      "crush_ok": true,
+      "margin_N": 4.77
+    },
+    {
+      "task": "fragile",
+      "workpiece": "glass_lens",
+      "target": 3.6,
+      "seed": 0,
+      "crush_N": 6.0,
+      "peak_N": 3.7,
+      "crush_ok": true,
+      "margin_N": 2.3
+    },
+    {
+      "task": "fragile",
+      "workpiece": "foam_seal",
+      "target": 5.4,
+      "seed": 0,
+      "crush_N": 9.0,
+      "peak_N": 5.66,
+      "crush_ok": true,
+      "margin_N": 3.34
+    }
+  ]
+}
