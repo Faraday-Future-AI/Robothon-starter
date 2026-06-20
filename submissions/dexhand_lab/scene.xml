@@ -1,4 +1,4 @@
-<mujoco model="dexhand_lab">
+﻿<mujoco model="dexhand_lab">
   <compiler angle="degree" autolimits="true"/>
   <option timestep="0.01" integrator="RK4" gravity="0 0 -9.81"/>
 
@@ -39,6 +39,7 @@
 
     <camera name="front_camera" pos="0.36 -0.84 0.70" xyaxes="0.94 0.34 0 -0.16 0.45 0.88" fovy="36"/>
     <camera name="grasp_camera" pos="0.30 -0.55 0.62" xyaxes="0.94 0.34 0 -0.18 0.46 0.87" fovy="28"/>
+    <camera name="cap_camera" pos="0.36 0.185 0.92" xyaxes="1 0 0 0 1 0" fovy="34"/>
     <camera name="top_camera" pos="0.0 0.0 1.32" xyaxes="1 0 0 0 1 0" fovy="42"/>
 
     <body name="table" pos="0 0 0.36">
@@ -255,3 +256,4 @@
     <position name="act_little_dip_flexion" joint="little_dip_flexion" kp="65" ctrlrange="0 1.4835"/>
   </actuator>
 </mujoco>
+

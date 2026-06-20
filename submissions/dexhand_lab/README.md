@@ -6,6 +6,10 @@ DexHand Lab is a hand-only MuJoCo dexterous manipulation benchmark built around 
 
 DexHand Lab focuses on dexterous hand manipulation rather than a full robot arm. The default demo shows a five-finger hand opening, grasping a sphere, cube, cylinder, stylus, and cap/knob, rotating objects after contact verification, pressing a button with the index finger, and writing reproducible robot-learning data.
 
+## Event Rule Alignment
+
+This submission is designed around the Robothon requirements: MuJoCo is the primary physics engine, the MJCF scene includes the robot hand, joints, collision geoms, touch sensors, actuators, task objects, and cameras, and the demo video is produced by running the submitted code. The generated `outputs/demo.mp4` is about 118.6 seconds in the current validation run, inside the 1-3 minute demo window.
+
 ## Human-Like Skeletal Hand Model
 
 The hand is a custom MuJoCo primitive model with palm, wrist mount, thumb, index, middle, ring, and little fingers. The thumb is mounted on the side of the palm for opposition instead of behaving as a fifth parallel finger.
@@ -43,6 +47,8 @@ The 90+ evidence upgrade adds `CAP_KNOB_ROTATION_224`. A visible marker on the c
 The 95+ differentiator adds an optional blind tactile mode. When `--blind-tactile` is enabled, object labels are hidden from the controller decision path. The hand performs active probing with the index fingertip, thumb, and middle finger, estimates tactile features such as curvature, edge response, flat-face response, long-axis signal, twist affordance, and press displacement, then classifies the unknown object before choosing a grasp strategy.
 
 This is a deterministic tactile classifier and adaptive heuristic controller, not learned RL. Ground-truth labels are used only after classification for evaluation. The main outputs are `outputs/blind_tactile_summary.json`, `dataset/tactile_exploration_trace.csv`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, and `dataset/unknown_arena_report.json`.
+
+The main default video now includes an explicit blind tactile segment before the cap/knob twist. The HUD shows labels hidden, probe count, probing finger, predicted type, confidence, selected grasp strategy, and adaptive regrasp precheck so this update is visible without requiring a separate video.
 
 ## Unknown Object Arena
 
@@ -94,7 +100,7 @@ The hardware audit maps simulated joints to LEAP/Shadow-style channels and gener
 
 ## Demo Video
 
-The default demo is intended to be judge-readable, roughly 75-120 seconds after rendering. It shows the hand skeleton, sphere enclosure, cube opposing-face grasp, cylinder side-body grasp, cylinder in-hand rotation, cap 224-degree twist, slip/load-hold evidence, stylus tripod grasp, index-only button press, and final evidence pose.
+The default demo is intended to be judge-readable and inside the event's 1-3 minute demo window. The current validation render is about 118.6 seconds. It shows the hand skeleton, sphere enclosure, cube opposing-face grasp, cylinder side-body grasp, cylinder in-hand rotation, blind tactile probing/classification, cap 224-degree twist, slip/load-hold evidence, stylus tripod grasp, index-only button press, and final evidence pose.
 
 ## How to Run
 

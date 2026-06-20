@@ -18,8 +18,8 @@
     "baseline_success_rate": 0.59375,
     "feedback_success_rate": 1.0,
     "object_snap_events": 0,
-    "dexterous_active_fingers": 4.22744,
-    "dexterous_multi_side_contact": 0.94444,
+    "dexterous_active_fingers": 4.18314,
+    "dexterous_multi_side_contact": 0.91631,
     "minimum_jerk_controller_pass": true,
     "hardware_replay_audit_pass": true,
     "blind_tactile_mode_available": true,
@@ -27,7 +27,7 @@
     "tactile_classifier_accuracy": 1.0,
     "blind_tactile_success_rate": 1.0,
     "adaptive_regrasp_success_rate": 1.0,
-    "average_probes_per_object": 5.40625
+    "average_probes_per_object": 5.5
   },
   "inspect_first": [
     "submissions/dexhand_lab/outputs/blind_tactile_summary.json",
