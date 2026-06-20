@@ -1,0 +1,71 @@
+{
+  "pipeline_version": "fxai-2026.1",
+  "delimiter": "EYE_GATE_v1",
+  "schema_hash": "v1-2026-06-20",
+  "axes": [
+    {
+      "id": "runnability",
+      "label": "Runnability",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 1.0,
+      "question": "Does the repo run cleanly from a fresh environment after reading the README?"
+    },
+    {
+      "id": "mujoco_depth",
+      "label": "Depth of MuJoCo Use",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 1.0,
+      "question": "How deeply does it leverage MJCF, physics simulation, collisions, joints, sensors, and actuators?"
+    },
+    {
+      "id": "task_design",
+      "label": "Task Design",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 1.0,
+      "question": "Is the task clear, challenging, and meaningful?"
+    },
+    {
+      "id": "control",
+      "label": "Control",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 0.8,
+      "question": "Is teleop, autonomous control, policy control, or data-collection capability demonstrated?"
+    },
+    {
+      "id": "dexterity",
+      "label": "Dexterous Manipulation",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 1.2,
+      "question": "Does the dexterous hand show multi-finger coordination or fine manipulation?"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering Quality",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 1.0,
+      "question": "Is the code structure, docs, configuration, and asset management clear?"
+    },
+    {
+      "id": "presentation",
+      "label": "Presentation",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 1.0,
+      "question": "Is the demo video intuitive and convincing?"
+    },
+    {
+      "id": "innovation",
+      "label": "Innovation",
+      "max_score": 5,
+      "scale": "continuous",
+      "weight": 0.8,
+      "question": "Is the scenario, embodiment, task, or application direction novel?"
+    }
+  ]
+}
