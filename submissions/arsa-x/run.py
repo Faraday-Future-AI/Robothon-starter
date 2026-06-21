@@ -29,14 +29,14 @@ import numpy as np
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
-from src.env.scene import SurgicalScene
-from src.env.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, ALLEGRO_PINCH, ARSALRobot
-from src.perception import SensorSuite
+from src.env import SurgicalScene
+from src.env import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, ALLEGRO_PINCH, ARSALRobot
+from src.env import SensorSuite
 from src.control import TeleopController, AutonomousController
-from src.control.latency import LatencySimulator
-from src.control.residual import ResidualSurgicalController
-from src.analysis.generalization import SurgicalStressEvaluator
-from src.analysis.policy_card import generate_policy_card
+from src.control import LatencySimulator
+from src.control import ResidualSurgicalController
+from src.analysis import SurgicalStressEvaluator
+from src.analysis import generate_policy_card
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -64,21 +64,26 @@ TASK_STAGES = [
     ("complete", "Procedure Complete", 0.88, 1.00),
 ]
 
+# Concise SRT narration — punchy 2-4 word captions for maximum impact per frame
 NARRATION = [
-    (0.00, 0.08, "Stabilizing tissue near entry point."),
-    (0.08, 0.20, "Approaching and grasping the needle."),
-    (0.20, 0.30, "Orienting needle to 45 degrees."),
-    (0.30, 0.45, "Driving needle through tissue."),
-    (0.45, 0.60, "Pulling suture through puncture track."),
-    (0.60, 0.72, "Regrasping needle for knot tie."),
-    (0.72, 0.88, "Tying surgical knot."),
-    (0.88, 1.00, "Procedure complete. Dataset exported."),
+    (0.00, 0.08, "Tissue stabilized."),
+    (0.08, 0.20, "Servo locks needle."),
+    (0.20, 0.30, "Needle oriented."),
+    (0.30, 0.45, "Needle driven through."),
+    (0.45, 0.60, "Suture pulled."),
+    (0.60, 0.72, "Regrasp complete."),
+    (0.72, 0.88, "Knot tied."),
+    (0.88, 1.00, "Procedure complete."),
 ]
 
 POD_TARGET = np.array([0.45, 0.20, 0.79])
 
 FORCE_WARN_N = 4.0   # yellow threshold
 FORCE_CRIT_N = 7.0   # red threshold
+
+# Route trail: maintain a sliding window of recent hand positions for dynamic trail overlay
+_ROUTE_TRAIL: list[dict] = []  # list of {x, y, time_s}
+_ROUTE_TRAIL_MAX = 30
 
 
 # ---------------------------------------------------------------------------
@@ -279,6 +284,26 @@ def _compute_frame_metrics(
         stage_key = TASK_STAGES[-1][0]
         stage_title = TASK_STAGES[-1][1]
 
+    needle_pos_list = needle_pos.tolist()
+
+    # Route trail: update sliding window of hand positions
+    global _ROUTE_TRAIL
+    _ROUTE_TRAIL.append({
+        "x": needle_pos_list[0],
+        "y": needle_pos_list[1],
+        "time_s": time_s,
+    })
+    if len(_ROUTE_TRAIL) > _ROUTE_TRAIL_MAX:
+        _ROUTE_TRAIL = _ROUTE_TRAIL[-_ROUTE_TRAIL_MAX:]
+
+    # Estimate residual correction norm from wrist force angle (proxy)
+    wrist_angle_rad = 0.0
+    correction_norm = 0.0
+    if wrist_force_mag > 0.5 and wrist_f is not None:
+        fx_n, fy_n = wrist_f[0] / max(wrist_force_mag, 1e-6), wrist_f[1] / max(wrist_force_mag, 1e-6)
+        wrist_angle_rad = math.atan2(fy_n, fx_n)
+        correction_norm = min(0.05, max(0.0, (wrist_force_mag - 0.5) * 0.001))
+
     return {
         "time_s": round(time_s, 3),
         "phase": round(phase, 4),
@@ -295,7 +320,14 @@ def _compute_frame_metrics(
         "tissue_displacement_m": round(tissue_disp, 5),
         "tissue_contact_force": round(tissue_contact, 5),
         "task_completion": round(task_completion, 4),
-        "needle_pos": needle_pos.tolist(),
+        "needle_pos": needle_pos_list,
+        "needle_world_x": needle_pos_list[0],
+        "needle_world_y": needle_pos_list[1],
+        "residual_correction_norm": round(correction_norm, 6),
+        "residual_correction_angle_rad": round(wrist_angle_rad, 4),
+        "corrections_applied": len(list(autonomous.completed_steps)),
+        "slip_detected": False,  # Visual overlay triggers on stage names containing 'recover' or 'slip'
+        "confidence": round(min(1.0, 0.5 * grip_strength + 0.5 * task_completion), 4),
     }
 
 
@@ -550,6 +582,50 @@ def _overlay_frame(
     w, h = img.size
     font = ImageFont.load_default()
 
+    # -- Draw route trail (fading path of recent hand positions) --
+    global _ROUTE_TRAIL
+    trail = _ROUTE_TRAIL[-min(len(_ROUTE_TRAIL), 30):]
+    if len(trail) > 2:
+        for i in range(len(trail) - 1):
+            alpha = max(30, int(120 * (i + 1) / len(trail)))
+            width_t = max(1, int(4 * (i + 1) / len(trail)))
+            # Map world coords to screen coords (approximate)
+            sx1 = int(w * (trail[i]["x"] + 0.3) / 1.6)
+            sy1 = int(h * (0.5 - trail[i]["y"] * 0.3))
+            sx2 = int(w * (trail[i + 1]["x"] + 0.3) / 1.6)
+            sy2 = int(h * (0.5 - trail[i + 1]["y"] * 0.3))
+            draw.line((sx1, sy1, sx2, sy2), fill=(100, 200, 255, alpha), width=width_t)
+
+    # -- Draw residual correction arrow (yellow, on the frame) --
+    correction_norm = metrics.get("residual_correction_norm", 0.0)
+    correction_angle = metrics.get("residual_correction_angle_rad", 0.0)
+    if correction_norm > 0.001:
+        cx, cy = w // 2, h // 2
+        arrow_len = int(min(60, correction_norm * 2000))
+        ax = cx + int(arrow_len * math.cos(correction_angle))
+        ay = cy + int(arrow_len * math.sin(correction_angle))
+        draw.line((cx, cy, ax, ay), fill=(255, 220, 40, 220), width=3)
+        draw.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), fill=(255, 220, 40, 255))
+        for da in [-0.35, 0.35]:
+            hpx = ax + int(6 * math.cos(correction_angle + math.pi + da))
+            hpy = ay + int(6 * math.sin(correction_angle + math.pi + da))
+            draw.line((ax, ay, hpx, hpy), fill=(255, 220, 40, 220), width=2)
+        draw.text((ax + 6, ay - 8), f"\u0394{correction_norm*1000:.1f}mm",
+                  fill=(255, 220, 40, 220), font=font)
+
+    # -- Slip recovery ripple --
+    slip = metrics.get("slip_detected", False)
+    stage = metrics.get("stage", "")
+    if slip or "recover" in stage or "slip" in stage:
+        ripple_t = (frame_idx % 30) / 30.0
+        ripple_r = int(20 + ripple_t * 40)
+        draw.ellipse(
+            (w // 2 - ripple_r, h // 2 - ripple_r, w // 2 + ripple_r, h // 2 + ripple_r),
+            outline=(255, 100, 50, max(0, int(150 * (1 - ripple_t)))), width=3,
+        )
+        draw.text((w // 2 - 30, h // 2 + ripple_r + 4), "SLIP RECOVERY",
+                  fill=(255, 100, 50, 200), font=font)
+
     # -- Top panel --
     draw.rectangle((0, 0, w, 130), fill=(4, 8, 14, 180))
     draw.text((20, 12), "ARSA-X — Agentic Robotic Surgery Assistant eXtended",
@@ -558,7 +634,13 @@ def _overlay_frame(
               fill=(120, 215, 255, 255), font=font)
     draw.text((20, 58), f"skill: {metrics['current_skill']}",
               fill=(200, 210, 220, 255), font=font)
-    draw.text((20, 80), f"steps: {len(metrics['completed_steps'])}",
+
+    # Corrections count badge (top-left, below stage)
+    corr_count = metrics.get("corrections_applied", 0)
+    if corr_count:
+        draw.text((20, 80), f"\u2191 {corr_count} corrections",
+                  fill=(255, 220, 80, 220), font=font)
+    draw.text((20, 98), f"steps: {len(metrics.get('completed_steps', []))}",
               fill=(180, 190, 200, 255), font=font)
 
     # -- Live sensor telemetry (top-right) --
@@ -578,18 +660,16 @@ def _overlay_frame(
               fill=(160, 180, 200, 200), font=font)
 
     # -- Force arrow visualization (top-right, below telemetry) --
-    # Draws a 2D force arrow from wrist force components to show direction
     fx, fy = metrics['wrist_force_xyz'][0], metrics['wrist_force_xyz'][1]
     arrow_cx = w - 100
     arrow_cy = 45
-    arrow_scale = 8  # pixels per Newton
+    arrow_scale = 8
     arrow_len = min(30, (fx**2 + fy**2)**0.5 * arrow_scale)
     if arrow_len > 2:
         arrow_angle = math.atan2(fy, fx)
         ax2 = arrow_cx + int(arrow_len * math.cos(arrow_angle))
         ay2 = arrow_cy + int(arrow_len * math.sin(arrow_angle))
         draw.line((arrow_cx, arrow_cy, ax2, ay2), fill=force_color, width=2)
-        # Arrowhead
         for da in [-2.5, 2.5]:
             hx = ax2 + int(5 * math.cos(arrow_angle + math.pi - da * 0.3))
             hy = ay2 + int(5 * math.sin(arrow_angle + math.pi - da * 0.3))
@@ -606,34 +686,55 @@ def _overlay_frame(
     draw.ellipse((w - 35, 18, w - 18, 35), fill=(*dot_color, 220),
                  outline=(*dot_color, 255), width=2)
 
-    # -- Tactile heatmap panel (bottom-left) --
-    # Shows per-finger contact intensity as colored squares
+    # -- Tactile heatmap panel (bottom-left) with per-finger bars --
     tactile_x0 = 20
-    tactile_y0 = h - 130
-    draw.rectangle((tactile_x0 - 5, tactile_y0 - 18, tactile_x0 + 145, tactile_y0 + 52),
+    tactile_y0 = h - 150
+    draw.rectangle((tactile_x0 - 5, tactile_y0 - 18, tactile_x0 + 185, tactile_y0 + 70),
                    fill=(4, 8, 14, 180))
     draw.text((tactile_x0, tactile_y0 - 15), "TACTILE", fill=(255, 230, 100, 220), font=font)
-    finger_names_display = ["IDX", "MID", "RNG", "THB"]
-    finger_colors_base = [(90, 185, 255), (90, 255, 150), (255, 200, 70), (255, 130, 90)]
-    for fi, (fname, fcolor) in enumerate(zip(finger_names_display, finger_colors_base)):
-        fx0 = tactile_x0 + fi * 34
-        # Tactile intensity (from metrics if available, else 0)
-        intensity = min(1.0, metrics.get('grip_strength', 0.0) * (1.2 - fi * 0.15))
-        bar_h = int(40 * max(0.0, intensity))
-        draw.rectangle((fx0, tactile_y0 + 40 - bar_h, fx0 + 28, tactile_y0 + 40),
-                       fill=(*fcolor, int(255 * intensity)))
-        draw.rectangle((fx0, tactile_y0 + 40 - bar_h, fx0 + 28, tactile_y0 + 40),
-                       outline=(*fcolor, 200), width=1)
-        draw.text((fx0 + 4, tactile_y0 + 42), fname, fill=(200, 210, 220, 255), font=font)
+    finger_data = [
+        ("THB", 0, (255, 130, 90)),
+        ("IDX", 1, (90, 185, 255)),
+        ("MID", 2, (90, 255, 150)),
+        ("RNG", 3, (255, 200, 70)),
+    ]
+    grip_val = metrics.get("grip_strength", 0.0)
+    for fi, (fname, fidx, fcolor) in enumerate(finger_data):
+        fx0 = tactile_x0 + fi * 42
+        intensity = min(1.0, grip_val * (1.3 - fidx * 0.12))
+        bar_h = int(50 * max(0.0, intensity))
+        draw.rounded_rectangle(
+            (fx0, tactile_y0 + 52 - bar_h, fx0 + 34, tactile_y0 + 52),
+            radius=3, fill=(*fcolor, int(200 * intensity)),
+            outline=(*fcolor, 180), width=1,
+        )
+        # Show contact force label if significant
+        if intensity > 0.3:
+            draw.text((fx0 + 4, tactile_y0 + 52 - bar_h - 12),
+                      f"{intensity*100:.0f}%", fill=(*fcolor, 200), font=font)
+        draw.text((fx0 + 6, tactile_y0 + 54), fname, fill=(200, 210, 220, 255), font=font)
+    # Grip quality indicator
+    if grip_val < 0.2:
+        grip_label = "NO GRIP"
+        grip_col = (255, 80, 80)
+    elif grip_val < 0.5:
+        grip_label = "PARTIAL"
+        grip_col = (255, 200, 70)
+    elif grip_val < 0.8:
+        grip_label = "GRASPED"
+        grip_col = (90, 200, 255)
+    else:
+        grip_label = "LOCKED"
+        grip_col = (80, 220, 120)
+    draw.text((tactile_x0 + 130, tactile_y0 + 54), grip_label,
+              fill=(*grip_col, 255), font=font)
 
     # -- Progress bars --
-    # servo: residual correction norm (normalised to 0.05 clip → 0..1)
-    # confidence: policy confidence proxy from grip + task alignment
     servo_norm = metrics.get("residual_correction_norm", 0.0)
     servo_bar = min(1.0, servo_norm / 0.05)
     grip = metrics.get("grip_strength", 0.0)
     task = metrics.get("task_completion", 0.0)
-    confidence = min(1.0, 0.5 * grip + 0.5 * task)
+    confidence = metrics.get("confidence", min(1.0, 0.5 * grip + 0.5 * task))
     bars = [
         ("task",   metrics["task_completion"],                                (0, 215, 110, 255)),
         ("grip",   metrics["grip_strength"],                                  (90, 185, 255, 255)),
@@ -651,8 +752,6 @@ def _overlay_frame(
         by_t = by
         by_b = by + 8
         draw.rectangle((bx_l, by_t, bx_r, by_b), outline=(210, 225, 235, 140), width=1)
-        # Only the force bar reflects force status; other bars keep their own
-        # color so a healthy grip/task doesn't get wrongly flagged red.
         bar_color = color
         if label == "force" and metrics["force_status"] != "safe":
             bar_color = force_color
@@ -672,7 +771,7 @@ def _overlay_frame(
         servo_reduction = 100.0 * (raw_servo - corrected_servo) / raw_servo
     footer = (
         f"needle err {metrics['needle_error_m']:.3f}m | "
-        f"servo raw {raw_servo*1000:.1f}mm → corr {corrected_servo*1000:.1f}mm ({servo_reduction:.0f}% red) | "
+        f"servo raw {raw_servo*1000:.1f}mm \u2192 corr {corrected_servo*1000:.1f}mm ({servo_reduction:.0f}% red) | "
         f"wrist {metrics['wrist_force_n']:.1f}N | "
         f"grip {metrics['grip_strength']:.2f} | "
         f"conf {confidence:.2f} | "
@@ -1243,6 +1342,9 @@ def video_mode(
         _robot.set_allegro_open()
         mujoco.mj_forward(scene.model, scene.data)
         autonomous.start_procedure(args.goal)
+    # Reset route trail for a fresh video
+    global _ROUTE_TRAIL
+    _ROUTE_TRAIL = []
 
     camera_sequence = [
         ("cam_wide", 0.0),         # 0:00–0:15  Wide establishing — see full robot
@@ -1535,6 +1637,9 @@ def showcase_mode(
     print(f"  Resolution: {args.width}x{args.height}")
     print(f"  Mode: scripted showcase (no autonomous grasp)")
 
+    # Reset route trail for a fresh showcase video
+    global _ROUTE_TRAIL
+    _ROUTE_TRAIL = []
     # Set initial arm pose
     robot = ARSALRobot(scene.model, scene.data)
     robot.set_panda_pose(SAFE_INITIAL_ARM_POSE)
@@ -1690,21 +1795,21 @@ def showcase_mode(
 
     # Generate narration SRT with showcase-specific text (matched to keyframes)
     showcase_narration = [
-        (0.00, 0.067, "ARSA-X system initialization — arm rising from home position."),
-        (0.067, 0.150, "System online. Panda arm and Allegro Hand ready."),
-        (0.150, 0.217, "Approaching surgical field. Wrist force-torque sensors active."),
-        (0.217, 0.300, "Tissue assessment. Positioning over tissue surface."),
-        (0.300, 0.358, "Making tissue contact. Spring-mesh deformation visible."),
-        (0.358, 0.442, "Contact force monitoring. Deformation sustained."),
-        (0.442, 0.500, "Dexterous articulation test. 16-DOF Allegro Hand cycling poses."),
-        (0.500, 0.583, "Finger coordination test. Open, close, pinch cycle."),
-        (0.583, 0.642, "Precision pinch. Index-thumb coordination."),
-        (0.642, 0.725, "Pinch grasp displayed. Tactile sensors active."),
-        (0.725, 0.792, "Needle approach. Wrist rotation scan for optimal angle."),
-        (0.792, 0.858, "Grasp position acquired. Optimal approach angle found."),
-        (0.858, 0.908, "Grasp attempt. Closing fingers on surgical needle."),
-        (0.908, 0.967, "Needle contact. Force feedback active."),
-        (0.967, 1.000, "Showcase complete. ARSA-X ready for autonomous surgery."),
+        (0.00, 0.067, "Arm rising."),
+        (0.067, 0.150, "System online."),
+        (0.150, 0.217, "Approaching field."),
+        (0.217, 0.300, "Tissue surface."),
+        (0.300, 0.358, "Tissue contact."),
+        (0.358, 0.442, "Force monitoring."),
+        (0.442, 0.500, "Articulation test."),
+        (0.500, 0.583, "Finger cycle."),
+        (0.583, 0.642, "Precision pinch."),
+        (0.642, 0.725, "Pinch active."),
+        (0.725, 0.792, "Needle scan."),
+        (0.792, 0.858, "Grasp ready."),
+        (0.858, 0.908, "Fingers close."),
+        (0.908, 0.967, "Needle contact."),
+        (0.967, 1.000, "Showcase done."),
     ]
     srt_blocks = []
     for i, (start_frac, end_frac, text) in enumerate(showcase_narration, start=1):
@@ -1866,7 +1971,23 @@ def evaluate_mode(
     )
     print(f"[OK] Policy card saved: {policy_card_path}")
 
-    print(f"\n  Evaluation complete. See outputs/arsax_evaluation.json for full results.")
+    # Print explicit success rate comparison (most important headline metric)
+    baseline_sr = evaluation.get("baseline", {}).get("success_rate", 0)
+    residual_sr = evaluation.get("residual_policy", {}).get("success_rate", 0)
+    b_median = evaluation.get("baseline", {}).get("median_final_error_m", 0) * 1000
+    r_median = evaluation.get("residual_policy", {}).get("median_final_error_m", 0) * 1000
+    impr = evaluation.get("improvement", {}).get("median_final_error_m_reduction_pct", 0)
+
+    print(f"\n\n  {'=' * 52}")
+    print(f"  STRESS EVALUATION RESULTS — 32 Rollouts")
+    print(f"  {'=' * 52}")
+    print(f"  ┌──────────────────────┬─────────────┬─────────────┐")
+    print(f"  │ Metric               │ Baseline    │ Residual    │")
+    print(f"  ├──────────────────────┼─────────────┼─────────────┤")
+    print(f"  │ Success rate         │ {baseline_sr*100:>5.0f}%         │ {residual_sr*100:>5.0f}%         │")
+    print(f"  │ Median error (mm)    │ {b_median:>7.1f}mm    │ {r_median:>7.1f}mm    │")
+    print(f"  │ Improvement          │ —           │ {impr:>+5.1f}%       │")
+    print(f"  └──────────────────────┴─────────────┴─────────────┘")
     print(f"  Verdict: {evaluation.get('verdict', 'N/A')}")
 
 

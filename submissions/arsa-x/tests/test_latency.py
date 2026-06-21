@@ -6,7 +6,7 @@ import mujoco
 import numpy as np
 import pytest
 
-from src.control.latency import LatencySimulator
+from src.control import LatencySimulator
 
 
 # ---------------------------------------------------------------------------

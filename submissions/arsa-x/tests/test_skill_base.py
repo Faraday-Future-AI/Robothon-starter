@@ -8,7 +8,7 @@ import mujoco
 import numpy as np
 import pytest
 
-from src.skills.base import SkillBase, SkillResult, SkillStatus
+from src.skills import SkillBase, SkillResult, SkillStatus
 
 
 # ===========================================================================

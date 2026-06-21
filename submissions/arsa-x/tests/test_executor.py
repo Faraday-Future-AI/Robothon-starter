@@ -5,9 +5,9 @@ from __future__ import annotations
 import mujoco
 import pytest
 
-from src.agent.executor import SkillExecutor
-from src.agent.monitor import FailureMonitor
-from src.agent.planner import SurgicalPlanner
+from src.agent import SkillExecutor
+from src.agent import FailureMonitor
+from src.agent import SurgicalPlanner
 from src.skills import SkillResult, SkillStatus
 
 

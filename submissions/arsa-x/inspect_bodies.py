@@ -1,6 +1,6 @@
 """Inspect body names in the scene model."""
 import mujoco
-from src.env.robot import build_scene_model
+from src.env import build_scene_model
 
 model = build_scene_model()
 

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import mujoco
 import numpy as np
-from src.env.robot import build_scene_model, PANDA_JOINTS, ALLEGRO_JOINTS, ARSALRobot
+from src.env import build_scene_model, PANDA_JOINTS, ALLEGRO_JOINTS, ARSALRobot
 
 NEEDLE_POS = np.array([0.42, -0.02, 0.39])
 

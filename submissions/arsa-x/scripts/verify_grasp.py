@@ -12,10 +12,10 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 os.chdir(_ROOT)
-from src.env.scene import SurgicalScene
-from src.agent.planner import SurgicalPlanner
-from src.agent.monitor import FailureMonitor
-from src.agent.executor import SkillExecutor
+from src.env import SurgicalScene
+from src.agent import SurgicalPlanner
+from src.agent import FailureMonitor
+from src.agent import SkillExecutor
 
 os.makedirs("outputs", exist_ok=True)
 scene = SurgicalScene()

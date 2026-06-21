@@ -3,7 +3,7 @@
   "registration_uuid": "8ca6327c-22be-45ea-a613-f590da407cac",
   "participant": "Temitope Olajide",
   "version": "3.0.0",
-  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. 9 atomic surgical skills with per-finger tactile sensing (68+ sensors), 46 position-controlled actuators, 5 suture patterns, and finger gaiting for in-hand needle reorientation.",
+  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. 9 atomic surgical skills with per-finger tactile sensing (56 sensors), 23 position-controlled actuators, 5 suture patterns, and finger gaiting for in-hand needle reorientation.",
   "architecture": {
     "controller": "closed-loop residual policy with tactile feedback",
     "base_policy": "deterministic skill sequence (9 atomic skills)",
@@ -18,25 +18,24 @@
   "headline_metrics": {
     "skills": 9,
     "suture_patterns": 5,
-    "tests": 119,
-    "cameras": 4,
-    "sensors": 68,
+    "tests": 123,
+    "cameras": 5,
+    "sensors": 56,
     "sensor_breakdown": {
       "joint_position": 23,
       "joint_velocity": 23,
-      "wrist_force": 3,
-      "wrist_torque": 3,
-      "tactile_touch": 4,
+      "wrist_force": 1,
+      "wrist_torque": 1,
       "finger_force": 4,
       "finger_torque": 4
     },
-    "actuator_type": "direct qpos (no actuators — deterministic skill execution)",
+    "actuator_type": "position-controlled actuators (23: 7 Panda + 16 Allegro)",
     "hand_dof": 16,
     "controller": "closed-loop residual with per-finger tactile feedback",
     "mode": "autonomous + teleop + evaluation + data-collection + compare"
   },
   "primary_artifacts": {
-    "scene": "src/env/robot.py (programmatic MjSpec)",
+    "scene": "src/env.py (programmatic MjSpec) + arsax_scene.xml (standalone MJCF)",
     "runner": "run.py",
     "trajectory": "outputs/arsax_trajectory.json",
     "report": "outputs/arsax_report.json",

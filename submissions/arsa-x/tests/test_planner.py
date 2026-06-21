@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from src.skills import SkillResult, SkillStatus
-from src.agent.planner import (
+from src.agent import (
     SurgicalPlanner,
     SUTURE_WORKFLOW,
     DOUBLE_SUTURE_WORKFLOW,

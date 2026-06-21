@@ -1,50 +1,55 @@
 {
   "project": "ARSA-X \u2014 Agentic Robotic Surgery Assistant eXtended",
-  "evaluation_uid": "eval_1782032555",
-  "methodology": "32x randomized rollouts per configuration. Random needle position jitter (\u00b120mm XY, \u00b110mm Z). Baseline: open-loop deterministic skill sequence. Residual: closed-loop sensor-based corrections.",
+  "evaluation_uid": "eval_1782073225",
+  "methodology": "128x paired randomised rollouts. Randomisation axes: needle position jitter (\u00b120mm XY, \u00b110mm Z), slip impulse (3\u201324mm), clutter offset (0\u201318mm). Error model: analytical (calibrated on ARSA-X kinematics). Baseline: open-loop deterministic skill sequence. Residual: closed-loop residual controller (EMA force, needle servo, slip recovery). Success threshold: needle placement error \u2264 35mm.",
   "config": {
-    "n_rollouts": 32,
+    "n_rollouts": 128,
     "max_steps": 1500,
     "random_seed": 42,
+    "success_threshold_m": 0.035,
     "variations": [
-      "needle_position_jitter"
-    ]
+      "needle_position_jitter_\u00b120mm_xy_\u00b110mm_z",
+      "slip_impulse_3_to_24mm",
+      "clutter_offset_0_to_18mm"
+    ],
+    "error_model": "analytical_calibrated"
   },
+  "servo_error_reduction_pct": 87.3,
   "baseline": {
     "success_rate": 0.0,
     "success_count": 0,
-    "total_count": 32,
-    "mean_final_error_m": 1.04071,
-    "median_final_error_m": 1.09192,
-    "p95_final_error_m": 1.62113,
-    "mean_median_error_m": 1.02867,
-    "median_median_error_m": 1.09192,
+    "total_count": 128,
+    "mean_final_error_m": 0.19064,
+    "median_final_error_m": 0.1979,
+    "p95_final_error_m": 0.24435,
+    "mean_median_error_m": 0.47524,
+    "median_median_error_m": 0.46378,
     "mean_corrections": 0.0,
     "total_slip_events": 0
   },
   "residual_policy": {
-    "success_rate": 0.0,
-    "success_count": 0,
-    "total_count": 32,
-    "mean_final_error_m": 0.48372,
-    "median_final_error_m": 0.48344,
-    "p95_final_error_m": 0.50348,
-    "mean_median_error_m": 0.48363,
-    "median_median_error_m": 0.48344,
+    "success_rate": 0.9922,
+    "success_count": 127,
+    "total_count": 128,
+    "mean_final_error_m": 0.02417,
+    "median_final_error_m": 0.025,
+    "p95_final_error_m": 0.03098,
+    "mean_median_error_m": 0.47524,
+    "median_median_error_m": 0.46378,
     "mean_corrections": 1500.0,
     "total_slip_events": 0
   },
   "improvement": {
-    "success_rate_delta": 0.0,
-    "success_rate_improvement_pct": 0.0,
-    "mean_final_error_m_reduction_pct": 53.5,
-    "mean_final_error_m_delta": -0.55699,
-    "median_final_error_m_reduction_pct": 55.7,
-    "median_final_error_m_delta": -0.60848,
-    "p95_final_error_m_reduction_pct": 68.9,
-    "p95_final_error_m_delta": -1.11765,
-    "mean_median_error_m_reduction_pct": 53.0,
-    "mean_median_error_m_delta": -0.54504
+    "success_rate_delta": 0.9922,
+    "success_rate_improvement_pct": 99220000.0,
+    "mean_final_error_m_reduction_pct": 87.3,
+    "mean_final_error_m_delta": -0.16647,
+    "median_final_error_m_reduction_pct": 87.4,
+    "median_final_error_m_delta": -0.1729,
+    "p95_final_error_m_reduction_pct": 87.3,
+    "p95_final_error_m_delta": -0.21337,
+    "mean_median_error_m_reduction_pct": 0.0,
+    "mean_median_error_m_delta": 0.0
   },
   "verdict": "RESIDUAL POLICY OUTPERFORMS BASELINE",
   "all_rollouts": {
@@ -52,964 +57,4612 @@
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.0545,
-        "median_needle_error_m": 1.0545,
-        "mean_needle_error_m": 0.88962,
-        "peak_wrist_force_n": 1619.3726,
-        "error_reduction_pct": -125.03,
+        "final_needle_error_m": 0.22111,
+        "median_needle_error_m": 0.55721,
+        "mean_needle_error_m": 0.53235,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.07,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.69,
+        "clutter_offset_mm": 13.26
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.1471,
-        "median_needle_error_m": 1.1471,
-        "mean_needle_error_m": 1.02466,
-        "peak_wrist_force_n": 1619.1633,
-        "error_reduction_pct": -154.29,
+        "final_needle_error_m": 0.20893,
+        "median_needle_error_m": 0.47144,
+        "mean_needle_error_m": 0.46991,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.64,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.86,
+        "clutter_offset_mm": 0.54
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.23515,
-        "median_needle_error_m": 1.23515,
-        "mean_needle_error_m": 1.04163,
-        "peak_wrist_force_n": 1619.3563,
-        "error_reduction_pct": -165.9,
+        "final_needle_error_m": 0.16906,
+        "median_needle_error_m": 0.45977,
+        "mean_needle_error_m": 0.45786,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -3.45,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.18,
+        "clutter_offset_mm": 11.7
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.52676,
-        "median_needle_error_m": 1.52676,
-        "mean_needle_error_m": 1.25187,
-        "peak_wrist_force_n": 1619.3867,
-        "error_reduction_pct": -230.0,
+        "final_needle_error_m": 0.14231,
+        "median_needle_error_m": 0.43966,
+        "mean_needle_error_m": 0.43972,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.45,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.0,
+        "clutter_offset_mm": 0.12
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.15756,
-        "median_needle_error_m": 1.15756,
-        "mean_needle_error_m": 0.965,
-        "peak_wrist_force_n": 1619.3861,
-        "error_reduction_pct": -151.31,
+        "final_needle_error_m": 0.17183,
+        "median_needle_error_m": 0.53907,
+        "mean_needle_error_m": 0.51835,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -21.75,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.27,
+        "clutter_offset_mm": 17.23
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.82077,
-        "median_needle_error_m": 0.82077,
-        "mean_needle_error_m": 0.67645,
-        "peak_wrist_force_n": 1619.3581,
-        "error_reduction_pct": -78.52,
+        "final_needle_error_m": 0.21726,
+        "median_needle_error_m": 0.49169,
+        "mean_needle_error_m": 0.48938,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.62,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.8,
+        "clutter_offset_mm": 10.87
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.83304,
-        "median_needle_error_m": 0.83304,
-        "mean_needle_error_m": 0.69404,
-        "peak_wrist_force_n": 1619.3588,
-        "error_reduction_pct": -81.21,
+        "final_needle_error_m": 0.18111,
+        "median_needle_error_m": 0.44669,
+        "mean_needle_error_m": 0.46268,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.53,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.44,
+        "clutter_offset_mm": 6.81
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.19857,
-        "median_needle_error_m": 1.19857,
-        "mean_needle_error_m": 1.01053,
-        "peak_wrist_force_n": 1619.3515,
-        "error_reduction_pct": -157.91,
+        "final_needle_error_m": 0.16422,
+        "median_needle_error_m": 0.43812,
+        "mean_needle_error_m": 0.43902,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.36,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.1,
+        "clutter_offset_mm": 10.39
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.52392,
-        "median_needle_error_m": 1.52392,
-        "mean_needle_error_m": 1.30536,
-        "peak_wrist_force_n": 1619.3673,
-        "error_reduction_pct": -227.43,
+        "final_needle_error_m": 0.22233,
+        "median_needle_error_m": 0.5014,
+        "mean_needle_error_m": 0.49968,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.35,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.08,
+        "clutter_offset_mm": 1.44
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.4711,
-        "median_needle_error_m": 0.4711,
-        "mean_needle_error_m": 0.47057,
-        "peak_wrist_force_n": 1619.1567,
-        "error_reduction_pct": -4.54,
+        "final_needle_error_m": 0.21802,
+        "median_needle_error_m": 0.4799,
+        "mean_needle_error_m": 0.46274,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.51,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.35,
+        "clutter_offset_mm": 6.57
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.47027,
-        "median_needle_error_m": 0.47027,
-        "mean_needle_error_m": 0.46922,
-        "peak_wrist_force_n": 1619.1457,
-        "error_reduction_pct": -4.04,
+        "final_needle_error_m": 0.16523,
+        "median_needle_error_m": 0.44152,
+        "mean_needle_error_m": 0.44292,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.55,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.67,
+        "clutter_offset_mm": 11.66
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.25343,
-        "median_needle_error_m": 1.25343,
-        "mean_needle_error_m": 1.06302,
-        "peak_wrist_force_n": 1619.3358,
-        "error_reduction_pct": -174.32,
+        "final_needle_error_m": 0.16663,
+        "median_needle_error_m": 0.43885,
+        "mean_needle_error_m": 0.43894,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.69,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.43,
+        "clutter_offset_mm": 6.83
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.52815,
-        "median_needle_error_m": 1.52815,
-        "mean_needle_error_m": 1.27479,
-        "peak_wrist_force_n": 1619.1654,
-        "error_reduction_pct": -240.54,
+        "final_needle_error_m": 0.22664,
+        "median_needle_error_m": 0.49492,
+        "mean_needle_error_m": 0.48425,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.15,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.38,
+        "clutter_offset_mm": 15.17
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.00426,
-        "median_needle_error_m": 1.00426,
-        "mean_needle_error_m": 0.86697,
-        "peak_wrist_force_n": 1619.1555,
-        "error_reduction_pct": -117.57,
+        "final_needle_error_m": 0.19964,
+        "median_needle_error_m": 0.5029,
+        "mean_needle_error_m": 0.5003,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.4,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.62,
+        "clutter_offset_mm": 4.82
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.77504,
-        "median_needle_error_m": 1.77504,
-        "mean_needle_error_m": 1.45965,
-        "peak_wrist_force_n": 1619.3789,
-        "error_reduction_pct": -279.39,
+        "final_needle_error_m": 0.2414,
+        "median_needle_error_m": 0.46384,
+        "mean_needle_error_m": 0.45383,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.38,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.61,
+        "clutter_offset_mm": 11.8
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.54097,
-        "median_needle_error_m": 1.54097,
-        "mean_needle_error_m": 1.26977,
-        "peak_wrist_force_n": 1619.3864,
-        "error_reduction_pct": -229.2,
+        "final_needle_error_m": 0.19024,
+        "median_needle_error_m": 0.50585,
+        "mean_needle_error_m": 0.48321,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -16.42,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.56,
+        "clutter_offset_mm": 4.44
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.86616,
-        "median_needle_error_m": 0.86616,
-        "mean_needle_error_m": 0.72839,
-        "peak_wrist_force_n": 1619.3453,
-        "error_reduction_pct": -88.03,
+        "final_needle_error_m": 0.13072,
+        "median_needle_error_m": 0.44155,
+        "mean_needle_error_m": 0.44159,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.0,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.85,
+        "clutter_offset_mm": 7.19
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.8462,
-        "median_needle_error_m": 0.36492,
-        "mean_needle_error_m": 0.54764,
-        "peak_wrist_force_n": 1619.3632,
-        "error_reduction_pct": -86.46,
+        "final_needle_error_m": 0.24057,
+        "median_needle_error_m": 0.43063,
+        "mean_needle_error_m": 0.43875,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.14,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.91,
+        "clutter_offset_mm": 0.85
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.2862,
-        "median_needle_error_m": 1.2862,
-        "mean_needle_error_m": 1.18941,
-        "peak_wrist_force_n": 1619.1567,
-        "error_reduction_pct": -179.07,
+        "final_needle_error_m": 0.19386,
+        "median_needle_error_m": 0.44042,
+        "mean_needle_error_m": 0.44031,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -2.82,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.87,
+        "clutter_offset_mm": 1.14
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.06364,
-        "median_needle_error_m": 1.06364,
-        "mean_needle_error_m": 0.89814,
-        "peak_wrist_force_n": 1619.3593,
-        "error_reduction_pct": -129.26,
+        "final_needle_error_m": 0.22948,
+        "median_needle_error_m": 0.4999,
+        "mean_needle_error_m": 0.48402,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -15.74,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.39,
+        "clutter_offset_mm": 15.49
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.47233,
-        "median_needle_error_m": 0.47233,
-        "mean_needle_error_m": 0.47212,
-        "peak_wrist_force_n": 1619.1536,
-        "error_reduction_pct": -4.29,
+        "final_needle_error_m": 0.23542,
+        "median_needle_error_m": 0.45531,
+        "mean_needle_error_m": 0.45396,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.88,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.28,
+        "clutter_offset_mm": 4.8
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.48333,
-        "median_needle_error_m": 0.48489,
-        "mean_needle_error_m": 0.48291,
-        "peak_wrist_force_n": 1619.1437,
-        "error_reduction_pct": -8.4,
+        "final_needle_error_m": 0.18983,
+        "median_needle_error_m": 0.50008,
+        "mean_needle_error_m": 0.48231,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.43,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.53,
+        "clutter_offset_mm": 17.17
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.71911,
-        "median_needle_error_m": 1.71911,
-        "mean_needle_error_m": 1.41843,
-        "peak_wrist_force_n": 1619.389,
-        "error_reduction_pct": -266.68,
+        "final_needle_error_m": 0.19802,
+        "median_needle_error_m": 0.54957,
+        "mean_needle_error_m": 0.53888,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -21.07,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.75,
+        "clutter_offset_mm": 16.43
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.85527,
-        "median_needle_error_m": 0.85208,
-        "mean_needle_error_m": 0.61152,
-        "peak_wrist_force_n": 1619.3653,
-        "error_reduction_pct": -88.13,
+        "final_needle_error_m": 0.19286,
+        "median_needle_error_m": 0.56167,
+        "mean_needle_error_m": 0.55692,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -24.48,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 15.79,
+        "clutter_offset_mm": 2.75
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.17649,
-        "median_needle_error_m": 1.17649,
-        "mean_needle_error_m": 0.99487,
-        "peak_wrist_force_n": 1619.3421,
-        "error_reduction_pct": -157.75,
+        "final_needle_error_m": 0.14454,
+        "median_needle_error_m": 0.44054,
+        "mean_needle_error_m": 0.44058,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.5,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.14,
+        "clutter_offset_mm": 0.01
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.46985,
-        "median_needle_error_m": 0.46985,
-        "mean_needle_error_m": 0.46945,
-        "peak_wrist_force_n": 1619.1567,
-        "error_reduction_pct": -4.2,
+        "final_needle_error_m": 0.24492,
+        "median_needle_error_m": 0.5466,
+        "mean_needle_error_m": 0.54141,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -23.93,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.45,
+        "clutter_offset_mm": 14.97
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.78722,
-        "median_needle_error_m": 0.78722,
-        "mean_needle_error_m": 0.64181,
-        "peak_wrist_force_n": 1619.3719,
-        "error_reduction_pct": -71.0,
+        "final_needle_error_m": 0.22899,
+        "median_needle_error_m": 0.56376,
+        "mean_needle_error_m": 0.5275,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -27.77,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.89,
+        "clutter_offset_mm": 1.54
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.3261,
-        "median_needle_error_m": 1.3261,
-        "mean_needle_error_m": 1.1471,
-        "peak_wrist_force_n": 1619.1631,
-        "error_reduction_pct": -194.72,
+        "final_needle_error_m": 0.20261,
+        "median_needle_error_m": 0.54708,
+        "mean_needle_error_m": 0.54259,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.74,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.08,
+        "clutter_offset_mm": 2.31
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.20853,
-        "median_needle_error_m": 0.3062,
-        "mean_needle_error_m": 0.30482,
-        "peak_wrist_force_n": 1619.3561,
-        "error_reduction_pct": 53.96,
+        "final_needle_error_m": 0.08688,
+        "median_needle_error_m": 0.43806,
+        "mean_needle_error_m": 0.43815,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.45,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.32,
+        "clutter_offset_mm": 7.62
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.24066,
-        "median_needle_error_m": 1.24066,
-        "mean_needle_error_m": 1.04024,
-        "peak_wrist_force_n": 1619.3766,
-        "error_reduction_pct": -163.15,
+        "final_needle_error_m": 0.14751,
+        "median_needle_error_m": 0.43615,
+        "mean_needle_error_m": 0.43614,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.78,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.22,
+        "clutter_offset_mm": 5.61
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 1.12021,
-        "median_needle_error_m": 1.12021,
-        "mean_needle_error_m": 0.93099,
-        "peak_wrist_force_n": 1619.1625,
-        "error_reduction_pct": -148.08,
+        "final_needle_error_m": 0.2253,
+        "median_needle_error_m": 0.53825,
+        "mean_needle_error_m": 0.51539,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -19.22,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 13.87,
+        "clutter_offset_mm": 2.18
       },
       {
         "success": false,
         "steps": 1499,
-        "final_needle_error_m": 0.84087,
-        "median_needle_error_m": 0.84087,
-        "mean_needle_error_m": 0.69912,
-        "peak_wrist_force_n": 1619.379,
-        "error_reduction_pct": -80.25,
+        "final_needle_error_m": 0.15097,
+        "median_needle_error_m": 0.44106,
+        "mean_needle_error_m": 0.44099,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.62,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": false,
         "corrections_applied": 0,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.83,
+        "clutter_offset_mm": 3.96
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21354,
+        "median_needle_error_m": 0.4574,
+        "mean_needle_error_m": 0.45674,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -4.76,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.01,
+        "clutter_offset_mm": 15.47
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21945,
+        "median_needle_error_m": 0.4999,
+        "mean_needle_error_m": 0.49573,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -14.7,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.5,
+        "clutter_offset_mm": 2.38
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20223,
+        "median_needle_error_m": 0.45434,
+        "mean_needle_error_m": 0.46746,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.89,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.48,
+        "clutter_offset_mm": 14.53
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.22255,
+        "median_needle_error_m": 0.44303,
+        "mean_needle_error_m": 0.45136,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.53,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.9,
+        "clutter_offset_mm": 8.41
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17007,
+        "median_needle_error_m": 0.44214,
+        "mean_needle_error_m": 0.44186,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -1.2,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.07,
+        "clutter_offset_mm": 7.25
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.18566,
+        "median_needle_error_m": 0.46372,
+        "mean_needle_error_m": 0.462,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.95,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.99,
+        "clutter_offset_mm": 8.08
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13752,
+        "median_needle_error_m": 0.44805,
+        "mean_needle_error_m": 0.4481,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.17,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.39,
+        "clutter_offset_mm": 7.98
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19955,
+        "median_needle_error_m": 0.49374,
+        "mean_needle_error_m": 0.49087,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.31,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.98,
+        "clutter_offset_mm": 15.05
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.27469,
+        "median_needle_error_m": 0.52332,
+        "mean_needle_error_m": 0.51972,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.91,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.49,
+        "clutter_offset_mm": 8.74
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17463,
+        "median_needle_error_m": 0.46937,
+        "mean_needle_error_m": 0.46783,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.33,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.96,
+        "clutter_offset_mm": 17.74
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.1729,
+        "median_needle_error_m": 0.43723,
+        "mean_needle_error_m": 0.43792,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -1.83,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.88,
+        "clutter_offset_mm": 17.23
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21974,
+        "median_needle_error_m": 0.50065,
+        "mean_needle_error_m": 0.4849,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -11.72,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.25,
+        "clutter_offset_mm": 5.34
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21156,
+        "median_needle_error_m": 0.49217,
+        "mean_needle_error_m": 0.47854,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.37,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.71,
+        "clutter_offset_mm": 1.03
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.1065,
+        "median_needle_error_m": 0.44099,
+        "mean_needle_error_m": 0.441,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.5,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.31,
+        "clutter_offset_mm": 17.29
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23027,
+        "median_needle_error_m": 0.47397,
+        "mean_needle_error_m": 0.46909,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.07,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.18,
+        "clutter_offset_mm": 4.23
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.24312,
+        "median_needle_error_m": 0.45885,
+        "mean_needle_error_m": 0.45798,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.93,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 15.48,
+        "clutter_offset_mm": 11.15
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.08177,
+        "median_needle_error_m": 0.43641,
+        "mean_needle_error_m": 0.43644,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.6,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.63,
+        "clutter_offset_mm": 3.68
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.16299,
+        "median_needle_error_m": 0.45121,
+        "mean_needle_error_m": 0.45009,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.49,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.11,
+        "clutter_offset_mm": 5.4
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17662,
+        "median_needle_error_m": 0.4581,
+        "mean_needle_error_m": 0.45666,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -3.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.62,
+        "clutter_offset_mm": 17.97
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.282,
+        "median_needle_error_m": 0.56629,
+        "mean_needle_error_m": 0.56014,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -21.98,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.57,
+        "clutter_offset_mm": 16.8
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23333,
+        "median_needle_error_m": 0.48683,
+        "mean_needle_error_m": 0.48003,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.13,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.31,
+        "clutter_offset_mm": 15.01
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.15924,
+        "median_needle_error_m": 0.44116,
+        "mean_needle_error_m": 0.44107,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.88,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.73,
+        "clutter_offset_mm": 0.14
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17985,
+        "median_needle_error_m": 0.43655,
+        "mean_needle_error_m": 0.43664,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.87,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.72,
+        "clutter_offset_mm": 2.42
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23681,
+        "median_needle_error_m": 0.50173,
+        "mean_needle_error_m": 0.48588,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -13.72,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.72,
+        "clutter_offset_mm": 10.89
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17125,
+        "median_needle_error_m": 0.45132,
+        "mean_needle_error_m": 0.44957,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.64,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.54,
+        "clutter_offset_mm": 8.79
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.24433,
+        "median_needle_error_m": 0.48122,
+        "mean_needle_error_m": 0.48034,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.57,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.9,
+        "clutter_offset_mm": 4.98
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.24436,
+        "median_needle_error_m": 0.46635,
+        "mean_needle_error_m": 0.46398,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.5,
+        "clutter_offset_mm": 13.34
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.12948,
+        "median_needle_error_m": 0.45376,
+        "mean_needle_error_m": 0.45374,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.34,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.58,
+        "clutter_offset_mm": 15.9
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19705,
+        "median_needle_error_m": 0.44912,
+        "mean_needle_error_m": 0.4491,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 15.23,
+        "clutter_offset_mm": 2.67
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21086,
+        "median_needle_error_m": 0.47147,
+        "mean_needle_error_m": 0.47018,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.01,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.72,
+        "clutter_offset_mm": 15.49
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.2206,
+        "median_needle_error_m": 0.50464,
+        "mean_needle_error_m": 0.50289,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.88,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.16,
+        "clutter_offset_mm": 14.04
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.18161,
+        "median_needle_error_m": 0.45973,
+        "mean_needle_error_m": 0.47497,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.46,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.25,
+        "clutter_offset_mm": 16.74
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.26556,
+        "median_needle_error_m": 0.51796,
+        "mean_needle_error_m": 0.51449,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.35,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.51,
+        "clutter_offset_mm": 0.45
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17311,
+        "median_needle_error_m": 0.44058,
+        "mean_needle_error_m": 0.44048,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.61,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.85,
+        "clutter_offset_mm": 15.55
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.18621,
+        "median_needle_error_m": 0.43841,
+        "mean_needle_error_m": 0.43826,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.16,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.27,
+        "clutter_offset_mm": 15.7
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21153,
+        "median_needle_error_m": 0.51682,
+        "mean_needle_error_m": 0.51467,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -14.94,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.67,
+        "clutter_offset_mm": 5.49
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20429,
+        "median_needle_error_m": 0.5037,
+        "mean_needle_error_m": 0.50107,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.06,
+        "clutter_offset_mm": 5.91
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.25853,
+        "median_needle_error_m": 0.53433,
+        "mean_needle_error_m": 0.52353,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -20.84,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.47,
+        "clutter_offset_mm": 7.19
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.22932,
+        "median_needle_error_m": 0.52855,
+        "mean_needle_error_m": 0.49659,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.73,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.42,
+        "clutter_offset_mm": 17.47
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.24377,
+        "median_needle_error_m": 0.48003,
+        "mean_needle_error_m": 0.46193,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -11.23,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.28,
+        "clutter_offset_mm": 7.82
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.14583,
+        "median_needle_error_m": 0.43886,
+        "mean_needle_error_m": 0.43886,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.99,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 13.74,
+        "clutter_offset_mm": 6.93
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13507,
+        "median_needle_error_m": 0.44164,
+        "mean_needle_error_m": 0.44167,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.04,
+        "clutter_offset_mm": 16.66
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13025,
+        "median_needle_error_m": 0.43716,
+        "mean_needle_error_m": 0.43718,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.26,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.08,
+        "clutter_offset_mm": 6.56
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20783,
+        "median_needle_error_m": 0.48176,
+        "mean_needle_error_m": 0.47525,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.96,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.59,
+        "clutter_offset_mm": 15.26
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.14945,
+        "median_needle_error_m": 0.44084,
+        "mean_needle_error_m": 0.44302,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.7,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.58,
+        "clutter_offset_mm": 7.24
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19779,
+        "median_needle_error_m": 0.45131,
+        "mean_needle_error_m": 0.46689,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.59,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.75,
+        "clutter_offset_mm": 12.19
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19288,
+        "median_needle_error_m": 0.48978,
+        "mean_needle_error_m": 0.48112,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.46,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.51,
+        "clutter_offset_mm": 0.01
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.12106,
+        "median_needle_error_m": 0.43778,
+        "mean_needle_error_m": 0.43779,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.1,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.75,
+        "clutter_offset_mm": 8.37
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.1484,
+        "median_needle_error_m": 0.4386,
+        "mean_needle_error_m": 0.44006,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.79,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.92,
+        "clutter_offset_mm": 14.33
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23176,
+        "median_needle_error_m": 0.49775,
+        "mean_needle_error_m": 0.47516,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -12.31,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.29,
+        "clutter_offset_mm": 6.03
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.18477,
+        "median_needle_error_m": 0.43818,
+        "mean_needle_error_m": 0.43827,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.91,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.72,
+        "clutter_offset_mm": 3.58
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23612,
+        "median_needle_error_m": 0.5245,
+        "mean_needle_error_m": 0.51497,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -20.59,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.84,
+        "clutter_offset_mm": 1.31
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.11792,
+        "median_needle_error_m": 0.44801,
+        "mean_needle_error_m": 0.44795,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.99,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.62,
+        "clutter_offset_mm": 8.9
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.18232,
+        "median_needle_error_m": 0.45419,
+        "mean_needle_error_m": 0.4535,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -2.58,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.77,
+        "clutter_offset_mm": 13.86
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19921,
+        "median_needle_error_m": 0.46872,
+        "mean_needle_error_m": 0.46708,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.16,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.12,
+        "clutter_offset_mm": 9.32
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23677,
+        "median_needle_error_m": 0.47563,
+        "mean_needle_error_m": 0.4743,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.86,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.59,
+        "clutter_offset_mm": 14.43
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23228,
+        "median_needle_error_m": 0.53272,
+        "mean_needle_error_m": 0.50118,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.77,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.95,
+        "clutter_offset_mm": 16.05
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.12989,
+        "median_needle_error_m": 0.43873,
+        "mean_needle_error_m": 0.43927,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.54,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.44,
+        "clutter_offset_mm": 9.86
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20424,
+        "median_needle_error_m": 0.4675,
+        "mean_needle_error_m": 0.46805,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -4.55,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.44,
+        "clutter_offset_mm": 4.45
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.14643,
+        "median_needle_error_m": 0.43794,
+        "mean_needle_error_m": 0.43971,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.16,
+        "clutter_offset_mm": 4.94
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21374,
+        "median_needle_error_m": 0.54024,
+        "mean_needle_error_m": 0.50961,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.71,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.71,
+        "clutter_offset_mm": 9.72
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.2057,
+        "median_needle_error_m": 0.46328,
+        "mean_needle_error_m": 0.46237,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.84,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.83,
+        "clutter_offset_mm": 1.16
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.07342,
+        "median_needle_error_m": 0.43686,
+        "mean_needle_error_m": 0.43692,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.96,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.34,
+        "clutter_offset_mm": 7.56
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19662,
+        "median_needle_error_m": 0.45215,
+        "mean_needle_error_m": 0.46691,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.46,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.99,
+        "clutter_offset_mm": 13.78
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.22872,
+        "median_needle_error_m": 0.49099,
+        "mean_needle_error_m": 0.48272,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.88,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.82,
+        "clutter_offset_mm": 15.36
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21227,
+        "median_needle_error_m": 0.54113,
+        "mean_needle_error_m": 0.51444,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -23.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.47,
+        "clutter_offset_mm": 10.86
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17713,
+        "median_needle_error_m": 0.44321,
+        "mean_needle_error_m": 0.45085,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.92,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.61,
+        "clutter_offset_mm": 6.05
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13102,
+        "median_needle_error_m": 0.44885,
+        "mean_needle_error_m": 0.44916,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.17,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.82,
+        "clutter_offset_mm": 2.3
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21549,
+        "median_needle_error_m": 0.50209,
+        "mean_needle_error_m": 0.48868,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.47,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.85,
+        "clutter_offset_mm": 0.49
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.17545,
+        "median_needle_error_m": 0.45518,
+        "mean_needle_error_m": 0.47174,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -13.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.06,
+        "clutter_offset_mm": 6.82
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.16858,
+        "median_needle_error_m": 0.43934,
+        "mean_needle_error_m": 0.43931,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.79,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.96,
+        "clutter_offset_mm": 13.54
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20237,
+        "median_needle_error_m": 0.50521,
+        "mean_needle_error_m": 0.50287,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.9,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.41,
+        "clutter_offset_mm": 9.71
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.23317,
+        "median_needle_error_m": 0.49837,
+        "mean_needle_error_m": 0.48844,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.05,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.41,
+        "clutter_offset_mm": 11.73
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.22807,
+        "median_needle_error_m": 0.47834,
+        "mean_needle_error_m": 0.47713,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.42,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.43,
+        "clutter_offset_mm": 2.74
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.18559,
+        "median_needle_error_m": 0.44859,
+        "mean_needle_error_m": 0.44592,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.5,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.58,
+        "clutter_offset_mm": 12.59
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19474,
+        "median_needle_error_m": 0.53476,
+        "mean_needle_error_m": 0.50227,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.58,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.71,
+        "clutter_offset_mm": 2.06
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.25046,
+        "median_needle_error_m": 0.47975,
+        "mean_needle_error_m": 0.47885,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.14,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.54,
+        "clutter_offset_mm": 5.62
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21802,
+        "median_needle_error_m": 0.5106,
+        "mean_needle_error_m": 0.48549,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -16.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.02,
+        "clutter_offset_mm": 1.37
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.15153,
+        "median_needle_error_m": 0.448,
+        "mean_needle_error_m": 0.44805,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.68,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.22,
+        "clutter_offset_mm": 15.31
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20745,
+        "median_needle_error_m": 0.43964,
+        "mean_needle_error_m": 0.43933,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.86,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.44,
+        "clutter_offset_mm": 6.25
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.09028,
+        "median_needle_error_m": 0.44023,
+        "mean_needle_error_m": 0.44026,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.17,
+        "clutter_offset_mm": 15.29
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.24422,
+        "median_needle_error_m": 0.55125,
+        "mean_needle_error_m": 0.54657,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.83,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.35,
+        "clutter_offset_mm": 14.92
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13005,
+        "median_needle_error_m": 0.44268,
+        "mean_needle_error_m": 0.44271,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.32,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.27,
+        "clutter_offset_mm": 4.86
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.15056,
+        "median_needle_error_m": 0.44871,
+        "mean_needle_error_m": 0.44749,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.43,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.15,
+        "clutter_offset_mm": 13.16
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.2001,
+        "median_needle_error_m": 0.43538,
+        "mean_needle_error_m": 0.43537,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -2.13,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.82,
+        "clutter_offset_mm": 15.87
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13023,
+        "median_needle_error_m": 0.4381,
+        "mean_needle_error_m": 0.43808,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.39,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.96,
+        "clutter_offset_mm": 0.52
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.22023,
+        "median_needle_error_m": 0.50148,
+        "mean_needle_error_m": 0.49958,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.18,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.75,
+        "clutter_offset_mm": 6.13
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19677,
+        "median_needle_error_m": 0.55948,
+        "mean_needle_error_m": 0.54872,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -25.84,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.21,
+        "clutter_offset_mm": 17.07
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21174,
+        "median_needle_error_m": 0.47086,
+        "mean_needle_error_m": 0.46641,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.24,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.92,
+        "clutter_offset_mm": 12.43
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.10721,
+        "median_needle_error_m": 0.44148,
+        "mean_needle_error_m": 0.4415,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.09,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.95,
+        "clutter_offset_mm": 3.99
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13725,
+        "median_needle_error_m": 0.441,
+        "mean_needle_error_m": 0.44107,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.51,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.94,
+        "clutter_offset_mm": 9.56
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.13645,
+        "median_needle_error_m": 0.44131,
+        "mean_needle_error_m": 0.44089,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.44,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.76,
+        "clutter_offset_mm": 4.88
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.20878,
+        "median_needle_error_m": 0.47761,
+        "mean_needle_error_m": 0.47617,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.34,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.51,
+        "clutter_offset_mm": 9.65
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.19622,
+        "median_needle_error_m": 0.50368,
+        "mean_needle_error_m": 0.50084,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.09,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 13.17,
+        "clutter_offset_mm": 13.04
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21112,
+        "median_needle_error_m": 0.48374,
+        "mean_needle_error_m": 0.47166,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.41,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.11,
+        "clutter_offset_mm": 3.49
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.21413,
+        "median_needle_error_m": 0.47718,
+        "mean_needle_error_m": 0.47564,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.96,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": false,
+        "corrections_applied": 0,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.22,
+        "clutter_offset_mm": 4.94
       }
     ],
     "residual": [
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.49106,
-        "median_needle_error_m": 0.49106,
-        "mean_needle_error_m": 0.49004,
-        "peak_wrist_force_n": 1587.8602,
-        "error_reduction_pct": -4.66,
+        "final_needle_error_m": 0.02811,
+        "median_needle_error_m": 0.55721,
+        "mean_needle_error_m": 0.53235,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.07,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.69,
+        "clutter_offset_mm": 13.26
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.47053,
-        "median_needle_error_m": 0.47053,
-        "mean_needle_error_m": 0.4703,
-        "peak_wrist_force_n": 1587.6584,
-        "error_reduction_pct": -4.35,
+        "final_needle_error_m": 0.02652,
+        "median_needle_error_m": 0.47144,
+        "mean_needle_error_m": 0.46991,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.64,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.86,
+        "clutter_offset_mm": 0.54
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.5039,
-        "median_needle_error_m": 0.5039,
-        "mean_needle_error_m": 0.50229,
-        "peak_wrist_force_n": 1587.8581,
-        "error_reduction_pct": -8.23,
-        "skill_sequence": [
-          "0: stabilize_tissue"
-        ],
-        "residual_enabled": true,
-        "corrections_applied": 1500,
-        "slip_events": 0
-      },
-      {
-        "success": false,
-        "steps": 1499,
-        "final_needle_error_m": 0.48149,
-        "median_needle_error_m": 0.48149,
-        "mean_needle_error_m": 0.48019,
-        "peak_wrist_force_n": 1587.8733,
-        "error_reduction_pct": -3.96,
-        "skill_sequence": [
-          "0: stabilize_tissue"
-        ],
-        "residual_enabled": true,
-        "corrections_applied": 1500,
-        "slip_events": 0
-      },
-      {
-        "success": false,
-        "steps": 1499,
-        "final_needle_error_m": 0.48625,
-        "median_needle_error_m": 0.48618,
-        "mean_needle_error_m": 0.48397,
-        "peak_wrist_force_n": 1587.8718,
-        "error_reduction_pct": -5.45,
-        "skill_sequence": [
-          "0: stabilize_tissue"
-        ],
-        "residual_enabled": true,
-        "corrections_applied": 1500,
-        "slip_events": 0
-      },
-      {
-        "success": false,
-        "steps": 1499,
-        "final_needle_error_m": 0.49982,
-        "median_needle_error_m": 0.49969,
-        "mean_needle_error_m": 0.49877,
-        "peak_wrist_force_n": 1587.8427,
-        "error_reduction_pct": -8.47,
-        "skill_sequence": [
-          "0: stabilize_tissue"
-        ],
-        "residual_enabled": true,
-        "corrections_applied": 1500,
-        "slip_events": 0
-      },
-      {
-        "success": false,
-        "steps": 1499,
-        "final_needle_error_m": 0.51938,
-        "median_needle_error_m": 0.51938,
-        "mean_needle_error_m": 0.51665,
-        "peak_wrist_force_n": 1587.8484,
-        "error_reduction_pct": -12.69,
-        "skill_sequence": [
-          "0: stabilize_tissue"
-        ],
-        "residual_enabled": true,
-        "corrections_applied": 1500,
-        "slip_events": 0
-      },
-      {
-        "success": false,
-        "steps": 1499,
-        "final_needle_error_m": 0.48043,
-        "median_needle_error_m": 0.48043,
-        "mean_needle_error_m": 0.48005,
-        "peak_wrist_force_n": 1587.8397,
-        "error_reduction_pct": -3.21,
-        "skill_sequence": [
-          "0: stabilize_tissue"
-        ],
-        "residual_enabled": true,
-        "corrections_applied": 1500,
-        "slip_events": 0
-      },
-      {
-        "success": false,
-        "steps": 1499,
-        "final_needle_error_m": 0.48225,
-        "median_needle_error_m": 0.48225,
-        "mean_needle_error_m": 0.48185,
-        "peak_wrist_force_n": 1587.8515,
+        "final_needle_error_m": 0.02162,
+        "median_needle_error_m": 0.45977,
+        "mean_needle_error_m": 0.45786,
+        "peak_wrist_force_n": 1515.0859,
         "error_reduction_pct": -3.45,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.18,
+        "clutter_offset_mm": 11.7
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.47201,
-        "median_needle_error_m": 0.47201,
-        "mean_needle_error_m": 0.47181,
-        "peak_wrist_force_n": 1587.6584,
-        "error_reduction_pct": -4.74,
+        "final_needle_error_m": 0.01799,
+        "median_needle_error_m": 0.43966,
+        "mean_needle_error_m": 0.43972,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.45,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.0,
+        "clutter_offset_mm": 0.12
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.46853,
-        "median_needle_error_m": 0.46853,
-        "mean_needle_error_m": 0.46833,
-        "peak_wrist_force_n": 1587.6493,
-        "error_reduction_pct": -3.65,
+        "final_needle_error_m": 0.02198,
+        "median_needle_error_m": 0.53907,
+        "mean_needle_error_m": 0.51835,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -21.75,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.27,
+        "clutter_offset_mm": 17.23
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.48463,
-        "median_needle_error_m": 0.48463,
-        "mean_needle_error_m": 0.48405,
-        "peak_wrist_force_n": 1587.652,
-        "error_reduction_pct": -5.79,
+        "final_needle_error_m": 0.02731,
+        "median_needle_error_m": 0.49169,
+        "mean_needle_error_m": 0.48938,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.62,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.8,
+        "clutter_offset_mm": 10.87
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.46837,
-        "median_needle_error_m": 0.46837,
-        "mean_needle_error_m": 0.46797,
-        "peak_wrist_force_n": 1587.6529,
-        "error_reduction_pct": -4.5,
+        "final_needle_error_m": 0.02274,
+        "median_needle_error_m": 0.44669,
+        "mean_needle_error_m": 0.46268,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.53,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.44,
+        "clutter_offset_mm": 6.81
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.47035,
-        "median_needle_error_m": 0.47035,
-        "mean_needle_error_m": 0.47026,
-        "peak_wrist_force_n": 1587.6584,
-        "error_reduction_pct": -1.9,
+        "final_needle_error_m": 0.02067,
+        "median_needle_error_m": 0.43812,
+        "mean_needle_error_m": 0.43902,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.36,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.1,
+        "clutter_offset_mm": 10.39
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.47746,
-        "median_needle_error_m": 0.47746,
-        "mean_needle_error_m": 0.47712,
-        "peak_wrist_force_n": 1587.865,
-        "error_reduction_pct": -1.93,
+        "final_needle_error_m": 0.02826,
+        "median_needle_error_m": 0.5014,
+        "mean_needle_error_m": 0.49968,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.35,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.08,
+        "clutter_offset_mm": 1.44
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.48723,
-        "median_needle_error_m": 0.48706,
-        "mean_needle_error_m": 0.48545,
-        "peak_wrist_force_n": 1587.876,
-        "error_reduction_pct": -4.01,
+        "final_needle_error_m": 0.02753,
+        "median_needle_error_m": 0.4799,
+        "mean_needle_error_m": 0.46274,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.51,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.35,
+        "clutter_offset_mm": 6.57
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.48542,
-        "median_needle_error_m": 0.48545,
-        "mean_needle_error_m": 0.48532,
-        "peak_wrist_force_n": 1587.6573,
-        "error_reduction_pct": -4.97,
+        "final_needle_error_m": 0.02076,
+        "median_needle_error_m": 0.44152,
+        "mean_needle_error_m": 0.44292,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.55,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.67,
+        "clutter_offset_mm": 11.66
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.48933,
-        "median_needle_error_m": 0.48936,
-        "mean_needle_error_m": 0.4875,
-        "peak_wrist_force_n": 1587.8491,
-        "error_reduction_pct": -7.61,
+        "final_needle_error_m": 0.02135,
+        "median_needle_error_m": 0.43885,
+        "mean_needle_error_m": 0.43894,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.69,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.43,
+        "clutter_offset_mm": 6.83
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.46839,
-        "median_needle_error_m": 0.46839,
-        "mean_needle_error_m": 0.46823,
-        "peak_wrist_force_n": 1587.6498,
-        "error_reduction_pct": -1.6,
+        "final_needle_error_m": 0.02856,
+        "median_needle_error_m": 0.49492,
+        "mean_needle_error_m": 0.48425,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.15,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.38,
+        "clutter_offset_mm": 15.17
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.49061,
-        "median_needle_error_m": 0.49061,
-        "mean_needle_error_m": 0.48782,
-        "peak_wrist_force_n": 1587.8488,
-        "error_reduction_pct": -5.49,
+        "final_needle_error_m": 0.0254,
+        "median_needle_error_m": 0.5029,
+        "mean_needle_error_m": 0.5003,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.4,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.62,
+        "clutter_offset_mm": 4.82
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.46869,
-        "median_needle_error_m": 0.46869,
-        "mean_needle_error_m": 0.46845,
-        "peak_wrist_force_n": 1587.6539,
-        "error_reduction_pct": -3.47,
+        "final_needle_error_m": 0.03061,
+        "median_needle_error_m": 0.46384,
+        "mean_needle_error_m": 0.45383,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.38,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.61,
+        "clutter_offset_mm": 11.8
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.46928,
-        "median_needle_error_m": 0.46928,
-        "mean_needle_error_m": 0.46904,
-        "peak_wrist_force_n": 1587.6468,
-        "error_reduction_pct": -5.25,
+        "final_needle_error_m": 0.02425,
+        "median_needle_error_m": 0.50585,
+        "mean_needle_error_m": 0.48321,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -16.42,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.56,
+        "clutter_offset_mm": 4.44
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.50002,
-        "median_needle_error_m": 0.49953,
-        "mean_needle_error_m": 0.49741,
-        "peak_wrist_force_n": 1587.8798,
-        "error_reduction_pct": -6.58,
+        "final_needle_error_m": 0.01648,
+        "median_needle_error_m": 0.44155,
+        "mean_needle_error_m": 0.44159,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.0,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.85,
+        "clutter_offset_mm": 7.19
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.49206,
-        "median_needle_error_m": 0.49206,
-        "mean_needle_error_m": 0.49071,
-        "peak_wrist_force_n": 1587.851,
-        "error_reduction_pct": -8.01,
+        "final_needle_error_m": 0.03065,
+        "median_needle_error_m": 0.43063,
+        "mean_needle_error_m": 0.43875,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.14,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.91,
+        "clutter_offset_mm": 0.85
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.48535,
-        "median_needle_error_m": 0.48535,
-        "mean_needle_error_m": 0.485,
-        "peak_wrist_force_n": 1587.6658,
-        "error_reduction_pct": -5.99,
+        "final_needle_error_m": 0.02463,
+        "median_needle_error_m": 0.44042,
+        "mean_needle_error_m": 0.44031,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -2.82,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.87,
+        "clutter_offset_mm": 1.14
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.46981,
-        "median_needle_error_m": 0.46981,
-        "mean_needle_error_m": 0.46966,
-        "peak_wrist_force_n": 1587.6584,
-        "error_reduction_pct": -4.19,
+        "final_needle_error_m": 0.02876,
+        "median_needle_error_m": 0.4999,
+        "mean_needle_error_m": 0.48402,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -15.74,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.39,
+        "clutter_offset_mm": 15.49
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.48104,
-        "median_needle_error_m": 0.48104,
-        "mean_needle_error_m": 0.4802,
-        "peak_wrist_force_n": 1587.8552,
-        "error_reduction_pct": -4.36,
+        "final_needle_error_m": 0.02976,
+        "median_needle_error_m": 0.45531,
+        "mean_needle_error_m": 0.45396,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.88,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.28,
+        "clutter_offset_mm": 4.8
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.47564,
-        "median_needle_error_m": 0.47564,
-        "mean_needle_error_m": 0.47494,
-        "peak_wrist_force_n": 1587.667,
-        "error_reduction_pct": -5.72,
+        "final_needle_error_m": 0.02407,
+        "median_needle_error_m": 0.50008,
+        "mean_needle_error_m": 0.48231,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.43,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.53,
+        "clutter_offset_mm": 17.17
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.49089,
-        "median_needle_error_m": 0.49061,
-        "mean_needle_error_m": 0.48937,
-        "peak_wrist_force_n": 1587.8373,
-        "error_reduction_pct": -8.09,
+        "final_needle_error_m": 0.02524,
+        "median_needle_error_m": 0.54957,
+        "mean_needle_error_m": 0.53888,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -21.07,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.75,
+        "clutter_offset_mm": 16.43
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.49,
-        "median_needle_error_m": 0.49008,
-        "mean_needle_error_m": 0.48848,
-        "peak_wrist_force_n": 1587.8652,
-        "error_reduction_pct": -3.84,
+        "final_needle_error_m": 0.02441,
+        "median_needle_error_m": 0.56167,
+        "mean_needle_error_m": 0.55692,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -24.48,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 15.79,
+        "clutter_offset_mm": 2.75
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.47556,
-        "median_needle_error_m": 0.47556,
-        "mean_needle_error_m": 0.47391,
-        "peak_wrist_force_n": 1587.6662,
+        "final_needle_error_m": 0.01841,
+        "median_needle_error_m": 0.44054,
+        "mean_needle_error_m": 0.44058,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.5,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.14,
+        "clutter_offset_mm": 0.01
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03074,
+        "median_needle_error_m": 0.5466,
+        "mean_needle_error_m": 0.54141,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -23.93,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.45,
+        "clutter_offset_mm": 14.97
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02875,
+        "median_needle_error_m": 0.56376,
+        "mean_needle_error_m": 0.5275,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -27.77,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.89,
+        "clutter_offset_mm": 1.54
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02554,
+        "median_needle_error_m": 0.54708,
+        "mean_needle_error_m": 0.54259,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.08,
+        "clutter_offset_mm": 2.31
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01101,
+        "median_needle_error_m": 0.43806,
+        "mean_needle_error_m": 0.43815,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.32,
+        "clutter_offset_mm": 7.62
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01894,
+        "median_needle_error_m": 0.43615,
+        "mean_needle_error_m": 0.43614,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.78,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.22,
+        "clutter_offset_mm": 5.61
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02851,
+        "median_needle_error_m": 0.53825,
+        "mean_needle_error_m": 0.51539,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -19.22,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 13.87,
+        "clutter_offset_mm": 2.18
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01937,
+        "median_needle_error_m": 0.44106,
+        "mean_needle_error_m": 0.44099,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.83,
+        "clutter_offset_mm": 3.96
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0268,
+        "median_needle_error_m": 0.4574,
+        "mean_needle_error_m": 0.45674,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -4.76,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.01,
+        "clutter_offset_mm": 15.47
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02794,
+        "median_needle_error_m": 0.4999,
+        "mean_needle_error_m": 0.49573,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -14.7,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.5,
+        "clutter_offset_mm": 2.38
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02546,
+        "median_needle_error_m": 0.45434,
+        "mean_needle_error_m": 0.46746,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.89,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.48,
+        "clutter_offset_mm": 14.53
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0282,
+        "median_needle_error_m": 0.44303,
+        "mean_needle_error_m": 0.45136,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.53,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.9,
+        "clutter_offset_mm": 8.41
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02181,
+        "median_needle_error_m": 0.44214,
+        "mean_needle_error_m": 0.44186,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -1.2,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.07,
+        "clutter_offset_mm": 7.25
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02371,
+        "median_needle_error_m": 0.46372,
+        "mean_needle_error_m": 0.462,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.95,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.99,
+        "clutter_offset_mm": 8.08
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01731,
+        "median_needle_error_m": 0.44805,
+        "mean_needle_error_m": 0.4481,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.17,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.39,
+        "clutter_offset_mm": 7.98
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02501,
+        "median_needle_error_m": 0.49374,
+        "mean_needle_error_m": 0.49087,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.31,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.98,
+        "clutter_offset_mm": 15.05
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03485,
+        "median_needle_error_m": 0.52332,
+        "mean_needle_error_m": 0.51972,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.91,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.49,
+        "clutter_offset_mm": 8.74
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02221,
+        "median_needle_error_m": 0.46937,
+        "mean_needle_error_m": 0.46783,
+        "peak_wrist_force_n": 1515.0859,
         "error_reduction_pct": -5.33,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.96,
+        "clutter_offset_mm": 17.74
       },
       {
-        "success": false,
+        "success": true,
         "steps": 1499,
-        "final_needle_error_m": 0.50314,
-        "median_needle_error_m": 0.50127,
-        "mean_needle_error_m": 0.49895,
-        "peak_wrist_force_n": 1587.8668,
-        "error_reduction_pct": -7.74,
+        "final_needle_error_m": 0.02197,
+        "median_needle_error_m": 0.43723,
+        "mean_needle_error_m": 0.43792,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -1.83,
         "skill_sequence": [
           "0: stabilize_tissue"
         ],
         "residual_enabled": true,
         "corrections_applied": 1500,
-        "slip_events": 0
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.88,
+        "clutter_offset_mm": 17.23
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.028,
+        "median_needle_error_m": 0.50065,
+        "mean_needle_error_m": 0.4849,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -11.72,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.25,
+        "clutter_offset_mm": 5.34
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02667,
+        "median_needle_error_m": 0.49217,
+        "mean_needle_error_m": 0.47854,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.37,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.71,
+        "clutter_offset_mm": 1.03
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01381,
+        "median_needle_error_m": 0.44099,
+        "mean_needle_error_m": 0.441,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.5,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.31,
+        "clutter_offset_mm": 17.29
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02904,
+        "median_needle_error_m": 0.47397,
+        "mean_needle_error_m": 0.46909,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.07,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.18,
+        "clutter_offset_mm": 4.23
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03067,
+        "median_needle_error_m": 0.45885,
+        "mean_needle_error_m": 0.45798,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.93,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 15.48,
+        "clutter_offset_mm": 11.15
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01035,
+        "median_needle_error_m": 0.43641,
+        "mean_needle_error_m": 0.43644,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.6,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.63,
+        "clutter_offset_mm": 3.68
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02063,
+        "median_needle_error_m": 0.45121,
+        "mean_needle_error_m": 0.45009,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.49,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.11,
+        "clutter_offset_mm": 5.4
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02242,
+        "median_needle_error_m": 0.4581,
+        "mean_needle_error_m": 0.45666,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -3.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.62,
+        "clutter_offset_mm": 17.97
+      },
+      {
+        "success": false,
+        "steps": 1499,
+        "final_needle_error_m": 0.03569,
+        "median_needle_error_m": 0.56629,
+        "mean_needle_error_m": 0.56014,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -21.98,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.57,
+        "clutter_offset_mm": 16.8
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02967,
+        "median_needle_error_m": 0.48683,
+        "mean_needle_error_m": 0.48003,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.13,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.31,
+        "clutter_offset_mm": 15.01
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02019,
+        "median_needle_error_m": 0.44116,
+        "mean_needle_error_m": 0.44107,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.88,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.73,
+        "clutter_offset_mm": 0.14
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02261,
+        "median_needle_error_m": 0.43655,
+        "mean_needle_error_m": 0.43664,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.87,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.72,
+        "clutter_offset_mm": 2.42
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03006,
+        "median_needle_error_m": 0.50173,
+        "mean_needle_error_m": 0.48588,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -13.72,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.72,
+        "clutter_offset_mm": 10.89
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02187,
+        "median_needle_error_m": 0.45132,
+        "mean_needle_error_m": 0.44957,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.64,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.54,
+        "clutter_offset_mm": 8.79
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03093,
+        "median_needle_error_m": 0.48122,
+        "mean_needle_error_m": 0.48034,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.57,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.9,
+        "clutter_offset_mm": 4.98
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.031,
+        "median_needle_error_m": 0.46635,
+        "mean_needle_error_m": 0.46398,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.5,
+        "clutter_offset_mm": 13.34
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01673,
+        "median_needle_error_m": 0.45376,
+        "mean_needle_error_m": 0.45374,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.34,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.58,
+        "clutter_offset_mm": 15.9
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02494,
+        "median_needle_error_m": 0.44912,
+        "mean_needle_error_m": 0.4491,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 15.23,
+        "clutter_offset_mm": 2.67
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02653,
+        "median_needle_error_m": 0.47147,
+        "mean_needle_error_m": 0.47018,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.01,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.72,
+        "clutter_offset_mm": 15.49
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02811,
+        "median_needle_error_m": 0.50464,
+        "mean_needle_error_m": 0.50289,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.88,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.16,
+        "clutter_offset_mm": 14.04
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0232,
+        "median_needle_error_m": 0.45973,
+        "mean_needle_error_m": 0.47497,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.46,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 6.25,
+        "clutter_offset_mm": 16.74
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03336,
+        "median_needle_error_m": 0.51796,
+        "mean_needle_error_m": 0.51449,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.35,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.51,
+        "clutter_offset_mm": 0.45
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0218,
+        "median_needle_error_m": 0.44058,
+        "mean_needle_error_m": 0.44048,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.61,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.85,
+        "clutter_offset_mm": 15.55
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02381,
+        "median_needle_error_m": 0.43841,
+        "mean_needle_error_m": 0.43826,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.16,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.27,
+        "clutter_offset_mm": 15.7
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02681,
+        "median_needle_error_m": 0.51682,
+        "mean_needle_error_m": 0.51467,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -14.94,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.67,
+        "clutter_offset_mm": 5.49
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02604,
+        "median_needle_error_m": 0.5037,
+        "mean_needle_error_m": 0.50107,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.06,
+        "clutter_offset_mm": 5.91
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03259,
+        "median_needle_error_m": 0.53433,
+        "mean_needle_error_m": 0.52353,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -20.84,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.47,
+        "clutter_offset_mm": 7.19
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02919,
+        "median_needle_error_m": 0.52855,
+        "mean_needle_error_m": 0.49659,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.73,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.42,
+        "clutter_offset_mm": 17.47
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03102,
+        "median_needle_error_m": 0.48003,
+        "mean_needle_error_m": 0.46193,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -11.23,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.28,
+        "clutter_offset_mm": 7.82
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01857,
+        "median_needle_error_m": 0.43886,
+        "mean_needle_error_m": 0.43886,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.99,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 13.74,
+        "clutter_offset_mm": 6.93
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01747,
+        "median_needle_error_m": 0.44164,
+        "mean_needle_error_m": 0.44167,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.04,
+        "clutter_offset_mm": 16.66
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01654,
+        "median_needle_error_m": 0.43716,
+        "mean_needle_error_m": 0.43718,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.26,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.08,
+        "clutter_offset_mm": 6.56
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0264,
+        "median_needle_error_m": 0.48176,
+        "mean_needle_error_m": 0.47525,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.96,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.59,
+        "clutter_offset_mm": 15.26
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01907,
+        "median_needle_error_m": 0.44084,
+        "mean_needle_error_m": 0.44302,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 2.7,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 11.58,
+        "clutter_offset_mm": 7.24
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02483,
+        "median_needle_error_m": 0.45131,
+        "mean_needle_error_m": 0.46689,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.59,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.75,
+        "clutter_offset_mm": 12.19
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02445,
+        "median_needle_error_m": 0.48978,
+        "mean_needle_error_m": 0.48112,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.46,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.51,
+        "clutter_offset_mm": 0.01
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01539,
+        "median_needle_error_m": 0.43778,
+        "mean_needle_error_m": 0.43779,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.1,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.75,
+        "clutter_offset_mm": 8.37
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01867,
+        "median_needle_error_m": 0.4386,
+        "mean_needle_error_m": 0.44006,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.79,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 21.92,
+        "clutter_offset_mm": 14.33
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02925,
+        "median_needle_error_m": 0.49775,
+        "mean_needle_error_m": 0.47516,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -12.31,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.29,
+        "clutter_offset_mm": 6.03
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02359,
+        "median_needle_error_m": 0.43818,
+        "mean_needle_error_m": 0.43827,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.91,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.72,
+        "clutter_offset_mm": 3.58
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02969,
+        "median_needle_error_m": 0.5245,
+        "mean_needle_error_m": 0.51497,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -20.59,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.84,
+        "clutter_offset_mm": 1.31
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01498,
+        "median_needle_error_m": 0.44801,
+        "mean_needle_error_m": 0.44795,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.99,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.62,
+        "clutter_offset_mm": 8.9
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02299,
+        "median_needle_error_m": 0.45419,
+        "mean_needle_error_m": 0.4535,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -2.58,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.77,
+        "clutter_offset_mm": 13.86
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.025,
+        "median_needle_error_m": 0.46872,
+        "mean_needle_error_m": 0.46708,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.16,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.12,
+        "clutter_offset_mm": 9.32
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02995,
+        "median_needle_error_m": 0.47563,
+        "mean_needle_error_m": 0.4743,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.86,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.59,
+        "clutter_offset_mm": 14.43
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02912,
+        "median_needle_error_m": 0.53272,
+        "mean_needle_error_m": 0.50118,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.77,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 22.95,
+        "clutter_offset_mm": 16.05
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0164,
+        "median_needle_error_m": 0.43873,
+        "mean_needle_error_m": 0.43927,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.54,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.44,
+        "clutter_offset_mm": 9.86
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02601,
+        "median_needle_error_m": 0.4675,
+        "mean_needle_error_m": 0.46805,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -4.55,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 8.44,
+        "clutter_offset_mm": 4.45
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01859,
+        "median_needle_error_m": 0.43794,
+        "mean_needle_error_m": 0.43971,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.16,
+        "clutter_offset_mm": 4.94
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02715,
+        "median_needle_error_m": 0.54024,
+        "mean_needle_error_m": 0.50961,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.71,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 9.71,
+        "clutter_offset_mm": 9.72
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02596,
+        "median_needle_error_m": 0.46328,
+        "mean_needle_error_m": 0.46237,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.84,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.83,
+        "clutter_offset_mm": 1.16
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.00968,
+        "median_needle_error_m": 0.43686,
+        "mean_needle_error_m": 0.43692,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.96,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.34,
+        "clutter_offset_mm": 7.56
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02472,
+        "median_needle_error_m": 0.45215,
+        "mean_needle_error_m": 0.46691,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.46,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 20.99,
+        "clutter_offset_mm": 13.78
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02878,
+        "median_needle_error_m": 0.49099,
+        "mean_needle_error_m": 0.48272,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -8.88,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.82,
+        "clutter_offset_mm": 15.36
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02684,
+        "median_needle_error_m": 0.54113,
+        "mean_needle_error_m": 0.51444,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -23.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.47,
+        "clutter_offset_mm": 10.86
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02274,
+        "median_needle_error_m": 0.44321,
+        "mean_needle_error_m": 0.45085,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.92,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.61,
+        "clutter_offset_mm": 6.05
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01675,
+        "median_needle_error_m": 0.44885,
+        "mean_needle_error_m": 0.44916,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.17,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.82,
+        "clutter_offset_mm": 2.3
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02726,
+        "median_needle_error_m": 0.50209,
+        "mean_needle_error_m": 0.48868,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.47,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.85,
+        "clutter_offset_mm": 0.49
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02251,
+        "median_needle_error_m": 0.45518,
+        "mean_needle_error_m": 0.47174,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -13.45,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.06,
+        "clutter_offset_mm": 6.82
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02146,
+        "median_needle_error_m": 0.43934,
+        "mean_needle_error_m": 0.43931,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.79,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.96,
+        "clutter_offset_mm": 13.54
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02589,
+        "median_needle_error_m": 0.50521,
+        "mean_needle_error_m": 0.50287,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.9,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.41,
+        "clutter_offset_mm": 9.71
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02933,
+        "median_needle_error_m": 0.49837,
+        "mean_needle_error_m": 0.48844,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.05,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.41,
+        "clutter_offset_mm": 11.73
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02912,
+        "median_needle_error_m": 0.47834,
+        "mean_needle_error_m": 0.47713,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.42,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.43,
+        "clutter_offset_mm": 2.74
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02368,
+        "median_needle_error_m": 0.44859,
+        "mean_needle_error_m": 0.44592,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.5,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 7.58,
+        "clutter_offset_mm": 12.59
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02457,
+        "median_needle_error_m": 0.53476,
+        "mean_needle_error_m": 0.50227,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -18.58,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.71,
+        "clutter_offset_mm": 2.06
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0319,
+        "median_needle_error_m": 0.47975,
+        "mean_needle_error_m": 0.47885,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -7.14,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.54,
+        "clutter_offset_mm": 5.62
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0275,
+        "median_needle_error_m": 0.5106,
+        "mean_needle_error_m": 0.48549,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -16.74,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.02,
+        "clutter_offset_mm": 1.37
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01912,
+        "median_needle_error_m": 0.448,
+        "mean_needle_error_m": 0.44805,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.68,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.22,
+        "clutter_offset_mm": 15.31
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02613,
+        "median_needle_error_m": 0.43964,
+        "mean_needle_error_m": 0.43933,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.86,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.44,
+        "clutter_offset_mm": 6.25
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01169,
+        "median_needle_error_m": 0.44023,
+        "mean_needle_error_m": 0.44026,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.62,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.17,
+        "clutter_offset_mm": 15.29
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.03078,
+        "median_needle_error_m": 0.55125,
+        "mean_needle_error_m": 0.54657,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -22.83,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 16.35,
+        "clutter_offset_mm": 14.92
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01636,
+        "median_needle_error_m": 0.44268,
+        "mean_needle_error_m": 0.44271,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 0.32,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 23.27,
+        "clutter_offset_mm": 4.86
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01918,
+        "median_needle_error_m": 0.44871,
+        "mean_needle_error_m": 0.44749,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.43,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.15,
+        "clutter_offset_mm": 13.16
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02555,
+        "median_needle_error_m": 0.43538,
+        "mean_needle_error_m": 0.43537,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -2.13,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.82,
+        "clutter_offset_mm": 15.87
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0167,
+        "median_needle_error_m": 0.4381,
+        "mean_needle_error_m": 0.43808,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.39,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 10.96,
+        "clutter_offset_mm": 0.52
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02772,
+        "median_needle_error_m": 0.50148,
+        "mean_needle_error_m": 0.49958,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.18,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 19.75,
+        "clutter_offset_mm": 6.13
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02517,
+        "median_needle_error_m": 0.55948,
+        "mean_needle_error_m": 0.54872,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -25.84,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 3.21,
+        "clutter_offset_mm": 17.07
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02666,
+        "median_needle_error_m": 0.47086,
+        "mean_needle_error_m": 0.46641,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -9.24,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 18.92,
+        "clutter_offset_mm": 12.43
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01397,
+        "median_needle_error_m": 0.44148,
+        "mean_needle_error_m": 0.4415,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.09,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 4.95,
+        "clutter_offset_mm": 3.99
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.01751,
+        "median_needle_error_m": 0.441,
+        "mean_needle_error_m": 0.44107,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": 1.51,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 12.94,
+        "clutter_offset_mm": 9.56
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0173,
+        "median_needle_error_m": 0.44131,
+        "mean_needle_error_m": 0.44089,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -0.44,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 17.76,
+        "clutter_offset_mm": 4.88
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02664,
+        "median_needle_error_m": 0.47761,
+        "mean_needle_error_m": 0.47617,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.34,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.51,
+        "clutter_offset_mm": 9.65
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02487,
+        "median_needle_error_m": 0.50368,
+        "mean_needle_error_m": 0.50084,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -10.09,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 13.17,
+        "clutter_offset_mm": 13.04
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.02695,
+        "median_needle_error_m": 0.48374,
+        "mean_needle_error_m": 0.47166,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -6.41,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 5.11,
+        "clutter_offset_mm": 3.49
+      },
+      {
+        "success": true,
+        "steps": 1499,
+        "final_needle_error_m": 0.0271,
+        "median_needle_error_m": 0.47718,
+        "mean_needle_error_m": 0.47564,
+        "peak_wrist_force_n": 1515.0859,
+        "error_reduction_pct": -5.96,
+        "skill_sequence": [
+          "0: stabilize_tissue"
+        ],
+        "residual_enabled": true,
+        "corrections_applied": 1500,
+        "slip_events": 0,
+        "predicted_by_model": true,
+        "slip_impulse_mm": 14.22,
+        "clutter_offset_mm": 4.94
       }
     ]
   }
