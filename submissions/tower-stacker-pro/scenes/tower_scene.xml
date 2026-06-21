@@ -88,5 +88,13 @@
   <sensor>
     <force name="grip_force" site="pinch"/>
     <torque name="grip_torque" site="pinch"/>
+    <touch name="touch_l1" site="touch_left_1"/>
+    <touch name="touch_l2" site="touch_left_2"/>
+    <touch name="touch_l3" site="touch_left_3"/>
+    <touch name="touch_l4" site="touch_left_4"/>
+    <touch name="touch_r1" site="touch_right_1"/>
+    <touch name="touch_r2" site="touch_right_2"/>
+    <touch name="touch_r3" site="touch_right_3"/>
+    <touch name="touch_r4" site="touch_right_4"/>
   </sensor>
 </mujoco>

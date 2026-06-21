@@ -28,7 +28,7 @@ class ReactiveOSCController:
         self.Kd_pos = 40.0
         self.Kp_ori = 400.0
         self.Kd_ori = 40.0
-        self.damping = 1e-2  # Damping factor lambda for DLS
+        self.damping = 0.15  # Damping factor lambda for DLS
         
         # Null-space gains
         self.Kp_null = 10.0

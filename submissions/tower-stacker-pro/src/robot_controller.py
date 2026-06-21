@@ -2,6 +2,7 @@ import math
 import numpy as np
 import mujoco
 from src.hybrid_controller import HybridOSCController
+from src.adaptive_grip import AdaptiveGripController
 
 class RobotController:
     def __init__(self, model, data, config):
@@ -20,6 +21,9 @@ class RobotController:
         
         # Instantiate hybrid OSC controller
         self.osc_controller = HybridOSCController(model, data, config)
+        
+        # Instantiate adaptive grip controller
+        self.adaptive_grip = AdaptiveGripController(model, data)
         
         # Deactivate position actuators for the first 7 arm joints (force them to zero gain/bias)
         for i in range(7):
@@ -249,6 +253,9 @@ class RobotController:
             
         self.data.qfrc_applied[:7] = tau
         
+        # Update adaptive gripper control and get status
+        grip_status, grip_done = self.adaptive_grip.update(self.state, self.state_time, dt)
+        
         if not hasattr(self, 'step_count'):
             self.step_count = 0
         self.step_count += 1
@@ -257,9 +264,12 @@ class RobotController:
             print(f"[DEBUG step] state={self.state} mode={self.control_mode} cmd={self.pos_cmd.round(3)} curr={pos_curr.round(3)} err={np.linalg.norm(self.pos_cmd - pos_curr):.4f}")
             print(f"             qfrc_applied: {self.data.qfrc_applied[:7].round(1)}")
             print(f"             actuator_force: {self.data.actuator_force[:8].round(1)}")
+            print(f"             gripper: {grip_status}")
             
         # If still in trajectory, do not trigger state machine transitions yet
         if self.in_trajectory:
+            if "Slip" in grip_status:
+                return f"Moving ({grip_status})"
             return "Moving"
             
         # State Machine logic when trajectory finishes
@@ -277,12 +287,11 @@ class RobotController:
             # Gripper is at cube. Close it.
             self.state = self.STATE_CLOSE_GRIPPER
             self.state_time = 0.0
-            self.data.ctrl[7] = 0 # Close gripper
             return "Grasping cube"
             
         elif self.state == self.STATE_CLOSE_GRIPPER:
-            # Wait for gripper to close (0.6s)
-            if self.state_time >= 0.6:
+            # Wait for gripper to stabilize contact
+            if grip_done:
                 # Lift cube
                 self.state = self.STATE_LIFT_PICK
                 self.state_time = 0.0
@@ -290,7 +299,7 @@ class RobotController:
                 lift_pos = cube_pos + np.array([0.0, 0.0, 0.16])
                 self.start_trajectory(lift_pos, 1.2)
                 return "Lifting cube"
-            return "Securing grasp"
+            return grip_status
             
         elif self.state == self.STATE_LIFT_PICK:
             # Grasp check: verify if the cube was successfully lifted
