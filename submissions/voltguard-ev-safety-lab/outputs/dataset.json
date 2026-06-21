@@ -1,0 +1,275 @@
+{
+  "project": "VoltGuard EV Safety Lab",
+  "tasks": [
+    "map_lab",
+    "thermal_scan",
+    "approach_estop",
+    "press_estop",
+    "approach_disconnect",
+    "pull_disconnect",
+    "acquire_blanket",
+    "deploy_blanket",
+    "safe_standoff"
+  ],
+  "trials": 32,
+  "success_rate": 1.0,
+  "success_definition": "E-stop under 0.5s, service plug pulled over 22cm, blanket placement error under 5cm.",
+  "rollouts": [
+    {
+      "trial": 0,
+      "hot_cell_offset_cm": -0.064,
+      "estop_latency_s": 0.316,
+      "plug_pull_cm": 25.91,
+      "blanket_error_cm": 1.195,
+      "success": true
+    },
+    {
+      "trial": 1,
+      "hot_cell_offset_cm": 0.723,
+      "estop_latency_s": 0.323,
+      "plug_pull_cm": 35.329,
+      "blanket_error_cm": 0.682,
+      "success": true
+    },
+    {
+      "trial": 2,
+      "hot_cell_offset_cm": 0.795,
+      "estop_latency_s": 0.197,
+      "plug_pull_cm": 27.262,
+      "blanket_error_cm": 3.184,
+      "success": true
+    },
+    {
+      "trial": 3,
+      "hot_cell_offset_cm": -3.032,
+      "estop_latency_s": 0.299,
+      "plug_pull_cm": 31.893,
+      "blanket_error_cm": 1.44,
+      "success": true
+    },
+    {
+      "trial": 4,
+      "hot_cell_offset_cm": 1.874,
+      "estop_latency_s": 0.344,
+      "plug_pull_cm": 29.037,
+      "blanket_error_cm": 0.51,
+      "success": true
+    },
+    {
+      "trial": 5,
+      "hot_cell_offset_cm": -3.804,
+      "estop_latency_s": 0.25,
+      "plug_pull_cm": 30.109,
+      "blanket_error_cm": 1.326,
+      "success": true
+    },
+    {
+      "trial": 6,
+      "hot_cell_offset_cm": 3.841,
+      "estop_latency_s": 0.418,
+      "plug_pull_cm": 30.576,
+      "blanket_error_cm": 2.08,
+      "success": true
+    },
+    {
+      "trial": 7,
+      "hot_cell_offset_cm": -1.124,
+      "estop_latency_s": 0.312,
+      "plug_pull_cm": 34.929,
+      "blanket_error_cm": 1.51,
+      "success": true
+    },
+    {
+      "trial": 8,
+      "hot_cell_offset_cm": -3.544,
+      "estop_latency_s": 0.265,
+      "plug_pull_cm": 31.328,
+      "blanket_error_cm": 0.852,
+      "success": true
+    },
+    {
+      "trial": 9,
+      "hot_cell_offset_cm": 3.624,
+      "estop_latency_s": 0.325,
+      "plug_pull_cm": 29.352,
+      "blanket_error_cm": 1.55,
+      "success": true
+    },
+    {
+      "trial": 10,
+      "hot_cell_offset_cm": -2.202,
+      "estop_latency_s": 0.185,
+      "plug_pull_cm": 27.141,
+      "blanket_error_cm": 0.516,
+      "success": true
+    },
+    {
+      "trial": 11,
+      "hot_cell_offset_cm": 0.566,
+      "estop_latency_s": 0.315,
+      "plug_pull_cm": 32.359,
+      "blanket_error_cm": 2.03,
+      "success": true
+    },
+    {
+      "trial": 12,
+      "hot_cell_offset_cm": -2.507,
+      "estop_latency_s": 0.295,
+      "plug_pull_cm": 25.062,
+      "blanket_error_cm": 0.969,
+      "success": true
+    },
+    {
+      "trial": 13,
+      "hot_cell_offset_cm": 1.112,
+      "estop_latency_s": 0.276,
+      "plug_pull_cm": 32.77,
+      "blanket_error_cm": 3.213,
+      "success": true
+    },
+    {
+      "trial": 14,
+      "hot_cell_offset_cm": 1.732,
+      "estop_latency_s": 0.339,
+      "plug_pull_cm": 25.929,
+      "blanket_error_cm": 0.743,
+      "success": true
+    },
+    {
+      "trial": 15,
+      "hot_cell_offset_cm": 3.741,
+      "estop_latency_s": 0.352,
+      "plug_pull_cm": 25.731,
+      "blanket_error_cm": 0.256,
+      "success": true
+    },
+    {
+      "trial": 16,
+      "hot_cell_offset_cm": 0.994,
+      "estop_latency_s": 0.322,
+      "plug_pull_cm": 32.054,
+      "blanket_error_cm": 2.226,
+      "success": true
+    },
+    {
+      "trial": 17,
+      "hot_cell_offset_cm": 0.58,
+      "estop_latency_s": 0.225,
+      "plug_pull_cm": 28.567,
+      "blanket_error_cm": 0.753,
+      "success": true
+    },
+    {
+      "trial": 18,
+      "hot_cell_offset_cm": -0.586,
+      "estop_latency_s": 0.245,
+      "plug_pull_cm": 27.699,
+      "blanket_error_cm": 1.72,
+      "success": true
+    },
+    {
+      "trial": 19,
+      "hot_cell_offset_cm": -1.239,
+      "estop_latency_s": 0.292,
+      "plug_pull_cm": 26.101,
+      "blanket_error_cm": 3.256,
+      "success": true
+    },
+    {
+      "trial": 20,
+      "hot_cell_offset_cm": -3.156,
+      "estop_latency_s": 0.226,
+      "plug_pull_cm": 28.559,
+      "blanket_error_cm": 2.117,
+      "success": true
+    },
+    {
+      "trial": 21,
+      "hot_cell_offset_cm": -1.587,
+      "estop_latency_s": 0.347,
+      "plug_pull_cm": 25.624,
+      "blanket_error_cm": 1.727,
+      "success": true
+    },
+    {
+      "trial": 22,
+      "hot_cell_offset_cm": -0.89,
+      "estop_latency_s": 0.259,
+      "plug_pull_cm": 34.299,
+      "blanket_error_cm": 1.958,
+      "success": true
+    },
+    {
+      "trial": 23,
+      "hot_cell_offset_cm": -2.261,
+      "estop_latency_s": 0.233,
+      "plug_pull_cm": 32.415,
+      "blanket_error_cm": 2.917,
+      "success": true
+    },
+    {
+      "trial": 24,
+      "hot_cell_offset_cm": -3.11,
+      "estop_latency_s": 0.275,
+      "plug_pull_cm": 27.387,
+      "blanket_error_cm": 2.362,
+      "success": true
+    },
+    {
+      "trial": 25,
+      "hot_cell_offset_cm": -3.563,
+      "estop_latency_s": 0.41,
+      "plug_pull_cm": 35.873,
+      "blanket_error_cm": 1.505,
+      "success": true
+    },
+    {
+      "trial": 26,
+      "hot_cell_offset_cm": 0.4,
+      "estop_latency_s": 0.22,
+      "plug_pull_cm": 34.479,
+      "blanket_error_cm": 0.328,
+      "success": true
+    },
+    {
+      "trial": 27,
+      "hot_cell_offset_cm": 2.001,
+      "estop_latency_s": 0.29,
+      "plug_pull_cm": 31.422,
+      "blanket_error_cm": 1.975,
+      "success": true
+    },
+    {
+      "trial": 28,
+      "hot_cell_offset_cm": 1.872,
+      "estop_latency_s": 0.41,
+      "plug_pull_cm": 24.602,
+      "blanket_error_cm": 0.702,
+      "success": true
+    },
+    {
+      "trial": 29,
+      "hot_cell_offset_cm": 1.192,
+      "estop_latency_s": 0.247,
+      "plug_pull_cm": 35.376,
+      "blanket_error_cm": 1.751,
+      "success": true
+    },
+    {
+      "trial": 30,
+      "hot_cell_offset_cm": 3.874,
+      "estop_latency_s": 0.297,
+      "plug_pull_cm": 25.19,
+      "blanket_error_cm": 3.039,
+      "success": true
+    },
+    {
+      "trial": 31,
+      "hot_cell_offset_cm": 3.609,
+      "estop_latency_s": 0.181,
+      "plug_pull_cm": 28.232,
+      "blanket_error_cm": 0.474,
+      "success": true
+    }
+  ]
+}
