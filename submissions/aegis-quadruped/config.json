@@ -1,0 +1,41 @@
+{
+    "project": "Aegis Quadruped Robot",
+    "version": "8.0",
+    "uuid": "940b0d71-fe53-4c6d-95f1-75815dd78881",
+    "robot": {
+        "type": "quadruped",
+        "dof": 12,
+        "legs": 4,
+        "joints_per_leg": 3,
+        "joint_types": ["abduction", "hip", "knee"],
+        "mass_kg": 5.0,
+        "body_dimensions_m": [0.36, 0.14, 0.08]
+    },
+    "control": {
+        "algorithm": "ZMP + PD + Attitude Stabilization",
+        "kp": 120.0,
+        "kd": 15.0,
+        "max_torque": 28.0,
+        "frequency_hz": 500,
+        "stability": "ZMP-based"
+    },
+    "gait": {
+        "type": "phase-offset trot",
+        "frequency_hz": 3.0,
+        "swing_height_m": 0.12,
+        "step_length_m": 0.25,
+        "phase_offsets": [0, 0.5, 0.5, 0]
+    },
+    "sensors": {
+        "total": 38,
+        "body_state": 4,
+        "foot_position": 4,
+        "touch": 4,
+        "joint_position": 12,
+        "joint_velocity": 12
+    },
+    "tasks": {
+        "total": 20,
+        "categories": ["balance", "locomotion", "dexterity"]
+    }
+}
