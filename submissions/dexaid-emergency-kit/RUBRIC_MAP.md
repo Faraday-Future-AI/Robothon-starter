@@ -9,6 +9,6 @@
 | Trajectory quality | 5th-order minimum jerk | Smooth acceleration/deceleration |
 | Control robustness | Cartesian impedance + tactile slip | Disturbance recovery segment |
 | Sensor usage | Touch, jointpos, force sensors | HUD metrics overlay |
-| Scene complexity | 55 DOF, 27 bodies, free joints | Full physics simulation |
+| Scene complexity | nq=55, nv=50, 20 actuators, 27 bodies, 87 geoms | `python verify_submission.py` |
 | Reproducibility | One-command demo | metrics.json + seeded trials |
 | Presentation | Split-screen + closeup HUD | Cinematic with scorecard |

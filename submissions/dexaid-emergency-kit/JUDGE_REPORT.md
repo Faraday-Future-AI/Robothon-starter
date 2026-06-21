@@ -1,7 +1,7 @@
 # Judge Report — DexAid LEAP RescueHand v20
 
 ## Summary
-A 55-DOF MuJoCo simulation demonstrating an emergency medical kit manipulation workflow using the anthropomorphic LEAP Hand.
+A MuJoCo emergency-kit manipulation workflow using the anthropomorphic LEAP Hand. The main submitted scene (`scene_leap_full.xml`) loads with nq=55, nv=50, 20 actuators, 20 sensors, 27 bodies, and 87 geoms.
 
 ## Tasks Completed (15/15)
 | # | Task | Camera | Duration |
@@ -30,6 +30,7 @@ A 55-DOF MuJoCo simulation demonstrating an emergency medical kit manipulation w
 | Cap unscrew | 260° rotation visible |
 | All 15 tasks | PASS |
 | Reproducible benchmark | 69 seeded trials, deterministic |
+| Scene verifier | `python verify_submission.py` writes `outputs/mujoco_check.json` |
 
 ## Judging Criteria
 - **Hand model**: LEAP Hand (anthropomorphic 16-DOF, mesh assets included)
