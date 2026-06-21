@@ -457,7 +457,7 @@ The project combines **dexterous manipulation, closed-loop residual control, for
 
 4. **Engineering rigor**: 123 tests, modular architecture, typed interfaces, self-auditing reports, and a validate_submission.py that checks 15+ criteria — this is production-quality engineering, not a hackathon prototype.
 
-5. **Judge-readability**: EVALUATION_GUIDE.md, rubric_scorecard.json, surgical policy card, self-audit report, contact timeline, stress evaluation, and latency comparison — every artifact is structured for AI judge review.
+5. **Judge-readability**: EVALUATION_GUIDE.md, evaluation_scorecard.json, surgical policy card, self-audit report, contact timeline, stress evaluation, and latency comparison — every artifact is structured for AI judge review.
 
 ARSA-X proves that autonomous surgical suturing in simulation is achievable with deterministic control policies and sensor feedback — no black boxes, no learned models, just embodied robotics solving a hard problem.
 

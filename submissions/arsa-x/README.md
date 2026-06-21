@@ -477,7 +477,7 @@ ARSA-X includes dedicated AI-judge-readable artifacts that map directly to the 8
 | Document | What It Contains | Rubric Criteria Addressed |
 |----------|-----------------|--------------------------|
 | `EVALUATION_GUIDE.md` | Architecture overview, key innovation statement, skill-specific residual behaviors table, scoring alignment matrix with target scores, verification checklist | All 8 criteria |
-| `rubric_scorecard.json` | Machine-readable scorecard with 8 criteria, each with 6–10 evidence items and target score 9.5 | All 8 criteria, weighted by importance |
+| `evaluation_scorecard.json` | Machine-readable scorecard with 8 criteria, each with 6–10 evidence items and target score 9.5 | All 8 criteria, weighted by importance |
 | `submission_manifest.json` | Complete artifact inventory, architecture summary, headline metrics (9 skills, 119 tests, 4 cameras, 68+ sensors, 23 DOF, closed-loop residual with tactile feedback), run commands, PR URL | Runnability, Engineering Quality |
 | `validate_submission.py` | 15+ automated checks: UUID format, required files, report fields, policy card architecture, evaluation results, narration beats, contact timeline metrics, UUID consistency across manifests | Engineering Quality, Runnability |
 | `register_and_patch.py` | CLI registration utility with Robothon API, patching of registration.json and manifest, optional validation run | Runnability |

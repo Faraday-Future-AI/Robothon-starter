@@ -457,7 +457,7 @@ No environment variables required. All configuration is via CLI flags.
 **Created:**
 - `submissions/arsa-x/EVALUATION_GUIDE.md`
 - `submissions/arsa-x/JUDGE_BRIEF.md`
-- `submissions/arsa-x/rubric_scorecard.json`
+- `submissions/arsa-x/evaluation_scorecard.json`
 - `submissions/arsa-x/submission_manifest.json`
 - `submissions/arsa-x/validate_submission.py`
 

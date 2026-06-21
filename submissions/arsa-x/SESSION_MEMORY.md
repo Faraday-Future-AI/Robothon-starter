@@ -99,7 +99,7 @@ low stiffness). Fixed with the industry-standard **activated grasp constraint**
 - Verify that the 215.9N finger force shows up in trajectory.json and report.json.
 
 ### Priority 2: Update Documentation Metrics
-- Update `rubric_scorecard.json` target scores.
+- Update `evaluation_scorecard.json` target scores.
 - Update `submission_manifest.json` metrics to reflect new finger force readings.
 - Update `EVALUATION_GUIDE.md` Quantitative Evidence table with latest demo results after video regeneration.
 

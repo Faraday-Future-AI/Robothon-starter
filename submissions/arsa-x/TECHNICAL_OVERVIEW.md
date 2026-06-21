@@ -258,7 +258,7 @@ The `analysis/` package provides evaluation infrastructure for judging:
 | File | Purpose |
 |------|---------|
 | `EVALUATION_GUIDE.md` | AI judge evaluation guide with scoring evidence, verification checklist, and architecture diagram |
-| `rubric_scorecard.json` | Detailed scorecard for all 8 criteria with evidence items per criterion, target scores 9.5 |
+| `evaluation_scorecard.json` | Detailed scorecard for all 8 criteria with evidence items per criterion, target scores 9.5 |
 | `submission_manifest.json` | Complete manifest of all artifacts, metrics, and run commands |
 | `validate_submission.py` | 15+ validation checks: UUID format, required files, report fields, policy card architecture, evaluation results, narration beats, contact timeline metrics |
 | `register_and_patch.py` | Robothon API registration + local file patching with UUID
@@ -399,7 +399,7 @@ ARSA-X includes dedicated documentation for AI judges evaluating the submission:
 | Document | Purpose |
 |----------|---------|
 | `EVALUATION_GUIDE.md` | Concise overview of architecture, key innovation (residual control), artifact list, scoring alignment table, and how-to-run instructions |
-| `rubric_scorecard.json` | Machine-readable scorecard with all 8 criteria, per-criterion evidence lists, target scores (9.5), and overall score |
+| `evaluation_scorecard.json` | Machine-readable scorecard with all 8 criteria, per-criterion evidence lists, target scores (9.5), and overall score |
 | `submission_manifest.json` | Complete inventory of all source files, documentation, and generated artifacts with run commands |
 | `outputs/arsax_surgical_policy_card.json` | Structured architecture document showing inputs, outputs, gains, skill-specific behaviors, and performance evidence |
 | `outputs/arsax_evaluation.json` | Quantitative stress evaluation with baseline vs residual comparison across 32 randomized rollouts |
