@@ -114,7 +114,7 @@ def _title_card(lines, n=80, sub_lines=None):
     return [frame] * n
 
 
-def _run_segment(c, renderer, cam, target, steps, title, subtitle, metric_fn, crush=None, frame_every=4):
+def _run_segment(c, renderer, cam, target, steps, title, subtitle, metric_fn, crush=None, frame_every=6):
     if np.isscalar(target):
         c.target = {f: float(target) for f in c.fingers}
     else:
@@ -136,7 +136,7 @@ def _new_renderer(workpiece, jit=(0.0, 0.0, 0.0), reorient=False, use_thumb=Fals
     return m, meta, r, c
 
 
-def _run_reorient_segment(c, renderer, cam, angle_rad, target, steps, title, crush, frame_every=4):
+def _run_reorient_segment(c, renderer, cam, angle_rad, target, steps, title, crush, frame_every=6):
     """Render WRIST-REORIENT: co tay xoay vial dang giu +-angle (sweep min-jerk) MA force-loop
     giu nguyen setpoint. Overlay hien goc vial + luc giu (live)."""
     c.target = {f: float(target) for f in c.fingers}
@@ -159,7 +159,7 @@ def _run_reorient_segment(c, renderer, cam, angle_rad, target, steps, title, cru
     return out
 
 
-def _run_recovery_segment(c, renderer, cam, target, steps, crush, title, frame_every=4):
+def _run_recovery_segment(c, renderer, cam, target, steps, crush, title, frame_every=6):
     """Render pha PHUC HOI sau slip + DO thoi gian re-grip THUC (ms) tu mo phong, hien len frame."""
     dt = c.substeps * c.m.opt.timestep
     c.target = {f: float(target) for f in c.fingers}
@@ -181,7 +181,7 @@ def _run_recovery_segment(c, renderer, cam, target, steps, crush, title, frame_e
     return out, (rec_step * dt * 1000 if rec_step is not None else None)
 
 
-def _run_open_loop_segment(c, renderer, cam, fixed_flex, steps, title, subtitle, metric_fn, crush, frame_every=4):
+def _run_open_loop_segment(c, renderer, cam, fixed_flex, steps, title, subtitle, metric_fn, crush, frame_every=6):
     """Render an OPEN-LOOP fixed-grip segment (no force feedback) — used for the ablation drama.
     Giu peak-hold per-ngon de khan gia thay ro luc da cham nguong vo du luc tuc thoi da settle."""
     from .control import APPROACH_RATE, FLEX_MAX
@@ -231,9 +231,12 @@ def record(out_path=None, fps=20):
                            lambda fx: f"GLASS SAFE   {np.mean(list(fx.values())):.1f} N  <  6 N", crush=6.0)
     del r
 
-    # --- Independent per-finger targets (dexterity) ---
+    # --- Force regulation (PCB) ---
     m, meta, r, c = _new_renderer("pcb_module")
-    frames += _run_segment(c, r, cam, {"if": 3.0, "mf": 5.0, "rf": 8.0}, 380,
+    frames += _run_segment(c, r, cam, 5.0, 320, "Force regulation", "3 fingers -> the same 5.0 N setpoint",
+                           lambda fx: f"mean force {np.mean(list(fx.values())):.2f} N  (target 5.0)", crush=12.0)
+    # --- Independent per-finger targets (dexterity) ---
+    frames += _run_segment(c, r, cam, {"if": 3.0, "mf": 5.0, "rf": 8.0}, 360,
                            "Independent per-finger control", "index 3 N  ·  middle 5 N  ·  ring 8 N",
                            lambda fx: "16-DOF multi-finger coordination  ·  each finger its own setpoint", crush=12.0)
     del r
@@ -245,6 +248,14 @@ def record(out_path=None, fps=20):
                            lambda fx: f"grip {np.mean(list(fx.values())):.1f} N  <  6 N crush limit", crush=6.0)
     frames += _run_reorient_segment(c, r, cam, np.radians(30), 3.0, 700,
                                     "Wrist reorientation", crush=6.0)
+    del r
+
+    # --- Setpoint tracking (foam) ---
+    m, meta, r, c = _new_renderer("foam_seal")
+    for tgt in (3.0, 6.5, 4.0):
+        frames += _run_segment(c, r, cam, tgt, 150,
+                               "Setpoint tracking", f"target = {tgt:.1f} N (step profile)",
+                               lambda fx, t=tgt: f"tracking error {np.mean([abs(v-t) for v in fx.values()]):.2f} N", crush=9.0)
     del r
 
     # --- Tactile slip recovery (measured ms, not a hard-coded caption) ---
