@@ -1,0 +1,157 @@
+<mujoco model="ev_battery_guardian">
+    <compiler angle="radian" autolimits="true"/>
+    <option gravity="0 0 -9.81" timestep="0.002"/>
+
+    <default>
+        <geom friction="1 0.005 0.0001" margin="0.001" solref="0.01 1" solimp="0.99 0.99 0.01" mass="0.1"/>
+        <joint damping="1.0" armature="0.1"/>
+        <position kp="100" kv="20"/>
+    </default>
+
+    <asset>
+        <material name="table_mat" rgba="0.8 0.8 0.8 1"/>
+        <material name="robot_mat" rgba="0.2 0.6 0.8 1"/>
+        <material name="cell_mat" rgba="0.2 0.5 0.8 1"/>
+        <material name="hot_cell_mat" rgba="0.8 0.2 0.2 1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+        <camera name="main_cam" pos="0.2 -0.8 0.6" xyaxes="1 0 0 0 0.707 0.707"/>
+
+        <!-- Table (top at Z=0) -->
+        <geom name="table" type="box" size="0.6 0.6 0.05" pos="0 0 -0.05" material="table_mat"/>
+
+        <!-- Cartesian Robot Base -->
+        <body name="robot_x" pos="0 0 0.5">
+            <joint name="x_joint" type="slide" axis="1 0 0" range="-0.5 0.5" damping="10"/>
+            <geom type="box" size="0.05 0.05 0.05" material="robot_mat"/>
+            <body name="robot_y" pos="0 0 0">
+                <joint name="y_joint" type="slide" axis="0 1 0" range="-0.5 0.5" damping="10"/>
+                <geom type="box" size="0.04 0.04 0.04" material="robot_mat"/>
+                <body name="robot_z" pos="0 0 0">
+                    <joint name="z_joint" type="slide" axis="0 0 1" range="-0.5 0.2" damping="10"/>
+                    <geom type="cylinder" size="0.02 0.1" material="robot_mat"/>
+                    <!-- Gripper -->
+                    <body name="gripper_base" pos="0 0 -0.1">
+                        <geom type="box" size="0.04 0.01 0.02" material="robot_mat"/>
+                        <site name="attachment_site" pos="0 0 -0.05" size="0.01" rgba="1 0 0 1"/>
+                        <camera name="wrist_cam" pos="0 -0.05 0" xyaxes="1 0 0 0 0 -1"/>
+                        <!-- Finger 1 -->
+                        <body name="finger1" pos="-0.02 0 -0.04">
+                            <joint name="gripper_joint1" type="slide" axis="1 0 0" range="0 0.02"/>
+                            <geom name="finger1_geom" type="box" size="0.005 0.01 0.04" material="robot_mat"/>
+                            <site name="touch_site1" pos="0.005 0 0" size="0.005 0.01 0.04" type="box" rgba="0 1 0 0.5"/>
+                        </body>
+                        <!-- Finger 2 -->
+                        <body name="finger2" pos="0.02 0 -0.04">
+                            <joint name="gripper_joint2" type="slide" axis="-1 0 0" range="0 0.02"/>
+                            <geom name="finger2_geom" type="box" size="0.005 0.01 0.04" material="robot_mat"/>
+                            <site name="touch_site2" pos="-0.005 0 0" size="0.005 0.01 0.04" type="box" rgba="0 1 0 0.5"/>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+
+        <!-- Battery Tray (rests on Z=0, top at Z=0.04) -->
+        <body name="tray" pos="0 0 0.02">
+            <geom type="box" size="0.15 0.2 0.02" rgba="0.3 0.3 0.3 1"/>
+        </body>
+
+        <!-- 6 cells (rests on Z=0.04, center at Z=0.08) -->
+        <body name="cell_0" pos="-0.1 -0.15 0.08">
+            <joint type="free"/>
+            <geom name="cell_0_geom" type="box" size="0.03 0.05 0.04" material="cell_mat"/>
+            <site name="cell_0_site" pos="0 0 0" size="0.01" rgba="0 0 1 1"/>
+        </body>
+        <body name="cell_1" pos="0.1 -0.15 0.08">
+            <joint type="free"/>
+            <geom name="cell_1_geom" type="box" size="0.03 0.05 0.04" material="cell_mat"/>
+            <site name="cell_1_site" pos="0 0 0" size="0.01" rgba="0 0 1 1"/>
+        </body>
+        <body name="cell_2" pos="-0.1 0 0.08">
+            <joint type="free"/>
+            <geom name="cell_2_geom" type="box" size="0.03 0.05 0.04" material="cell_mat"/>
+            <site name="cell_2_site" pos="0 0 0" size="0.01" rgba="0 0 1 1"/>
+        </body>
+        <body name="cell_3" pos="0.1 0 0.08">
+            <joint type="free"/>
+            <geom name="cell_3_geom" type="box" size="0.03 0.05 0.04" material="cell_mat"/>
+            <site name="cell_3_site" pos="0 0 0" size="0.01" rgba="0 0 1 1"/>
+        </body>
+        <body name="cell_4" pos="-0.1 0.15 0.08">
+            <joint type="free"/>
+            <geom name="cell_4_geom" type="box" size="0.03 0.05 0.04" material="cell_mat"/>
+            <site name="cell_4_site" pos="0 0 0" size="0.01" rgba="0 0 1 1"/>
+        </body>
+        <body name="cell_5" pos="0.1 0.15 0.08">
+            <joint type="free"/>
+            <geom name="cell_5_geom" type="box" size="0.03 0.05 0.04" material="cell_mat"/>
+            <site name="cell_5_site" pos="0 0 0" size="0.01" rgba="0 0 1 1"/>
+        </body>
+
+        <!-- Quarantine Box -->
+        <body name="quarantine" pos="0.4 -0.2 0.05">
+            <geom type="box" size="0.12 0.12 0.05" rgba="1 0.5 0 0.5"/>
+            <site name="quarantine_site" pos="0 0 0.05" size="0.01" rgba="1 1 0 1"/>
+        </body>
+
+        <!-- Service Latch -->
+        <body name="latch_base" pos="0.4 0.2 0.05">
+            <geom type="box" size="0.05 0.05 0.05" rgba="0.5 0.5 0.5 1"/>
+            <body name="latch_door" pos="0.05 0 0.05">
+                <joint name="latch_joint" type="hinge" axis="0 1 0" range="0 1.57" damping="1"/>
+                <geom type="box" size="0.05 0.05 0.01" pos="0.05 0 0" rgba="0.7 0.7 0.7 1"/>
+                <site name="latch_site" pos="0.08 0 0.01" size="0.01" rgba="1 0 0 1"/>
+            </body>
+        </body>
+
+        <!-- Replacement Connector -->
+        <body name="connector" pos="-0.3 0.2 0.01">
+            <joint type="free"/>
+            <geom name="connector_geom" type="box" size="0.02 0.04 0.01" rgba="0.8 1 0.2 1"/>
+            <site name="connector_site" pos="0 0 0" size="0.01" rgba="0 1 1 1"/>
+        </body>
+        
+        <!-- Connector Slot -->
+        <body name="connector_slot" pos="0.4 0.2 0.15">
+            <geom type="box" size="0.03 0.05 0.02" rgba="0.4 0.4 0.4 1"/>
+            <site name="connector_slot_site" pos="0 0 0" size="0.01" rgba="0 1 1 1"/>
+        </body>
+
+        <!-- Self-Test Button -->
+        <body name="button_base" pos="0.4 0.3 0.05">
+            <geom type="box" size="0.03 0.03 0.05" rgba="0.3 0.3 0.3 1"/>
+            <body name="button" pos="0 0 0.05">
+                <joint name="button_joint" type="slide" axis="0 0 1" range="-0.02 0" damping="5" stiffness="100"/>
+                <geom name="button_geom" type="cylinder" size="0.02 0.01" rgba="0.9 0.1 0.1 1"/>
+                <site name="button_site" pos="0 0 0.01" size="0.01" rgba="1 1 1 1"/>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <position joint="x_joint" name="act_x" ctrlrange="-0.5 0.5" kp="100"/>
+        <position joint="y_joint" name="act_y" ctrlrange="-0.5 0.5" kp="100"/>
+        <position joint="z_joint" name="act_z" ctrlrange="-0.5 0.2" kp="100"/>
+        <position joint="gripper_joint1" name="act_grip1" ctrlrange="0 0.02" kp="20"/>
+        <position joint="gripper_joint2" name="act_grip2" ctrlrange="0 0.02" kp="20"/>
+    </actuator>
+
+    <sensor>
+        <touch name="touch1" site="touch_site1"/>
+        <touch name="touch2" site="touch_site2"/>
+    </sensor>
+
+    <!-- Equality constraints for virtual attachment. Kept disabled by default -->
+    <equality>
+        <weld name="weld_cell_0" body1="gripper_base" body2="cell_0" active="false"/>
+        <weld name="weld_cell_1" body1="gripper_base" body2="cell_1" active="false"/>
+        <weld name="weld_cell_2" body1="gripper_base" body2="cell_2" active="false"/>
+        <weld name="weld_cell_3" body1="gripper_base" body2="cell_3" active="false"/>
+        <weld name="weld_cell_4" body1="gripper_base" body2="cell_4" active="false"/>
+        <weld name="weld_cell_5" body1="gripper_base" body2="cell_5" active="false"/>
+        <weld name="weld_connector" body1="gripper_base" body2="connector" active="false"/>
+    </equality>
+</mujoco>

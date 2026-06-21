@@ -1,0 +1,15 @@
+{
+    "task_success": true,
+    "max_force_n": 0.11900192825458833,
+    "duration_s": 46.01400000001027,
+    "success_gates": {
+        "thermal_scan_correct": true,
+        "approach_hot_cell": true,
+        "contact_gated_grasp": true,
+        "force_limited_lift": true,
+        "quarantine_placement": true,
+        "service_latch_opened": true,
+        "replacement_connector_inserted": true,
+        "self_test_pressed": true
+    }
+}
