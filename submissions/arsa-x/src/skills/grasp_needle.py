@@ -25,7 +25,7 @@ class GraspNeedle(SkillBase):
         **kwargs,
     ) -> None:
         super().initialize(**kwargs)
-        self._target = np.array(target_pos or (0.38, -0.08, 0.48), dtype=float)
+        self._target = np.array(target_pos or (0.42, -0.02, 0.39), dtype=float)
         self._phase = "approach"
         self._phase_progress = 0.0
         self._record_joints()
@@ -35,20 +35,29 @@ class GraspNeedle(SkillBase):
         # segment wraps around the needle. Fine sweep over (j2,j4,j5,j6,j7) with
         # ALLEGRO_OPEN, measure min distance from any finger segment to needle.
         # Best: hand_ff_proximal at 3.3mm (within 8mm collision sphere radius).
+        # Calibrated for robot_root=(0.08, 0, 0) with needle at (0.42, -0.02, 0.39).
+        # j5=-0.60 keeps EE (z~0.42) well ABOVE tissue top (z=0.377).
         self._approach_targets = {
             "joint1": 0.0,
-            "joint2": -0.90,
+            "joint2": -0.50,
             "joint3": 0.0,
-            "joint4": -2.77,
-            "joint5": -0.500,
-            "joint6": 1.850,
-            "joint7": 0.300,
+            "joint4": -2.70,
+            "joint5": -0.60,
+            "joint6": 2.00,
+            "joint7": 0.50,
         }
 
-        # Close-phase finger targets (applied on top of PINCH)
+        # Close-phase finger targets — index + thumb pinch with middle/ring
+        # held clear (0.0) so they don't push the needle away.  The pinch
+        # between index distal and thumb distal is the primary contact.
         self._close_targets = {
-            "hand_ffj1": 0.8, "hand_ffj2": 0.8, "hand_ffj3": 0.8,
-            "hand_thj0": 0.6, "hand_thj1": 0.6, "hand_thj2": 0.8, "hand_thj3": 1.0,
+            # Index: aggressive curl to wrap around needle
+            "hand_ffj1": 0.9, "hand_ffj2": 0.9, "hand_ffj3": 0.9,
+            # Middle + ring: held OPEN (clear of pinch zone)
+            "hand_mfj1": 0.0, "hand_mfj2": 0.0, "hand_mfj3": 0.0,
+            "hand_rfj1": 0.0, "hand_rfj2": 0.0, "hand_rfj3": 0.0,
+            # Thumb: full opposition (within URDF limits)
+            "hand_thj0": 0.7, "hand_thj1": 0.7, "hand_thj2": 0.9, "hand_thj3": 1.0,
         }
 
     def _record_joints(self) -> None:

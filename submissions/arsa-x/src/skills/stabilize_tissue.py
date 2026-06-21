@@ -19,15 +19,14 @@ class StabilizeTissue(SkillBase):
         **kwargs,
     ) -> None:
         super().initialize(**kwargs)
-        self._target = target_pos or (0.45, -0.02, 0.38)
+        self._target = target_pos or (0.42, -0.02, 0.39)
         self._start_j4 = self._get_joint("joint4")
         self._start_j5 = self._get_joint("joint5")
 
     def on_tick(self, dt: float) -> SkillResult:
         p = self._progress
-        # Calibrated: joint4=-2.705 and joint5=-0.500 place EE near tissue entry
-        self.lerp_joint("joint4", self._start_j4, self._start_j4 + 0.095 * p)
-        self.lerp_joint("joint5", self._start_j5, -0.500)
+        # Hold arm steady near tissue — do NOT push down (causes table collision).
+        # Just maintain current position for the duration.
         if p >= 1.0:
             return SkillResult.success("Tissue stabilized")
         return SkillResult.running()

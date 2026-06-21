@@ -181,7 +181,7 @@ def build_scene_model() -> mujoco.MjModel:
     _build_spring_mesh_tissue(wb, scene_spec)
 
     # Surgical needle
-    needle = wb.add_body(name="needle", pos=(0.38, -0.08, 0.48))
+    needle = wb.add_body(name="needle", pos=(0.42, -0.02, 0.39))
     needle.add_freejoint(name="needle_freejoint")
     needle.add_geom(
         name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
@@ -218,26 +218,26 @@ def build_scene_model() -> mujoco.MjModel:
         dir=(0.5, -0.3, -1.0),
     )
 
-    # ----- Cameras (compute xyaxes so all point at surgical area) -----
+    # ----- Cameras (raised very high to capture full robot including head) -----
     table_center = (0.5, 0.0, 0.35)
     tissue_center = (0.45, -0.02, 0.37)
-    wide_target = (0.4, -0.3, 0.55)  # higher and left-of-center to frame the full robot + table
+    wide_target = (0.4, -0.1, 0.40)  # centered on table+robot midpoint
 
     wb.add_camera(
-        name="cam_wide", pos=(0.0, -1.0, 0.8),
-        xyaxes=_camera_xyaxes((0.0, -1.0, 0.8), wide_target),
+        name="cam_wide", pos=(-0.2, -1.8, 1.8),
+        xyaxes=_camera_xyaxes((-0.2, -1.8, 1.8), wide_target),
     )
     wb.add_camera(
-        name="cam_overhead", pos=(0.5, -0.5, 0.85),
-        xyaxes=_camera_xyaxes((0.5, -0.5, 0.85), table_center),
+        name="cam_overhead", pos=(0.45, -0.3, 1.9),
+        xyaxes=_camera_xyaxes((0.45, -0.3, 1.9), table_center),
     )
     wb.add_camera(
-        name="cam_endoscopic", pos=(0.35, -0.35, 0.65),
-        xyaxes=_camera_xyaxes((0.35, -0.35, 0.65), tissue_center),
+        name="cam_endoscopic", pos=(0.30, -0.50, 1.2),
+        xyaxes=_camera_xyaxes((0.30, -0.50, 1.2), tissue_center),
     )
     wb.add_camera(
-        name="cam_side", pos=(0.85, 0.40, 0.70),
-        xyaxes=_camera_xyaxes((0.85, 0.40, 0.70), table_center),
+        name="cam_side", pos=(1.2, 0.30, 1.5),
+        xyaxes=_camera_xyaxes((1.2, 0.30, 1.5), table_center),
     )
 
     # ----- Step 2: Attach the robot -----------------------------------------

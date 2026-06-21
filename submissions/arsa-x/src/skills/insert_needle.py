@@ -26,8 +26,8 @@ class InsertNeedle(SkillBase):
         **kwargs,
     ) -> None:
         super().initialize(**kwargs)
-        self._entry = np.array(entry_point or (0.45, -0.02, 0.38), dtype=float)
-        self._exit = np.array(exit_point or (0.48, 0.02, 0.36), dtype=float)
+        self._entry = np.array(entry_point or (0.42, -0.02, 0.39), dtype=float)
+        self._exit = np.array(exit_point or (0.45, 0.02, 0.37), dtype=float)
 
         self._start_j4 = self._get_joint("joint4")
         self._start_j5 = self._get_joint("joint5")

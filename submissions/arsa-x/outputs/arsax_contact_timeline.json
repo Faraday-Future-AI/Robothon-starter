@@ -8,19 +8,37 @@
     "ring",
     "little"
   ],
-  "sample_count": 34,
+  "sample_count": 360,
   "summary": {
     "max_active_fingers": 0,
     "median_contact_balance": 0.8,
-    "peak_grip_strength": 0.0542,
-    "peak_tissue_displacement_m": 0.05857,
-    "peak_wrist_force_n": 21261.1791
+    "peak_grip_strength": 0.2309,
+    "peak_tissue_displacement_m": 0.0389,
+    "peak_wrist_force_n": 311.9065
   },
   "timeline": [
     {
       "time_s": 0.0,
       "stage": "stabilize",
       "phase": 0.0,
+      "contacts": {
+        "thumb": 0.076,
+        "index": 0.126,
+        "middle": 0.026,
+        "ring": -0.024,
+        "little": -0.074
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.02,
+      "tissue_displacement_m": 0.00096,
+      "wrist_force_n": 235.5966,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 0.333,
+      "stage": "stabilize",
+      "phase": 0.0028,
       "contacts": {
         "thumb": 0.0692,
         "index": 0.1192,
@@ -31,392 +49,86 @@
       "active_fingers": 0,
       "contact_balance_score": 0.8,
       "grip_strength": 0.0148,
-      "tissue_displacement_m": 0.00403,
-      "wrist_force_n": 556.882,
+      "tissue_displacement_m": 0.00545,
+      "wrist_force_n": 207.6958,
       "event": "stable_hold"
     },
     {
-      "time_s": 0.3,
+      "time_s": 0.667,
       "stage": "stabilize",
-      "phase": 0.03,
+      "phase": 0.0056,
       "contacts": {
-        "thumb": 0.0638,
-        "index": 0.1138,
-        "middle": 0.0138,
-        "ring": -0.0362,
-        "little": -0.0862
+        "thumb": 0.0843,
+        "index": 0.1343,
+        "middle": 0.0343,
+        "ring": -0.0157,
+        "little": -0.0657
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0106,
-      "tissue_displacement_m": 0.02266,
-      "wrist_force_n": 21011.0068,
-      "event": "tissue_contact"
+      "grip_strength": 0.0264,
+      "tissue_displacement_m": 0.00781,
+      "wrist_force_n": 214.0744,
+      "event": "stable_hold"
     },
     {
-      "time_s": 0.6,
+      "time_s": 1.0,
       "stage": "stabilize",
-      "phase": 0.06,
+      "phase": 0.0083,
       "contacts": {
-        "thumb": 0.067,
-        "index": 0.117,
-        "middle": 0.017,
-        "ring": -0.033,
-        "little": -0.083
+        "thumb": 0.0854,
+        "index": 0.1354,
+        "middle": 0.0354,
+        "ring": -0.0146,
+        "little": -0.0646
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0131,
-      "tissue_displacement_m": 0.03398,
-      "wrist_force_n": 20729.794,
-      "event": "tissue_contact"
+      "grip_strength": 0.0272,
+      "tissue_displacement_m": 0.00845,
+      "wrist_force_n": 218.5788,
+      "event": "stable_hold"
     },
     {
-      "time_s": 0.9,
-      "stage": "grasp",
-      "phase": 0.09,
+      "time_s": 1.333,
+      "stage": "stabilize",
+      "phase": 0.0111,
       "contacts": {
-        "thumb": 0.0703,
-        "index": 0.1203,
-        "middle": 0.0203,
-        "ring": -0.0297,
-        "little": -0.0797
+        "thumb": 0.0846,
+        "index": 0.1346,
+        "middle": 0.0346,
+        "ring": -0.0154,
+        "little": -0.0654
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0156,
-      "tissue_displacement_m": 0.03956,
-      "wrist_force_n": 20729.7874,
-      "event": "tissue_contact"
+      "grip_strength": 0.0266,
+      "tissue_displacement_m": 0.00704,
+      "wrist_force_n": 204.1072,
+      "event": "stable_hold"
     },
     {
-      "time_s": 1.2,
-      "stage": "grasp",
-      "phase": 0.12,
+      "time_s": 1.667,
+      "stage": "stabilize",
+      "phase": 0.0139,
       "contacts": {
-        "thumb": 0.0746,
-        "index": 0.1246,
-        "middle": 0.0246,
-        "ring": -0.0254,
-        "little": -0.0754
+        "thumb": 0.0907,
+        "index": 0.1407,
+        "middle": 0.0407,
+        "ring": -0.0093,
+        "little": -0.0593
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0189,
-      "tissue_displacement_m": 0.0417,
-      "wrist_force_n": 21092.8513,
-      "event": "tissue_contact"
+      "grip_strength": 0.0313,
+      "tissue_displacement_m": 0.00448,
+      "wrist_force_n": 212.6227,
+      "event": "stable_hold"
     },
     {
-      "time_s": 1.5,
-      "stage": "grasp",
-      "phase": 0.15,
-      "contacts": {
-        "thumb": 0.0765,
-        "index": 0.1265,
-        "middle": 0.0265,
-        "ring": -0.0235,
-        "little": -0.0735
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0204,
-      "tissue_displacement_m": 0.04282,
-      "wrist_force_n": 21095.7095,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 1.8,
-      "stage": "grasp",
-      "phase": 0.18,
-      "contacts": {
-        "thumb": 0.078,
-        "index": 0.128,
-        "middle": 0.0279,
-        "ring": -0.0221,
-        "little": -0.0721
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.7999,
-      "grip_strength": 0.0215,
-      "tissue_displacement_m": 0.04362,
-      "wrist_force_n": 21096.9464,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 2.1,
-      "stage": "orient",
-      "phase": 0.21,
-      "contacts": {
-        "thumb": 0.0787,
-        "index": 0.1287,
-        "middle": 0.0287,
-        "ring": -0.0213,
-        "little": -0.0713
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0221,
-      "tissue_displacement_m": 0.04419,
-      "wrist_force_n": 21009.3305,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 2.4,
-      "stage": "orient",
-      "phase": 0.24,
-      "contacts": {
-        "thumb": 0.08,
-        "index": 0.13,
-        "middle": 0.03,
-        "ring": -0.02,
-        "little": -0.07
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0231,
-      "tissue_displacement_m": 0.04472,
-      "wrist_force_n": 21068.9246,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 2.7,
-      "stage": "orient",
-      "phase": 0.27,
-      "contacts": {
-        "thumb": 0.0813,
-        "index": 0.1313,
-        "middle": 0.0313,
-        "ring": -0.0187,
-        "little": -0.0687
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0241,
-      "tissue_displacement_m": 0.04518,
-      "wrist_force_n": 21066.0625,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 3.0,
-      "stage": "insert",
-      "phase": 0.3,
-      "contacts": {
-        "thumb": 0.082,
-        "index": 0.132,
-        "middle": 0.032,
-        "ring": -0.018,
-        "little": -0.068
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0246,
-      "tissue_displacement_m": 0.04568,
-      "wrist_force_n": 21016.1218,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 3.3,
-      "stage": "insert",
-      "phase": 0.33,
-      "contacts": {
-        "thumb": 0.083,
-        "index": 0.133,
-        "middle": 0.033,
-        "ring": -0.017,
-        "little": -0.067
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0254,
-      "tissue_displacement_m": 0.04617,
-      "wrist_force_n": 21054.9909,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 3.6,
-      "stage": "insert",
-      "phase": 0.36,
-      "contacts": {
-        "thumb": 0.0842,
-        "index": 0.1342,
-        "middle": 0.0342,
-        "ring": -0.0158,
-        "little": -0.0658
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0263,
-      "tissue_displacement_m": 0.04663,
-      "wrist_force_n": 21097.0852,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 3.9,
-      "stage": "insert",
-      "phase": 0.39,
-      "contacts": {
-        "thumb": 0.0847,
-        "index": 0.1347,
-        "middle": 0.0347,
-        "ring": -0.0153,
-        "little": -0.0653
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0267,
-      "tissue_displacement_m": 0.04712,
-      "wrist_force_n": 21013.4563,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 4.2,
-      "stage": "insert",
-      "phase": 0.42,
-      "contacts": {
-        "thumb": 0.0856,
-        "index": 0.1356,
-        "middle": 0.0356,
-        "ring": -0.0144,
-        "little": -0.0644
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0274,
-      "tissue_displacement_m": 0.0476,
-      "wrist_force_n": 21083.2279,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 4.5,
-      "stage": "pull",
-      "phase": 0.45,
-      "contacts": {
-        "thumb": 0.086,
-        "index": 0.136,
-        "middle": 0.036,
-        "ring": -0.014,
-        "little": -0.064
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0277,
-      "tissue_displacement_m": 0.04811,
-      "wrist_force_n": 21006.0016,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 4.8,
-      "stage": "pull",
-      "phase": 0.48,
-      "contacts": {
-        "thumb": 0.0869,
-        "index": 0.1369,
-        "middle": 0.0369,
-        "ring": -0.0131,
-        "little": -0.0631
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0284,
-      "tissue_displacement_m": 0.04861,
-      "wrist_force_n": 21078.5797,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 5.1,
-      "stage": "pull",
-      "phase": 0.51,
-      "contacts": {
-        "thumb": 0.0873,
-        "index": 0.1373,
-        "middle": 0.0373,
-        "ring": -0.0127,
-        "little": -0.0627
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0287,
-      "tissue_displacement_m": 0.04913,
-      "wrist_force_n": 21028.508,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 5.4,
-      "stage": "pull",
-      "phase": 0.54,
-      "contacts": {
-        "thumb": 0.088,
-        "index": 0.138,
-        "middle": 0.038,
-        "ring": -0.012,
-        "little": -0.062
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0292,
-      "tissue_displacement_m": 0.04963,
-      "wrist_force_n": 21140.7698,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 5.7,
-      "stage": "pull",
-      "phase": 0.57,
-      "contacts": {
-        "thumb": 0.0894,
-        "index": 0.1394,
-        "middle": 0.0394,
-        "ring": -0.0106,
-        "little": -0.0606
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0303,
-      "tissue_displacement_m": 0.05013,
-      "wrist_force_n": 21176.3253,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 6.0,
-      "stage": "regrasp",
-      "phase": 0.6,
-      "contacts": {
-        "thumb": 0.09,
-        "index": 0.14,
-        "middle": 0.04,
-        "ring": -0.01,
-        "little": -0.06
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0308,
-      "tissue_displacement_m": 0.05073,
-      "wrist_force_n": 21030.2419,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 6.3,
-      "stage": "regrasp",
-      "phase": 0.63,
-      "contacts": {
-        "thumb": 0.0908,
-        "index": 0.1408,
-        "middle": 0.0408,
-        "ring": -0.0092,
-        "little": -0.0592
-      },
-      "active_fingers": 0,
-      "contact_balance_score": 0.8,
-      "grip_strength": 0.0314,
-      "tissue_displacement_m": 0.0513,
-      "wrist_force_n": 21171.3655,
-      "event": "tissue_contact"
-    },
-    {
-      "time_s": 6.6,
-      "stage": "regrasp",
-      "phase": 0.66,
+      "time_s": 2.0,
+      "stage": "stabilize",
+      "phase": 0.0167,
       "contacts": {
         "thumb": 0.0919,
         "index": 0.1419,
@@ -427,206 +139,6362 @@
       "active_fingers": 0,
       "contact_balance_score": 0.8,
       "grip_strength": 0.0322,
-      "tissue_displacement_m": 0.05187,
-      "wrist_force_n": 21177.264,
-      "event": "tissue_contact"
+      "tissue_displacement_m": 0.00524,
+      "wrist_force_n": 301.8683,
+      "event": "stable_hold"
     },
     {
-      "time_s": 6.9,
-      "stage": "regrasp",
-      "phase": 0.69,
+      "time_s": 2.333,
+      "stage": "stabilize",
+      "phase": 0.0194,
       "contacts": {
-        "thumb": 0.0933,
-        "index": 0.1433,
-        "middle": 0.0433,
-        "ring": -0.0067,
-        "little": -0.0567
+        "thumb": 0.085,
+        "index": 0.135,
+        "middle": 0.035,
+        "ring": -0.015,
+        "little": -0.065
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0333,
-      "tissue_displacement_m": 0.05244,
-      "wrist_force_n": 21179.404,
-      "event": "tissue_contact"
+      "grip_strength": 0.0269,
+      "tissue_displacement_m": 0.00776,
+      "wrist_force_n": 208.634,
+      "event": "stable_hold"
     },
     {
-      "time_s": 7.2,
-      "stage": "tie",
-      "phase": 0.72,
+      "time_s": 2.667,
+      "stage": "stabilize",
+      "phase": 0.0222,
       "contacts": {
-        "thumb": 0.0951,
-        "index": 0.1451,
-        "middle": 0.0451,
-        "ring": -0.0049,
-        "little": -0.0549
+        "thumb": 0.0973,
+        "index": 0.1473,
+        "middle": 0.0473,
+        "ring": -0.0027,
+        "little": -0.0527
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0347,
-      "tissue_displacement_m": 0.05301,
-      "wrist_force_n": 21182.5427,
-      "event": "tissue_contact"
+      "grip_strength": 0.0364,
+      "tissue_displacement_m": 0.00987,
+      "wrist_force_n": 210.9722,
+      "event": "stable_hold"
     },
     {
-      "time_s": 7.5,
-      "stage": "tie",
-      "phase": 0.75,
+      "time_s": 3.0,
+      "stage": "stabilize",
+      "phase": 0.025,
       "contacts": {
-        "thumb": 0.0971,
-        "index": 0.1471,
-        "middle": 0.0471,
-        "ring": -0.0029,
-        "little": -0.0529
+        "thumb": 0.0941,
+        "index": 0.1441,
+        "middle": 0.0441,
+        "ring": -0.0059,
+        "little": -0.0559
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0362,
-      "tissue_displacement_m": 0.05359,
-      "wrist_force_n": 21189.0644,
+      "grip_strength": 0.0339,
+      "tissue_displacement_m": 0.01421,
+      "wrist_force_n": 193.1423,
       "event": "tissue_contact"
     },
     {
-      "time_s": 7.8,
-      "stage": "tie",
-      "phase": 0.78,
+      "time_s": 3.333,
+      "stage": "stabilize",
+      "phase": 0.0278,
       "contacts": {
-        "thumb": 0.0991,
-        "index": 0.1491,
-        "middle": 0.0491,
-        "ring": -0.0009,
-        "little": -0.0509
+        "thumb": 0.0833,
+        "index": 0.1333,
+        "middle": 0.0333,
+        "ring": -0.0167,
+        "little": -0.0667
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0378,
-      "tissue_displacement_m": 0.05417,
-      "wrist_force_n": 21184.0865,
+      "grip_strength": 0.0256,
+      "tissue_displacement_m": 0.01337,
+      "wrist_force_n": 226.7529,
       "event": "tissue_contact"
     },
     {
-      "time_s": 8.1,
-      "stage": "tie",
-      "phase": 0.81,
+      "time_s": 3.667,
+      "stage": "stabilize",
+      "phase": 0.0306,
       "contacts": {
-        "thumb": 0.1011,
-        "index": 0.1511,
-        "middle": 0.0511,
-        "ring": 0.0011,
-        "little": -0.0489
+        "thumb": 0.0734,
+        "index": 0.1234,
+        "middle": 0.0234,
+        "ring": -0.0266,
+        "little": -0.0766
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0393,
-      "tissue_displacement_m": 0.05483,
-      "wrist_force_n": 21112.5896,
+      "grip_strength": 0.018,
+      "tissue_displacement_m": 0.00869,
+      "wrist_force_n": 172.5858,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 4.0,
+      "stage": "stabilize",
+      "phase": 0.0333,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.00467,
+      "wrist_force_n": 246.5624,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 4.333,
+      "stage": "stabilize",
+      "phase": 0.0361,
+      "contacts": {
+        "thumb": 0.0785,
+        "index": 0.1285,
+        "middle": 0.0285,
+        "ring": -0.0215,
+        "little": -0.0715
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0219,
+      "tissue_displacement_m": 0.00998,
+      "wrist_force_n": 140.3986,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 4.667,
+      "stage": "stabilize",
+      "phase": 0.0389,
+      "contacts": {
+        "thumb": 0.0876,
+        "index": 0.1376,
+        "middle": 0.0376,
+        "ring": -0.0124,
+        "little": -0.0624
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0289,
+      "tissue_displacement_m": 0.00735,
+      "wrist_force_n": 143.5073,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 5.0,
+      "stage": "stabilize",
+      "phase": 0.0417,
+      "contacts": {
+        "thumb": 0.0871,
+        "index": 0.1371,
+        "middle": 0.037,
+        "ring": -0.013,
+        "little": -0.063
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0285,
+      "tissue_displacement_m": 0.01123,
+      "wrist_force_n": 41.5974,
       "event": "tissue_contact"
     },
     {
-      "time_s": 8.4,
-      "stage": "tie",
-      "phase": 0.84,
+      "time_s": 5.333,
+      "stage": "stabilize",
+      "phase": 0.0444,
       "contacts": {
-        "thumb": 0.1038,
-        "index": 0.1538,
-        "middle": 0.0538,
-        "ring": 0.0038,
-        "little": -0.0462
+        "thumb": 0.1275,
+        "index": 0.1775,
+        "middle": 0.0775,
+        "ring": 0.0275,
+        "little": -0.0225
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0414,
-      "tissue_displacement_m": 0.05541,
-      "wrist_force_n": 21127.6441,
+      "grip_strength": 0.0596,
+      "tissue_displacement_m": 0.00909,
+      "wrist_force_n": 303.1581,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 5.667,
+      "stage": "stabilize",
+      "phase": 0.0472,
+      "contacts": {
+        "thumb": 0.2787,
+        "index": 0.3287,
+        "middle": 0.2287,
+        "ring": 0.1787,
+        "little": 0.1287
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1759,
+      "tissue_displacement_m": 0.00948,
+      "wrist_force_n": 216.8903,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 6.0,
+      "stage": "stabilize",
+      "phase": 0.05,
+      "contacts": {
+        "thumb": 0.3357,
+        "index": 0.3857,
+        "middle": 0.2857,
+        "ring": 0.2357,
+        "little": 0.1857
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2198,
+      "tissue_displacement_m": 0.00709,
+      "wrist_force_n": 240.4692,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 6.333,
+      "stage": "stabilize",
+      "phase": 0.0528,
+      "contacts": {
+        "thumb": 0.131,
+        "index": 0.181,
+        "middle": 0.081,
+        "ring": 0.031,
+        "little": -0.019
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0623,
+      "tissue_displacement_m": 0.00977,
+      "wrist_force_n": 210.9299,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 6.667,
+      "stage": "stabilize",
+      "phase": 0.0556,
+      "contacts": {
+        "thumb": 0.0778,
+        "index": 0.1278,
+        "middle": 0.0278,
+        "ring": -0.0222,
+        "little": -0.0722
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0214,
+      "tissue_displacement_m": 0.02442,
+      "wrist_force_n": 138.1593,
       "event": "tissue_contact"
     },
     {
-      "time_s": 8.7,
-      "stage": "tie",
-      "phase": 0.87,
+      "time_s": 7.0,
+      "stage": "stabilize",
+      "phase": 0.0583,
       "contacts": {
-        "thumb": 0.1066,
-        "index": 0.1565,
-        "middle": 0.0565,
-        "ring": 0.0065,
-        "little": -0.0435
+        "thumb": 0.0728,
+        "index": 0.1228,
+        "middle": 0.0228,
+        "ring": -0.0272,
+        "little": -0.0772
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0435,
-      "tissue_displacement_m": 0.05599,
-      "wrist_force_n": 21138.7624,
+      "grip_strength": 0.0175,
+      "tissue_displacement_m": 0.02447,
+      "wrist_force_n": 163.4452,
       "event": "tissue_contact"
+    },
+    {
+      "time_s": 7.333,
+      "stage": "stabilize",
+      "phase": 0.0611,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.00955,
+      "wrist_force_n": 179.4131,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 7.667,
+      "stage": "stabilize",
+      "phase": 0.0639,
+      "contacts": {
+        "thumb": 0.0852,
+        "index": 0.1352,
+        "middle": 0.0352,
+        "ring": -0.0148,
+        "little": -0.0648
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0271,
+      "tissue_displacement_m": 0.00891,
+      "wrist_force_n": 128.4433,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 8.0,
+      "stage": "stabilize",
+      "phase": 0.0667,
+      "contacts": {
+        "thumb": 0.0842,
+        "index": 0.1342,
+        "middle": 0.0342,
+        "ring": -0.0158,
+        "little": -0.0658
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0263,
+      "tissue_displacement_m": 0.00891,
+      "wrist_force_n": 44.5325,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 8.333,
+      "stage": "stabilize",
+      "phase": 0.0694,
+      "contacts": {
+        "thumb": 0.0835,
+        "index": 0.1335,
+        "middle": 0.0335,
+        "ring": -0.0165,
+        "little": -0.0665
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0258,
+      "tissue_displacement_m": 0.00728,
+      "wrist_force_n": 212.6765,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 8.667,
+      "stage": "stabilize",
+      "phase": 0.0722,
+      "contacts": {
+        "thumb": 0.2076,
+        "index": 0.2576,
+        "middle": 0.1576,
+        "ring": 0.1076,
+        "little": 0.0576
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1212,
+      "tissue_displacement_m": 0.00988,
+      "wrist_force_n": 203.8263,
+      "event": "stable_hold"
     },
     {
       "time_s": 9.0,
+      "stage": "stabilize",
+      "phase": 0.075,
+      "contacts": {
+        "thumb": 0.3074,
+        "index": 0.3574,
+        "middle": 0.2574,
+        "ring": 0.2074,
+        "little": 0.1574
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.198,
+      "tissue_displacement_m": 0.0118,
+      "wrist_force_n": 211.9693,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 9.333,
+      "stage": "stabilize",
+      "phase": 0.0778,
+      "contacts": {
+        "thumb": 0.3502,
+        "index": 0.4002,
+        "middle": 0.3002,
+        "ring": 0.2502,
+        "little": 0.2002
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2309,
+      "tissue_displacement_m": 0.00944,
+      "wrist_force_n": 231.4839,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 9.667,
+      "stage": "grasp",
+      "phase": 0.0806,
+      "contacts": {
+        "thumb": 0.0922,
+        "index": 0.1423,
+        "middle": 0.0423,
+        "ring": -0.0077,
+        "little": -0.0578
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0325,
+      "tissue_displacement_m": 0.00901,
+      "wrist_force_n": 203.1317,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 10.0,
+      "stage": "grasp",
+      "phase": 0.0833,
+      "contacts": {
+        "thumb": 0.0738,
+        "index": 0.1238,
+        "middle": 0.0238,
+        "ring": -0.0262,
+        "little": -0.0762
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0183,
+      "tissue_displacement_m": 0.01196,
+      "wrist_force_n": 156.4572,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 10.333,
+      "stage": "grasp",
+      "phase": 0.0861,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.00882,
+      "wrist_force_n": 238.6131,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 10.667,
+      "stage": "grasp",
+      "phase": 0.0889,
+      "contacts": {
+        "thumb": 0.0759,
+        "index": 0.1259,
+        "middle": 0.0259,
+        "ring": -0.0241,
+        "little": -0.0741
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0199,
+      "tissue_displacement_m": 0.01095,
+      "wrist_force_n": 52.0426,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 11.0,
+      "stage": "grasp",
+      "phase": 0.0917,
+      "contacts": {
+        "thumb": 0.0826,
+        "index": 0.1326,
+        "middle": 0.0326,
+        "ring": -0.0174,
+        "little": -0.0674
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0251,
+      "tissue_displacement_m": 0.01315,
+      "wrist_force_n": 298.1818,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 11.333,
+      "stage": "grasp",
+      "phase": 0.0944,
+      "contacts": {
+        "thumb": 0.0915,
+        "index": 0.1415,
+        "middle": 0.0415,
+        "ring": -0.0085,
+        "little": -0.0585
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0319,
+      "tissue_displacement_m": 0.01568,
+      "wrist_force_n": 198.2119,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 11.667,
+      "stage": "grasp",
+      "phase": 0.0972,
+      "contacts": {
+        "thumb": 0.098,
+        "index": 0.148,
+        "middle": 0.048,
+        "ring": -0.002,
+        "little": -0.052
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0369,
+      "tissue_displacement_m": 0.02131,
+      "wrist_force_n": 217.8698,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 12.0,
+      "stage": "grasp",
+      "phase": 0.1,
+      "contacts": {
+        "thumb": 0.26,
+        "index": 0.31,
+        "middle": 0.21,
+        "ring": 0.16,
+        "little": 0.11
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1615,
+      "tissue_displacement_m": 0.02999,
+      "wrist_force_n": 204.4287,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 12.333,
+      "stage": "grasp",
+      "phase": 0.1028,
+      "contacts": {
+        "thumb": 0.3278,
+        "index": 0.3778,
+        "middle": 0.2778,
+        "ring": 0.2278,
+        "little": 0.1778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2137,
+      "tissue_displacement_m": 0.01417,
+      "wrist_force_n": 235.7917,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 12.667,
+      "stage": "grasp",
+      "phase": 0.1056,
+      "contacts": {
+        "thumb": 0.1849,
+        "index": 0.2349,
+        "middle": 0.1349,
+        "ring": 0.0849,
+        "little": 0.0349
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1038,
+      "tissue_displacement_m": 0.01515,
+      "wrist_force_n": 139.5053,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 13.0,
+      "stage": "grasp",
+      "phase": 0.1083,
+      "contacts": {
+        "thumb": 0.0804,
+        "index": 0.1304,
+        "middle": 0.0304,
+        "ring": -0.0196,
+        "little": -0.0696
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0234,
+      "tissue_displacement_m": 0.01859,
+      "wrist_force_n": 305.7971,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 13.333,
+      "stage": "grasp",
+      "phase": 0.1111,
+      "contacts": {
+        "thumb": 0.0733,
+        "index": 0.1233,
+        "middle": 0.0233,
+        "ring": -0.0267,
+        "little": -0.0767
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0179,
+      "tissue_displacement_m": 0.02059,
+      "wrist_force_n": 172.1681,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 13.667,
+      "stage": "grasp",
+      "phase": 0.1139,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.02029,
+      "wrist_force_n": 174.2886,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 14.0,
+      "stage": "grasp",
+      "phase": 0.1167,
+      "contacts": {
+        "thumb": 0.08,
+        "index": 0.13,
+        "middle": 0.03,
+        "ring": -0.02,
+        "little": -0.07
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0231,
+      "tissue_displacement_m": 0.02101,
+      "wrist_force_n": 210.7756,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 14.333,
+      "stage": "grasp",
+      "phase": 0.1194,
+      "contacts": {
+        "thumb": 0.0899,
+        "index": 0.1399,
+        "middle": 0.0399,
+        "ring": -0.0101,
+        "little": -0.0601
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0307,
+      "tissue_displacement_m": 0.01337,
+      "wrist_force_n": 132.194,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 14.667,
+      "stage": "grasp",
+      "phase": 0.1222,
+      "contacts": {
+        "thumb": 0.0874,
+        "index": 0.1374,
+        "middle": 0.0374,
+        "ring": -0.0126,
+        "little": -0.0626
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0288,
+      "tissue_displacement_m": 0.01733,
+      "wrist_force_n": 131.5639,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 15.0,
+      "stage": "grasp",
+      "phase": 0.125,
+      "contacts": {
+        "thumb": 0.1679,
+        "index": 0.2179,
+        "middle": 0.1179,
+        "ring": 0.0679,
+        "little": 0.0179
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0907,
+      "tissue_displacement_m": 0.01936,
+      "wrist_force_n": 213.4934,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 15.333,
+      "stage": "grasp",
+      "phase": 0.1278,
+      "contacts": {
+        "thumb": 0.2947,
+        "index": 0.3447,
+        "middle": 0.2447,
+        "ring": 0.1947,
+        "little": 0.1447
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1882,
+      "tissue_displacement_m": 0.02183,
+      "wrist_force_n": 189.3595,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 15.667,
+      "stage": "grasp",
+      "phase": 0.1306,
+      "contacts": {
+        "thumb": 0.3437,
+        "index": 0.3937,
+        "middle": 0.2937,
+        "ring": 0.2437,
+        "little": 0.1937
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2259,
+      "tissue_displacement_m": 0.02334,
+      "wrist_force_n": 233.9457,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 16.0,
+      "stage": "grasp",
+      "phase": 0.1333,
+      "contacts": {
+        "thumb": 0.1045,
+        "index": 0.1545,
+        "middle": 0.0545,
+        "ring": 0.0045,
+        "little": -0.0455
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0419,
+      "tissue_displacement_m": 0.02259,
+      "wrist_force_n": 205.6759,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 16.333,
+      "stage": "grasp",
+      "phase": 0.1361,
+      "contacts": {
+        "thumb": 0.0755,
+        "index": 0.1255,
+        "middle": 0.0255,
+        "ring": -0.0245,
+        "little": -0.0745
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0196,
+      "tissue_displacement_m": 0.02,
+      "wrist_force_n": 159.0155,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 16.667,
+      "stage": "grasp",
+      "phase": 0.1389,
+      "contacts": {
+        "thumb": 0.0721,
+        "index": 0.1221,
+        "middle": 0.0221,
+        "ring": -0.0279,
+        "little": -0.0779
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.017,
+      "tissue_displacement_m": 0.01511,
+      "wrist_force_n": 245.7611,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 17.0,
+      "stage": "grasp",
+      "phase": 0.1417,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.0297,
+      "wrist_force_n": 185.7644,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 17.333,
+      "stage": "grasp",
+      "phase": 0.1444,
+      "contacts": {
+        "thumb": 0.0833,
+        "index": 0.1333,
+        "middle": 0.0333,
+        "ring": -0.0167,
+        "little": -0.0667
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0256,
+      "tissue_displacement_m": 0.02425,
+      "wrist_force_n": 137.7561,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 17.667,
+      "stage": "grasp",
+      "phase": 0.1472,
+      "contacts": {
+        "thumb": 0.0942,
+        "index": 0.1442,
+        "middle": 0.0442,
+        "ring": -0.0058,
+        "little": -0.0558
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.034,
+      "tissue_displacement_m": 0.02291,
+      "wrist_force_n": 207.4242,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 18.0,
+      "stage": "grasp",
+      "phase": 0.15,
+      "contacts": {
+        "thumb": 0.0881,
+        "index": 0.1381,
+        "middle": 0.0381,
+        "ring": -0.0119,
+        "little": -0.0619
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0293,
+      "tissue_displacement_m": 0.02407,
+      "wrist_force_n": 148.674,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 18.333,
+      "stage": "grasp",
+      "phase": 0.1528,
+      "contacts": {
+        "thumb": 0.2358,
+        "index": 0.2858,
+        "middle": 0.1858,
+        "ring": 0.1358,
+        "little": 0.0858
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1429,
+      "tissue_displacement_m": 0.02302,
+      "wrist_force_n": 206.8487,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 18.667,
+      "stage": "grasp",
+      "phase": 0.1556,
+      "contacts": {
+        "thumb": 0.3181,
+        "index": 0.3681,
+        "middle": 0.2681,
+        "ring": 0.2181,
+        "little": 0.1681
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2062,
+      "tissue_displacement_m": 0.01994,
+      "wrist_force_n": 240.7274,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 19.0,
+      "stage": "grasp",
+      "phase": 0.1583,
+      "contacts": {
+        "thumb": 0.2758,
+        "index": 0.3258,
+        "middle": 0.2258,
+        "ring": 0.1758,
+        "little": 0.1258
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1737,
+      "tissue_displacement_m": 0.01528,
+      "wrist_force_n": 270.5061,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 19.333,
+      "stage": "grasp",
+      "phase": 0.1611,
+      "contacts": {
+        "thumb": 0.086,
+        "index": 0.136,
+        "middle": 0.036,
+        "ring": -0.014,
+        "little": -0.064
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0277,
+      "tissue_displacement_m": 0.01939,
+      "wrist_force_n": 214.6994,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 19.667,
+      "stage": "grasp",
+      "phase": 0.1639,
+      "contacts": {
+        "thumb": 0.0738,
+        "index": 0.1238,
+        "middle": 0.0238,
+        "ring": -0.0262,
+        "little": -0.0762
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0183,
+      "tissue_displacement_m": 0.02139,
+      "wrist_force_n": 172.3175,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 20.0,
+      "stage": "grasp",
+      "phase": 0.1667,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.0226,
+      "wrist_force_n": 170.564,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 20.333,
+      "stage": "grasp",
+      "phase": 0.1694,
+      "contacts": {
+        "thumb": 0.0793,
+        "index": 0.1293,
+        "middle": 0.0292,
+        "ring": -0.0208,
+        "little": -0.0708
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0225,
+      "tissue_displacement_m": 0.02328,
+      "wrist_force_n": 222.0608,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 20.667,
+      "stage": "grasp",
+      "phase": 0.1722,
+      "contacts": {
+        "thumb": 0.0895,
+        "index": 0.1395,
+        "middle": 0.0395,
+        "ring": -0.0105,
+        "little": -0.0605
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0304,
+      "tissue_displacement_m": 0.02242,
+      "wrist_force_n": 218.8733,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 21.0,
+      "stage": "grasp",
+      "phase": 0.175,
+      "contacts": {
+        "thumb": 0.0942,
+        "index": 0.1442,
+        "middle": 0.0442,
+        "ring": -0.0058,
+        "little": -0.0558
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.034,
+      "tissue_displacement_m": 0.01882,
+      "wrist_force_n": 124.2686,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 21.333,
+      "stage": "grasp",
+      "phase": 0.1778,
+      "contacts": {
+        "thumb": 0.1275,
+        "index": 0.1775,
+        "middle": 0.0775,
+        "ring": 0.0275,
+        "little": -0.0225
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0596,
+      "tissue_displacement_m": 0.01258,
+      "wrist_force_n": 223.3611,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 21.667,
+      "stage": "grasp",
+      "phase": 0.1806,
+      "contacts": {
+        "thumb": 0.278,
+        "index": 0.328,
+        "middle": 0.228,
+        "ring": 0.178,
+        "little": 0.128
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1754,
+      "tissue_displacement_m": 0.01781,
+      "wrist_force_n": 198.6903,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 22.0,
+      "stage": "grasp",
+      "phase": 0.1833,
+      "contacts": {
+        "thumb": 0.3363,
+        "index": 0.3863,
+        "middle": 0.2863,
+        "ring": 0.2363,
+        "little": 0.1863
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2202,
+      "tissue_displacement_m": 0.02501,
+      "wrist_force_n": 240.4577,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 22.333,
+      "stage": "grasp",
+      "phase": 0.1861,
+      "contacts": {
+        "thumb": 0.1328,
+        "index": 0.1828,
+        "middle": 0.0828,
+        "ring": 0.0328,
+        "little": -0.0172
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0637,
+      "tissue_displacement_m": 0.033,
+      "wrist_force_n": 152.8124,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 22.667,
+      "stage": "grasp",
+      "phase": 0.1889,
+      "contacts": {
+        "thumb": 0.079,
+        "index": 0.129,
+        "middle": 0.029,
+        "ring": -0.021,
+        "little": -0.071
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0223,
+      "tissue_displacement_m": 0.02156,
+      "wrist_force_n": 306.8496,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 23.0,
+      "stage": "grasp",
+      "phase": 0.1917,
+      "contacts": {
+        "thumb": 0.0725,
+        "index": 0.1225,
+        "middle": 0.0225,
+        "ring": -0.0275,
+        "little": -0.0775
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0173,
+      "tissue_displacement_m": 0.02006,
+      "wrist_force_n": 236.2589,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 23.333,
+      "stage": "grasp",
+      "phase": 0.1944,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.01596,
+      "wrist_force_n": 247.3534,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 23.667,
+      "stage": "grasp",
+      "phase": 0.1972,
+      "contacts": {
+        "thumb": 0.0813,
+        "index": 0.1313,
+        "middle": 0.0313,
+        "ring": -0.0187,
+        "little": -0.0687
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0241,
+      "tissue_displacement_m": 0.01213,
+      "wrist_force_n": 205.5498,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 24.0,
+      "stage": "orient",
+      "phase": 0.2,
+      "contacts": {
+        "thumb": 0.0908,
+        "index": 0.1408,
+        "middle": 0.0408,
+        "ring": -0.0092,
+        "little": -0.0592
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0314,
+      "tissue_displacement_m": 0.01138,
+      "wrist_force_n": 208.3207,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 24.333,
+      "stage": "orient",
+      "phase": 0.2028,
+      "contacts": {
+        "thumb": 0.0917,
+        "index": 0.1417,
+        "middle": 0.0417,
+        "ring": -0.0083,
+        "little": -0.0583
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0321,
+      "tissue_displacement_m": 0.02341,
+      "wrist_force_n": 214.0365,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 24.667,
+      "stage": "orient",
+      "phase": 0.2056,
+      "contacts": {
+        "thumb": 0.2085,
+        "index": 0.2585,
+        "middle": 0.1585,
+        "ring": 0.1085,
+        "little": 0.0585
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1219,
+      "tissue_displacement_m": 0.01908,
+      "wrist_force_n": 209.6607,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 25.0,
+      "stage": "orient",
+      "phase": 0.2083,
+      "contacts": {
+        "thumb": 0.3071,
+        "index": 0.3571,
+        "middle": 0.2571,
+        "ring": 0.2071,
+        "little": 0.1571
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1978,
+      "tissue_displacement_m": 0.01772,
+      "wrist_force_n": 215.9926,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 25.333,
+      "stage": "orient",
+      "phase": 0.2111,
+      "contacts": {
+        "thumb": 0.35,
+        "index": 0.4,
+        "middle": 0.3,
+        "ring": 0.25,
+        "little": 0.2
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2308,
+      "tissue_displacement_m": 0.01589,
+      "wrist_force_n": 240.5161,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 25.667,
+      "stage": "orient",
+      "phase": 0.2139,
+      "contacts": {
+        "thumb": 0.0873,
+        "index": 0.1373,
+        "middle": 0.0373,
+        "ring": -0.0127,
+        "little": -0.0627
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0287,
+      "tissue_displacement_m": 0.01158,
+      "wrist_force_n": 144.0329,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 26.0,
+      "stage": "orient",
+      "phase": 0.2167,
+      "contacts": {
+        "thumb": 0.0743,
+        "index": 0.1243,
+        "middle": 0.0243,
+        "ring": -0.0257,
+        "little": -0.0757
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0187,
+      "tissue_displacement_m": 0.01043,
+      "wrist_force_n": 230.3526,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 26.333,
+      "stage": "orient",
+      "phase": 0.2194,
+      "contacts": {
+        "thumb": 0.0725,
+        "index": 0.1225,
+        "middle": 0.0225,
+        "ring": -0.0275,
+        "little": -0.0775
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0173,
+      "tissue_displacement_m": 0.01398,
+      "wrist_force_n": 246.7554,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 26.667,
+      "stage": "orient",
+      "phase": 0.2222,
+      "contacts": {
+        "thumb": 0.0765,
+        "index": 0.1265,
+        "middle": 0.0265,
+        "ring": -0.0235,
+        "little": -0.0735
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0204,
+      "tissue_displacement_m": 0.01811,
+      "wrist_force_n": 220.6798,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 27.0,
+      "stage": "orient",
+      "phase": 0.225,
+      "contacts": {
+        "thumb": 0.0858,
+        "index": 0.1358,
+        "middle": 0.0358,
+        "ring": -0.0142,
+        "little": -0.0643
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0275,
+      "tissue_displacement_m": 0.01916,
+      "wrist_force_n": 217.0141,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 27.333,
+      "stage": "orient",
+      "phase": 0.2278,
+      "contacts": {
+        "thumb": 0.0855,
+        "index": 0.1355,
+        "middle": 0.0355,
+        "ring": -0.0145,
+        "little": -0.0645
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0273,
+      "tissue_displacement_m": 0.033,
+      "wrist_force_n": 205.838,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 27.667,
+      "stage": "orient",
+      "phase": 0.2306,
+      "contacts": {
+        "thumb": 0.0942,
+        "index": 0.1442,
+        "middle": 0.0442,
+        "ring": -0.0058,
+        "little": -0.0558
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.034,
+      "tissue_displacement_m": 0.02489,
+      "wrist_force_n": 53.9264,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 28.0,
+      "stage": "orient",
+      "phase": 0.2333,
+      "contacts": {
+        "thumb": 0.2592,
+        "index": 0.3092,
+        "middle": 0.2092,
+        "ring": 0.1592,
+        "little": 0.1092
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1609,
+      "tissue_displacement_m": 0.01491,
+      "wrist_force_n": 153.8376,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 28.333,
+      "stage": "orient",
+      "phase": 0.2361,
+      "contacts": {
+        "thumb": 0.3281,
+        "index": 0.3781,
+        "middle": 0.2781,
+        "ring": 0.2281,
+        "little": 0.1781
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2139,
+      "tissue_displacement_m": 0.01563,
+      "wrist_force_n": 241.3368,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 28.667,
+      "stage": "orient",
+      "phase": 0.2389,
+      "contacts": {
+        "thumb": 0.1861,
+        "index": 0.2361,
+        "middle": 0.1361,
+        "ring": 0.0861,
+        "little": 0.0361
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1047,
+      "tissue_displacement_m": 0.01475,
+      "wrist_force_n": 290.3821,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 29.0,
+      "stage": "orient",
+      "phase": 0.2417,
+      "contacts": {
+        "thumb": 0.0793,
+        "index": 0.1293,
+        "middle": 0.0292,
+        "ring": -0.0208,
+        "little": -0.0708
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0225,
+      "tissue_displacement_m": 0.02089,
+      "wrist_force_n": 220.7207,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 29.333,
+      "stage": "orient",
+      "phase": 0.2444,
+      "contacts": {
+        "thumb": 0.0721,
+        "index": 0.1221,
+        "middle": 0.0221,
+        "ring": -0.0279,
+        "little": -0.0779
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.017,
+      "tissue_displacement_m": 0.02189,
+      "wrist_force_n": 155.6514,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 29.667,
+      "stage": "orient",
+      "phase": 0.2472,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.01991,
+      "wrist_force_n": 250.5059,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 30.0,
+      "stage": "orient",
+      "phase": 0.25,
+      "contacts": {
+        "thumb": 0.0808,
+        "index": 0.1308,
+        "middle": 0.0308,
+        "ring": -0.0192,
+        "little": -0.0692
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0237,
+      "tissue_displacement_m": 0.01429,
+      "wrist_force_n": 141.7226,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 30.333,
+      "stage": "orient",
+      "phase": 0.2528,
+      "contacts": {
+        "thumb": 0.082,
+        "index": 0.132,
+        "middle": 0.032,
+        "ring": -0.018,
+        "little": -0.068
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0246,
+      "tissue_displacement_m": 0.01404,
+      "wrist_force_n": 215.4352,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 30.667,
+      "stage": "orient",
+      "phase": 0.2556,
+      "contacts": {
+        "thumb": 0.0893,
+        "index": 0.1393,
+        "middle": 0.0393,
+        "ring": -0.0107,
+        "little": -0.0607
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0302,
+      "tissue_displacement_m": 0.01248,
+      "wrist_force_n": 131.5765,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 31.0,
+      "stage": "orient",
+      "phase": 0.2583,
+      "contacts": {
+        "thumb": 0.1734,
+        "index": 0.2234,
+        "middle": 0.1234,
+        "ring": 0.0734,
+        "little": 0.0234
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0949,
+      "tissue_displacement_m": 0.01419,
+      "wrist_force_n": 291.48,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 31.333,
+      "stage": "orient",
+      "phase": 0.2611,
+      "contacts": {
+        "thumb": 0.2935,
+        "index": 0.3435,
+        "middle": 0.2435,
+        "ring": 0.1935,
+        "little": 0.1435
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1873,
+      "tissue_displacement_m": 0.02185,
+      "wrist_force_n": 172.0702,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 31.667,
+      "stage": "orient",
+      "phase": 0.2639,
+      "contacts": {
+        "thumb": 0.3433,
+        "index": 0.3933,
+        "middle": 0.2933,
+        "ring": 0.2433,
+        "little": 0.1933
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2256,
+      "tissue_displacement_m": 0.01912,
+      "wrist_force_n": 174.8471,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 32.0,
+      "stage": "orient",
+      "phase": 0.2667,
+      "contacts": {
+        "thumb": 0.1036,
+        "index": 0.1536,
+        "middle": 0.0536,
+        "ring": 0.0036,
+        "little": -0.0464
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0412,
+      "tissue_displacement_m": 0.01497,
+      "wrist_force_n": 213.511,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 32.333,
+      "stage": "orient",
+      "phase": 0.2694,
+      "contacts": {
+        "thumb": 0.0764,
+        "index": 0.1264,
+        "middle": 0.0264,
+        "ring": -0.0236,
+        "little": -0.0736
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0203,
+      "tissue_displacement_m": 0.02819,
+      "wrist_force_n": 155.6924,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 32.667,
+      "stage": "orient",
+      "phase": 0.2722,
+      "contacts": {
+        "thumb": 0.0725,
+        "index": 0.1225,
+        "middle": 0.0225,
+        "ring": -0.0275,
+        "little": -0.0775
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0173,
+      "tissue_displacement_m": 0.03571,
+      "wrist_force_n": 179.1359,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 33.0,
+      "stage": "orient",
+      "phase": 0.275,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.01912,
+      "wrist_force_n": 182.8855,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 33.333,
+      "stage": "orient",
+      "phase": 0.2778,
+      "contacts": {
+        "thumb": 0.0843,
+        "index": 0.1343,
+        "middle": 0.0343,
+        "ring": -0.0157,
+        "little": -0.0657
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0264,
+      "tissue_displacement_m": 0.01382,
+      "wrist_force_n": 138.855,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 33.667,
+      "stage": "orient",
+      "phase": 0.2806,
+      "contacts": {
+        "thumb": 0.0916,
+        "index": 0.1416,
+        "middle": 0.0416,
+        "ring": -0.0084,
+        "little": -0.0584
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.032,
+      "tissue_displacement_m": 0.02007,
+      "wrist_force_n": 145.4207,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 34.0,
+      "stage": "orient",
+      "phase": 0.2833,
+      "contacts": {
+        "thumb": 0.0865,
+        "index": 0.1365,
+        "middle": 0.0365,
+        "ring": -0.0135,
+        "little": -0.0635
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0281,
+      "tissue_displacement_m": 0.01544,
+      "wrist_force_n": 210.4325,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 34.333,
+      "stage": "orient",
+      "phase": 0.2861,
+      "contacts": {
+        "thumb": 0.2342,
+        "index": 0.2842,
+        "middle": 0.1842,
+        "ring": 0.1342,
+        "little": 0.0842
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1417,
+      "tissue_displacement_m": 0.01475,
+      "wrist_force_n": 209.6137,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 34.667,
+      "stage": "orient",
+      "phase": 0.2889,
+      "contacts": {
+        "thumb": 0.3182,
+        "index": 0.3682,
+        "middle": 0.2682,
+        "ring": 0.2182,
+        "little": 0.1682
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2063,
+      "tissue_displacement_m": 0.02521,
+      "wrist_force_n": 158.2213,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 35.0,
+      "stage": "orient",
+      "phase": 0.2917,
+      "contacts": {
+        "thumb": 0.2765,
+        "index": 0.3265,
+        "middle": 0.2265,
+        "ring": 0.1765,
+        "little": 0.1265
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1742,
+      "tissue_displacement_m": 0.01183,
+      "wrist_force_n": 274.364,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 35.333,
+      "stage": "orient",
+      "phase": 0.2944,
+      "contacts": {
+        "thumb": 0.0847,
+        "index": 0.1347,
+        "middle": 0.0347,
+        "ring": -0.0153,
+        "little": -0.0653
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0267,
+      "tissue_displacement_m": 0.01425,
+      "wrist_force_n": 223.0107,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 35.667,
+      "stage": "orient",
+      "phase": 0.2972,
+      "contacts": {
+        "thumb": 0.0731,
+        "index": 0.1231,
+        "middle": 0.0231,
+        "ring": -0.0269,
+        "little": -0.0769
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0178,
+      "tissue_displacement_m": 0.01856,
+      "wrist_force_n": 164.7457,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 36.0,
+      "stage": "insert",
+      "phase": 0.3,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.01855,
+      "wrist_force_n": 180.2988,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 36.333,
+      "stage": "insert",
+      "phase": 0.3028,
+      "contacts": {
+        "thumb": 0.0778,
+        "index": 0.1278,
+        "middle": 0.0278,
+        "ring": -0.0222,
+        "little": -0.0722
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0214,
+      "tissue_displacement_m": 0.01437,
+      "wrist_force_n": 45.0734,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 36.667,
+      "stage": "insert",
+      "phase": 0.3056,
+      "contacts": {
+        "thumb": 0.0839,
+        "index": 0.1339,
+        "middle": 0.0339,
+        "ring": -0.0161,
+        "little": -0.0661
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0261,
+      "tissue_displacement_m": 0.00969,
+      "wrist_force_n": 211.2679,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 37.0,
+      "stage": "insert",
+      "phase": 0.3083,
+      "contacts": {
+        "thumb": 0.0861,
+        "index": 0.1361,
+        "middle": 0.0361,
+        "ring": -0.0139,
+        "little": -0.0639
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0278,
+      "tissue_displacement_m": 0.00911,
+      "wrist_force_n": 128.7834,
+      "event": "stable_hold"
+    },
+    {
+      "time_s": 37.333,
+      "stage": "insert",
+      "phase": 0.3111,
+      "contacts": {
+        "thumb": 0.126,
+        "index": 0.1761,
+        "middle": 0.0761,
+        "ring": 0.0261,
+        "little": -0.0239
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0585,
+      "tissue_displacement_m": 0.02151,
+      "wrist_force_n": 220.4386,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 37.667,
+      "stage": "insert",
+      "phase": 0.3139,
+      "contacts": {
+        "thumb": 0.2782,
+        "index": 0.3281,
+        "middle": 0.2281,
+        "ring": 0.1781,
+        "little": 0.1281
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1755,
+      "tissue_displacement_m": 0.03372,
+      "wrist_force_n": 223.4163,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 38.0,
+      "stage": "insert",
+      "phase": 0.3167,
+      "contacts": {
+        "thumb": 0.3361,
+        "index": 0.3861,
+        "middle": 0.2861,
+        "ring": 0.2361,
+        "little": 0.1861
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2201,
+      "tissue_displacement_m": 0.02525,
+      "wrist_force_n": 173.7535,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 38.333,
+      "stage": "insert",
+      "phase": 0.3194,
+      "contacts": {
+        "thumb": 0.1322,
+        "index": 0.1822,
+        "middle": 0.0822,
+        "ring": 0.0322,
+        "little": -0.0178
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0632,
+      "tissue_displacement_m": 0.02151,
+      "wrist_force_n": 220.1334,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 38.667,
+      "stage": "insert",
+      "phase": 0.3222,
+      "contacts": {
+        "thumb": 0.0786,
+        "index": 0.1286,
+        "middle": 0.0286,
+        "ring": -0.0214,
+        "little": -0.0714
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.022,
+      "tissue_displacement_m": 0.01647,
+      "wrist_force_n": 147.6907,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 39.0,
+      "stage": "insert",
+      "phase": 0.325,
+      "contacts": {
+        "thumb": 0.0724,
+        "index": 0.1224,
+        "middle": 0.0224,
+        "ring": -0.0276,
+        "little": -0.0776
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0172,
+      "tissue_displacement_m": 0.0142,
+      "wrist_force_n": 242.7496,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 39.333,
+      "stage": "insert",
+      "phase": 0.3278,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.01212,
+      "wrist_force_n": 182.6055,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 39.667,
+      "stage": "insert",
+      "phase": 0.3306,
+      "contacts": {
+        "thumb": 0.0793,
+        "index": 0.1293,
+        "middle": 0.0292,
+        "ring": -0.0208,
+        "little": -0.0708
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0225,
+      "tissue_displacement_m": 0.01824,
+      "wrist_force_n": 205.3151,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 40.0,
+      "stage": "insert",
+      "phase": 0.3333,
+      "contacts": {
+        "thumb": 0.0863,
+        "index": 0.1363,
+        "middle": 0.0363,
+        "ring": -0.0137,
+        "little": -0.0637
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0279,
+      "tissue_displacement_m": 0.02449,
+      "wrist_force_n": 212.6847,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 40.333,
+      "stage": "insert",
+      "phase": 0.3361,
+      "contacts": {
+        "thumb": 0.0899,
+        "index": 0.1399,
+        "middle": 0.0399,
+        "ring": -0.0101,
+        "little": -0.0601
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0307,
+      "tissue_displacement_m": 0.02413,
+      "wrist_force_n": 146.9995,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 40.667,
+      "stage": "insert",
+      "phase": 0.3389,
+      "contacts": {
+        "thumb": 0.2141,
+        "index": 0.2641,
+        "middle": 0.1641,
+        "ring": 0.1141,
+        "little": 0.0641
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1262,
+      "tissue_displacement_m": 0.0215,
+      "wrist_force_n": 280.201,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 41.0,
+      "stage": "insert",
+      "phase": 0.3417,
+      "contacts": {
+        "thumb": 0.3071,
+        "index": 0.3571,
+        "middle": 0.2571,
+        "ring": 0.2071,
+        "little": 0.1571
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1978,
+      "tissue_displacement_m": 0.01362,
+      "wrist_force_n": 156.5955,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 41.333,
+      "stage": "insert",
+      "phase": 0.3444,
+      "contacts": {
+        "thumb": 0.3498,
+        "index": 0.3998,
+        "middle": 0.2998,
+        "ring": 0.2498,
+        "little": 0.1998
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2306,
+      "tissue_displacement_m": 0.01227,
+      "wrist_force_n": 242.2429,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 41.667,
+      "stage": "insert",
+      "phase": 0.3472,
+      "contacts": {
+        "thumb": 0.0891,
+        "index": 0.1391,
+        "middle": 0.0391,
+        "ring": -0.0109,
+        "little": -0.0609
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0301,
+      "tissue_displacement_m": 0.01193,
+      "wrist_force_n": 198.201,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 42.0,
+      "stage": "insert",
+      "phase": 0.35,
+      "contacts": {
+        "thumb": 0.0742,
+        "index": 0.1242,
+        "middle": 0.0242,
+        "ring": -0.0258,
+        "little": -0.0758
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0186,
+      "tissue_displacement_m": 0.02243,
+      "wrist_force_n": 218.6273,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 42.333,
+      "stage": "insert",
+      "phase": 0.3528,
+      "contacts": {
+        "thumb": 0.0721,
+        "index": 0.1221,
+        "middle": 0.0221,
+        "ring": -0.0279,
+        "little": -0.0779
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.017,
+      "tissue_displacement_m": 0.02317,
+      "wrist_force_n": 165.063,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 42.667,
+      "stage": "insert",
+      "phase": 0.3556,
+      "contacts": {
+        "thumb": 0.076,
+        "index": 0.126,
+        "middle": 0.026,
+        "ring": -0.024,
+        "little": -0.074
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.02,
+      "tissue_displacement_m": 0.02899,
+      "wrist_force_n": 219.412,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 43.0,
+      "stage": "insert",
+      "phase": 0.3583,
+      "contacts": {
+        "thumb": 0.0848,
+        "index": 0.1348,
+        "middle": 0.0348,
+        "ring": -0.0152,
+        "little": -0.0652
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0268,
+      "tissue_displacement_m": 0.03739,
+      "wrist_force_n": 214.5738,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 43.333,
+      "stage": "insert",
+      "phase": 0.3611,
+      "contacts": {
+        "thumb": 0.0897,
+        "index": 0.1396,
+        "middle": 0.0396,
+        "ring": -0.0104,
+        "little": -0.0604
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0305,
+      "tissue_displacement_m": 0.0213,
+      "wrist_force_n": 128.8015,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 43.667,
+      "stage": "insert",
+      "phase": 0.3639,
+      "contacts": {
+        "thumb": 0.0988,
+        "index": 0.1487,
+        "middle": 0.0488,
+        "ring": -0.0013,
+        "little": -0.0513
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0375,
+      "tissue_displacement_m": 0.01602,
+      "wrist_force_n": 205.725,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 44.0,
+      "stage": "insert",
+      "phase": 0.3667,
+      "contacts": {
+        "thumb": 0.259,
+        "index": 0.309,
+        "middle": 0.209,
+        "ring": 0.159,
+        "little": 0.109
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1608,
+      "tissue_displacement_m": 0.01675,
+      "wrist_force_n": 274.5261,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 44.333,
+      "stage": "insert",
+      "phase": 0.3694,
+      "contacts": {
+        "thumb": 0.3279,
+        "index": 0.3779,
+        "middle": 0.2779,
+        "ring": 0.2279,
+        "little": 0.1779
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2138,
+      "tissue_displacement_m": 0.02286,
+      "wrist_force_n": 170.0471,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 44.667,
+      "stage": "insert",
+      "phase": 0.3722,
+      "contacts": {
+        "thumb": 0.1859,
+        "index": 0.2359,
+        "middle": 0.1358,
+        "ring": 0.0858,
+        "little": 0.0358
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.1045,
+      "tissue_displacement_m": 0.02134,
+      "wrist_force_n": 215.5108,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 45.0,
+      "stage": "insert",
+      "phase": 0.375,
+      "contacts": {
+        "thumb": 0.0787,
+        "index": 0.1287,
+        "middle": 0.0287,
+        "ring": -0.0213,
+        "little": -0.0713
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0221,
+      "tissue_displacement_m": 0.02734,
+      "wrist_force_n": 142.0487,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 45.333,
+      "stage": "insert",
+      "phase": 0.3778,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.01462,
+      "wrist_force_n": 147.4921,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 45.667,
+      "stage": "insert",
+      "phase": 0.3806,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.01502,
+      "wrist_force_n": 173.097,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 46.0,
+      "stage": "insert",
+      "phase": 0.3833,
+      "contacts": {
+        "thumb": 0.0798,
+        "index": 0.1298,
+        "middle": 0.0298,
+        "ring": -0.0202,
+        "little": -0.0702
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0229,
+      "tissue_displacement_m": 0.01189,
+      "wrist_force_n": 207.4651,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 46.333,
+      "stage": "insert",
+      "phase": 0.3861,
+      "contacts": {
+        "thumb": 0.0852,
+        "index": 0.1352,
+        "middle": 0.0352,
+        "ring": -0.0148,
+        "little": -0.0648
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0271,
+      "tissue_displacement_m": 0.01434,
+      "wrist_force_n": 137.6068,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 46.667,
+      "stage": "insert",
+      "phase": 0.3889,
+      "contacts": {
+        "thumb": 0.0872,
+        "index": 0.1372,
+        "middle": 0.0372,
+        "ring": -0.0128,
+        "little": -0.0628
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0286,
+      "tissue_displacement_m": 0.02104,
+      "wrist_force_n": 195.387,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 47.0,
+      "stage": "insert",
+      "phase": 0.3917,
+      "contacts": {
+        "thumb": 0.1697,
+        "index": 0.2197,
+        "middle": 0.1197,
+        "ring": 0.0697,
+        "little": 0.0197
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0921,
+      "tissue_displacement_m": 0.01742,
+      "wrist_force_n": 212.4898,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 47.333,
+      "stage": "insert",
+      "phase": 0.3944,
+      "contacts": {
+        "thumb": 0.2941,
+        "index": 0.3441,
+        "middle": 0.2441,
+        "ring": 0.1941,
+        "little": 0.1441
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1878,
+      "tissue_displacement_m": 0.01671,
+      "wrist_force_n": 255.3735,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 47.667,
+      "stage": "insert",
+      "phase": 0.3972,
+      "contacts": {
+        "thumb": 0.3433,
+        "index": 0.3933,
+        "middle": 0.2933,
+        "ring": 0.2433,
+        "little": 0.1933
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2256,
+      "tissue_displacement_m": 0.02121,
+      "wrist_force_n": 169.0062,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 48.0,
+      "stage": "insert",
+      "phase": 0.4,
+      "contacts": {
+        "thumb": 0.1051,
+        "index": 0.1551,
+        "middle": 0.0551,
+        "ring": 0.0051,
+        "little": -0.0449
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0424,
+      "tissue_displacement_m": 0.03302,
+      "wrist_force_n": 212.6186,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 48.333,
+      "stage": "insert",
+      "phase": 0.4028,
+      "contacts": {
+        "thumb": 0.0773,
+        "index": 0.1273,
+        "middle": 0.0273,
+        "ring": -0.0227,
+        "little": -0.0727
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.021,
+      "tissue_displacement_m": 0.02803,
+      "wrist_force_n": 143.4284,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 48.667,
+      "stage": "insert",
+      "phase": 0.4056,
+      "contacts": {
+        "thumb": 0.0724,
+        "index": 0.1224,
+        "middle": 0.0224,
+        "ring": -0.0276,
+        "little": -0.0776
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0172,
+      "tissue_displacement_m": 0.01895,
+      "wrist_force_n": 236.2996,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 49.0,
+      "stage": "insert",
+      "phase": 0.4083,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.02196,
+      "wrist_force_n": 248.005,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 49.333,
+      "stage": "insert",
+      "phase": 0.4111,
+      "contacts": {
+        "thumb": 0.0806,
+        "index": 0.1305,
+        "middle": 0.0306,
+        "ring": -0.0195,
+        "little": -0.0695
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0235,
+      "tissue_displacement_m": 0.01959,
+      "wrist_force_n": 201.9319,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 49.667,
+      "stage": "insert",
+      "phase": 0.4139,
+      "contacts": {
+        "thumb": 0.0865,
+        "index": 0.1365,
+        "middle": 0.0365,
+        "ring": -0.0135,
+        "little": -0.0635
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0281,
+      "tissue_displacement_m": 0.01588,
+      "wrist_force_n": 207.5515,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 50.0,
+      "stage": "insert",
+      "phase": 0.4167,
+      "contacts": {
+        "thumb": 0.0886,
+        "index": 0.1386,
+        "middle": 0.0386,
+        "ring": -0.0114,
+        "little": -0.0614
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0297,
+      "tissue_displacement_m": 0.01589,
+      "wrist_force_n": 132.5034,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 50.333,
+      "stage": "insert",
+      "phase": 0.4194,
+      "contacts": {
+        "thumb": 0.2346,
+        "index": 0.2846,
+        "middle": 0.1846,
+        "ring": 0.1346,
+        "little": 0.0846
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.142,
+      "tissue_displacement_m": 0.01857,
+      "wrist_force_n": 274.1937,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 50.667,
+      "stage": "insert",
+      "phase": 0.4222,
+      "contacts": {
+        "thumb": 0.3185,
+        "index": 0.3685,
+        "middle": 0.2685,
+        "ring": 0.2185,
+        "little": 0.1685
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2065,
+      "tissue_displacement_m": 0.02061,
+      "wrist_force_n": 174.8506,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 51.0,
+      "stage": "insert",
+      "phase": 0.425,
+      "contacts": {
+        "thumb": 0.2763,
+        "index": 0.3263,
+        "middle": 0.2263,
+        "ring": 0.1763,
+        "little": 0.1263
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1741,
+      "tissue_displacement_m": 0.02467,
+      "wrist_force_n": 274.1987,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 51.333,
+      "stage": "insert",
+      "phase": 0.4278,
+      "contacts": {
+        "thumb": 0.0815,
+        "index": 0.1315,
+        "middle": 0.0315,
+        "ring": -0.0185,
+        "little": -0.0685
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0242,
+      "tissue_displacement_m": 0.02361,
+      "wrist_force_n": 206.1832,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 51.667,
+      "stage": "insert",
+      "phase": 0.4306,
+      "contacts": {
+        "thumb": 0.0728,
+        "index": 0.1228,
+        "middle": 0.0228,
+        "ring": -0.0272,
+        "little": -0.0772
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0175,
+      "tissue_displacement_m": 0.01883,
+      "wrist_force_n": 225.5744,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 52.0,
+      "stage": "insert",
+      "phase": 0.4333,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.01314,
+      "wrist_force_n": 247.9701,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 52.333,
+      "stage": "insert",
+      "phase": 0.4361,
+      "contacts": {
+        "thumb": 0.0783,
+        "index": 0.1283,
+        "middle": 0.0283,
+        "ring": -0.0217,
+        "little": -0.0717
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0218,
+      "tissue_displacement_m": 0.01219,
+      "wrist_force_n": 215.4388,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 52.667,
+      "stage": "insert",
+      "phase": 0.4389,
+      "contacts": {
+        "thumb": 0.0895,
+        "index": 0.1395,
+        "middle": 0.0395,
+        "ring": -0.0105,
+        "little": -0.0605
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0304,
+      "tissue_displacement_m": 0.01721,
+      "wrist_force_n": 135.7793,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 53.0,
+      "stage": "insert",
+      "phase": 0.4417,
+      "contacts": {
+        "thumb": 0.0872,
+        "index": 0.1372,
+        "middle": 0.0372,
+        "ring": -0.0128,
+        "little": -0.0628
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0286,
+      "tissue_displacement_m": 0.02765,
+      "wrist_force_n": 211.1341,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 53.333,
+      "stage": "insert",
+      "phase": 0.4444,
+      "contacts": {
+        "thumb": 0.1262,
+        "index": 0.1762,
+        "middle": 0.0762,
+        "ring": 0.0262,
+        "little": -0.0238
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0586,
+      "tissue_displacement_m": 0.0383,
+      "wrist_force_n": 299.5901,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 53.667,
+      "stage": "insert",
+      "phase": 0.4472,
+      "contacts": {
+        "thumb": 0.2783,
+        "index": 0.3283,
+        "middle": 0.2283,
+        "ring": 0.1783,
+        "little": 0.1283
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1756,
+      "tissue_displacement_m": 0.02328,
+      "wrist_force_n": 271.6392,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 54.0,
+      "stage": "pull",
+      "phase": 0.45,
+      "contacts": {
+        "thumb": 0.3361,
+        "index": 0.3861,
+        "middle": 0.2861,
+        "ring": 0.2361,
+        "little": 0.1861
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2201,
+      "tissue_displacement_m": 0.0176,
+      "wrist_force_n": 236.5947,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 54.333,
+      "stage": "pull",
+      "phase": 0.4528,
+      "contacts": {
+        "thumb": 0.1326,
+        "index": 0.1825,
+        "middle": 0.0825,
+        "ring": 0.0325,
+        "little": -0.0175
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0635,
+      "tissue_displacement_m": 0.01861,
+      "wrist_force_n": 144.6445,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 54.667,
+      "stage": "pull",
+      "phase": 0.4556,
+      "contacts": {
+        "thumb": 0.0787,
+        "index": 0.1287,
+        "middle": 0.0287,
+        "ring": -0.0213,
+        "little": -0.0713
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0221,
+      "tissue_displacement_m": 0.01605,
+      "wrist_force_n": 306.0631,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 55.0,
+      "stage": "pull",
+      "phase": 0.4583,
+      "contacts": {
+        "thumb": 0.0726,
+        "index": 0.1226,
+        "middle": 0.0226,
+        "ring": -0.0274,
+        "little": -0.0774
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0174,
+      "tissue_displacement_m": 0.01836,
+      "wrist_force_n": 173.4018,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 55.333,
+      "stage": "pull",
+      "phase": 0.4611,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.0298,
+      "wrist_force_n": 246.8023,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 55.667,
+      "stage": "pull",
+      "phase": 0.4639,
+      "contacts": {
+        "thumb": 0.083,
+        "index": 0.133,
+        "middle": 0.033,
+        "ring": -0.017,
+        "little": -0.067
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0254,
+      "tissue_displacement_m": 0.02212,
+      "wrist_force_n": 202.4617,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 56.0,
+      "stage": "pull",
+      "phase": 0.4667,
+      "contacts": {
+        "thumb": 0.0903,
+        "index": 0.1403,
+        "middle": 0.0403,
+        "ring": -0.0097,
+        "little": -0.0597
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.031,
+      "tissue_displacement_m": 0.01572,
+      "wrist_force_n": 213.6239,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 56.333,
+      "stage": "pull",
+      "phase": 0.4694,
+      "contacts": {
+        "thumb": 0.0847,
+        "index": 0.1347,
+        "middle": 0.0347,
+        "ring": -0.0153,
+        "little": -0.0653
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0267,
+      "tissue_displacement_m": 0.01401,
+      "wrist_force_n": 300.503,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 56.667,
+      "stage": "pull",
+      "phase": 0.4722,
+      "contacts": {
+        "thumb": 0.2094,
+        "index": 0.2594,
+        "middle": 0.1594,
+        "ring": 0.1094,
+        "little": 0.0594
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1226,
+      "tissue_displacement_m": 0.01256,
+      "wrist_force_n": 142.8362,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 57.0,
+      "stage": "pull",
+      "phase": 0.475,
+      "contacts": {
+        "thumb": 0.3073,
+        "index": 0.3573,
+        "middle": 0.2573,
+        "ring": 0.2073,
+        "little": 0.1573
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1979,
+      "tissue_displacement_m": 0.01215,
+      "wrist_force_n": 215.2658,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 57.333,
+      "stage": "pull",
+      "phase": 0.4778,
+      "contacts": {
+        "thumb": 0.35,
+        "index": 0.4,
+        "middle": 0.3,
+        "ring": 0.25,
+        "little": 0.2
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2308,
+      "tissue_displacement_m": 0.02116,
+      "wrist_force_n": 170.4049,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 57.667,
+      "stage": "pull",
+      "phase": 0.4806,
+      "contacts": {
+        "thumb": 0.0925,
+        "index": 0.1425,
+        "middle": 0.0425,
+        "ring": -0.0075,
+        "little": -0.0575
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0327,
+      "tissue_displacement_m": 0.02104,
+      "wrist_force_n": 199.4673,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 58.0,
+      "stage": "pull",
+      "phase": 0.4833,
+      "contacts": {
+        "thumb": 0.0734,
+        "index": 0.1234,
+        "middle": 0.0234,
+        "ring": -0.0266,
+        "little": -0.0766
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.018,
+      "tissue_displacement_m": 0.02002,
+      "wrist_force_n": 217.8782,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 58.333,
+      "stage": "pull",
+      "phase": 0.4861,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.02942,
+      "wrist_force_n": 232.5383,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 58.667,
+      "stage": "pull",
+      "phase": 0.4889,
+      "contacts": {
+        "thumb": 0.0756,
+        "index": 0.1256,
+        "middle": 0.0256,
+        "ring": -0.0244,
+        "little": -0.0744
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0197,
+      "tissue_displacement_m": 0.03043,
+      "wrist_force_n": 150.3139,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 59.0,
+      "stage": "pull",
+      "phase": 0.4917,
+      "contacts": {
+        "thumb": 0.0877,
+        "index": 0.1377,
+        "middle": 0.0377,
+        "ring": -0.0123,
+        "little": -0.0623
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.029,
+      "tissue_displacement_m": 0.01776,
+      "wrist_force_n": 211.0411,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 59.333,
+      "stage": "pull",
+      "phase": 0.4944,
+      "contacts": {
+        "thumb": 0.0876,
+        "index": 0.1376,
+        "middle": 0.0376,
+        "ring": -0.0124,
+        "little": -0.0624
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0289,
+      "tissue_displacement_m": 0.01507,
+      "wrist_force_n": 199.7621,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 59.667,
+      "stage": "pull",
+      "phase": 0.4972,
+      "contacts": {
+        "thumb": 0.0947,
+        "index": 0.1447,
+        "middle": 0.0447,
+        "ring": -0.0053,
+        "little": -0.0553
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0344,
+      "tissue_displacement_m": 0.0219,
+      "wrist_force_n": 139.6484,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 60.0,
+      "stage": "pull",
+      "phase": 0.5,
+      "contacts": {
+        "thumb": 0.2593,
+        "index": 0.3093,
+        "middle": 0.2093,
+        "ring": 0.1593,
+        "little": 0.1093
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.161,
+      "tissue_displacement_m": 0.02075,
+      "wrist_force_n": 145.3124,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 60.333,
+      "stage": "pull",
+      "phase": 0.5028,
+      "contacts": {
+        "thumb": 0.3276,
+        "index": 0.3776,
+        "middle": 0.2776,
+        "ring": 0.2276,
+        "little": 0.1776
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2135,
+      "tissue_displacement_m": 0.01549,
+      "wrist_force_n": 167.8559,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 60.667,
+      "stage": "pull",
+      "phase": 0.5056,
+      "contacts": {
+        "thumb": 0.1804,
+        "index": 0.2304,
+        "middle": 0.1304,
+        "ring": 0.0804,
+        "little": 0.0304
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1003,
+      "tissue_displacement_m": 0.02059,
+      "wrist_force_n": 220.9751,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 61.0,
+      "stage": "pull",
+      "phase": 0.5083,
+      "contacts": {
+        "thumb": 0.0817,
+        "index": 0.1317,
+        "middle": 0.0317,
+        "ring": -0.0183,
+        "little": -0.0683
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0244,
+      "tissue_displacement_m": 0.0161,
+      "wrist_force_n": 198.3697,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 61.333,
+      "stage": "pull",
+      "phase": 0.5111,
+      "contacts": {
+        "thumb": 0.0733,
+        "index": 0.1233,
+        "middle": 0.0233,
+        "ring": -0.0267,
+        "little": -0.0767
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0179,
+      "tissue_displacement_m": 0.01315,
+      "wrist_force_n": 239.1986,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 61.667,
+      "stage": "pull",
+      "phase": 0.5139,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.02227,
+      "wrist_force_n": 179.3298,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 62.0,
+      "stage": "pull",
+      "phase": 0.5167,
+      "contacts": {
+        "thumb": 0.0793,
+        "index": 0.1293,
+        "middle": 0.0292,
+        "ring": -0.0208,
+        "little": -0.0708
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0225,
+      "tissue_displacement_m": 0.02369,
+      "wrist_force_n": 137.8131,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 62.333,
+      "stage": "pull",
+      "phase": 0.5194,
+      "contacts": {
+        "thumb": 0.0894,
+        "index": 0.1394,
+        "middle": 0.0394,
+        "ring": -0.0106,
+        "little": -0.0606
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0303,
+      "tissue_displacement_m": 0.02157,
+      "wrist_force_n": 209.6808,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 62.667,
+      "stage": "pull",
+      "phase": 0.5222,
+      "contacts": {
+        "thumb": 0.0877,
+        "index": 0.1377,
+        "middle": 0.0377,
+        "ring": -0.0123,
+        "little": -0.0623
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.029,
+      "tissue_displacement_m": 0.01804,
+      "wrist_force_n": 216.2195,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 63.0,
+      "stage": "pull",
+      "phase": 0.525,
+      "contacts": {
+        "thumb": 0.1687,
+        "index": 0.2187,
+        "middle": 0.1187,
+        "ring": 0.0687,
+        "little": 0.0187
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0913,
+      "tissue_displacement_m": 0.01758,
+      "wrist_force_n": 52.0136,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 63.333,
+      "stage": "pull",
+      "phase": 0.5278,
+      "contacts": {
+        "thumb": 0.2943,
+        "index": 0.3443,
+        "middle": 0.2443,
+        "ring": 0.1943,
+        "little": 0.1443
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1879,
+      "tissue_displacement_m": 0.02725,
+      "wrist_force_n": 260.0223,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 63.667,
+      "stage": "pull",
+      "phase": 0.5306,
+      "contacts": {
+        "thumb": 0.3437,
+        "index": 0.3937,
+        "middle": 0.2937,
+        "ring": 0.2437,
+        "little": 0.1937
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2259,
+      "tissue_displacement_m": 0.03846,
+      "wrist_force_n": 230.145,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 64.0,
+      "stage": "pull",
+      "phase": 0.5333,
+      "contacts": {
+        "thumb": 0.1043,
+        "index": 0.1543,
+        "middle": 0.0543,
+        "ring": 0.0043,
+        "little": -0.0457
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0418,
+      "tissue_displacement_m": 0.02583,
+      "wrist_force_n": 143.4248,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 64.333,
+      "stage": "pull",
+      "phase": 0.5361,
+      "contacts": {
+        "thumb": 0.0759,
+        "index": 0.1259,
+        "middle": 0.0259,
+        "ring": -0.0241,
+        "little": -0.0741
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0199,
+      "tissue_displacement_m": 0.02447,
+      "wrist_force_n": 157.6513,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 64.667,
+      "stage": "pull",
+      "phase": 0.5389,
+      "contacts": {
+        "thumb": 0.0722,
+        "index": 0.1222,
+        "middle": 0.0222,
+        "ring": -0.0278,
+        "little": -0.0778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0171,
+      "tissue_displacement_m": 0.01991,
+      "wrist_force_n": 245.7926,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 65.0,
+      "stage": "pull",
+      "phase": 0.5417,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.01665,
+      "wrist_force_n": 252.6435,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 65.333,
+      "stage": "pull",
+      "phase": 0.5444,
+      "contacts": {
+        "thumb": 0.0791,
+        "index": 0.1291,
+        "middle": 0.0291,
+        "ring": -0.0209,
+        "little": -0.0709
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0224,
+      "tissue_displacement_m": 0.0153,
+      "wrist_force_n": 139.7355,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 65.667,
+      "stage": "pull",
+      "phase": 0.5472,
+      "contacts": {
+        "thumb": 0.0912,
+        "index": 0.1412,
+        "middle": 0.0412,
+        "ring": -0.0088,
+        "little": -0.0588
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0317,
+      "tissue_displacement_m": 0.03025,
+      "wrist_force_n": 210.0435,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 66.0,
+      "stage": "pull",
+      "phase": 0.55,
+      "contacts": {
+        "thumb": 0.0864,
+        "index": 0.1364,
+        "middle": 0.0364,
+        "ring": -0.0136,
+        "little": -0.0636
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.028,
+      "tissue_displacement_m": 0.02685,
+      "wrist_force_n": 217.1539,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 66.333,
+      "stage": "pull",
+      "phase": 0.5528,
+      "contacts": {
+        "thumb": 0.2376,
+        "index": 0.2876,
+        "middle": 0.1876,
+        "ring": 0.1376,
+        "little": 0.0876
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1443,
+      "tissue_displacement_m": 0.02543,
+      "wrist_force_n": 145.7828,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 66.667,
+      "stage": "pull",
+      "phase": 0.5556,
+      "contacts": {
+        "thumb": 0.3181,
+        "index": 0.3681,
+        "middle": 0.2681,
+        "ring": 0.2181,
+        "little": 0.1681
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2062,
+      "tissue_displacement_m": 0.02092,
+      "wrist_force_n": 175.3494,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 67.0,
+      "stage": "pull",
+      "phase": 0.5583,
+      "contacts": {
+        "thumb": 0.2759,
+        "index": 0.3259,
+        "middle": 0.2259,
+        "ring": 0.1759,
+        "little": 0.1259
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1738,
+      "tissue_displacement_m": 0.01579,
+      "wrist_force_n": 272.7462,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 67.333,
+      "stage": "pull",
+      "phase": 0.5611,
+      "contacts": {
+        "thumb": 0.0848,
+        "index": 0.1348,
+        "middle": 0.0348,
+        "ring": -0.0152,
+        "little": -0.0652
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0268,
+      "tissue_displacement_m": 0.01396,
+      "wrist_force_n": 218.802,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 67.667,
+      "stage": "pull",
+      "phase": 0.5639,
+      "contacts": {
+        "thumb": 0.0741,
+        "index": 0.1241,
+        "middle": 0.024,
+        "ring": -0.026,
+        "little": -0.076
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0185,
+      "tissue_displacement_m": 0.01325,
+      "wrist_force_n": 236.7864,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 68.0,
+      "stage": "pull",
+      "phase": 0.5667,
+      "contacts": {
+        "thumb": 0.0721,
+        "index": 0.1221,
+        "middle": 0.0221,
+        "ring": -0.0279,
+        "little": -0.0779
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.017,
+      "tissue_displacement_m": 0.01657,
+      "wrist_force_n": 239.6007,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 68.333,
+      "stage": "pull",
+      "phase": 0.5694,
+      "contacts": {
+        "thumb": 0.0783,
+        "index": 0.1283,
+        "middle": 0.0283,
+        "ring": -0.0217,
+        "little": -0.0717
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0218,
+      "tissue_displacement_m": 0.02391,
+      "wrist_force_n": 214.5718,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 68.667,
+      "stage": "pull",
+      "phase": 0.5722,
+      "contacts": {
+        "thumb": 0.0825,
+        "index": 0.1325,
+        "middle": 0.0325,
+        "ring": -0.0175,
+        "little": -0.0675
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.025,
+      "tissue_displacement_m": 0.03035,
+      "wrist_force_n": 144.673,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 69.0,
+      "stage": "pull",
+      "phase": 0.575,
+      "contacts": {
+        "thumb": 0.09,
+        "index": 0.14,
+        "middle": 0.04,
+        "ring": -0.01,
+        "little": -0.06
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0308,
+      "tissue_displacement_m": 0.03315,
+      "wrist_force_n": 134.3735,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 69.333,
+      "stage": "pull",
+      "phase": 0.5778,
+      "contacts": {
+        "thumb": 0.13,
+        "index": 0.1799,
+        "middle": 0.08,
+        "ring": 0.03,
+        "little": -0.02
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8001,
+      "grip_strength": 0.0615,
+      "tissue_displacement_m": 0.02012,
+      "wrist_force_n": 221.8478,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 69.667,
+      "stage": "pull",
+      "phase": 0.5806,
+      "contacts": {
+        "thumb": 0.2788,
+        "index": 0.3288,
+        "middle": 0.2288,
+        "ring": 0.1788,
+        "little": 0.1288
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.176,
+      "tissue_displacement_m": 0.01682,
+      "wrist_force_n": 156.8448,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 70.0,
+      "stage": "pull",
+      "phase": 0.5833,
+      "contacts": {
+        "thumb": 0.3361,
+        "index": 0.3861,
+        "middle": 0.2861,
+        "ring": 0.2361,
+        "little": 0.1861
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2201,
+      "tissue_displacement_m": 0.01643,
+      "wrist_force_n": 172.868,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 70.333,
+      "stage": "pull",
+      "phase": 0.5861,
+      "contacts": {
+        "thumb": 0.1333,
+        "index": 0.1833,
+        "middle": 0.0833,
+        "ring": 0.0333,
+        "little": -0.0167
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0641,
+      "tissue_displacement_m": 0.02007,
+      "wrist_force_n": 216.9557,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 70.667,
+      "stage": "pull",
+      "phase": 0.5889,
+      "contacts": {
+        "thumb": 0.0774,
+        "index": 0.1274,
+        "middle": 0.0274,
+        "ring": -0.0226,
+        "little": -0.0726
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0211,
+      "tissue_displacement_m": 0.02282,
+      "wrist_force_n": 226.4241,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 71.0,
+      "stage": "pull",
+      "phase": 0.5917,
+      "contacts": {
+        "thumb": 0.0725,
+        "index": 0.1225,
+        "middle": 0.0225,
+        "ring": -0.0275,
+        "little": -0.0775
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0173,
+      "tissue_displacement_m": 0.0227,
+      "wrist_force_n": 142.6976,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 71.333,
+      "stage": "pull",
+      "phase": 0.5944,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.01433,
+      "wrist_force_n": 183.4664,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 71.667,
+      "stage": "pull",
+      "phase": 0.5972,
+      "contacts": {
+        "thumb": 0.0824,
+        "index": 0.1324,
+        "middle": 0.0324,
+        "ring": -0.0176,
+        "little": -0.0676
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0249,
+      "tissue_displacement_m": 0.01294,
+      "wrist_force_n": 306.2461,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 72.0,
+      "stage": "regrasp",
+      "phase": 0.6,
+      "contacts": {
+        "thumb": 0.0886,
+        "index": 0.1386,
+        "middle": 0.0386,
+        "ring": -0.0114,
+        "little": -0.0614
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0297,
+      "tissue_displacement_m": 0.01207,
+      "wrist_force_n": 208.7675,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 72.333,
+      "stage": "regrasp",
+      "phase": 0.6028,
+      "contacts": {
+        "thumb": 0.09,
+        "index": 0.14,
+        "middle": 0.04,
+        "ring": -0.01,
+        "little": -0.06
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0308,
+      "tissue_displacement_m": 0.01653,
+      "wrist_force_n": 215.154,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 72.667,
+      "stage": "regrasp",
+      "phase": 0.6056,
+      "contacts": {
+        "thumb": 0.2081,
+        "index": 0.2581,
+        "middle": 0.1581,
+        "ring": 0.1081,
+        "little": 0.0581
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1216,
+      "tissue_displacement_m": 0.02399,
+      "wrist_force_n": 216.5483,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 73.0,
+      "stage": "regrasp",
+      "phase": 0.6083,
+      "contacts": {
+        "thumb": 0.3058,
+        "index": 0.3558,
+        "middle": 0.2558,
+        "ring": 0.2058,
+        "little": 0.1558
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1968,
+      "tissue_displacement_m": 0.02283,
+      "wrist_force_n": 168.969,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 73.333,
+      "stage": "regrasp",
+      "phase": 0.6111,
+      "contacts": {
+        "thumb": 0.3499,
+        "index": 0.3999,
+        "middle": 0.2999,
+        "ring": 0.2499,
+        "little": 0.1999
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2307,
+      "tissue_displacement_m": 0.01799,
+      "wrist_force_n": 240.2247,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 73.667,
+      "stage": "regrasp",
+      "phase": 0.6139,
+      "contacts": {
+        "thumb": 0.0894,
+        "index": 0.1394,
+        "middle": 0.0394,
+        "ring": -0.0106,
+        "little": -0.0606
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0303,
+      "tissue_displacement_m": 0.02555,
+      "wrist_force_n": 217.2668,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 74.0,
+      "stage": "regrasp",
+      "phase": 0.6167,
+      "contacts": {
+        "thumb": 0.0748,
+        "index": 0.1248,
+        "middle": 0.0248,
+        "ring": -0.0252,
+        "little": -0.0752
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0191,
+      "tissue_displacement_m": 0.03763,
+      "wrist_force_n": 161.2179,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 74.333,
+      "stage": "regrasp",
+      "phase": 0.6194,
+      "contacts": {
+        "thumb": 0.0724,
+        "index": 0.1224,
+        "middle": 0.0224,
+        "ring": -0.0276,
+        "little": -0.0776
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0172,
+      "tissue_displacement_m": 0.02323,
+      "wrist_force_n": 250.024,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 74.667,
+      "stage": "regrasp",
+      "phase": 0.6222,
+      "contacts": {
+        "thumb": 0.0764,
+        "index": 0.1264,
+        "middle": 0.0264,
+        "ring": -0.0236,
+        "little": -0.0736
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0203,
+      "tissue_displacement_m": 0.02575,
+      "wrist_force_n": 51.5361,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 75.0,
+      "stage": "regrasp",
+      "phase": 0.625,
+      "contacts": {
+        "thumb": 0.0828,
+        "index": 0.1328,
+        "middle": 0.0328,
+        "ring": -0.0172,
+        "little": -0.0672
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0252,
+      "tissue_displacement_m": 0.02584,
+      "wrist_force_n": 212.8333,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 75.333,
+      "stage": "regrasp",
+      "phase": 0.6278,
+      "contacts": {
+        "thumb": 0.0869,
+        "index": 0.1369,
+        "middle": 0.0369,
+        "ring": -0.0131,
+        "little": -0.0631
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0284,
+      "tissue_displacement_m": 0.02318,
+      "wrist_force_n": 203.3127,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 75.667,
+      "stage": "regrasp",
+      "phase": 0.6306,
+      "contacts": {
+        "thumb": 0.0928,
+        "index": 0.1428,
+        "middle": 0.0428,
+        "ring": -0.0072,
+        "little": -0.0572
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0329,
+      "tissue_displacement_m": 0.01706,
+      "wrist_force_n": 215.2587,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 76.0,
+      "stage": "regrasp",
+      "phase": 0.6333,
+      "contacts": {
+        "thumb": 0.2589,
+        "index": 0.3089,
+        "middle": 0.2089,
+        "ring": 0.1589,
+        "little": 0.1089
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1607,
+      "tissue_displacement_m": 0.02858,
+      "wrist_force_n": 208.8103,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 76.333,
+      "stage": "regrasp",
+      "phase": 0.6361,
+      "contacts": {
+        "thumb": 0.3281,
+        "index": 0.3781,
+        "middle": 0.2781,
+        "ring": 0.2281,
+        "little": 0.1781
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2139,
+      "tissue_displacement_m": 0.01685,
+      "wrist_force_n": 232.7579,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 76.667,
+      "stage": "regrasp",
+      "phase": 0.6389,
+      "contacts": {
+        "thumb": 0.1813,
+        "index": 0.2313,
+        "middle": 0.1313,
+        "ring": 0.0813,
+        "little": 0.0313
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.101,
+      "tissue_displacement_m": 0.024,
+      "wrist_force_n": 221.9366,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 77.0,
+      "stage": "regrasp",
+      "phase": 0.6417,
+      "contacts": {
+        "thumb": 0.0765,
+        "index": 0.1265,
+        "middle": 0.0265,
+        "ring": -0.0235,
+        "little": -0.0735
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0204,
+      "tissue_displacement_m": 0.02683,
+      "wrist_force_n": 152.479,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 77.333,
+      "stage": "regrasp",
+      "phase": 0.6444,
+      "contacts": {
+        "thumb": 0.0729,
+        "index": 0.1229,
+        "middle": 0.0229,
+        "ring": -0.0271,
+        "little": -0.0771
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0176,
+      "tissue_displacement_m": 0.02363,
+      "wrist_force_n": 141.2918,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 77.667,
+      "stage": "regrasp",
+      "phase": 0.6472,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.01817,
+      "wrist_force_n": 247.2566,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 78.0,
+      "stage": "regrasp",
+      "phase": 0.65,
+      "contacts": {
+        "thumb": 0.079,
+        "index": 0.129,
+        "middle": 0.029,
+        "ring": -0.021,
+        "little": -0.071
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0223,
+      "tissue_displacement_m": 0.01876,
+      "wrist_force_n": 216.011,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 78.333,
+      "stage": "regrasp",
+      "phase": 0.6528,
+      "contacts": {
+        "thumb": 0.0838,
+        "index": 0.1338,
+        "middle": 0.0338,
+        "ring": -0.0162,
+        "little": -0.0662
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.026,
+      "tissue_displacement_m": 0.01826,
+      "wrist_force_n": 133.746,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 78.667,
+      "stage": "regrasp",
+      "phase": 0.6556,
+      "contacts": {
+        "thumb": 0.0869,
+        "index": 0.1369,
+        "middle": 0.0369,
+        "ring": -0.0131,
+        "little": -0.0631
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0284,
+      "tissue_displacement_m": 0.01548,
+      "wrist_force_n": 126.3178,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 79.0,
+      "stage": "regrasp",
+      "phase": 0.6583,
+      "contacts": {
+        "thumb": 0.1743,
+        "index": 0.2243,
+        "middle": 0.1243,
+        "ring": 0.0743,
+        "little": 0.0243
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0956,
+      "tissue_displacement_m": 0.03103,
+      "wrist_force_n": 134.4391,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 79.333,
+      "stage": "regrasp",
+      "phase": 0.6611,
+      "contacts": {
+        "thumb": 0.2934,
+        "index": 0.3434,
+        "middle": 0.2434,
+        "ring": 0.1934,
+        "little": 0.1434
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1872,
+      "tissue_displacement_m": 0.03586,
+      "wrist_force_n": 172.7422,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 79.667,
+      "stage": "regrasp",
+      "phase": 0.6639,
+      "contacts": {
+        "thumb": 0.3434,
+        "index": 0.3934,
+        "middle": 0.2934,
+        "ring": 0.2434,
+        "little": 0.1934
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2257,
+      "tissue_displacement_m": 0.02234,
+      "wrist_force_n": 231.6986,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 80.0,
+      "stage": "regrasp",
+      "phase": 0.6667,
+      "contacts": {
+        "thumb": 0.1071,
+        "index": 0.1571,
+        "middle": 0.0571,
+        "ring": 0.0071,
+        "little": -0.0429
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0439,
+      "tissue_displacement_m": 0.01928,
+      "wrist_force_n": 204.784,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 80.333,
+      "stage": "regrasp",
+      "phase": 0.6694,
+      "contacts": {
+        "thumb": 0.0756,
+        "index": 0.1256,
+        "middle": 0.0256,
+        "ring": -0.0244,
+        "little": -0.0744
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0197,
+      "tissue_displacement_m": 0.01793,
+      "wrist_force_n": 227.0724,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 80.667,
+      "stage": "regrasp",
+      "phase": 0.6722,
+      "contacts": {
+        "thumb": 0.0722,
+        "index": 0.1222,
+        "middle": 0.0222,
+        "ring": -0.0278,
+        "little": -0.0778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0171,
+      "tissue_displacement_m": 0.01653,
+      "wrist_force_n": 245.7583,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 81.0,
+      "stage": "regrasp",
+      "phase": 0.675,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.01584,
+      "wrist_force_n": 185.8313,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 81.333,
+      "stage": "regrasp",
+      "phase": 0.6778,
+      "contacts": {
+        "thumb": 0.0848,
+        "index": 0.1348,
+        "middle": 0.0348,
+        "ring": -0.0152,
+        "little": -0.0652
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0268,
+      "tissue_displacement_m": 0.02532,
+      "wrist_force_n": 200.8697,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 81.667,
+      "stage": "regrasp",
+      "phase": 0.6806,
+      "contacts": {
+        "thumb": 0.0843,
+        "index": 0.1343,
+        "middle": 0.0343,
+        "ring": -0.0157,
+        "little": -0.0657
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0264,
+      "tissue_displacement_m": 0.02193,
+      "wrist_force_n": 212.1176,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 82.0,
+      "stage": "regrasp",
+      "phase": 0.6833,
+      "contacts": {
+        "thumb": 0.0913,
+        "index": 0.1413,
+        "middle": 0.0413,
+        "ring": -0.0087,
+        "little": -0.0587
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0318,
+      "tissue_displacement_m": 0.01549,
+      "wrist_force_n": 148.0458,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 82.333,
+      "stage": "regrasp",
+      "phase": 0.6861,
+      "contacts": {
+        "thumb": 0.2356,
+        "index": 0.2856,
+        "middle": 0.1856,
+        "ring": 0.1356,
+        "little": 0.0856
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1428,
+      "tissue_displacement_m": 0.01537,
+      "wrist_force_n": 207.2579,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 82.667,
+      "stage": "regrasp",
+      "phase": 0.6889,
+      "contacts": {
+        "thumb": 0.3183,
+        "index": 0.3683,
+        "middle": 0.2683,
+        "ring": 0.2183,
+        "little": 0.1683
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2064,
+      "tissue_displacement_m": 0.0127,
+      "wrist_force_n": 237.5586,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 83.0,
+      "stage": "regrasp",
+      "phase": 0.6917,
+      "contacts": {
+        "thumb": 0.2759,
+        "index": 0.3259,
+        "middle": 0.2259,
+        "ring": 0.1759,
+        "little": 0.1259
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1738,
+      "tissue_displacement_m": 0.01343,
+      "wrist_force_n": 219.5199,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 83.333,
+      "stage": "regrasp",
+      "phase": 0.6944,
+      "contacts": {
+        "thumb": 0.0809,
+        "index": 0.1309,
+        "middle": 0.0309,
+        "ring": -0.0191,
+        "little": -0.0691
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0238,
+      "tissue_displacement_m": 0.02333,
+      "wrist_force_n": 200.8745,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 83.667,
+      "stage": "regrasp",
+      "phase": 0.6972,
+      "contacts": {
+        "thumb": 0.0731,
+        "index": 0.1231,
+        "middle": 0.0231,
+        "ring": -0.0269,
+        "little": -0.0769
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0178,
+      "tissue_displacement_m": 0.02401,
+      "wrist_force_n": 157.0197,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 84.0,
+      "stage": "regrasp",
+      "phase": 0.7,
+      "contacts": {
+        "thumb": 0.0722,
+        "index": 0.1222,
+        "middle": 0.0222,
+        "ring": -0.0278,
+        "little": -0.0778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0171,
+      "tissue_displacement_m": 0.0245,
+      "wrist_force_n": 248.3736,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 84.333,
+      "stage": "regrasp",
+      "phase": 0.7028,
+      "contacts": {
+        "thumb": 0.0787,
+        "index": 0.1287,
+        "middle": 0.0287,
+        "ring": -0.0213,
+        "little": -0.0713
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0221,
+      "tissue_displacement_m": 0.03591,
+      "wrist_force_n": 214.4394,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 84.667,
+      "stage": "regrasp",
+      "phase": 0.7056,
+      "contacts": {
+        "thumb": 0.0915,
+        "index": 0.1415,
+        "middle": 0.0415,
+        "ring": -0.0085,
+        "little": -0.0585
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0319,
+      "tissue_displacement_m": 0.0246,
+      "wrist_force_n": 147.274,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 85.0,
+      "stage": "regrasp",
+      "phase": 0.7083,
+      "contacts": {
+        "thumb": 0.0911,
+        "index": 0.1411,
+        "middle": 0.0411,
+        "ring": -0.0089,
+        "little": -0.0589
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0316,
+      "tissue_displacement_m": 0.01858,
+      "wrist_force_n": 195.053,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 85.333,
+      "stage": "regrasp",
+      "phase": 0.7111,
+      "contacts": {
+        "thumb": 0.1293,
+        "index": 0.1793,
+        "middle": 0.0793,
+        "ring": 0.0293,
+        "little": -0.0207
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.061,
+      "tissue_displacement_m": 0.02269,
+      "wrist_force_n": 222.3674,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 85.667,
+      "stage": "regrasp",
+      "phase": 0.7139,
+      "contacts": {
+        "thumb": 0.2785,
+        "index": 0.3285,
+        "middle": 0.2285,
+        "ring": 0.1785,
+        "little": 0.1285
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1758,
+      "tissue_displacement_m": 0.02665,
+      "wrist_force_n": 216.9683,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 86.0,
+      "stage": "regrasp",
+      "phase": 0.7167,
+      "contacts": {
+        "thumb": 0.3363,
+        "index": 0.3863,
+        "middle": 0.2863,
+        "ring": 0.2363,
+        "little": 0.1863
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2202,
+      "tissue_displacement_m": 0.0251,
+      "wrist_force_n": 177.1453,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 86.333,
+      "stage": "regrasp",
+      "phase": 0.7194,
+      "contacts": {
+        "thumb": 0.1324,
+        "index": 0.1824,
+        "middle": 0.0824,
+        "ring": 0.0324,
+        "little": -0.0176
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0634,
+      "tissue_displacement_m": 0.02441,
+      "wrist_force_n": 226.3057,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 86.667,
+      "stage": "tie",
+      "phase": 0.7222,
+      "contacts": {
+        "thumb": 0.0795,
+        "index": 0.1295,
+        "middle": 0.0295,
+        "ring": -0.0205,
+        "little": -0.0705
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0227,
+      "tissue_displacement_m": 0.01873,
+      "wrist_force_n": 237.1693,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 87.0,
+      "stage": "tie",
+      "phase": 0.725,
+      "contacts": {
+        "thumb": 0.0722,
+        "index": 0.1222,
+        "middle": 0.0222,
+        "ring": -0.0278,
+        "little": -0.0778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0171,
+      "tissue_displacement_m": 0.01556,
+      "wrist_force_n": 173.0462,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 87.333,
+      "stage": "tie",
+      "phase": 0.7278,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.01897,
+      "wrist_force_n": 245.7881,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 87.667,
+      "stage": "tie",
+      "phase": 0.7306,
+      "contacts": {
+        "thumb": 0.0802,
+        "index": 0.1302,
+        "middle": 0.0302,
+        "ring": -0.0198,
+        "little": -0.0698
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0232,
+      "tissue_displacement_m": 0.02723,
+      "wrist_force_n": 209.3465,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 88.0,
+      "stage": "tie",
+      "phase": 0.7333,
+      "contacts": {
+        "thumb": 0.0837,
+        "index": 0.1337,
+        "middle": 0.0337,
+        "ring": -0.0163,
+        "little": -0.0663
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0259,
+      "tissue_displacement_m": 0.02531,
+      "wrist_force_n": 211.7786,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 88.333,
+      "stage": "tie",
+      "phase": 0.7361,
+      "contacts": {
+        "thumb": 0.0887,
+        "index": 0.1387,
+        "middle": 0.0387,
+        "ring": -0.0113,
+        "little": -0.0613
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0298,
+      "tissue_displacement_m": 0.02153,
+      "wrist_force_n": 307.785,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 88.667,
+      "stage": "tie",
+      "phase": 0.7389,
+      "contacts": {
+        "thumb": 0.2085,
+        "index": 0.2585,
+        "middle": 0.1585,
+        "ring": 0.1085,
+        "little": 0.0585
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1219,
+      "tissue_displacement_m": 0.01575,
+      "wrist_force_n": 149.3126,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 89.0,
+      "stage": "tie",
+      "phase": 0.7417,
+      "contacts": {
+        "thumb": 0.3073,
+        "index": 0.3573,
+        "middle": 0.2573,
+        "ring": 0.2073,
+        "little": 0.1573
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1979,
+      "tissue_displacement_m": 0.01445,
+      "wrist_force_n": 215.4961,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 89.333,
+      "stage": "tie",
+      "phase": 0.7444,
+      "contacts": {
+        "thumb": 0.3498,
+        "index": 0.3998,
+        "middle": 0.2998,
+        "ring": 0.2498,
+        "little": 0.1998
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2306,
+      "tissue_displacement_m": 0.03022,
+      "wrist_force_n": 242.8286,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 89.667,
+      "stage": "tie",
+      "phase": 0.7472,
+      "contacts": {
+        "thumb": 0.0917,
+        "index": 0.1417,
+        "middle": 0.0417,
+        "ring": -0.0083,
+        "little": -0.0583
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0321,
+      "tissue_displacement_m": 0.03735,
+      "wrist_force_n": 200.5095,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 90.0,
+      "stage": "tie",
+      "phase": 0.75,
+      "contacts": {
+        "thumb": 0.0742,
+        "index": 0.1242,
+        "middle": 0.0242,
+        "ring": -0.0258,
+        "little": -0.0758
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0186,
+      "tissue_displacement_m": 0.02633,
+      "wrist_force_n": 220.1518,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 90.333,
+      "stage": "tie",
+      "phase": 0.7528,
+      "contacts": {
+        "thumb": 0.0722,
+        "index": 0.1222,
+        "middle": 0.0222,
+        "ring": -0.0278,
+        "little": -0.0778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0171,
+      "tissue_displacement_m": 0.02222,
+      "wrist_force_n": 241.4272,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 90.667,
+      "stage": "tie",
+      "phase": 0.7556,
+      "contacts": {
+        "thumb": 0.0763,
+        "index": 0.1263,
+        "middle": 0.0263,
+        "ring": -0.0237,
+        "little": -0.0737
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0202,
+      "tissue_displacement_m": 0.01837,
+      "wrist_force_n": 224.0048,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 91.0,
+      "stage": "tie",
+      "phase": 0.7583,
+      "contacts": {
+        "thumb": 0.0844,
+        "index": 0.1345,
+        "middle": 0.0345,
+        "ring": -0.0156,
+        "little": -0.0655
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0265,
+      "tissue_displacement_m": 0.01747,
+      "wrist_force_n": 217.5695,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 91.333,
+      "stage": "tie",
+      "phase": 0.7611,
+      "contacts": {
+        "thumb": 0.0869,
+        "index": 0.1369,
+        "middle": 0.0369,
+        "ring": -0.0131,
+        "little": -0.0631
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0284,
+      "tissue_displacement_m": 0.01795,
+      "wrist_force_n": 200.4166,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 91.667,
+      "stage": "tie",
+      "phase": 0.7639,
+      "contacts": {
+        "thumb": 0.0945,
+        "index": 0.1445,
+        "middle": 0.0445,
+        "ring": -0.0055,
+        "little": -0.0555
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0342,
+      "tissue_displacement_m": 0.02669,
+      "wrist_force_n": 214.6624,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 92.0,
+      "stage": "tie",
+      "phase": 0.7667,
+      "contacts": {
+        "thumb": 0.2594,
+        "index": 0.3094,
+        "middle": 0.2094,
+        "ring": 0.1594,
+        "little": 0.1094
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1611,
+      "tissue_displacement_m": 0.02536,
+      "wrist_force_n": 208.965,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 92.333,
+      "stage": "tie",
+      "phase": 0.7694,
+      "contacts": {
+        "thumb": 0.3279,
+        "index": 0.3779,
+        "middle": 0.2779,
+        "ring": 0.2279,
+        "little": 0.1779
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2138,
+      "tissue_displacement_m": 0.02407,
+      "wrist_force_n": 238.873,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 92.667,
+      "stage": "tie",
+      "phase": 0.7722,
+      "contacts": {
+        "thumb": 0.1859,
+        "index": 0.2359,
+        "middle": 0.1358,
+        "ring": 0.0858,
+        "little": 0.0358
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.1045,
+      "tissue_displacement_m": 0.01853,
+      "wrist_force_n": 213.327,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 93.0,
+      "stage": "tie",
+      "phase": 0.775,
+      "contacts": {
+        "thumb": 0.0791,
+        "index": 0.1291,
+        "middle": 0.0291,
+        "ring": -0.0209,
+        "little": -0.0709
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0224,
+      "tissue_displacement_m": 0.01938,
+      "wrist_force_n": 219.6725,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 93.333,
+      "stage": "tie",
+      "phase": 0.7778,
+      "contacts": {
+        "thumb": 0.0729,
+        "index": 0.1229,
+        "middle": 0.0229,
+        "ring": -0.0271,
+        "little": -0.0771
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0176,
+      "tissue_displacement_m": 0.01918,
+      "wrist_force_n": 200.5232,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 93.667,
+      "stage": "tie",
+      "phase": 0.7806,
+      "contacts": {
+        "thumb": 0.0716,
+        "index": 0.1216,
+        "middle": 0.0216,
+        "ring": -0.0284,
+        "little": -0.0784
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0166,
+      "tissue_displacement_m": 0.01859,
+      "wrist_force_n": 172.8231,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 94.0,
+      "stage": "tie",
+      "phase": 0.7833,
+      "contacts": {
+        "thumb": 0.08,
+        "index": 0.13,
+        "middle": 0.03,
+        "ring": -0.02,
+        "little": -0.07
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0231,
+      "tissue_displacement_m": 0.01986,
+      "wrist_force_n": 205.3539,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 94.333,
+      "stage": "tie",
+      "phase": 0.7861,
+      "contacts": {
+        "thumb": 0.0811,
+        "index": 0.1311,
+        "middle": 0.0311,
+        "ring": -0.0189,
+        "little": -0.0689
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0239,
+      "tissue_displacement_m": 0.02474,
+      "wrist_force_n": 211.0367,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 94.667,
+      "stage": "tie",
+      "phase": 0.7889,
+      "contacts": {
+        "thumb": 0.0807,
+        "index": 0.1307,
+        "middle": 0.0307,
+        "ring": -0.0193,
+        "little": -0.0693
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0236,
+      "tissue_displacement_m": 0.03601,
+      "wrist_force_n": 196.3921,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 95.0,
+      "stage": "tie",
+      "phase": 0.7917,
+      "contacts": {
+        "thumb": 0.1688,
+        "index": 0.2188,
+        "middle": 0.1188,
+        "ring": 0.0688,
+        "little": 0.0188
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0914,
+      "tissue_displacement_m": 0.02719,
+      "wrist_force_n": 204.5589,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 95.333,
+      "stage": "tie",
+      "phase": 0.7944,
+      "contacts": {
+        "thumb": 0.2934,
+        "index": 0.3434,
+        "middle": 0.2434,
+        "ring": 0.1934,
+        "little": 0.1434
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1872,
+      "tissue_displacement_m": 0.02003,
+      "wrist_force_n": 158.6689,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 95.667,
+      "stage": "tie",
+      "phase": 0.7972,
+      "contacts": {
+        "thumb": 0.3433,
+        "index": 0.3933,
+        "middle": 0.2933,
+        "ring": 0.2433,
+        "little": 0.1933
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2256,
+      "tissue_displacement_m": 0.0189,
+      "wrist_force_n": 166.4944,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 96.0,
+      "stage": "tie",
+      "phase": 0.8,
+      "contacts": {
+        "thumb": 0.1056,
+        "index": 0.1556,
+        "middle": 0.0556,
+        "ring": 0.0056,
+        "little": -0.0444
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0428,
+      "tissue_displacement_m": 0.0185,
+      "wrist_force_n": 221.9727,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 96.333,
+      "stage": "tie",
+      "phase": 0.8028,
+      "contacts": {
+        "thumb": 0.0763,
+        "index": 0.1263,
+        "middle": 0.0263,
+        "ring": -0.0237,
+        "little": -0.0737
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0202,
+      "tissue_displacement_m": 0.02706,
+      "wrist_force_n": 226.36,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 96.667,
+      "stage": "tie",
+      "phase": 0.8056,
+      "contacts": {
+        "thumb": 0.0725,
+        "index": 0.1225,
+        "middle": 0.0225,
+        "ring": -0.0275,
+        "little": -0.0775
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0173,
+      "tissue_displacement_m": 0.02667,
+      "wrist_force_n": 311.9065,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 97.0,
+      "stage": "tie",
+      "phase": 0.8083,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.02359,
+      "wrist_force_n": 245.4788,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 97.333,
+      "stage": "tie",
+      "phase": 0.8111,
+      "contacts": {
+        "thumb": 0.0864,
+        "index": 0.1364,
+        "middle": 0.0364,
+        "ring": -0.0136,
+        "little": -0.0636
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.028,
+      "tissue_displacement_m": 0.01755,
+      "wrist_force_n": 299.8145,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 97.667,
+      "stage": "tie",
+      "phase": 0.8139,
+      "contacts": {
+        "thumb": 0.0864,
+        "index": 0.1364,
+        "middle": 0.0364,
+        "ring": -0.0136,
+        "little": -0.0636
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.028,
+      "tissue_displacement_m": 0.01597,
+      "wrist_force_n": 203.1641,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 98.0,
+      "stage": "tie",
+      "phase": 0.8167,
+      "contacts": {
+        "thumb": 0.0855,
+        "index": 0.1355,
+        "middle": 0.0355,
+        "ring": -0.0145,
+        "little": -0.0645
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0273,
+      "tissue_displacement_m": 0.01613,
+      "wrist_force_n": 210.6127,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 98.333,
+      "stage": "tie",
+      "phase": 0.8194,
+      "contacts": {
+        "thumb": 0.2367,
+        "index": 0.2867,
+        "middle": 0.1867,
+        "ring": 0.1367,
+        "little": 0.0867
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1436,
+      "tissue_displacement_m": 0.02619,
+      "wrist_force_n": 204.5594,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 98.667,
+      "stage": "tie",
+      "phase": 0.8222,
+      "contacts": {
+        "thumb": 0.3185,
+        "index": 0.3685,
+        "middle": 0.2685,
+        "ring": 0.2185,
+        "little": 0.1685
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2065,
+      "tissue_displacement_m": 0.02682,
+      "wrist_force_n": 164.8913,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 99.0,
+      "stage": "tie",
+      "phase": 0.825,
+      "contacts": {
+        "thumb": 0.2765,
+        "index": 0.3265,
+        "middle": 0.2265,
+        "ring": 0.1765,
+        "little": 0.1265
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1742,
+      "tissue_displacement_m": 0.02386,
+      "wrist_force_n": 268.0804,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 99.333,
+      "stage": "tie",
+      "phase": 0.8278,
+      "contacts": {
+        "thumb": 0.0812,
+        "index": 0.1312,
+        "middle": 0.0312,
+        "ring": -0.0188,
+        "little": -0.0688
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.024,
+      "tissue_displacement_m": 0.01831,
+      "wrist_force_n": 158.0048,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 99.667,
+      "stage": "tie",
+      "phase": 0.8306,
+      "contacts": {
+        "thumb": 0.0733,
+        "index": 0.1233,
+        "middle": 0.0233,
+        "ring": -0.0267,
+        "little": -0.0767
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0179,
+      "tissue_displacement_m": 0.02871,
+      "wrist_force_n": 237.465,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 100.0,
+      "stage": "tie",
+      "phase": 0.8333,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.03812,
+      "wrist_force_n": 245.6442,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 100.333,
+      "stage": "tie",
+      "phase": 0.8361,
+      "contacts": {
+        "thumb": 0.0782,
+        "index": 0.1282,
+        "middle": 0.0282,
+        "ring": -0.0218,
+        "little": -0.0718
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0217,
+      "tissue_displacement_m": 0.02375,
+      "wrist_force_n": 215.3418,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 100.667,
+      "stage": "tie",
+      "phase": 0.8389,
+      "contacts": {
+        "thumb": 0.0816,
+        "index": 0.1316,
+        "middle": 0.0316,
+        "ring": -0.0184,
+        "little": -0.0684
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0243,
+      "tissue_displacement_m": 0.02745,
+      "wrist_force_n": 216.0475,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 101.0,
+      "stage": "tie",
+      "phase": 0.8417,
+      "contacts": {
+        "thumb": 0.0954,
+        "index": 0.1454,
+        "middle": 0.0454,
+        "ring": -0.0046,
+        "little": -0.0546
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0349,
+      "tissue_displacement_m": 0.02486,
+      "wrist_force_n": 122.5086,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 101.333,
+      "stage": "tie",
+      "phase": 0.8444,
+      "contacts": {
+        "thumb": 0.1398,
+        "index": 0.1898,
+        "middle": 0.0898,
+        "ring": 0.0398,
+        "little": -0.0102
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0691,
+      "tissue_displacement_m": 0.019,
+      "wrist_force_n": 291.5708,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 101.667,
+      "stage": "tie",
+      "phase": 0.8472,
+      "contacts": {
+        "thumb": 0.2789,
+        "index": 0.3289,
+        "middle": 0.2289,
+        "ring": 0.1789,
+        "little": 0.1289
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1761,
+      "tissue_displacement_m": 0.01721,
+      "wrist_force_n": 162.6783,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 102.0,
+      "stage": "tie",
+      "phase": 0.85,
+      "contacts": {
+        "thumb": 0.336,
+        "index": 0.386,
+        "middle": 0.286,
+        "ring": 0.236,
+        "little": 0.186
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.22,
+      "tissue_displacement_m": 0.02818,
+      "wrist_force_n": 241.0521,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 102.333,
+      "stage": "tie",
+      "phase": 0.8528,
+      "contacts": {
+        "thumb": 0.1311,
+        "index": 0.1811,
+        "middle": 0.0811,
+        "ring": 0.0311,
+        "little": -0.0189
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0624,
+      "tissue_displacement_m": 0.01598,
+      "wrist_force_n": 205.6278,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 102.667,
+      "stage": "tie",
+      "phase": 0.8556,
+      "contacts": {
+        "thumb": 0.0785,
+        "index": 0.1285,
+        "middle": 0.0285,
+        "ring": -0.0215,
+        "little": -0.0715
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0219,
+      "tissue_displacement_m": 0.02072,
+      "wrist_force_n": 226.737,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 103.0,
+      "stage": "tie",
+      "phase": 0.8583,
+      "contacts": {
+        "thumb": 0.0722,
+        "index": 0.1222,
+        "middle": 0.0222,
+        "ring": -0.0278,
+        "little": -0.0778
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0171,
+      "tissue_displacement_m": 0.02557,
+      "wrist_force_n": 160.8792,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 103.333,
+      "stage": "tie",
+      "phase": 0.8611,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.02133,
+      "wrist_force_n": 251.1587,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 103.667,
+      "stage": "tie",
+      "phase": 0.8639,
+      "contacts": {
+        "thumb": 0.0829,
+        "index": 0.1329,
+        "middle": 0.0329,
+        "ring": -0.0171,
+        "little": -0.0671
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0253,
+      "tissue_displacement_m": 0.0153,
+      "wrist_force_n": 195.3147,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 104.0,
+      "stage": "tie",
+      "phase": 0.8667,
+      "contacts": {
+        "thumb": 0.0821,
+        "index": 0.1321,
+        "middle": 0.0321,
+        "ring": -0.0179,
+        "little": -0.0679
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0247,
+      "tissue_displacement_m": 0.01381,
+      "wrist_force_n": 136.0262,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 104.333,
+      "stage": "tie",
+      "phase": 0.8694,
+      "contacts": {
+        "thumb": 0.091,
+        "index": 0.141,
+        "middle": 0.041,
+        "ring": -0.0091,
+        "little": -0.0591
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0315,
+      "tissue_displacement_m": 0.01426,
+      "wrist_force_n": 213.1311,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 104.667,
+      "stage": "tie",
+      "phase": 0.8722,
+      "contacts": {
+        "thumb": 0.2073,
+        "index": 0.2573,
+        "middle": 0.1573,
+        "ring": 0.1073,
+        "little": 0.0573
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.121,
+      "tissue_displacement_m": 0.02219,
+      "wrist_force_n": 214.8699,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 105.0,
+      "stage": "tie",
+      "phase": 0.875,
+      "contacts": {
+        "thumb": 0.3073,
+        "index": 0.3573,
+        "middle": 0.2573,
+        "ring": 0.2073,
+        "little": 0.1573
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1979,
+      "tissue_displacement_m": 0.03439,
+      "wrist_force_n": 150.0213,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 105.333,
+      "stage": "tie",
+      "phase": 0.8778,
+      "contacts": {
+        "thumb": 0.35,
+        "index": 0.4,
+        "middle": 0.3,
+        "ring": 0.25,
+        "little": 0.2
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2308,
+      "tissue_displacement_m": 0.02977,
+      "wrist_force_n": 232.3177,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 105.667,
+      "stage": "complete",
+      "phase": 0.8806,
+      "contacts": {
+        "thumb": 0.0926,
+        "index": 0.1426,
+        "middle": 0.0426,
+        "ring": -0.0074,
+        "little": -0.0574
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0328,
+      "tissue_displacement_m": 0.02084,
+      "wrist_force_n": 143.3232,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 106.0,
+      "stage": "complete",
+      "phase": 0.8833,
+      "contacts": {
+        "thumb": 0.0739,
+        "index": 0.1239,
+        "middle": 0.0239,
+        "ring": -0.0261,
+        "little": -0.0761
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0184,
+      "tissue_displacement_m": 0.01865,
+      "wrist_force_n": 152.2096,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 106.333,
+      "stage": "complete",
+      "phase": 0.8861,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.01813,
+      "wrist_force_n": 248.0934,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 106.667,
+      "stage": "complete",
+      "phase": 0.8889,
+      "contacts": {
+        "thumb": 0.0756,
+        "index": 0.1256,
+        "middle": 0.0256,
+        "ring": -0.0244,
+        "little": -0.0744
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0197,
+      "tissue_displacement_m": 0.01838,
+      "wrist_force_n": 224.325,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 107.0,
+      "stage": "complete",
+      "phase": 0.8917,
+      "contacts": {
+        "thumb": 0.0835,
+        "index": 0.1335,
+        "middle": 0.0335,
+        "ring": -0.0165,
+        "little": -0.0665
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0258,
+      "tissue_displacement_m": 0.02592,
+      "wrist_force_n": 219.3972,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 107.333,
+      "stage": "complete",
+      "phase": 0.8944,
+      "contacts": {
+        "thumb": 0.0867,
+        "index": 0.1367,
+        "middle": 0.0367,
+        "ring": -0.0133,
+        "little": -0.0633
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0282,
+      "tissue_displacement_m": 0.02797,
+      "wrist_force_n": 203.0697,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 107.667,
+      "stage": "complete",
+      "phase": 0.8972,
+      "contacts": {
+        "thumb": 0.0922,
+        "index": 0.1423,
+        "middle": 0.0423,
+        "ring": -0.0077,
+        "little": -0.0578
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.7999,
+      "grip_strength": 0.0325,
+      "tissue_displacement_m": 0.02597,
+      "wrist_force_n": 222.3947,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 108.0,
       "stage": "complete",
       "phase": 0.9,
       "contacts": {
-        "thumb": 0.1098,
-        "index": 0.1598,
-        "middle": 0.0598,
-        "ring": 0.0098,
-        "little": -0.0402
+        "thumb": 0.2585,
+        "index": 0.3085,
+        "middle": 0.2085,
+        "ring": 0.1585,
+        "little": 0.1085
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.046,
-      "tissue_displacement_m": 0.05664,
-      "wrist_force_n": 21204.3112,
+      "grip_strength": 0.1604,
+      "tissue_displacement_m": 0.01918,
+      "wrist_force_n": 200.6816,
       "event": "tissue_contact"
     },
     {
-      "time_s": 9.3,
+      "time_s": 108.333,
       "stage": "complete",
-      "phase": 0.93,
+      "phase": 0.9028,
       "contacts": {
-        "thumb": 0.1127,
-        "index": 0.1627,
-        "middle": 0.0627,
-        "ring": 0.0127,
-        "little": -0.0373
+        "thumb": 0.3278,
+        "index": 0.3778,
+        "middle": 0.2778,
+        "ring": 0.2278,
+        "little": 0.1778
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0482,
-      "tissue_displacement_m": 0.05728,
-      "wrist_force_n": 21125.4698,
+      "grip_strength": 0.2137,
+      "tissue_displacement_m": 0.01984,
+      "wrist_force_n": 228.7882,
       "event": "tissue_contact"
     },
     {
-      "time_s": 9.6,
+      "time_s": 108.667,
       "stage": "complete",
-      "phase": 0.96,
+      "phase": 0.9056,
       "contacts": {
-        "thumb": 0.1169,
-        "index": 0.1669,
-        "middle": 0.0669,
-        "ring": 0.0169,
-        "little": -0.0331
+        "thumb": 0.1812,
+        "index": 0.2312,
+        "middle": 0.1312,
+        "ring": 0.0812,
+        "little": 0.0312
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0515,
-      "tissue_displacement_m": 0.05788,
-      "wrist_force_n": 21261.1791,
+      "grip_strength": 0.1009,
+      "tissue_displacement_m": 0.01924,
+      "wrist_force_n": 221.2331,
       "event": "tissue_contact"
     },
     {
-      "time_s": 9.9,
+      "time_s": 109.0,
       "stage": "complete",
-      "phase": 0.99,
+      "phase": 0.9083,
       "contacts": {
-        "thumb": 0.1205,
-        "index": 0.1705,
-        "middle": 0.0705,
-        "ring": 0.0205,
-        "little": -0.0295
+        "thumb": 0.0808,
+        "index": 0.1308,
+        "middle": 0.0308,
+        "ring": -0.0192,
+        "little": -0.0692
       },
       "active_fingers": 0,
       "contact_balance_score": 0.8,
-      "grip_strength": 0.0542,
-      "tissue_displacement_m": 0.05857,
-      "wrist_force_n": 21226.6995,
+      "grip_strength": 0.0237,
+      "tissue_displacement_m": 0.0228,
+      "wrist_force_n": 219.2444,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 109.333,
+      "stage": "complete",
+      "phase": 0.9111,
+      "contacts": {
+        "thumb": 0.0731,
+        "index": 0.1231,
+        "middle": 0.0231,
+        "ring": -0.0269,
+        "little": -0.0769
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0178,
+      "tissue_displacement_m": 0.02771,
+      "wrist_force_n": 169.0086,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 109.667,
+      "stage": "complete",
+      "phase": 0.9139,
+      "contacts": {
+        "thumb": 0.0718,
+        "index": 0.1218,
+        "middle": 0.0218,
+        "ring": -0.0282,
+        "little": -0.0782
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0168,
+      "tissue_displacement_m": 0.02547,
+      "wrist_force_n": 170.6035,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 110.0,
+      "stage": "complete",
+      "phase": 0.9167,
+      "contacts": {
+        "thumb": 0.0816,
+        "index": 0.1316,
+        "middle": 0.0316,
+        "ring": -0.0184,
+        "little": -0.0684
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0243,
+      "tissue_displacement_m": 0.02781,
+      "wrist_force_n": 204.986,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 110.333,
+      "stage": "complete",
+      "phase": 0.9194,
+      "contacts": {
+        "thumb": 0.0861,
+        "index": 0.1361,
+        "middle": 0.0361,
+        "ring": -0.0139,
+        "little": -0.0639
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0278,
+      "tissue_displacement_m": 0.0389,
+      "wrist_force_n": 143.8326,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 110.667,
+      "stage": "complete",
+      "phase": 0.9222,
+      "contacts": {
+        "thumb": 0.0876,
+        "index": 0.1376,
+        "middle": 0.0376,
+        "ring": -0.0124,
+        "little": -0.0624
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0289,
+      "tissue_displacement_m": 0.02502,
+      "wrist_force_n": 223.615,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 111.0,
+      "stage": "complete",
+      "phase": 0.925,
+      "contacts": {
+        "thumb": 0.1669,
+        "index": 0.2169,
+        "middle": 0.1169,
+        "ring": 0.0669,
+        "little": 0.0169
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0899,
+      "tissue_displacement_m": 0.01961,
+      "wrist_force_n": 143.553,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 111.333,
+      "stage": "complete",
+      "phase": 0.9278,
+      "contacts": {
+        "thumb": 0.2948,
+        "index": 0.3448,
+        "middle": 0.2448,
+        "ring": 0.1948,
+        "little": 0.1448
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1883,
+      "tissue_displacement_m": 0.02567,
+      "wrist_force_n": 261.3436,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 111.667,
+      "stage": "complete",
+      "phase": 0.9306,
+      "contacts": {
+        "thumb": 0.3437,
+        "index": 0.3937,
+        "middle": 0.2937,
+        "ring": 0.2437,
+        "little": 0.1937
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2259,
+      "tissue_displacement_m": 0.02706,
+      "wrist_force_n": 171.3406,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 112.0,
+      "stage": "complete",
+      "phase": 0.9333,
+      "contacts": {
+        "thumb": 0.1053,
+        "index": 0.1552,
+        "middle": 0.0553,
+        "ring": 0.0053,
+        "little": -0.0447
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8001,
+      "grip_strength": 0.0425,
+      "tissue_displacement_m": 0.02271,
+      "wrist_force_n": 205.0036,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 112.333,
+      "stage": "complete",
+      "phase": 0.9361,
+      "contacts": {
+        "thumb": 0.0759,
+        "index": 0.1259,
+        "middle": 0.0259,
+        "ring": -0.0241,
+        "little": -0.0741
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0199,
+      "tissue_displacement_m": 0.03034,
+      "wrist_force_n": 207.8585,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 112.667,
+      "stage": "complete",
+      "phase": 0.9389,
+      "contacts": {
+        "thumb": 0.0724,
+        "index": 0.1224,
+        "middle": 0.0224,
+        "ring": -0.0276,
+        "little": -0.0776
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0172,
+      "tissue_displacement_m": 0.01738,
+      "wrist_force_n": 168.1896,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 113.0,
+      "stage": "complete",
+      "phase": 0.9417,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.01581,
+      "wrist_force_n": 176.8794,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 113.333,
+      "stage": "complete",
+      "phase": 0.9444,
+      "contacts": {
+        "thumb": 0.0842,
+        "index": 0.1342,
+        "middle": 0.0342,
+        "ring": -0.0158,
+        "little": -0.0658
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0263,
+      "tissue_displacement_m": 0.01556,
+      "wrist_force_n": 132.9296,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 113.667,
+      "stage": "complete",
+      "phase": 0.9472,
+      "contacts": {
+        "thumb": 0.0889,
+        "index": 0.1389,
+        "middle": 0.0389,
+        "ring": -0.0111,
+        "little": -0.0611
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0299,
+      "tissue_displacement_m": 0.02634,
+      "wrist_force_n": 207.2214,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 114.0,
+      "stage": "complete",
+      "phase": 0.95,
+      "contacts": {
+        "thumb": 0.0912,
+        "index": 0.1412,
+        "middle": 0.0412,
+        "ring": -0.0088,
+        "little": -0.0588
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0317,
+      "tissue_displacement_m": 0.02333,
+      "wrist_force_n": 213.8058,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 114.333,
+      "stage": "complete",
+      "phase": 0.9528,
+      "contacts": {
+        "thumb": 0.2351,
+        "index": 0.2851,
+        "middle": 0.1851,
+        "ring": 0.1351,
+        "little": 0.0851
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1424,
+      "tissue_displacement_m": 0.01692,
+      "wrist_force_n": 278.3803,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 114.667,
+      "stage": "complete",
+      "phase": 0.9556,
+      "contacts": {
+        "thumb": 0.3185,
+        "index": 0.3685,
+        "middle": 0.2685,
+        "ring": 0.2185,
+        "little": 0.1685
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2065,
+      "tissue_displacement_m": 0.0146,
+      "wrist_force_n": 230.8553,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 115.0,
+      "stage": "complete",
+      "phase": 0.9583,
+      "contacts": {
+        "thumb": 0.2762,
+        "index": 0.3262,
+        "middle": 0.2262,
+        "ring": 0.1762,
+        "little": 0.1262
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.174,
+      "tissue_displacement_m": 0.02064,
+      "wrist_force_n": 267.4025,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 115.333,
+      "stage": "complete",
+      "phase": 0.9611,
+      "contacts": {
+        "thumb": 0.0809,
+        "index": 0.1309,
+        "middle": 0.0309,
+        "ring": -0.0191,
+        "little": -0.0691
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0238,
+      "tissue_displacement_m": 0.03281,
+      "wrist_force_n": 146.2096,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 115.667,
+      "stage": "complete",
+      "phase": 0.9639,
+      "contacts": {
+        "thumb": 0.0729,
+        "index": 0.1229,
+        "middle": 0.0229,
+        "ring": -0.0271,
+        "little": -0.0771
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0176,
+      "tissue_displacement_m": 0.03209,
+      "wrist_force_n": 222.2539,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 116.0,
+      "stage": "complete",
+      "phase": 0.9667,
+      "contacts": {
+        "thumb": 0.072,
+        "index": 0.122,
+        "middle": 0.022,
+        "ring": -0.028,
+        "little": -0.078
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0169,
+      "tissue_displacement_m": 0.02613,
+      "wrist_force_n": 179.7489,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 116.333,
+      "stage": "complete",
+      "phase": 0.9694,
+      "contacts": {
+        "thumb": 0.0781,
+        "index": 0.1281,
+        "middle": 0.0281,
+        "ring": -0.0219,
+        "little": -0.0719
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0216,
+      "tissue_displacement_m": 0.02321,
+      "wrist_force_n": 222.6232,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 116.667,
+      "stage": "complete",
+      "phase": 0.9722,
+      "contacts": {
+        "thumb": 0.0895,
+        "index": 0.1395,
+        "middle": 0.0395,
+        "ring": -0.0105,
+        "little": -0.0605
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0304,
+      "tissue_displacement_m": 0.01835,
+      "wrist_force_n": 215.7827,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 117.0,
+      "stage": "complete",
+      "phase": 0.975,
+      "contacts": {
+        "thumb": 0.102,
+        "index": 0.152,
+        "middle": 0.052,
+        "ring": 0.002,
+        "little": -0.048
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.04,
+      "tissue_displacement_m": 0.01678,
+      "wrist_force_n": 186.6503,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 117.333,
+      "stage": "complete",
+      "phase": 0.9778,
+      "contacts": {
+        "thumb": 0.1324,
+        "index": 0.1824,
+        "middle": 0.0824,
+        "ring": 0.0324,
+        "little": -0.0176
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0634,
+      "tissue_displacement_m": 0.01598,
+      "wrist_force_n": 219.1026,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 117.667,
+      "stage": "complete",
+      "phase": 0.9806,
+      "contacts": {
+        "thumb": 0.2783,
+        "index": 0.3283,
+        "middle": 0.2283,
+        "ring": 0.1783,
+        "little": 0.1283
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.1756,
+      "tissue_displacement_m": 0.023,
+      "wrist_force_n": 216.1699,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 118.0,
+      "stage": "complete",
+      "phase": 0.9833,
+      "contacts": {
+        "thumb": 0.3361,
+        "index": 0.3861,
+        "middle": 0.2861,
+        "ring": 0.2361,
+        "little": 0.1861
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.2201,
+      "tissue_displacement_m": 0.0283,
+      "wrist_force_n": 240.4438,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 118.333,
+      "stage": "complete",
+      "phase": 0.9861,
+      "contacts": {
+        "thumb": 0.1324,
+        "index": 0.1824,
+        "middle": 0.0824,
+        "ring": 0.0324,
+        "little": -0.0176
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0634,
+      "tissue_displacement_m": 0.02718,
+      "wrist_force_n": 152.4974,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 118.667,
+      "stage": "complete",
+      "phase": 0.9889,
+      "contacts": {
+        "thumb": 0.0777,
+        "index": 0.1277,
+        "middle": 0.0277,
+        "ring": -0.0223,
+        "little": -0.0723
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0213,
+      "tissue_displacement_m": 0.0228,
+      "wrist_force_n": 208.5117,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 119.0,
+      "stage": "complete",
+      "phase": 0.9917,
+      "contacts": {
+        "thumb": 0.073,
+        "index": 0.123,
+        "middle": 0.023,
+        "ring": -0.027,
+        "little": -0.077
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0177,
+      "tissue_displacement_m": 0.01665,
+      "wrist_force_n": 175.3833,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 119.333,
+      "stage": "complete",
+      "phase": 0.9944,
+      "contacts": {
+        "thumb": 0.0717,
+        "index": 0.1217,
+        "middle": 0.0217,
+        "ring": -0.0283,
+        "little": -0.0783
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0167,
+      "tissue_displacement_m": 0.01566,
+      "wrist_force_n": 242.3321,
+      "event": "tissue_contact"
+    },
+    {
+      "time_s": 119.667,
+      "stage": "complete",
+      "phase": 0.9972,
+      "contacts": {
+        "thumb": 0.0843,
+        "index": 0.1343,
+        "middle": 0.0343,
+        "ring": -0.0157,
+        "little": -0.0657
+      },
+      "active_fingers": 0,
+      "contact_balance_score": 0.8,
+      "grip_strength": 0.0264,
+      "tissue_displacement_m": 0.01962,
+      "wrist_force_n": 203.1588,
       "event": "tissue_contact"
     }
   ]

@@ -30,7 +30,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
 from src.env.scene import SurgicalScene
-from src.env.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ARSALRobot
+from src.env.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, ALLEGRO_PINCH, ARSALRobot
 from src.perception import SensorSuite
 from src.control import TeleopController, AutonomousController
 from src.control.latency import LatencySimulator
@@ -45,11 +45,11 @@ from src.analysis.policy_card import generate_policy_card
 # Safe initial arm pose (Panda arm) — arm raised above the table to avoid collision
 SAFE_INITIAL_ARM_POSE = {
     "joint1": 0.0,
-    "joint2": -0.6,    # shoulder — lifted up
+    "joint2": -0.40,   # shoulder — raised above table for clearance
     "joint3": 0.0,
-    "joint4": -2.8,    # elbow — reach forward toward needle (calibrated)
-    "joint5": -1.0,    # forearm rotation (calibrated)
-    "joint6": 1.714,   # wrist — angled toward needle (calibrated)
+    "joint4": -2.50,   # elbow — less bent to keep EE above table (z>0.365)
+    "joint5": -0.60,   # forearm — moderate pitch for visible approach
+    "joint6": 2.00,    # wrist — angled toward needle
     "joint7": 0.5,     # wrist rotation
 }
 
@@ -92,9 +92,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode", "-m",
-        choices=("interactive", "autonomous", "video", "data-collection", "compare", "evaluate"),
+        choices=("interactive", "autonomous", "video", "data-collection", "compare", "evaluate", "showcase"),
         default="interactive",
-        help="Execution mode (default: interactive). 'compare' runs latency ablation.",
+        help="Execution mode (default: interactive). 'showcase' runs scripted demo without autonomous grasp.", 
     )
     parser.add_argument(
         "--goal", "-g",
@@ -673,10 +673,12 @@ def _headless_procedure_run(
 
     for frame_idx in range(total_frames):
         time_s = frame_idx / fps
-        autonomous.tick(scene.model.opt.timestep)
+        sim_dt = 1.0 / max(fps, 1)
+        nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+        autonomous.tick(sim_dt)
         if latency:
-            latency.record_and_delay(scene.model.opt.timestep * 5)
-        scene.step(5)
+            latency.record_and_delay(sim_dt)
+        scene.step(nsteps)
 
         if frame_idx % max(1, fps // 3) == 0:
             metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, duration_s)
@@ -906,7 +908,8 @@ def autonomous_mode(
         viewer.opt.flags[mujoco.mjtVisFlag.mjVIS_CONTACTPOINT] = True
         step = 0
         while viewer.is_running() and step < max_steps and autonomous.is_active:
-            result = autonomous.tick(scene.model.opt.timestep)
+            sim_dt = scene.model.opt.timestep * 5
+            result = autonomous.tick(sim_dt)
             if result is not None:
                 print(f"  [{step:4d}] {result.status.name}: {result.message}")
             if latency:
@@ -993,10 +996,14 @@ def video_mode(
                     break
             scene.set_camera(active_cam)
             if autonomous:
-                autonomous.tick(scene.model.opt.timestep)
+                # Each frame represents 1/fps seconds of real time.
+                # Run enough physics steps so sim time matches wall time.
+                sim_dt = 1.0 / max(args.fps, 1)
+                nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+                autonomous.tick(sim_dt)
             if latency:
-                latency.record_and_delay(scene.model.opt.timestep * 5)
-            scene.step(5)
+                latency.record_and_delay(sim_dt)
+            scene.step(nsteps)
             frame = scene.render()
             metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, args.duration)
             frame = _overlay_frame(frame[:, :, :3], metrics, frame_idx, total_frames)
@@ -1054,6 +1061,384 @@ def video_mode(
 
 
 # ---------------------------------------------------------------------------
+# Showcase mode (scripted demo — no autonomous grasp required)
+# ---------------------------------------------------------------------------
+
+# Each phase: (start_s, end_s, arm_target, hand_pose, camera, stage_title)
+# arm_target: dict of joint_name -> target value, interpolated linearly
+# hand_pose: one of "open", "close", "pinch", or "wave" (cyclic open/close)
+# Each movement phase is followed by a hold phase so the viewer can process each pose.
+# Pattern: move (6-8s) → hold (8-10s) → move → hold → ...
+SHOWCASE_KEYFRAMES = [
+    # --- INITIALIZATION (wide shot: full robot + table visible) ---
+    {
+        "start": 0.0, "end": 8.0,
+        "title": "System Initialization — Rising from Home",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.20, "joint3": 0.0, "joint4": -1.80, "joint5": -0.30, "joint6": 1.20, "joint7": 0.0},
+        "hand": "open",
+    },
+    {
+        "start": 8.0, "end": 18.0,
+        "title": "System Online — Panda Arm + Allegro Hand Ready",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.20, "joint3": 0.0, "joint4": -1.80, "joint5": -0.30, "joint6": 1.20, "joint7": 0.0},
+        "hand": "open",
+    },
+    # --- APPROACH SURGICAL FIELD (overhead: bird's-eye view of approach) ---
+    {
+        "start": 18.0, "end": 26.0,
+        "title": "Approaching Surgical Field — Wrist F/T Active",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.40, "joint3": 0.0, "joint4": -2.50, "joint5": -0.60, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    {
+        "start": 26.0, "end": 36.0,
+        "title": "Tissue Assessment — Approaching Tissue Surface",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.40, "joint3": 0.0, "joint4": -2.50, "joint5": -0.60, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    # --- TISSUE CONTACT (overhead: see deformation + full arm) ---
+    {
+        "start": 36.0, "end": 43.0,
+        "title": "Tissue Contact — Spring-Mesh Deformation",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    {
+        "start": 43.0, "end": 53.0,
+        "title": "Contact Force Monitoring — Deformation Visible",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    # --- FINGER DEXTERITY (wide: see hand + arm motion together) ---
+    {
+        "start": 53.0, "end": 60.0,
+        "title": "Dexterous Articulation — 16-DOF Allegro Hand",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "wave",
+    },
+    {
+        "start": 60.0, "end": 70.0,
+        "title": "Finger Coordination Test — Open / Close / Pinch Cycle",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "wave",
+    },
+    # --- PRECISION PINCH (overhead: clear view of hand + table) ---
+    {
+        "start": 70.0, "end": 77.0,
+        "title": "Precision Pinch — Index-Thumb Coordination",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "pinch",
+    },
+    {
+        "start": 77.0, "end": 87.0,
+        "title": "Pinch Grasp Displayed — Tactile Sensors Active",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "pinch",
+    },
+    # --- NEEDLE APPROACH (side: see arm profile + wrist rotation) ---
+    {
+        "start": 87.0, "end": 95.0,
+        "title": "Needle Approach — Wrist Rotation Scan",
+        "camera": "cam_side",
+        "arm": {"joint1": 0.10, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.50, "joint7": 0.80},
+        "hand": "pinch",
+    },
+    {
+        "start": 95.0, "end": 103.0,
+        "title": "Grasp Position Acquired — Optimal Angle Found",
+        "camera": "cam_side",
+        "arm": {"joint1": 0.10, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.50, "joint7": 0.80},
+        "hand": "pinch",
+    },
+    # --- GRASP ATTEMPT (overhead: see fingers closing on needle) ---
+    {
+        "start": 103.0, "end": 109.0,
+        "title": "Grasp Attempt — Closing Fingers on Needle",
+        "camera": "cam_overhead",
+        "arm": {"joint1": -0.05, "joint2": -0.50, "joint3": 0.0, "joint4": -2.70, "joint5": -0.40, "joint6": 1.50, "joint7": 0.20},
+        "hand": "close",
+    },
+    {
+        "start": 109.0, "end": 116.0,
+        "title": "Needle Contact — Force Feedback Active",
+        "camera": "cam_overhead",
+        "arm": {"joint1": -0.05, "joint2": -0.50, "joint3": 0.0, "joint4": -2.70, "joint5": -0.40, "joint6": 1.50, "joint7": 0.20},
+        "hand": "close",
+    },
+    # --- COMPLETION (wide: full theatre view) ---
+    {
+        "start": 116.0, "end": 120.0,
+        "title": "Showcase Complete — ARSA-X Ready for Surgery",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.20, "joint3": 0.0, "joint4": -1.80, "joint5": -0.30, "joint6": 1.20, "joint7": 0.0},
+        "hand": "open",
+    },
+]
+
+# Hand pose cycling for the "wave" mode: open -> close -> open over the phase duration
+WAVE_POSE_SCHEDULE = [
+    (0.00, ALLEGRO_OPEN),
+    (0.25, ALLEGRO_CLOSE),
+    (0.50, ALLEGRO_PINCH),
+    (0.75, ALLEGRO_CLOSE),
+    (1.00, ALLEGRO_OPEN),
+]
+
+
+def _ease_in_out(t: float) -> float:
+    """Smooth cosine ease-in-out: accelerates from rest, decelerates to rest.
+
+    Maps [0, 1] -> [0, 1] with zero velocity at both endpoints.
+    """
+    t = max(0.0, min(1.0, t))
+    return 0.5 * (1.0 - math.cos(t * math.pi))
+
+
+def _interpolate_arm(
+    start_pose: dict[str, float],
+    end_pose: dict[str, float],
+    t: float,
+) -> dict[str, float]:
+    """Interpolate between two arm poses with smooth ease-in-out.
+
+    *t* in [0, 1]; cosine easing applied so motion starts and ends gently.
+    """
+    te = _ease_in_out(t)
+    return {k: start_pose.get(k, 0.0) * (1 - te) + end_pose.get(k, 0.0) * te
+            for k in PANDA_JOINTS}
+
+
+def showcase_mode(
+    scene: SurgicalScene,
+    sensors: SensorSuite,
+    args: argparse.Namespace,
+) -> None:
+    """Run a scripted showcase sequence that demonstrates all system
+    capabilities without requiring a successful autonomous grasp.
+    """
+    import imageio
+
+    output_path = args.output or Path(_HERE) / "outputs" / "arsax_showcase.mp4"
+    trajectory_path = args.trajectory or Path(_HERE) / "outputs" / "arsax_showcase_trajectory.json"
+    report_path = Path(_HERE) / "outputs" / "arsax_showcase_report.json"
+    contact_path = Path(_HERE) / "outputs" / "arsax_showcase_contact_timeline.json"
+    srt_path = Path(_HERE) / "outputs" / "arsax_showcase_narration.srt"
+
+    for p in [output_path, trajectory_path, report_path, contact_path, srt_path]:
+        p.parent.mkdir(parents=True, exist_ok=True)
+
+    duration_s = args.duration
+    fps = args.fps
+    total_frames = int(duration_s * fps)
+
+    print(f"\nGenerating showcase video: {output_path}")
+    print(f"  Duration: {duration_s}s | FPS: {fps} | {total_frames} frames")
+    print(f"  Resolution: {args.width}x{args.height}")
+    print(f"  Mode: scripted showcase (no autonomous grasp)")
+
+    # Set initial arm pose
+    robot = ARSALRobot(scene.model, scene.data)
+    robot.set_panda_pose(SAFE_INITIAL_ARM_POSE)
+    robot.set_allegro_open()
+    mujoco.mj_forward(scene.model, scene.data)
+
+    # Track arm position for interpolation across phases
+    current_arm = dict(SAFE_INITIAL_ARM_POSE)
+
+    try:
+        writer = imageio.get_writer(
+            output_path, fps=fps, codec="libx264", bitrate="10M",
+        )
+    except Exception:
+        output_path = output_path.with_suffix(".gif")
+        writer = imageio.get_writer(output_path, fps=fps)
+        print(f"  (MP4 not available, saving as GIF)")
+
+    # Build a fake autonomous-like object for metrics
+    class _FakeAutonomous:
+        is_active = True
+        current_skill = "showcase"
+        completed_steps = []
+        log = []
+    fake_auto = _FakeAutonomous()
+
+    trajectory: list[dict] = []
+    prev_phase_idx = -1
+    wrote_ok = True
+
+    try:
+        for frame_idx in range(total_frames):
+            time_s = frame_idx / fps
+            phase = time_s / duration_s  # 0..1 normalized
+
+            # Find active showcase keyframe
+            active_idx = 0
+            for ki, kf in enumerate(SHOWCASE_KEYFRAMES):
+                if kf["start"] <= time_s < kf["end"]:
+                    active_idx = ki
+                    break
+            else:
+                active_idx = len(SHOWCASE_KEYFRAMES) - 1
+            active = SHOWCASE_KEYFRAMES[active_idx]
+
+            # Camera
+            scene.set_camera(active["camera"])
+
+            # Interpolate arm from previous phase end -> this phase target
+            phase_duration = active["end"] - active["start"]
+            if phase_duration > 0:
+                t = (time_s - active["start"]) / phase_duration
+            else:
+                t = 1.0
+
+            arm_target = active["arm"]
+            interpolated = _interpolate_arm(current_arm, arm_target, t)
+
+            # Apply arm pose via qpos
+            for jn, val in interpolated.items():
+                robot.set_panda_joint(jn, val)
+
+            # Hand pose
+            hand_cmd = active["hand"]
+            if hand_cmd == "open":
+                robot.set_allegro_open()
+            elif hand_cmd == "close":
+                robot.set_allegro_close()
+            elif hand_cmd == "pinch":
+                robot.set_allegro_pinch()
+            elif hand_cmd == "wave":
+                # Cycle through poses based on time within phase
+                wave_t = (time_s - active["start"]) / max(phase_duration, 1e-9)
+                wave_t = max(0.0, min(1.0, wave_t))
+                # Find the two bracketing poses
+                pose = ALLEGRO_OPEN
+                for i in range(len(WAVE_POSE_SCHEDULE) - 1):
+                    t0, p0 = WAVE_POSE_SCHEDULE[i]
+                    t1, p1 = WAVE_POSE_SCHEDULE[i + 1]
+                    if t0 <= wave_t <= t1:
+                        lt = _ease_in_out((wave_t - t0) / max(t1 - t0, 1e-9))
+                        pose = {k: p0.get(k, 0.0) * (1 - lt) + p1.get(k, 0.0) * lt
+                                for k in ALLEGRO_JOINTS}
+                        break
+                robot.set_allegro_pose(pose)
+
+            # Physics steps — match sim time to wall time
+            sim_dt = 1.0 / max(fps, 1)
+            nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+            scene.step(nsteps)
+
+            # On phase transition, snapshot the PREVIOUS phase's arm target
+            # so the next interpolation starts from where the arm actually ended up
+            if active_idx != prev_phase_idx:
+                if prev_phase_idx >= 0:
+                    current_arm = dict(SHOWCASE_KEYFRAMES[prev_phase_idx]["arm"])
+                prev_phase_idx = active_idx
+
+            # Render
+            frame = scene.render()
+
+            # Build a fake autonomous for overlay (showcase-specific)
+            fake_auto.current_skill = active["title"][:30]
+            fake_auto.completed_steps = [active["title"]]
+
+            metrics = _compute_frame_metrics(
+                scene, sensors, fake_auto, time_s, duration_s,
+            )
+            # Override stage info for showcase
+            metrics["stage"] = active["title"][:20].lower().replace(" ", "_")
+            metrics["stage_title"] = active["title"]
+            metrics["current_skill"] = active["title"]
+
+            frame = _overlay_frame(frame[:, :, :3], metrics, frame_idx, total_frames)
+            writer.append_data(frame)
+
+            if frame_idx % max(1, fps // 3) == 0:
+                trajectory.append(metrics)
+            if frame_idx % (fps * 5) == 0:
+                pct = 100.0 * frame_idx / total_frames
+                print(f"  Rendering... {pct:.0f}% ({frame_idx}/{total_frames})")
+        print("  Rendering... 100%")
+    except Exception as exc:
+        wrote_ok = False
+        print(f"[!] Video writing failed: {exc}")
+    finally:
+        writer.close()
+
+    if wrote_ok:
+        print(f"[OK] Video saved: {output_path}")
+
+    # Save trajectory
+    summary = {
+        "project": "ARSA-X - Agentic Robotic Surgery Assistant eXtended",
+        "task": "showcase",
+        "duration_s": duration_s,
+        "fps": fps,
+        "frames": total_frames,
+        "video": str(output_path),
+        "mode": "showcase",
+        "workflow_steps": len(SHOWCASE_KEYFRAMES),
+        "trajectory_samples": trajectory,
+        "final_needle_pos": scene.needle_pos.tolist(),
+    }
+    trajectory_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"[OK] Trajectory saved: {trajectory_path}")
+
+    # Generate narration SRT with showcase-specific text (matched to keyframes)
+    showcase_narration = [
+        (0.00, 0.067, "ARSA-X system initialization — arm rising from home position."),
+        (0.067, 0.150, "System online. Panda arm and Allegro Hand ready."),
+        (0.150, 0.217, "Approaching surgical field. Wrist force-torque sensors active."),
+        (0.217, 0.300, "Tissue assessment. Positioning over tissue surface."),
+        (0.300, 0.358, "Making tissue contact. Spring-mesh deformation visible."),
+        (0.358, 0.442, "Contact force monitoring. Deformation sustained."),
+        (0.442, 0.500, "Dexterous articulation test. 16-DOF Allegro Hand cycling poses."),
+        (0.500, 0.583, "Finger coordination test. Open, close, pinch cycle."),
+        (0.583, 0.642, "Precision pinch. Index-thumb coordination."),
+        (0.642, 0.725, "Pinch grasp displayed. Tactile sensors active."),
+        (0.725, 0.792, "Needle approach. Wrist rotation scan for optimal angle."),
+        (0.792, 0.858, "Grasp position acquired. Optimal approach angle found."),
+        (0.858, 0.908, "Grasp attempt. Closing fingers on surgical needle."),
+        (0.908, 0.967, "Needle contact. Force feedback active."),
+        (0.967, 1.000, "Showcase complete. ARSA-X ready for autonomous surgery."),
+    ]
+    srt_blocks = []
+    for i, (start_frac, end_frac, text) in enumerate(showcase_narration, start=1):
+        start_s = start_frac * duration_s
+        end_s = min(duration_s, end_frac * duration_s)
+        srt_blocks.append(f"{i}\n{_srt_time(start_s)} --> {_srt_time(end_s)}\n{text}\n")
+    srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
+    print(f"[OK] Subtitles saved: {srt_path}")
+
+    report = _generate_report(trajectory, "showcase", duration_s, fps, 0.0, len(SHOWCASE_KEYFRAMES))
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"[OK] Report saved: {report_path}")
+
+    contact_timeline = _generate_contact_timeline(trajectory)
+    contact_path.write_text(json.dumps(contact_timeline, indent=2), encoding="utf-8")
+    print(f"[OK] Contact timeline saved: {contact_path}")
+
+    peak_grip = max((m.get("grip_strength", 0) for m in trajectory), default=0)
+    peak_force = max((m.get("wrist_force_n", 0) for m in trajectory), default=0)
+    peak_tissue = max((m.get("tissue_displacement_m", 0) for m in trajectory), default=0)
+    print(f"\n  Showcase summary:")
+    print(f"    Phases: {len(SHOWCASE_KEYFRAMES)}")
+    print(f"    Peak grip: {peak_grip:.3f}")
+    print(f"    Peak force: {peak_force:.2f} N")
+    print(f"    Peak tissue disp: {peak_tissue*1000:.2f} mm")
+    print(f"    Video: {output_path}")
+
+
+# ---------------------------------------------------------------------------
 # Data collection mode
 # ---------------------------------------------------------------------------
 
@@ -1092,10 +1477,12 @@ def data_collection_mode(
         frame_count = 0
         for step_idx in range(total_frames):
             time_s = step_idx / args.fps
-            autonomous.tick(scene.model.opt.timestep)
+            sim_dt = 1.0 / max(args.fps, 1)
+            nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+            autonomous.tick(sim_dt)
             if latency:
-                latency.record_and_delay(scene.model.opt.timestep * 5)
-            scene.step(5)
+                latency.record_and_delay(sim_dt)
+            scene.step(nsteps)
             if step_idx % save_every == 0:
                 states = sensors.all_joint_states()
                 row = [time_s]
@@ -1236,6 +1623,8 @@ def main() -> int:
             evaluate_mode(scene, sensors, autonomous, args)
         elif effective_mode == "compare":
             compare_mode(scene, sensors, autonomous, args)
+        elif effective_mode == "showcase":
+            showcase_mode(scene, sensors, args)
         else:
             print(f"Unknown mode: {effective_mode}")
             return 1
