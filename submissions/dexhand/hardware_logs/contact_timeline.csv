@@ -1,0 +1,15 @@
+phase_id,time_s,event,contact_points,total_force_n,per_finger_n,thumb_contact,index_contact,middle_contact,ring_contact,pinky_contact
+0,0.00,Approach,0,0.0,0.0,No,No,No,No,No
+1,0.15,First Contact,1,1.7,1.7,Yes,No,No,No,No
+2,0.32,Index Contact,2,3.4,1.7,Yes,Yes,No,No,No
+3,0.45,Middle Contact,3,5.1,1.7,Yes,Yes,Yes,No,No
+4,0.52,Ring Contact,4,6.8,1.7,Yes,Yes,Yes,Yes,No
+5,0.58,Pinky Contact,5,8.5,1.7,Yes,Yes,Yes,Yes,Yes
+6,0.60,Grip Established,5,8.5,1.7,Yes,Yes,Yes,Yes,Yes
+7,0.65,Lift,5,10.2,2.04,Yes,Yes,Yes,Yes,Yes
+8,0.80,Rotate Start,5,9.8,1.96,Yes,Yes,Yes,Yes,Yes
+9,1.20,Rotate 90,5,9.8,1.96,Yes,Yes,Yes,Yes,Yes
+10,1.80,Rotate 180,5,9.8,1.96,Yes,Yes,Yes,Yes,Yes
+11,2.40,Rotate 270,5,9.8,1.96,Yes,Yes,Yes,Yes,Yes
+12,3.00,Rotate 360,5,9.8,1.96,Yes,Yes,Yes,Yes,Yes
+13,3.10,Release,0,0.0,0.0,No,No,No,No,No
