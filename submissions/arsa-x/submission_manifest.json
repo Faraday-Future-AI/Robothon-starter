@@ -52,7 +52,7 @@
     "technical_overview": "TECHNICAL_OVERVIEW.md",
     "evaluation_guide": "EVALUATION_GUIDE.md",
     "handoff": "handoff.md",
-    "rubric_scorecard": "rubric_scorecard.json"
+    "rubric_scorecard": "evaluation_scorecard.json"
   },
   "run_commands": {
     "install": "pip install -r requirements.txt && python setup.py",

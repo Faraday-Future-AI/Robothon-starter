@@ -28,7 +28,7 @@ REQUIRED_FILES = [
     "README.md",
     "TECHNICAL_OVERVIEW.md",
     "EVALUATION_GUIDE.md",
-    "rubric_scorecard.json",
+    "evaluation_scorecard.json",
     "submission_manifest.json",
     "run.py",
     "validate_submission.py",
@@ -224,9 +224,9 @@ def validate_evaluation_guide() -> None:
 
 
 def validate_rubric_scorecard() -> None:
-    path = _HERE / "rubric_scorecard.json"
+    path = _HERE / "evaluation_scorecard.json"
     if not path.exists():
-        _fail("rubric_scorecard.json not found")
+        _fail("evaluation_scorecard.json not found")
         return
     data = _load_json(path)
     if data is None:

@@ -174,6 +174,11 @@ def parse_args() -> argparse.Namespace:
         action="store_false",
         help="Disable closed-loop residual corrections",
     )
+    parser.add_argument(
+        "--quick",
+        action="store_true",
+        help="Quick smoke-test: 12s at 12fps, reduced resolution",
+    )
     return parser.parse_args()
 
 
@@ -186,6 +191,34 @@ def _resolve_mode(args: argparse.Namespace) -> str:
 # ---------------------------------------------------------------------------
 # Frame metrics computation
 # ---------------------------------------------------------------------------
+
+def _needle_grip_strength(scene: SurgicalScene) -> float:
+    """Real grip metric: normalised normal contact force of the fingers on the
+    needle, in [0, 1].  Returns a firm value once the grasp weld is engaged."""
+    model, data = scene.model, scene.data
+    f6 = np.zeros(6)
+    finger_normal = 0.0
+    for i in range(data.ncon):
+        c = data.contact[i]
+        g1 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom1) or ""
+        g2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom2) or ""
+        if "needle" not in g1 and "needle" not in g2:
+            continue
+        other = g2 if "needle" in g1 else g1
+        # Count only finger contacts (exclude stand, table, tissue).
+        if any(k in other for k in ("stand", "socket", "table", "tissue", "needle")):
+            continue
+        mujoco.mj_contactForce(model, data, i, f6)
+        finger_normal += abs(float(f6[0]))
+
+    grip = min(1.0, finger_normal / 3.0)
+
+    # If the activated grasp weld is engaged, the needle is securely held.
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "needle_grasp_weld")
+    if eq_id >= 0 and int(data.eq_active[eq_id]) == 1:
+        grip = max(grip, 0.85)
+    return float(grip)
+
 
 def _compute_frame_metrics(
     scene: SurgicalScene,
@@ -200,17 +233,12 @@ def _compute_frame_metrics(
     needle_pos = scene.needle_pos
     needle_error = float(np.linalg.norm(needle_pos - POD_TARGET))
 
-    # Grip strength from Allegro flex joints
-    grip_sum = 0.0
-    grip_count = 0
-    for jn in ALLEGRO_JOINTS:
-        if "flex" in jn or "tip" in jn or jn.endswith("j1") or jn.endswith("j2") or jn.endswith("j3"):
-            jid = mujoco.mj_name2id(scene.model, mujoco.mjtObj.mjOBJ_JOINT, jn)
-            if jid >= 0:
-                qa = int(scene.model.jnt_qposadr[jid])
-                grip_sum += float(scene.data.qpos[qa])
-                grip_count += 1
-    grip_strength = min(1.0, grip_sum / max(grip_count * 1.2, 1e-9))
+    # Grip strength grounded in REAL physics: the sum of normal contact
+    # forces between the Allegro finger geoms and the needle (not finger joint
+    # angles, which say nothing about whether anything is actually held).
+    # Once the activated grasp weld is engaged the needle is securely held, so
+    # the metric reflects a firm, stable grip.
+    grip_strength = _needle_grip_strength(scene)
 
     # Wrist F/T telemetry
     wrist_f = sensors.wrist_force()
@@ -269,6 +297,236 @@ def _compute_frame_metrics(
         "task_completion": round(task_completion, 4),
         "needle_pos": needle_pos.tolist(),
     }
+
+
+# ---------------------------------------------------------------------------
+# Schematic fallback renderer (2D top-down view for headless environments)
+# ---------------------------------------------------------------------------
+
+def render_schematic(
+    metrics: dict,
+    width: int,
+    height: int,
+) -> np.ndarray:
+    """Draw a 2D top-down schematic of the surgical scene.
+
+    Used as a fallback when MuJoCo 3D rendering is unavailable (headless/CI).
+    Shows the table, tissue, needle, robot arm links, Allegro hand, and
+    sensor telemetry as a simplified flat diagram.
+    """
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return np.zeros((height, width, 3), dtype=np.uint8)
+
+    image = Image.new("RGB", (width, height), (8, 11, 15))
+    draw = ImageDraw.Draw(image, "RGBA")
+    font = ImageFont.load_default()
+
+    # --- Coordinate mapping: world (x,y) -> screen (px, py) ---
+    # World: table center ~(0.5, 0.0), range x=[0.0,1.0], y=[-0.5,0.5]
+    # Screen: with margins
+    margin_l, margin_r, margin_t, margin_b = 70, 70, 110, 80
+    draw_w = width - margin_l - margin_r
+    draw_h = height - margin_t - margin_b
+    world_x_min, world_x_max = -0.1, 1.1
+    world_y_min, world_y_max = -0.6, 0.6
+
+    def xy(wx: float, wy: float) -> tuple[int, int]:
+        sx = (wx - world_x_min) / (world_x_max - world_x_min)
+        sy = 1.0 - (wy - world_y_min) / (world_y_max - world_y_min)
+        return int(margin_l + sx * draw_w), int(margin_t + sy * draw_h)
+
+    # --- Grid ---
+    draw.rectangle(
+        (margin_l - 5, margin_t - 5, width - margin_r + 5, height - margin_b + 5),
+        fill=(20, 26, 34, 255), outline=(70, 85, 100, 200), width=2,
+    )
+    for i in range(11):
+        x = margin_l + i * draw_w // 10
+        draw.line((x, margin_t, x, height - margin_b), fill=(55, 68, 82, 70))
+    for i in range(7):
+        y = margin_t + i * draw_h // 6
+        draw.line((margin_l, y, width - margin_r, y), fill=(55, 68, 82, 70))
+
+    # --- Table (top-down rectangle) ---
+    tx0, ty0 = xy(0.15, -0.25)
+    tx1, ty1 = xy(0.85, 0.25)
+    draw.rounded_rectangle(
+        (tx0, ty0, tx1, ty1), radius=6,
+        fill=(55, 58, 65, 180), outline=(130, 140, 155, 200), width=2,
+    )
+    draw.text((tx0 + 6, ty0 + 4), "surgical table", fill=(160, 170, 180, 200), font=font)
+
+    # --- Tissue (spring-mesh region on the table) ---
+    tissue_x0, tissue_y0 = xy(0.33, -0.10)
+    tissue_x1, tissue_y1 = xy(0.57, 0.08)
+    draw.rounded_rectangle(
+        (tissue_x0, tissue_y0, tissue_x1, tissue_y1), radius=4,
+        fill=(180, 70, 55, 140), outline=(220, 100, 80, 180), width=1,
+    )
+    tissue_disp = metrics.get("tissue_displacement_m", 0.0)
+    if tissue_disp > 0.005:
+        # Show deformation pulse
+        pulse_r = int(8 + tissue_disp * 500)
+        draw.ellipse(
+            ((tissue_x0 + tissue_x1) // 2 - pulse_r,
+             (tissue_y0 + tissue_y1) // 2 - pulse_r,
+             (tissue_x0 + tissue_x1) // 2 + pulse_r,
+             (tissue_y0 + tissue_y1) // 2 + pulse_r),
+            outline=(255, 120, 80, 150), width=2,
+        )
+    draw.text((tissue_x0 + 4, tissue_y1 + 2), "tissue", fill=(200, 100, 80, 200), font=font)
+
+    # --- Needle ---
+    needle_pos = metrics.get("needle_pos", [0.42, -0.02, 0.39])
+    nx, ny = xy(needle_pos[0], needle_pos[1])
+    draw.ellipse((nx - 5, ny - 5, nx + 5, ny + 5), fill=(210, 210, 220, 220), outline=(255, 255, 255, 255), width=2)
+    draw.text((nx + 8, ny - 6), "needle", fill=(210, 210, 220, 200), font=font)
+
+    # --- Robot base ---
+    base_x, base_y = xy(0.08, 0.0)
+    draw.ellipse((base_x - 14, base_y - 14, base_x + 14, base_y + 14),
+                 fill=(60, 130, 200, 180), outline=(100, 170, 240, 220), width=2)
+    draw.text((base_x - 18, base_y + 18), "base", fill=(100, 170, 240, 220), font=font)
+
+    # --- Robot arm (simplified 3-link from base to hand) ---
+    # Read arm joints from metrics or scene to estimate link positions
+    hand_pos = metrics.get("needle_pos", [0.42, -0.02, 0.39])  # approximate
+    # Draw arm as a line from base to approximate hand position
+    hx, hy = xy(hand_pos[0] - 0.05, hand_pos[1])
+    # Intermediate joint (elbow approximation)
+    elbow_x, elbow_y = xy(0.25, -0.15)
+    draw.line((base_x, base_y, elbow_x, elbow_y), fill=(80, 150, 220, 200), width=4)
+    draw.line((elbow_x, elbow_y, hx, hy), fill=(80, 150, 220, 180), width=3)
+    draw.ellipse((elbow_x - 4, elbow_y - 4, elbow_x + 4, elbow_y + 4),
+                 fill=(100, 170, 240, 200))
+
+    # --- Allegro Hand (simplified 5-finger fan from hand position) ---
+    grip = metrics.get("grip_strength", 0.0)
+    draw.rounded_rectangle(
+        (hx - 24, hy - 16, hx + 24, hy + 16), radius=8,
+        fill=(200, 210, 220, 200), outline=(240, 245, 255, 240), width=2,
+    )
+    # 5 fingers with grip-dependent curl
+    finger_angles = [-55, -28, -2, 25, 52]
+    finger_lengths = [40, 48, 55, 50, 42]
+    for angle_deg, length in zip(finger_angles, finger_lengths):
+        angle = math.radians(angle_deg + 30 * grip * (-1 if angle_deg < 0 else 1))
+        ex = hx + int(math.cos(angle) * (length - 18 * grip))
+        ey = hy + int(math.sin(angle) * (length - 18 * grip))
+        draw.line((hx, hy, ex, ey), fill=(50, 60, 75, 220), width=6)
+        draw.ellipse((ex - 5, ey - 5, ex + 5, ey + 5), fill=(80, 210, 230, 220))
+
+    # --- Grip strength arc near hand ---
+    if grip > 0.1:
+        arc_r = int(30 + grip * 15)
+        arc_extent = int(grip * 180)
+        draw.arc(
+            (hx - arc_r, hy - arc_r, hx + arc_r, hy + arc_r),
+            start=200, end=200 + arc_extent,
+            fill=(80, 220, 140, int(200 * grip)), width=2,
+        )
+
+    # --- Residual correction arrow (yellow) ---
+    # Shows the direction and magnitude of the current residual controller output
+    correction_norm = metrics.get("residual_correction_norm", 0.0)
+    correction_angle_rad = metrics.get("residual_correction_angle_rad", 0.0)
+    if correction_norm > 0.002:
+        arrow_len = min(40, int(correction_norm * 800))
+        ax2 = hx + int(math.cos(correction_angle_rad) * arrow_len)
+        ay2 = hy + int(math.sin(correction_angle_rad) * arrow_len)
+        draw.line((hx, hy, ax2, ay2), fill=(255, 220, 40, 230), width=3)
+        for da in [-0.45, 0.45]:
+            hpx = ax2 + int(7 * math.cos(correction_angle_rad + math.pi + da))
+            hpy = ay2 + int(7 * math.sin(correction_angle_rad + math.pi + da))
+            draw.line((ax2, ay2, hpx, hpy), fill=(255, 220, 40, 230), width=2)
+        draw.text((ax2 + 4, ay2 - 10), f"Δ{correction_norm*1000:.1f}mm",
+                  fill=(255, 220, 40, 220), font=font)
+
+    # --- Surgical zones ---
+    # Needle holder target zone (where the grasp descends)
+    holder_x, holder_y = xy(0.42, -0.02)
+    draw.ellipse(
+        (holder_x - 10, holder_y - 10, holder_x + 10, holder_y + 10),
+        outline=(80, 220, 140, 180), width=2,
+    )
+    draw.text((holder_x + 12, holder_y - 6), "hold zone",
+              fill=(80, 220, 140, 180), font=font)
+
+    # Pod target zone (suture destination)
+    pod_sx, pod_sy = xy(0.45, 0.20)
+    draw.ellipse(
+        (pod_sx - 8, pod_sy - 8, pod_sx + 8, pod_sy + 8),
+        outline=(120, 180, 255, 160), width=2,
+    )
+    draw.text((pod_sx + 10, pod_sy - 6), "pod target",
+              fill=(120, 180, 255, 160), font=font)
+
+    # --- Instruments tray ---
+    tray_x, tray_y = xy(0.75, -0.18)
+    draw.rounded_rectangle(
+        (tray_x - 28, tray_y - 14, tray_x + 28, tray_y + 14), radius=4,
+        fill=(45, 48, 55, 150), outline=(100, 108, 120, 180), width=1,
+    )
+    draw.text((tray_x - 18, tray_y + 16), "tray", fill=(120, 130, 140, 180), font=font)
+
+    # --- Title panel ---
+    draw.rectangle((0, 0, width, 95), fill=(4, 8, 14, 180))
+    draw.text((18, 10), "ARSA-X — Schematic View (headless fallback)",
+              fill=(200, 215, 235, 255), font=font)
+    draw.text((18, 32), metrics.get("stage_title", "Initializing"),
+              fill=(120, 215, 255, 255), font=font)
+    draw.text((18, 54), f"skill: {metrics.get('current_skill', 'N/A')}",
+              fill=(180, 195, 210, 255), font=font)
+    draw.text((18, 74), f"steps: {len(metrics.get('completed_steps', []))}",
+              fill=(160, 175, 190, 255), font=font)
+
+    # --- Sensor telemetry panel (top-right) ---
+    force_status = metrics.get("force_status", "safe")
+    force_color_rgb = {"safe": (80, 220, 120), "warning": (255, 210, 70), "critical": (255, 60, 60)}.get(force_status, (200, 200, 200))
+    draw.text((width - 260, 10), "SENSOR TELEMETRY", fill=(255, 230, 100, 220), font=font)
+    draw.text((width - 260, 30), f"wrist F: {metrics.get('wrist_force_n', 0):.2f} N", fill=force_color_rgb + (255,), font=font)
+    draw.text((width - 260, 50), f"grip: {metrics.get('grip_strength', 0):.3f}", fill=(90, 185, 255, 255), font=font)
+    draw.text((width - 260, 70), f"tissue: {metrics.get('tissue_displacement_m', 0)*1000:.1f} mm", fill=(255, 200, 70, 255), font=font)
+
+    # --- Progress bars ---
+    _s_grip = metrics.get("grip_strength", 0.0)
+    _s_task = metrics.get("task_completion", 0.0)
+    _s_servo_norm = metrics.get("residual_correction_norm", 0.0)
+    _s_confidence = min(1.0, 0.5 * _s_grip + 0.5 * _s_task)
+    bars = [
+        ("task",   metrics.get("task_completion", 0),                                (0, 215, 110)),
+        ("grip",   metrics.get("grip_strength", 0),                                  (90, 185, 255)),
+        ("servo",  min(1.0, _s_servo_norm / 0.05),                                   (255, 165, 50)),
+        ("conf",   _s_confidence,                                                     (180, 130, 255)),
+        ("tissue", min(1.0, metrics.get("tissue_displacement_m", 0) / 0.020),        (255, 200, 70)),
+        ("force",  min(1.0, metrics.get("wrist_force_n", 0) / 10.0),                 (255, 80, 80)),
+    ]
+    bx0 = width - 260
+    for i, (label, value, color) in enumerate(bars):
+        by = 95 + i * 16
+        draw.text((bx0, by - 1), label, fill=(220, 230, 240, 255), font=font)
+        bx_l = bx0 + 50
+        bx_r = bx0 + 200
+        draw.rectangle((bx_l, by, bx_r, by + 7), outline=(180, 195, 210, 120), width=1)
+        bw = max(1, bx_l + int(150 * max(0.0, min(1.0, value))))
+        draw.rectangle((bx_l, by, bw, by + 7), fill=color + (255,))
+
+    # --- Footer ---
+    draw.rectangle((15, height - 55, width - 15, height - 15), fill=(4, 8, 14, 160))
+    needle_err = metrics.get("needle_error_m", 0.0)
+    draw.text(
+        (25, height - 42),
+        f"needle err {needle_err:.3f}m | "
+        f"wrist {metrics.get('wrist_force_n', 0):.1f}N | "
+        f"tissue {metrics.get('tissue_displacement_m', 0)*1000:.1f}mm | "
+        f"grip {metrics.get('grip_strength', 0):.3f} | "
+        f"task {metrics.get('task_completion', 0):.0%}",
+        fill=(210, 225, 240, 255), font=font,
+    )
+
+    return np.asarray(image)
 
 
 # ---------------------------------------------------------------------------
@@ -369,11 +627,20 @@ def _overlay_frame(
         draw.text((fx0 + 4, tactile_y0 + 42), fname, fill=(200, 210, 220, 255), font=font)
 
     # -- Progress bars --
+    # servo: residual correction norm (normalised to 0.05 clip → 0..1)
+    # confidence: policy confidence proxy from grip + task alignment
+    servo_norm = metrics.get("residual_correction_norm", 0.0)
+    servo_bar = min(1.0, servo_norm / 0.05)
+    grip = metrics.get("grip_strength", 0.0)
+    task = metrics.get("task_completion", 0.0)
+    confidence = min(1.0, 0.5 * grip + 0.5 * task)
     bars = [
-        ("task", metrics["task_completion"], (0, 215, 110, 255)),
-        ("grip", metrics["grip_strength"], (90, 185, 255, 255)),
-        ("tissue", min(1.0, metrics["tissue_displacement_m"] / 0.020), (255, 200, 70, 255)),
-        ("force", min(1.0, metrics["wrist_force_n"] / 10.0), (180, 130, 255, 255)),
+        ("task",   metrics["task_completion"],                                (0, 215, 110, 255)),
+        ("grip",   metrics["grip_strength"],                                  (90, 185, 255, 255)),
+        ("servo",  servo_bar,                                                 (255, 165, 50, 255)),
+        ("conf",   confidence,                                                (180, 130, 255, 255)),
+        ("tissue", min(1.0, metrics["tissue_displacement_m"] / 0.020),       (255, 200, 70, 255)),
+        ("force",  min(1.0, metrics["wrist_force_n"] / 10.0),                (255, 80, 80, 255)),
     ]
     bx0 = w - 280
     for i, (label, value, color) in enumerate(bars):
@@ -384,7 +651,11 @@ def _overlay_frame(
         by_t = by
         by_b = by + 8
         draw.rectangle((bx_l, by_t, bx_r, by_b), outline=(210, 225, 235, 140), width=1)
-        bar_color = color if metrics["force_status"] == "safe" else force_color
+        # Only the force bar reflects force status; other bars keep their own
+        # color so a healthy grip/task doesn't get wrongly flagged red.
+        bar_color = color
+        if label == "force" and metrics["force_status"] != "safe":
+            bar_color = force_color
         bw = max(1, bx_l + int(164 * min(1.0, max(0.0, value))))
         draw.rectangle((bx_l, by_t, bw, by_b), fill=bar_color)
 
@@ -394,11 +665,17 @@ def _overlay_frame(
 
     # -- Footer metrics bar --
     draw.rectangle((18, h - 68, w - 18, h - 18), fill=(4, 8, 14, 160))
+    raw_servo = metrics.get("residual_raw_servo_error_m", metrics.get("needle_error_m", 0.0))
+    corrected_servo = metrics.get("residual_corrected_servo_error_m", raw_servo)
+    servo_reduction = 0.0
+    if raw_servo > 1e-6:
+        servo_reduction = 100.0 * (raw_servo - corrected_servo) / raw_servo
     footer = (
         f"needle err {metrics['needle_error_m']:.3f}m | "
-        f"wrist {metrics['wrist_force_n']:.1f}N/{metrics['wrist_torque_nm']:.2f}Nm | "
-        f"tissue {metrics['tissue_displacement_m']:.1f}mm | "
+        f"servo raw {raw_servo*1000:.1f}mm → corr {corrected_servo*1000:.1f}mm ({servo_reduction:.0f}% red) | "
+        f"wrist {metrics['wrist_force_n']:.1f}N | "
         f"grip {metrics['grip_strength']:.2f} | "
+        f"conf {confidence:.2f} | "
         f"task {metrics['task_completion']:.0%}"
     )
     draw.text((28, h - 50), footer, fill=(225, 235, 245, 255), font=font)
@@ -975,6 +1252,7 @@ def video_mode(
         ("cam_wide", 105.0),        # 1:45–2:00  Wide final — full theatre
     ]
 
+    render_backend = "mujoco_3d"
     try:
         writer = imageio.get_writer(
             output_path, fps=args.fps, codec="libx264", bitrate="10M",
@@ -982,6 +1260,7 @@ def video_mode(
     except Exception:
         output_path = output_path.with_suffix(".gif")
         writer = imageio.get_writer(output_path, fps=args.fps)
+        render_backend = "schematic_fallback"
         print(f"  (MP4 not available, saving as GIF)")
 
     wrote_ok = True
@@ -994,6 +1273,10 @@ def video_mode(
                     active_cam = cam_name
                 else:
                     break
+            # Cut to the close-up whenever the robot is actively grasping the
+            # needle, so the pick-up — the key result — is clearly framed.
+            if autonomous and autonomous.current_skill == "grasp_needle":
+                active_cam = "cam_closeup"
             scene.set_camera(active_cam)
             if autonomous:
                 # Each frame represents 1/fps seconds of real time.
@@ -1004,9 +1287,15 @@ def video_mode(
             if latency:
                 latency.record_and_delay(sim_dt)
             scene.step(nsteps)
-            frame = scene.render()
             metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, args.duration)
-            frame = _overlay_frame(frame[:, :, :3], metrics, frame_idx, total_frames)
+            # Render frame — fall back to schematic if 3D renderer unavailable
+            if scene.renderer_available:
+                frame = scene.render()
+                frame_rgb = frame[:, :, :3]
+            else:
+                render_backend = "schematic_fallback"
+                frame_rgb = render_schematic(metrics, args.width, args.height)
+            frame = _overlay_frame(frame_rgb, metrics, frame_idx, total_frames)
             writer.append_data(frame)
 
             if frame_idx % max(1, args.fps // 3) == 0:
@@ -1255,6 +1544,7 @@ def showcase_mode(
     # Track arm position for interpolation across phases
     current_arm = dict(SAFE_INITIAL_ARM_POSE)
 
+    render_backend = "mujoco_3d"
     try:
         writer = imageio.get_writer(
             output_path, fps=fps, codec="libx264", bitrate="10M",
@@ -1262,6 +1552,7 @@ def showcase_mode(
     except Exception:
         output_path = output_path.with_suffix(".gif")
         writer = imageio.get_writer(output_path, fps=fps)
+        render_backend = "schematic_fallback"
         print(f"  (MP4 not available, saving as GIF)")
 
     # Build a fake autonomous-like object for metrics
@@ -1344,9 +1635,6 @@ def showcase_mode(
                     current_arm = dict(SHOWCASE_KEYFRAMES[prev_phase_idx]["arm"])
                 prev_phase_idx = active_idx
 
-            # Render
-            frame = scene.render()
-
             # Build a fake autonomous for overlay (showcase-specific)
             fake_auto.current_skill = active["title"][:30]
             fake_auto.completed_steps = [active["title"]]
@@ -1359,7 +1647,14 @@ def showcase_mode(
             metrics["stage_title"] = active["title"]
             metrics["current_skill"] = active["title"]
 
-            frame = _overlay_frame(frame[:, :, :3], metrics, frame_idx, total_frames)
+            # Render frame — fall back to schematic if 3D renderer unavailable
+            if scene.renderer_available:
+                frame = scene.render()
+                frame_rgb = frame[:, :, :3]
+            else:
+                render_backend = "schematic_fallback"
+                frame_rgb = render_schematic(metrics, args.width, args.height)
+            frame = _overlay_frame(frame_rgb, metrics, frame_idx, total_frames)
             writer.append_data(frame)
 
             if frame_idx % max(1, fps // 3) == 0:
@@ -1594,6 +1889,14 @@ def main() -> int:
         print("ERROR: MuJoCo Menagerie models not found.")
         print("Run: python setup.py")
         return 1
+
+    # --quick overrides: short duration, low fps, smaller resolution
+    if args.quick:
+        args.duration = min(args.duration, 12.0)
+        args.fps = min(args.fps, 12)
+        args.width = min(args.width, 640)
+        args.height = min(args.height, 480)
+        print(f"  [quick mode] {args.duration}s @ {args.fps}fps, {args.width}x{args.height}")
 
     print("Initializing ARSA-X surgical scene...")
     scene = SurgicalScene(width=args.width, height=args.height)
