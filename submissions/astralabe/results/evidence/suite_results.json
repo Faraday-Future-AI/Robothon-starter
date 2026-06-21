@@ -1,0 +1,188 @@
+[
+  {
+    "task": "T1",
+    "name": "Platen force regulation",
+    "family": "force",
+    "target_N": 4.0,
+    "measured_N": 3.997,
+    "rmse_N": 0.0126,
+    "fingers_in_contact": 3,
+    "gate": "RMSE < 0.10 N and >=2 fingers",
+    "passed": true
+  },
+  {
+    "task": "T2",
+    "name": "Delicate touch (fine force)",
+    "family": "force",
+    "target_N": 0.5,
+    "measured_N": 0.5,
+    "rmse_N": 0.0157,
+    "gate": "RMSE < 0.05 N at 0.5 N setpoint",
+    "passed": true
+  },
+  {
+    "task": "T3",
+    "name": "Firm seat (high force)",
+    "family": "force",
+    "target_N": 8.0,
+    "measured_N": 8.001,
+    "rmse_N": 0.0117,
+    "gate": "reaches 8 N, RMSE < 0.2 N",
+    "passed": true
+  },
+  {
+    "task": "T4",
+    "name": "Force staircase track",
+    "family": "force",
+    "levels": [
+      {
+        "target_N": 2.0,
+        "measured_N": 2.003,
+        "rmse_N": 0.0122
+      },
+      {
+        "target_N": 4.0,
+        "measured_N": 4.002,
+        "rmse_N": 0.0077
+      },
+      {
+        "target_N": 6.0,
+        "measured_N": 6.003,
+        "rmse_N": 0.0081
+      }
+    ],
+    "gate": "every level RMSE < 0.15 N",
+    "passed": true
+  },
+  {
+    "task": "T5",
+    "name": "Three-finger coordinated pinch",
+    "family": "force",
+    "target_N": 3.0,
+    "measured_N": 2.994,
+    "rmse_N": 0.0135,
+    "fingers_in_contact": 2,
+    "gate": "RMSE < 0.12 N with finger subset",
+    "passed": true
+  },
+  {
+    "task": "T6",
+    "name": "Force-threshold seat + detent",
+    "family": "force",
+    "seat_target_N": 5.0,
+    "seat_measured_N": 5.0,
+    "detent_target_N": 2.0,
+    "detent_measured_N": 2.001,
+    "gate": "seated >= target, detent within 0.3 N",
+    "passed": true
+  },
+  {
+    "task": "T7",
+    "name": "Coarse dial slew",
+    "family": "rotary",
+    "target_deg": -22.0,
+    "final_deg": -22.239,
+    "error_deg": -0.239,
+    "strokes": 21,
+    "gate": "|error| < 2.0 deg",
+    "passed": true
+  },
+  {
+    "task": "T8",
+    "name": "Fine dial index + hold (HERO)",
+    "family": "rotary",
+    "target_deg": -12.5,
+    "final_deg": -12.301,
+    "error_deg": 0.199,
+    "hold_drift_deg": 0.0046,
+    "strokes": 12,
+    "gate": "|error| < 1.0 deg and hold drift < 0.5 deg",
+    "passed": true
+  },
+  {
+    "task": "T9",
+    "name": "Filter-wheel slot index",
+    "family": "rotary",
+    "slots": [
+      {
+        "slot_deg": 6.0,
+        "reached_deg": 6.22,
+        "error_deg": 0.224
+      },
+      {
+        "slot_deg": 12.0,
+        "reached_deg": 11.74,
+        "error_deg": -0.258
+      },
+      {
+        "slot_deg": 18.0,
+        "reached_deg": 18.21,
+        "error_deg": 0.207
+      },
+      {
+        "slot_deg": 24.0,
+        "reached_deg": 23.72,
+        "error_deg": -0.275
+      }
+    ],
+    "gate": "every slot |error| < 1.5 deg",
+    "passed": true
+  },
+  {
+    "task": "T10",
+    "name": "Large-range index",
+    "family": "rotary",
+    "target_deg": -40.0,
+    "final_deg": -39.951,
+    "error_deg": 0.049,
+    "strokes": 37,
+    "gate": "|error| < 2.5 deg over 40 deg",
+    "passed": true
+  },
+  {
+    "task": "T11",
+    "name": "Anti-slip stall proof (HERO)",
+    "family": "rotary/honesty",
+    "driven_with_contact_deg": 10.14,
+    "moved_without_contact_deg": 0.0047,
+    "interpretation": "a directly-actuated (faked) hinge cannot stall when finger force is removed",
+    "gate": "turns >5 deg with contact, <1 deg without",
+    "passed": true
+  },
+  {
+    "task": "T12",
+    "name": "Disturbance rejection",
+    "family": "rotary",
+    "setpoint_deg": -15.61,
+    "disturbance_bump_deg": 3.89,
+    "recovered_error_deg": 0.557,
+    "recovery_strokes": 3,
+    "gate": "bump > 2 deg, recovered within 2 deg",
+    "passed": true
+  },
+  {
+    "task": "T13",
+    "name": "Full calibration sequence",
+    "family": "composition",
+    "subtasks": [
+      {
+        "task": "T1",
+        "passed": true
+      },
+      {
+        "task": "T7",
+        "passed": true
+      },
+      {
+        "task": "T8",
+        "passed": true
+      },
+      {
+        "task": "T6",
+        "passed": true
+      }
+    ],
+    "gate": "every sub-gate passes",
+    "passed": true
+  }
+]

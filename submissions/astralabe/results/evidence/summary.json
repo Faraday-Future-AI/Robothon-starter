@@ -1,0 +1,29 @@
+{
+  "total": 13,
+  "passed": 13,
+  "success_rate": 1.0,
+  "repeatability_rotary": {
+    "trials": 10,
+    "target_span_deg": [
+      8.0,
+      40.0
+    ],
+    "abs_error_deg_mean": 0.29,
+    "abs_error_deg_ci95": 0.112,
+    "abs_error_deg_max": 0.503,
+    "hold_drift_deg_mean": 0.0047,
+    "success_rate": 1.0
+  },
+  "repeatability_force": {
+    "trials": 10,
+    "target_span_N": [
+      1.0,
+      7.0
+    ],
+    "abs_error_N_mean": 0.0021,
+    "abs_error_N_ci95": 0.0008,
+    "rmse_N_mean": 0.0112,
+    "success_rate": 1.0
+  },
+  "wall_seconds": 6.7
+}

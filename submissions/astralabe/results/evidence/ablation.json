@@ -1,0 +1,15 @@
+{
+  "trials": 8,
+  "dial_target_deg": 18.0,
+  "force_target_N": 4.0,
+  "rotary": {
+    "closed_loop_abs_err_deg": 0.294,
+    "open_loop_abs_err_deg": 1.999
+  },
+  "force": {
+    "closed_loop_abs_err_N": 0.004,
+    "open_loop_abs_err_N": 7.876,
+    "sensor_cut_abs_err_N": 5.155
+  },
+  "verdict": "closed-loop tracks the target across randomized physics; open-loop and sensor-cut do not"
+}

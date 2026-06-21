@@ -1,0 +1,15 @@
+{
+  "trials": 8,
+  "target_span_deg": [
+    8.0,
+    40.0
+  ],
+  "feed_forward_abs_err_deg_mean": 0.0405,
+  "feed_forward_abs_err_deg_worst": 0.0881,
+  "feed_forward_strokes_mean": 21.5,
+  "closed_loop_abs_err_deg_mean": 0.3391,
+  "closed_loop_abs_err_deg_worst": 0.5378,
+  "closed_loop_strokes_mean": 21.1,
+  "precision_gain_x": 8.38,
+  "verdict": "the calibration data fit a final partial-stroke that lands the residual -> arc-minute precision, still un-actuated and closed-loop on qpos"
+}

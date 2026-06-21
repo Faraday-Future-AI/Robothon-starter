@@ -1,0 +1,23 @@
+name: astralabe-ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Run tests (suite + honesty audit + robustness)
+        run: pytest -q
+      - name: One-command smoke (suite 13/13 + audit 7/7)
+        run: python run.py --quick
