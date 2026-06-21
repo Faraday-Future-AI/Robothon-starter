@@ -39,6 +39,8 @@ class ForceController:
         self.use_thumb = use_thumb
         self.flex = {f: 0.0 for f in self.fingers}
         self.target = {f: 0.0 for f in self.fingers}
+        self.wrist_target = 0.0          # goc wrist roll dat (rad) — servo giu, mac dinh 0
+        self._last_contact_flex = {f: None for f in self.fingers}  # flex luc tiep xuc gan nhat (anti-windup)
         self._frames = frames
         self._renderer = renderer
         self._cam = cam
@@ -50,6 +52,8 @@ class ForceController:
     def reset(self):
         mujoco.mj_resetData(self.m, self.d)
         self.flex = {f: 0.0 for f in self.fingers}
+        self.wrist_target = 0.0
+        self._last_contact_flex = {f: None for f in self.fingers}
         self.telemetry = []
         self._k = 0
         mujoco.mj_forward(self.m, self.d)
@@ -63,6 +67,9 @@ class ForceController:
         if self.use_thumb:
             d.ctrl[meta.act["th"]["th_cmc"]] = _THUMB_OPP["th_cmc"]
             d.ctrl[meta.act["th"]["th_axl"]] = _THUMB_OPP["th_axl"]
+        # wrist roll servo: ctrl=goc dat (mac dinh 0 -> khoa nhu fixed-base)
+        if meta.wrist_act >= 0:
+            d.ctrl[meta.wrist_act] = self.wrist_target
 
     def force(self, f) -> float:
         return self.meta.contact_force(self.d, f)
@@ -73,6 +80,7 @@ class ForceController:
             "force": {f: self.force(f) for f in self.fingers},
             "target": dict(self.target),
             "flex": dict(self.flex),
+            "wrist": self.meta.wrist_angle(self.d),
         })
 
     def _maybe_frame(self):
@@ -91,16 +99,23 @@ class ForceController:
 
     # ---- vong dieu khien luc ----
     def _update_law(self):
-        """Cap nhat flex moi ngon: approach neu chua cham, P-control neu da cham."""
+        """Cap nhat flex moi ngon: approach neu chua cham, P-control neu da cham.
+        Anti-windup phuc hoi: khi ngon BI TRUOT (mat tiep xuc) va dang re-approach, KHONG ramp
+        flex vuot qua diem tiep xuc da biet + margin -> tranh tich luy flex roi SNAP vo vat khi
+        tiep xuc lai (vo part mong). Grip ban dau (chua tung cham) van ramp tu do nhu cu."""
         for f in self.fingers:
             fc = self.force(f)
             tgt = self.target[f]
             if tgt <= 0:
                 df = -APPROACH_RATE                      # nha ngon
             elif fc < CONTACT_EPS:
-                df = APPROACH_RATE                        # pha approach (chong windup)
+                df = APPROACH_RATE                        # pha approach
+                lc = self._last_contact_flex.get(f)
+                if lc is not None and self.flex[f] > lc + 0.06:
+                    df = 0.0                              # chong windup khi re-approach sau truot
             else:
                 df = float(np.clip(KP * (tgt - fc), -MAX_DFLEX, MAX_DFLEX))  # pha regulate
+                self._last_contact_flex[f] = self.flex[f]  # nho flex luc DANG tiep xuc
             self.flex[f] = float(np.clip(self.flex[f] + df, 0.0, FLEX_MAX))
 
     def regulate(self, targets, steps: int):
@@ -113,6 +128,32 @@ class ForceController:
             self._update_law()
             self.step(1)
         return self.report()
+
+    def reorient_hold(self, angle_rad: float, targets, steps: int):
+        """REORIENT-UNDER-FORCE (tich hop dexterity): vong dieu khien luc VAN giu setpoint
+        trong khi co tay quay vial di `angle_rad` roi ve 0 (sweep muot min-jerk). Chung minh
+        giu luc on dinh khi DANG thao tac (xoay vat) — nang luc 'true integration', an toan
+        vi vial van giu (khong tha roi). Tra ve max |luc-setpoint| trong luc sweep."""
+        if np.isscalar(targets):
+            self.target = {f: float(targets) for f in self.fingers}
+        else:
+            self.target = {f: float(targets.get(f, 0.0)) for f in self.fingers}
+        half = max(1, steps // 2)
+        max_dev = 0.0
+        for i in range(steps):
+            # min-jerk: 0 -> angle (nua dau), angle -> 0 (nua sau) — sweep muot, khong giat
+            if i < half:
+                s = i / half
+            else:
+                s = 1.0 - (i - half) / max(1, steps - half)
+            tau = 10 * s**3 - 15 * s**4 + 6 * s**5
+            self.wrist_target = float(angle_rad * tau)
+            self._update_law()           # force loop van chay binh thuong
+            self.step(1)
+            dev = max(abs(self.force(f) - self.target[f]) for f in self.fingers)
+            max_dev = max(max_dev, dev)
+        self.wrist_target = 0.0
+        return {"max_dev_N": max_dev, "report": self.report()}
 
     def open_loop_grip(self, fixed_flex: float, steps: int):
         """BASELINE khong feedback (ablation): dong ngon den flex CO DINH da hieu chinh cho

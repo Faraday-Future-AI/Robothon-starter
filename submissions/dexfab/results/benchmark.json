@@ -1,13 +1,18 @@
 {
   "summary": {
-    "n_trials": 69,
+    "n_trials": 84,
     "regulate_mean_rmse_N": 0.019,
     "regulate_mean_settle_s": 2.872,
     "fragile_crush_avoid_rate": 1.0,
     "fragile_min_margin_N": 1.05,
     "track_mean_rmse_N": 0.138,
     "disturb_mean_recovery_s": 0.103,
+    "disturb_mean_recovery_ms": 103.333,
     "disturb_mean_max_dev_N": 1.697,
+    "reorient_mean_rmse_N": 0.135,
+    "reorient_mean_angle_deg": 29.367,
+    "reorient_crush_avoid_rate": 1.0,
+    "integration_composite_score": 100.0,
     "ablation": {
       "trials": 30,
       "jitter_mm": 2.0,
@@ -317,6 +322,88 @@
       "margin_N": 2.51
     },
     {
+      "task": "reorient",
+      "workpiece": "rigid_block",
+      "target": 5.0,
+      "angle_deg": 30.0,
+      "seed": 0,
+      "reorient_rmse_N": 0.199,
+      "peak_N": 10.91,
+      "max_angle_deg": 29.4,
+      "crush_ok": null
+    },
+    {
+      "task": "reorient",
+      "workpiece": "pcb_module",
+      "target": 5.0,
+      "angle_deg": 30.0,
+      "seed": 0,
+      "reorient_rmse_N": 0.148,
+      "peak_N": 8.48,
+      "max_angle_deg": 29.4,
+      "crush_ok": true
+    },
+    {
+      "task": "reorient",
+      "workpiece": "glass_lens",
+      "target": 3.0,
+      "angle_deg": 30.0,
+      "seed": 0,
+      "reorient_rmse_N": 0.061,
+      "peak_N": 4.73,
+      "max_angle_deg": 29.4,
+      "crush_ok": true
+    },
+    {
+      "task": "reorient",
+      "workpiece": "foam_seal",
+      "target": 4.5,
+      "angle_deg": 30.0,
+      "seed": 0,
+      "reorient_rmse_N": 0.06,
+      "peak_N": 7.39,
+      "max_angle_deg": 29.4,
+      "crush_ok": true
+    },
+    {
+      "task": "integration",
+      "seed": 0,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.19
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.013
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 2.07
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 3.85
+        }
+      ]
+    },
+    {
       "task": "regulate",
       "workpiece": "rigid_block",
       "target": 3.0,
@@ -615,6 +702,88 @@
       "margin_N": 1.77
     },
     {
+      "task": "reorient",
+      "workpiece": "rigid_block",
+      "target": 5.0,
+      "angle_deg": 30.0,
+      "seed": 1,
+      "reorient_rmse_N": 0.309,
+      "peak_N": 10.36,
+      "max_angle_deg": 29.4,
+      "crush_ok": null
+    },
+    {
+      "task": "reorient",
+      "workpiece": "pcb_module",
+      "target": 5.0,
+      "angle_deg": 30.0,
+      "seed": 1,
+      "reorient_rmse_N": 0.008,
+      "peak_N": 5.05,
+      "max_angle_deg": 29.4,
+      "crush_ok": true
+    },
+    {
+      "task": "reorient",
+      "workpiece": "glass_lens",
+      "target": 3.0,
+      "angle_deg": 30.0,
+      "seed": 1,
+      "reorient_rmse_N": 0.163,
+      "peak_N": 5.37,
+      "max_angle_deg": 29.4,
+      "crush_ok": true
+    },
+    {
+      "task": "reorient",
+      "workpiece": "foam_seal",
+      "target": 4.5,
+      "angle_deg": 30.0,
+      "seed": 1,
+      "reorient_rmse_N": 0.072,
+      "peak_N": 6.69,
+      "max_angle_deg": 29.4,
+      "crush_ok": true
+    },
+    {
+      "task": "integration",
+      "seed": 1,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.041
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 2.03
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.46
+        }
+      ]
+    },
+    {
       "task": "regulate",
       "workpiece": "rigid_block",
       "target": 3.0,
@@ -911,6 +1080,88 @@
       "peak_N": 5.61,
       "crush_ok": true,
       "margin_N": 3.39
+    },
+    {
+      "task": "reorient",
+      "workpiece": "rigid_block",
+      "target": 5.0,
+      "angle_deg": 30.0,
+      "seed": 2,
+      "reorient_rmse_N": 0.239,
+      "peak_N": 9.98,
+      "max_angle_deg": 29.3,
+      "crush_ok": null
+    },
+    {
+      "task": "reorient",
+      "workpiece": "pcb_module",
+      "target": 5.0,
+      "angle_deg": 30.0,
+      "seed": 2,
+      "reorient_rmse_N": 0.167,
+      "peak_N": 8.2,
+      "max_angle_deg": 29.3,
+      "crush_ok": true
+    },
+    {
+      "task": "reorient",
+      "workpiece": "glass_lens",
+      "target": 3.0,
+      "angle_deg": 30.0,
+      "seed": 2,
+      "reorient_rmse_N": 0.144,
+      "peak_N": 4.87,
+      "max_angle_deg": 29.3,
+      "crush_ok": true
+    },
+    {
+      "task": "reorient",
+      "workpiece": "foam_seal",
+      "target": 4.5,
+      "angle_deg": 30.0,
+      "seed": 2,
+      "reorient_rmse_N": 0.053,
+      "peak_N": 6.52,
+      "max_angle_deg": 29.3,
+      "crush_ok": true
+    },
+    {
+      "task": "integration",
+      "seed": 2,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.2
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.031
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.92
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 70.0
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.46
+        }
+      ]
     }
   ]
 }

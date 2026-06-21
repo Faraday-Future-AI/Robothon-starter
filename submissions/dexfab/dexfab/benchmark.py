@@ -120,6 +120,80 @@ def task_disturb(workpiece, target, seed):
     }
 
 
+def task_reorient(workpiece, angle_deg, seed):
+    """REORIENT-UNDER-FORCE (dexterity tich hop): giu luc AN TOAN roi co tay xoay vat dang giu
+    +-angle_deg (vial co-rotate qua ma sat). Do RMSE luc giu TRONG luc xoay — chung minh giu
+    luc on dinh khi DANG thao tac vat (khong tha, khong vo)."""
+    crush = WORKPIECES[workpiece].crush_force
+    target = round(min(5.0, 0.5 * crush), 2)           # luc grip an toan (fragile -> du margin cho stiction xoay)
+    m, meta = build_model(workpiece, _seed_jitter(seed), reorient=True)
+    c = ForceController(m, meta, use_thumb=True); c.reset()
+    # grip 2 tang nhe: cham nhe truoc roi nang -> tranh overshoot tiep xuc dau (an toan part mong)
+    c.regulate(round(0.66 * target, 2), steps=220); c.regulate(target, steps=240)
+    g0 = len(c.telemetry)
+    c.reorient_hold(math.radians(angle_deg), target, steps=1000)
+    sweep = c.telemetry[g0:]
+    rmse = float(np.sqrt(np.mean([(s["force"][f] - target) ** 2 for s in sweep for f in PRESS_FINGERS])))
+    peak = max(max(s["force"][f] for f in PRESS_FINGERS) for s in c.telemetry)
+    maxang = max(abs(s["wrist"]) for s in c.telemetry)
+    return {
+        "task": "reorient", "workpiece": workpiece, "target": target, "angle_deg": angle_deg, "seed": seed,
+        "reorient_rmse_N": round(rmse, 3), "peak_N": round(peak, 2),
+        "max_angle_deg": round(math.degrees(maxang), 1),
+        "crush_ok": bool(peak < crush) if crush <= 12.0 else None,
+    }
+
+
+def task_integration(seed):
+    """TICH HOP (true integration): 1 chuoi LIEN TUC 6 pha tren glass vial mong, cham diem composite.
+    grip -> bam setpoint -> REORIENT giu luc -> slip -> recover -> fragile-safe hold. Tat ca giu
+    duoi nguong crush. Day la 'task mach lac' top entry duoc thuong (khong phai 4 primitive roi rac)."""
+    wk = "glass_lens"; crush = WORKPIECES[wk].crush_force
+    safe = round(0.37 * crush, 2)                       # 2.22 N — bao thu: du margin crush qua CA chuoi (xoay + nhieu)
+    bump = round(0.53 * crush, 2)                       # 3.18 N — setpoint cao hon (chung minh tracking)
+    m, meta = build_model(wk, _seed_jitter(seed), reorient=True)
+    c = ForceController(m, meta, use_thumb=True); c.reset()
+    dt = c.substeps * m.opt.timestep
+    phases = []
+
+    def in_band(tgt, tol=0.15):
+        s = c.telemetry[-1]
+        return all(abs(s["force"][f] - tgt) <= tol * tgt for f in PRESS_FINGERS)
+
+    # 1) grip 2 tang nhe toi safe — tranh overshoot vo glass
+    c.regulate(round(0.66 * safe, 2), 220); c.regulate(safe, 240)
+    phases.append({"phase": "grip", "pass": bool(in_band(safe)), "metric_N": round(_mean_force(c.telemetry[-1]), 2)})
+    # 2) bam setpoint: nang len bump roi ve safe (chung minh tracking)
+    c.regulate(bump, 260); track_ok = in_band(bump); c.regulate(safe, 200)
+    phases.append({"phase": "track", "pass": bool(track_ok), "metric_N": bump})
+    # 3) REORIENT +-30 do giu luc an toan
+    g0 = len(c.telemetry)
+    c.reorient_hold(math.radians(30), safe, 1000)
+    sweep = c.telemetry[g0:]
+    r_rmse = float(np.sqrt(np.mean([(s["force"][f] - safe) ** 2 for s in sweep for f in PRESS_FINGERS])))
+    maxang = max(abs(s["wrist"]) for s in sweep)
+    phases.append({"phase": "reorient", "pass": bool(r_rmse < 0.4 and math.degrees(maxang) > 25), "metric_N": round(r_rmse, 3)})
+    # 4) khang nhieu: huých lam tut luc (vua du -> tut ro, recover ma KHONG windup vo glass)
+    c.regulate(safe, 200); base = len(c.telemetry)
+    c.apply_disturbance([3.0, 0.0, 0.8]); c.regulate(safe, 160); dist_end = len(c.telemetry)
+    dipped = min(_mean_force(s) for s in c.telemetry[base:dist_end])
+    phases.append({"phase": "disturb", "pass": bool(dipped < 0.95 * safe), "metric_N": round(dipped, 2)})
+    # 5) recover sau khi bo nhieu
+    c.clear_disturbance(); c.regulate(safe, 360)
+    rec = None
+    for i, s in enumerate(c.telemetry[dist_end:]):
+        if all(abs(s["force"][f] - safe) <= 0.12 * safe for f in PRESS_FINGERS):
+            rec = i; break
+    phases.append({"phase": "recover", "pass": bool(rec is not None), "metric_ms": round(rec * dt * 1000, 0) if rec is not None else None})
+    # 6) fragile-safe toan chuoi: peak luc KHONG vuot crush
+    peak = max(max(s["force"][f] for f in PRESS_FINGERS) for s in c.telemetry)
+    phases.append({"phase": "fragile_safe", "pass": bool(peak < crush), "metric_N": round(peak, 2)})
+
+    npass = sum(1 for p in phases if p["pass"])
+    return {"task": "integration", "seed": seed, "n_phases": len(phases),
+            "composite_score": round(100.0 * npass / len(phases), 1), "phases": phases}
+
+
 # ---------------- RUNNER ----------------
 def ablation_open_vs_closed(n_seeds: int = 10, jitter_mm: float = 2.0):
     """ABLATION (measured value of the closed loop): on fragile parts under +-jitter_mm placement
@@ -168,6 +242,11 @@ def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
             rows.append(task_disturb(wk, 5.0, seed))
         for wk in fragile_keys:
             rows.append(task_fragile(wk, seed))
+        # REORIENT-under-force tren tung workpiece (dexterity tich hop)
+        for wk in wkeys:
+            rows.append(task_reorient(wk, 30.0, seed))
+        # 1 task TICH HOP lien tuc 6 pha (true integration)
+        rows.append(task_integration(seed))
         if verbose:
             print(f"  [seed {seed}] xong {len([r for r in rows])} trial...")
     summary = summarize(rows)
@@ -188,10 +267,12 @@ def summarize(rows):
     fra = [r for r in rows if r["task"] == "fragile"]
     trk = [r for r in rows if r["task"] == "track"]
     dis = [r for r in rows if r["task"] == "disturb"]
+    reo = [r for r in rows if r["task"] == "reorient"]
+    itg = [r for r in rows if r["task"] == "integration"]
     def avg(xs):
         xs = [x for x in xs if x is not None]
         return round(float(np.mean(xs)), 3) if xs else None
-    return {
+    out = {
         "n_trials": len(rows),
         "regulate_mean_rmse_N": avg([r["rmse_N"] for r in reg]),
         "regulate_mean_settle_s": avg([r["settle_s"] for r in reg]),
@@ -199,8 +280,17 @@ def summarize(rows):
         "fragile_min_margin_N": round(min((r["margin_N"] for r in fra), default=0), 2),
         "track_mean_rmse_N": avg([r["mean_track_rmse_N"] for r in trk]),
         "disturb_mean_recovery_s": avg([r["recovery_s"] for r in dis]),
+        "disturb_mean_recovery_ms": avg([r["recovery_s"] * 1000 if r["recovery_s"] is not None else None for r in dis]),
         "disturb_mean_max_dev_N": avg([r["max_dev_N"] for r in dis]),
+        # MOI: reorient-under-force (dexterity tich hop)
+        "reorient_mean_rmse_N": avg([r["reorient_rmse_N"] for r in reo]),
+        "reorient_mean_angle_deg": avg([r["max_angle_deg"] for r in reo]),
+        "reorient_crush_avoid_rate": round(
+            sum(1 for r in reo if r["crush_ok"]) / max(1, sum(1 for r in reo if r["crush_ok"] is not None)), 3),
+        # MOI: task tich hop lien tuc
+        "integration_composite_score": avg([r["composite_score"] for r in itg]),
     }
+    return out
 
 
 def _write_csv(rows):

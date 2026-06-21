@@ -51,6 +51,20 @@ def main() -> int:
                      f"closed {abl.get('closed_loop_crush_avoid')} vs open {abl.get('open_loop_crush_avoid')}")
         ok &= _check("ablation shows the closed loop is safer than open loop",
                      abl.get("closed_loop_crush_avoid", 0) > abl.get("open_loop_crush_avoid", 1))
+        # NEW capabilities: wrist reorientation + integrated task
+        ok &= _check("benchmark has the wrist reorient-under-force metric", "reorient_mean_rmse_N" in s,
+                     str(s.get("reorient_mean_rmse_N")))
+        ok &= _check("wrist reorientation reaches a real angle (>20 deg)",
+                     (s.get("reorient_mean_angle_deg") or 0) > 20, f"{s.get('reorient_mean_angle_deg')} deg")
+        ok &= _check("benchmark has the 6-phase integration composite score",
+                     "integration_composite_score" in s, str(s.get("integration_composite_score")))
+        # auditability: README cites the SAME measured slip-recovery value as benchmark.json
+        rd = os.path.join(HERE, "README.md")
+        if os.path.exists(rd) and s.get("disturb_mean_recovery_ms") is not None:
+            rtxt = open(rd, encoding="utf-8").read()
+            ms = round(s["disturb_mean_recovery_ms"])
+            ok &= _check("README cites the measured slip-recovery ms (numbers == metrics)",
+                         f"{ms} ms" in rtxt or f"≈{ms} ms" in rtxt, f"{ms} ms")
     else:
         ok &= _check("results/benchmark.json exists (run `python run.py` first)", False)
 

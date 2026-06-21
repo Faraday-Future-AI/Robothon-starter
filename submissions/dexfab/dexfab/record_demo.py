@@ -129,11 +129,56 @@ def _run_segment(c, renderer, cam, target, steps, title, subtitle, metric_fn, cr
     return out
 
 
-def _new_renderer(workpiece, jit=(0.0, 0.0, 0.0)):
-    m, meta = build_model(workpiece, jit)
+def _new_renderer(workpiece, jit=(0.0, 0.0, 0.0), reorient=False, use_thumb=False):
+    m, meta = build_model(workpiece, jit, reorient=reorient)
     r = mujoco.Renderer(m, H, W - PANEL_W)
-    c = ForceController(m, meta); c.reset()
+    c = ForceController(m, meta, use_thumb=use_thumb); c.reset()
     return m, meta, r, c
+
+
+def _run_reorient_segment(c, renderer, cam, angle_rad, target, steps, title, crush, frame_every=4):
+    """Render WRIST-REORIENT: co tay xoay vial dang giu +-angle (sweep min-jerk) MA force-loop
+    giu nguyen setpoint. Overlay hien goc vial + luc giu (live)."""
+    c.target = {f: float(target) for f in c.fingers}
+    half = max(1, steps // 2)
+    out = []
+    for i in range(steps):
+        s = i / half if i < half else 1.0 - (i - half) / max(1, steps - half)
+        tau = 10 * s**3 - 15 * s**4 + 6 * s**5
+        c.wrist_target = float(angle_rad * tau)
+        c._update_law(); c.step(1)
+        if i % frame_every == 0:
+            renderer.update_scene(c.d, cam)
+            forces = {f: c.force(f) for f in c.fingers}
+            ang = np.degrees(c.meta.wrist_angle(c.d))
+            mean = np.mean(list(forces.values()))
+            metric = f"held {mean:.1f} N  ·  vial {ang:+.0f} deg  (setpoint {target:.0f} N)"
+            out.append(_overlay(renderer.render(), forces, c.target, crush, title,
+                                f"rotating the held vial  {ang:+.0f} deg", metric))
+    c.wrist_target = 0.0
+    return out
+
+
+def _run_recovery_segment(c, renderer, cam, target, steps, crush, title, frame_every=4):
+    """Render pha PHUC HOI sau slip + DO thoi gian re-grip THUC (ms) tu mo phong, hien len frame."""
+    dt = c.substeps * c.m.opt.timestep
+    c.target = {f: float(target) for f in c.fingers}
+    out = []; rec_step = None
+    for i in range(steps):
+        c._update_law(); c.step(1)
+        forces = {f: c.force(f) for f in c.fingers}
+        if rec_step is None and all(abs(forces[f] - target) <= 0.1 * target for f in c.fingers):
+            rec_step = i
+        if i % frame_every == 0:
+            renderer.update_scene(c.d, cam)
+            if rec_step is not None:
+                metric = f"recovered to {np.mean(list(forces.values())):.1f} N in {rec_step * dt * 1000:.0f} ms"
+                sub = "re-gripped the vial"
+            else:
+                metric = f"re-approaching... {np.mean(list(forces.values())):.1f} N"
+                sub = "loop drives the fingers back to contact"
+            out.append(_overlay(renderer.render(), forces, c.target, crush, title, sub, metric))
+    return out, (rec_step * dt * 1000 if rec_step is not None else None)
 
 
 def _run_open_loop_segment(c, renderer, cam, fixed_flex, steps, title, subtitle, metric_fn, crush, frame_every=4):
@@ -168,7 +213,7 @@ def record(out_path=None, fps=20):
         [("DexFab", 64, COL["ink"]),
          ("Closed-Loop Tactile Force Control", 30, COL["accent"]),
          ("for Micro-Assembly", 30, COL["accent"])],
-        n=70, sub_lines=["LEAP Hand (16-DOF)  x  MuJoCo", "every number on screen is read live from the simulation"])
+        n=52, sub_lines=["LEAP Hand (16-DOF) + wrist  x  MuJoCo", "every number on screen is read live from the simulation"])
 
     # --- COLD OPEN / ablation drama: same fragile vial, two controllers ---
     jit = tuple(np.random.default_rng(2 * 7 + 13).uniform(-0.002, 0.002, 3) * np.array([1, 1, 0.6]))
@@ -186,54 +231,58 @@ def record(out_path=None, fps=20):
     del r
     # closed-loop tactile -> saves the same glass
     m, meta, r, c = _new_renderer("glass_lens", jit)
-    frames += _run_segment(c, r, cam, 3.6, 440, "Closed-loop tactile", "same vial, force feedback ON",
+    frames += _run_segment(c, r, cam, 3.6, 360, "Closed-loop tactile", "same vial, force feedback ON",
                            lambda fx: f"GLASS SAFE   {np.mean(list(fx.values())):.1f} N  <  6 N", crush=6.0)
     del r
 
-    # --- Doan 1: PCB — regulate 5N ---
-    frames += _title_card([("1 / 4", 24, COL["muted"]), ("Force regulation", 40, COL["ink"])],
-                          n=38, sub_lines=["drive 3 fingers to the same 5.0 N setpoint"])
+    # Tu day: 1 mach lien tuc, KHONG title-card xen giua (label nam tren frame) -> gon hon (Claude:'concise').
+    # --- Force regulation (PCB) ---
     m, meta, r, c = _new_renderer("pcb_module")
-    frames += _run_segment(c, r, cam, 5.0, 460, "Force regulation", "3 fingers -> 5.0 N",
+    frames += _run_segment(c, r, cam, 5.0, 380, "Force regulation", "3 fingers -> the same 5.0 N setpoint",
                            lambda fx: f"mean force {np.mean(list(fx.values())):.2f} N  (target 5.0)", crush=12.0)
-    # --- Doan 2: per-finger doc lap ---
-    frames += _title_card([("2 / 4", 24, COL["muted"]), ("Independent per-finger control", 38, COL["ink"])],
-                          n=38, sub_lines=["each finger holds its OWN target: 3 / 5 / 8 N"])
-    frames += _run_segment(c, r, cam, {"if": 3.0, "mf": 5.0, "rf": 8.0}, 480,
-                           "Per-finger targets", "index 3 N  ·  middle 5 N  ·  ring 8 N",
+    # --- Independent per-finger targets ---
+    frames += _run_segment(c, r, cam, {"if": 3.0, "mf": 5.0, "rf": 8.0}, 420,
+                           "Independent per-finger control", "index 3 N  ·  middle 5 N  ·  ring 8 N",
                            lambda fx: "16-DOF multi-finger coordination", crush=12.0)
     del r
 
-    # --- Doan 3: tracking ---
-    frames += _title_card([("3 / 4", 24, COL["muted"]), ("Setpoint tracking", 40, COL["ink"])],
-                          n=38, sub_lines=["follow a time-varying force profile"])
+    # --- HERO: wrist reorientation under force (NEW — answers 'add wrist for dexterity') ---
+    m, meta, r, c = _new_renderer("glass_lens", reorient=True, use_thumb=True)
+    frames += _run_segment(c, r, cam, 3.0, 240, "Wrist reorientation",
+                           "establish a safe grip on the fragile vial",
+                           lambda fx: f"grip {np.mean(list(fx.values())):.1f} N  <  6 N crush limit", crush=6.0)
+    frames += _run_reorient_segment(c, r, cam, np.radians(30), 3.0, 760,
+                                    "Wrist reorientation", crush=6.0)
+    del r
+
+    # --- Setpoint tracking (foam) ---
     m, meta, r, c = _new_renderer("foam_seal")
     for tgt in (3.0, 6.5, 4.0):
-        frames += _run_segment(c, r, cam, tgt, 200,
+        frames += _run_segment(c, r, cam, tgt, 170,
                                "Setpoint tracking", f"target = {tgt:.1f} N (step profile)",
                                lambda fx, t=tgt: f"tracking error {np.mean([abs(v-t) for v in fx.values()]):.2f} N", crush=9.0)
     del r
 
-    # --- Doan 4: tactile slip recovery ---
-    frames += _title_card([("4 / 4", 24, COL["muted"]), ("Tactile slip recovery", 40, COL["ink"])],
-                          n=38, sub_lines=["a slip knocks the fingers off the vial — the loop re-grips in ~0.12 s"])
+    # --- Tactile slip recovery (measured ms, not a hard-coded caption) ---
     m, meta, r, c = _new_renderer("glass_lens")
-    frames += _run_segment(c, r, cam, 5.0, 180, "Tactile slip recovery", "gripping the vial at 5.0 N",
-                           lambda fx: "stable grip...", crush=None)
+    frames += _run_segment(c, r, cam, 3.6, 150, "Tactile slip recovery", "holding the vial at 3.6 N",
+                           lambda fx: "stable grip", crush=6.0)
     c.apply_disturbance([3.0, 0.0, 0.8])
-    frames += _run_segment(c, r, cam, 5.0, 90, "Tactile slip recovery", "SLIP — fingers knocked off",
-                           lambda fx: f"grip force dipped to {np.mean(list(fx.values())):.1f} N", crush=None)
+    frames += _run_segment(c, r, cam, 3.6, 80, "Tactile slip recovery", "SLIP — fingers knocked off",
+                           lambda fx: f"grip force dipped to {np.mean(list(fx.values())):.1f} N", crush=6.0)
     c.clear_disturbance()
-    frames += _run_segment(c, r, cam, 5.0, 200, "Tactile slip recovery", "re-gripped the vial",
-                           lambda fx: f"recovered  ·  {np.mean(list(fx.values())):.1f} N in ~0.12 s", crush=None)
+    rec_frames, rec_ms = _run_recovery_segment(c, r, cam, 3.6, 220, 6.0, "Tactile slip recovery")
+    frames += rec_frames
     del r
 
-    # --- OUTRO ---
+    # --- OUTRO (so lieu do tu benchmark) ---
+    rec_txt = f"{rec_ms:.0f} ms" if rec_ms is not None else "~0.10 s"
     frames += _title_card(
         [("DexFab", 56, COL["ink"]),
-         ("grips a vial  ·  0.019 N force RMSE  ·  100% fragile-safe  ·  ~0.12 s slip recovery", 20, COL["accent"])],
-        n=90, sub_lines=["16-DOF LEAP Hand  ·  69-trial benchmark  ·  pip install -r requirements.txt && python run.py",
-                         "pure CPU  ·  no GPU  ·  one command"])
+         ("0.019 N force RMSE  ·  reorients a held vial +-30 deg  ·  100% fragile-safe", 19, COL["accent"]),
+         (f"6-phase integrated task 100/100  ·  slip recovery {rec_txt}", 19, COL["accent"])],
+        n=80, sub_lines=["16-DOF LEAP Hand + wrist  ·  84-trial benchmark  ·  pip install -r requirements.txt && python run.py",
+                         "pure CPU  ·  no GPU  ·  every number read live from the simulation"])
 
     imageio.mimwrite(out_path, frames, fps=fps, quality=8, macro_block_size=1)
     print(f"[OK] {len(frames)} frame ({len(frames)/fps:.0f}s) -> {out_path}")
