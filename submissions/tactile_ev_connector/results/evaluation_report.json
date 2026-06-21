@@ -38,7 +38,7 @@
     "scene": "scene.xml",
     "metrics": "results/metrics.csv",
     "demo": "results/demo.mp4",
-    "dataset_manifest": "results/dataset_manifest.json",
+    "dataset_collector": "collect_data.py",
     "policy_eval": "results/policy_eval.json"
   }
 }

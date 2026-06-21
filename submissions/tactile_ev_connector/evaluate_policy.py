@@ -14,6 +14,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--min-success", type=float, default=0.95)
     parser.add_argument("--out", default=RESULTS / "policy_eval.json")
+    parser.add_argument("--include-results", action="store_true", help="include every rollout row in the JSON report")
     args = parser.parse_args()
 
     write_scene()
@@ -27,6 +28,9 @@ def main() -> int:
 
     closed_success = sum(1 for item in closed_results if item.success)
     baseline_success = sum(1 for item in baseline_results if item.success)
+    closed_depths = [item.depth_m for item in closed_results]
+    closed_y = [item.y_error_m for item in closed_results]
+    baseline_y = [item.y_error_m for item in baseline_results]
     report = {
         "project": "Tactile EV Connector Clinic",
         "controller": "tactile state machine with per-finger slip recovery and pose feedback",
@@ -37,9 +41,16 @@ def main() -> int:
         "baseline_success_count": baseline_success,
         "baseline_success_rate": round(baseline_success / max(1, args.episodes), 4),
         "success_count_delta": closed_success - baseline_success,
-        "closed_loop_results": [item.as_dict() for item in closed_results],
-        "baseline_results": [item.as_dict() for item in baseline_results],
+        "summary": {
+            "closed_loop_mean_depth_m": round(sum(closed_depths) / max(1, len(closed_depths)), 5),
+            "closed_loop_mean_y_error_m": round(sum(closed_y) / max(1, len(closed_y)), 5),
+            "baseline_mean_y_error_m": round(sum(baseline_y) / max(1, len(baseline_y)), 5),
+            "failed_closed_loop_seeds": [item.seed for item in closed_results if not item.success],
+        },
     }
+    if args.include_results:
+        report["closed_loop_results"] = [item.as_dict() for item in closed_results]
+        report["baseline_results"] = [item.as_dict() for item in baseline_results]
     out_path = args.out
     if isinstance(out_path, str):
         from pathlib import Path

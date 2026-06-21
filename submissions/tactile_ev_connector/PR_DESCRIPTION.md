@@ -19,7 +19,6 @@ python -m pip install -r requirements.txt
 python run.py --eval --trials 50
 python run.py --demo
 python run.py --collect
-python run.py --self-score
 python evaluate_policy.py --episodes 50
 python collect_data.py --episodes 10
 ```
@@ -29,12 +28,10 @@ python collect_data.py --episodes 10
 - Closed-loop tactile controller: 50/50 success, success rate 1.00.
 - Open-loop baseline: 34/50 success, success rate 0.68.
 - Standalone policy eval: `results/policy_eval.json`.
-- Dataset manifest: `results/dataset_manifest.json`.
-- Local self-score: 94.0 / 100.
+- Dataset collector: `collect_data.py --episodes 10` generates trajectory CSV/JSON plus a manifest.
 - Demo video: `submissions/tactile_ev_connector/results/demo.mp4`.
 - Metrics: `submissions/tactile_ev_connector/results/metrics.csv`.
 - Report: `submissions/tactile_ev_connector/results/evaluation_report.json`.
-- Self-score: `submissions/tactile_ev_connector/results/self_score.json`.
 
 ## Checklist
 

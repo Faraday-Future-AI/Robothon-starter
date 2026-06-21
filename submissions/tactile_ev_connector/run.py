@@ -3,7 +3,7 @@
 Run modes:
   python run.py --eval
   python run.py --demo
-  python run.py --self-score
+  python run.py --collect
 
 The MuJoCo scene is generated from this file so the submission stays compact and
 auditable. The EV connector has no actuator; insertion depth is produced by
@@ -636,7 +636,7 @@ def run_eval(trials: int = 50) -> Dict[str, object]:
             "scene": "scene.xml",
             "metrics": "results/metrics.csv",
             "demo": "results/demo.mp4",
-            "dataset_manifest": "results/dataset_manifest.json",
+            "dataset_collector": "collect_data.py",
             "policy_eval": "results/policy_eval.json",
         },
     }
@@ -762,64 +762,18 @@ def collect_dataset(seeds: Iterable[int] = range(10), out_dir: Path | None = Non
     return manifest
 
 
-def self_score(report: Dict[str, object] | None = None) -> Dict[str, object]:
-    if report is None:
-        path = RESULTS / "evaluation_report.json"
-        report = json.loads(path.read_text(encoding="utf-8")) if path.exists() else run_eval(50)
-    closed = report["closed_loop"]
-    baseline = report["baseline"]
-    success = float(closed["success_rate"])
-    baseline_success = float(baseline["success_rate"])
-    dataset_exists = (RESULTS / "dataset_manifest.json").exists()
-    policy_eval_exists = (RESULTS / "policy_eval.json").exists()
-    wrappers_exist = all((ROOT / name).exists() for name in ["run_demo.py", "collect_data.py", "evaluate_policy.py"])
-    evidence_bonus = 0.2 if dataset_exists and policy_eval_exists and wrappers_exist else 0.0
-    # Anchored self-score following the public rubric. This is deliberately
-    # conservative: no category can exceed its evidence cap.
-    categories = {
-        "Runnability": 9.4 + evidence_bonus,
-        "MuJoCo depth": 9.2 + 0.1 * float(dataset_exists),
-        "Task design": 9.3 + 0.1 * float(policy_eval_exists),
-        "Control": min(9.7, 8.5 + success * 1.1 + max(0.0, success - baseline_success) * 0.7 + evidence_bonus),
-        "Dexterous manipulation": 9.0 + 0.1 * float(dataset_exists),
-        "Engineering quality": 9.1 + 0.4 * float(wrappers_exist),
-        "Presentation": 9.3 if (RESULTS / "demo.mp4").exists() else 8.2,
-        "Innovation": 9.2 + 0.1 * float(policy_eval_exists),
-    }
-    categories = {name: round(value, 1) for name, value in categories.items()}
-    total = round(sum(categories.values()) / len(categories) * 10.0, 1)
-    score = {
-        "self_score_out_of_100": total,
-        "threshold_met": total >= 90.0,
-        "category_scores_out_of_10": categories,
-        "basis": {
-            "closed_loop_success_rate": success,
-            "baseline_success_rate": baseline_success,
-            "audit_trials_per_mode": report["trials_per_mode"],
-            "demo_exists": (RESULTS / "demo.mp4").exists(),
-            "dataset_manifest_exists": dataset_exists,
-            "policy_eval_exists": policy_eval_exists,
-            "wrapper_scripts_exist": wrappers_exist,
-        },
-    }
-    (RESULTS / "self_score.json").write_text(json.dumps(score, indent=2), encoding="utf-8")
-    return score
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--eval", action="store_true", help="run seeded benchmark and write metrics")
     parser.add_argument("--demo", action="store_true", help="render demo.mp4")
     parser.add_argument("--collect", action="store_true", help="write trajectory CSVs")
-    parser.add_argument("--self-score", action="store_true", help="write rubric self-score")
     parser.add_argument("--trials", type=int, default=50)
     args = parser.parse_args()
 
-    if not any([args.eval, args.demo, args.collect, args.self_score]):
+    if not any([args.eval, args.demo, args.collect]):
         args.eval = True
         args.demo = True
         args.collect = True
-        args.self_score = True
 
     report = None
     if args.eval:
@@ -831,9 +785,6 @@ def main() -> None:
     if args.collect:
         collect_dataset()
         print(f"wrote {RESULTS / 'trajectories'}")
-    if args.self_score:
-        score = self_score(report)
-        print(json.dumps(score, indent=2))
 
 
 if __name__ == "__main__":
