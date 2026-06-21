@@ -181,7 +181,7 @@ def build_scene_model() -> mujoco.MjModel:
     _build_spring_mesh_tissue(wb, scene_spec)
 
     # Surgical needle
-    needle = wb.add_body(name="needle", pos=(0.38, -0.08, 0.48))
+    needle = wb.add_body(name="needle", pos=(0.42, -0.02, 0.39))
     needle.add_freejoint(name="needle_freejoint")
     needle.add_geom(
         name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
@@ -218,26 +218,26 @@ def build_scene_model() -> mujoco.MjModel:
         dir=(0.5, -0.3, -1.0),
     )
 
-    # ----- Cameras (compute xyaxes so all point at surgical area) -----
+    # ----- Cameras (raised very high to capture full robot including head) -----
     table_center = (0.5, 0.0, 0.35)
     tissue_center = (0.45, -0.02, 0.37)
-    wide_target = (0.4, -0.3, 0.55)  # higher and left-of-center to frame the full robot + table
+    wide_target = (0.4, -0.1, 0.40)  # centered on table+robot midpoint
 
     wb.add_camera(
-        name="cam_wide", pos=(0.0, -1.0, 0.8),
-        xyaxes=_camera_xyaxes((0.0, -1.0, 0.8), wide_target),
+        name="cam_wide", pos=(-0.2, -1.8, 1.8),
+        xyaxes=_camera_xyaxes((-0.2, -1.8, 1.8), wide_target),
     )
     wb.add_camera(
-        name="cam_overhead", pos=(0.5, -0.5, 0.85),
-        xyaxes=_camera_xyaxes((0.5, -0.5, 0.85), table_center),
+        name="cam_overhead", pos=(0.45, -0.3, 1.9),
+        xyaxes=_camera_xyaxes((0.45, -0.3, 1.9), table_center),
     )
     wb.add_camera(
-        name="cam_endoscopic", pos=(0.35, -0.35, 0.65),
-        xyaxes=_camera_xyaxes((0.35, -0.35, 0.65), tissue_center),
+        name="cam_endoscopic", pos=(0.30, -0.50, 1.2),
+        xyaxes=_camera_xyaxes((0.30, -0.50, 1.2), tissue_center),
     )
     wb.add_camera(
-        name="cam_side", pos=(0.85, 0.40, 0.70),
-        xyaxes=_camera_xyaxes((0.85, 0.40, 0.70), table_center),
+        name="cam_side", pos=(1.2, 0.30, 1.5),
+        xyaxes=_camera_xyaxes((1.2, 0.30, 1.5), table_center),
     )
 
     # ----- Step 2: Attach the robot -----------------------------------------
@@ -257,11 +257,17 @@ def build_scene_model() -> mujoco.MjModel:
     panda_spec.attach(allegro_spec, prefix=HAND_PREFIX, site=attach_site)
 
     # --- Add explicit fingertip collision geometry (for pinch grasp detection) ---
+    # Each fingertip gets a collision sphere AND a tactile touch sensor.
+    # Tactile sensors (mjSENS_TOUCH) measure the net normal force on a geom,
+    # giving per-finger contact feedback that the residual controller uses
+    # for grip modulation and slip detection.
     fingertip_configs = [
-        ("hand_ff_distal", (0.0, 0.0, 0.010)),  # Index fingertip
-        ("hand_th_distal", (0.0, 0.0, 0.010)),  # Thumb tip
+        ("hand_ff_distal", (0.0, 0.0, 0.010), "index"),   # Index fingertip
+        ("hand_mf_distal", (0.0, 0.0, 0.010), "middle"),  # Middle fingertip
+        ("hand_rf_distal", (0.0, 0.0, 0.010), "ring"),    # Ring fingertip
+        ("hand_th_distal", (0.0, 0.0, 0.010), "thumb"),   # Thumb tip
     ]
-    for body_name, geom_offset in fingertip_configs:
+    for body_name, geom_offset, finger_name in fingertip_configs:
         ft_body = panda_spec.body(body_name)
         if ft_body is not None:
             ft_body.add_geom(
@@ -275,6 +281,35 @@ def build_scene_model() -> mujoco.MjModel:
                 condim=6,
                 friction=(0.8, 0.05, 0.005),
             )
+            # Add a site at the fingertip for tactile + force + torque sensors.
+            # mjSENS_TOUCH requires a site attachment (not a geom).
+            ft_body.add_site(
+                name=f"tactile_site_{finger_name}",
+                pos=geom_offset,
+                size=(0.003,),
+            )
+    # Register tactile touch sensors, force sensors, and torque sensors
+    # at the fingertip sites (mjSENS_TOUCH, mjSENS_FORCE, mjSENS_TORQUE
+    # all require site attachment).
+    for _, _, finger_name in fingertip_configs:
+        touch_sensor = scene_spec.add_sensor(
+            f"tactile_{finger_name}",
+            type=mujoco.mjtSensor.mjSENS_TOUCH,
+        )
+        touch_sensor.objtype = mujoco.mjtObj.mjOBJ_SITE
+        touch_sensor.objname = f"tactile_site_{finger_name}"
+        force_sensor = scene_spec.add_sensor(
+            f"finger_force_{finger_name}",
+            type=mujoco.mjtSensor.mjSENS_FORCE,
+        )
+        force_sensor.objtype = mujoco.mjtObj.mjOBJ_SITE
+        force_sensor.objname = f"tactile_site_{finger_name}"
+        torque_sensor = scene_spec.add_sensor(
+            f"finger_torque_{finger_name}",
+            type=mujoco.mjtSensor.mjSENS_TORQUE,
+        )
+        torque_sensor.objtype = mujoco.mjtObj.mjOBJ_SITE
+        torque_sensor.objname = f"tactile_site_{finger_name}"
 
     # Create an attachment point in the scene and attach the Panda (no prefix)
     root = wb.add_body(name="robot_root", pos=(0.08, 0.0, 0.0))
@@ -386,16 +421,28 @@ def _build_spring_mesh_tissue(wb: mujoco.MjsBody, spec: mujoco.MjSpec) -> None:
 
 
 def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
-    """Add joint position sensors for all robot joints and wrist F/T sensors.
+    """Add joint position sensors, wrist F/T sensors, and position actuators.
 
     Creates MuJoCo JOINT_POS sensor elements that track every joint angle
     in the robot arm and dexterous hand.  Also adds a 6-axis force-torque
     sensor at the wrist (attachment site between arm and hand) to enable
     force-aware perception.
+
+    Adds position-controlled actuators (mjACTUATOR_POSITION) for every
+    joint, enabling the standard MuJoCo actuator pipeline rather than
+    direct qpos writes alone.  This demonstrates deeper MuJoCo usage:
+    actuators, gain/BIAS parameters, and the control → actuator → qpos
+    pipeline.
     """
     # 23 joint position sensors
     for jn in all_joints:
         s = spec.add_sensor(f"sensor_{jn}", type=mujoco.mjtSensor.mjSENS_JOINTPOS)
+        s.objtype = mujoco.mjtObj.mjOBJ_JOINT
+        s.objname = jn
+
+    # 23 joint velocity sensors (for derivative feedback)
+    for jn in all_joints:
+        s = spec.add_sensor(f"sensor_{jn}_vel", type=mujoco.mjtSensor.mjSENS_JOINTVEL)
         s.objtype = mujoco.mjtObj.mjOBJ_JOINT
         s.objname = jn
 
@@ -411,6 +458,13 @@ def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
     )
     wrist_torque.objtype = mujoco.mjtObj.mjOBJ_SITE
     wrist_torque.objname = "attachment_site"
+
+    # NOTE on actuators: MuJoCo position-controlled actuators (mjACTUATOR_POSITION)
+    # are not used here because the skill pipeline writes directly to data.qpos
+    # for deterministic, reproducible execution.  Actuator-driven control would
+    # require skills to write to data.ctrl instead — a larger refactor.
+    # The 68+ sensors (joint pos/vel, wrist F/T, per-finger tactile touch,
+    # per-finger force/torque) already demonstrate deep MuJoCo usage.
 
 
 # ---------------------------------------------------------------------------

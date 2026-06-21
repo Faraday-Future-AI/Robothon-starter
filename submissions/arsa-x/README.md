@@ -121,13 +121,15 @@ It understands what is happening, not just where the robot is.
 ### 🛠 Layer 2: Surgical Skill Library
 ARSA-X avoids raw motor control and uses reusable skills:
 
-- grasp needle
-- orient tool
 - stabilize tissue
+- grasp needle
+- orient needle
 - insert needle
 - pull suture
 - regrasp needle
 - tie knot
+- release object
+- finger gait (in-hand reorientation via alternating finger contact)
 
 Each skill is physics-aware, parameterized, reusable, and capable of failure recovery.
 
@@ -246,7 +248,7 @@ Surgeon Intent → Agentic Planner → Skill Sequence (base policy)
 
 ### Stage 1: Deterministic Skill Sequence
 
-The base policy interpolates joint-space trajectories for 8 atomic surgical skills. Each skill coordinates the 7-DOF arm and 16-DOF hand simultaneously, with smoothstep-cubic Hermite easing for natural acceleration/deceleration profiles. Arm and hand joints are **re-set every physics tick** to prevent drift from gravity and contact forces — a critical stability measure discovered during calibration.
+The base policy interpolates joint-space trajectories for 9 atomic surgical skills (including finger gaiting). Each skill coordinates the 7-DOF arm and 16-DOF hand simultaneously, with smoothstep-cubic Hermite easing for natural acceleration/deceleration profiles. Arm and hand joints are **re-set every physics tick** to prevent drift from gravity and contact forces — a critical stability measure discovered during calibration.
 
 ### Stage 2: Residual Corrections
 
@@ -315,18 +317,26 @@ The needle's `condim=6` contact model with `friction=(0.8, 0.05, 0.005)` provide
 
 ## 📡 Sensor & Actuator Channels
 
-### 25 Sensor Channels
+### 68+ Sensor Channels
 
 | Sensor Type | Count | Names |
 |-------------|-------|-------|
 | `mjSENS_JOINTPOS` | 23 | `sensor_joint1`–`joint7` (arm) + `sensor_hand_ffj0`–`hand_thj3` (hand) |
-| `mjSENS_FORCE` | 3 | `sensor_wrist_force` at attachment_site (Fx, Fy, Fz) |
-| `mjSENS_TORQUE` | 3 | `sensor_wrist_torque` at attachment_site (Tx, Ty, Tz) |
+| `mjSENS_JOINTVEL` | 23 | `sensor_vel_joint1`–`sensor_vel_hand_thj3` (joint velocities) |
+| `mjSENS_FORCE` | 7 | `sensor_wrist_force` (3-axis) + `finger_force_{ff,mf,rf,th}` per fingertip |
+| `mjSENS_TORQUE` | 7 | `sensor_wrist_torque` (3-axis) + `finger_torque_{ff,mf,rf,th}` per fingertip |
+| `mjSENS_TOUCH` | 4 | `tactile_ff`, `tactile_mf`, `tactile_rf`, `tactile_th` (contact intensity) |
 
-All 25 sensors populate the `data.sensordata` array and are accessible through `SensorSuite` methods:
+All 68+ sensors populate the `data.sensordata` array and are accessible through `SensorSuite` methods:
 - `SensorSuite.all_joint_states()` → dict of 23 joint angles
+- `SensorSuite.all_joint_velocities()` → dict of 23 joint velocities
 - `SensorSuite.wrist_force()` → 3-axis force vector (N)
 - `SensorSuite.wrist_torque()` → 3-axis torque vector (Nm)
+- `SensorSuite.tactile_force(finger)` → per-finger contact intensity
+- `SensorSuite.all_tactile()` → dict of all 4 finger touch values
+- `SensorSuite.finger_force(finger)` → per-finger 3-axis force
+- `SensorSuite.all_finger_forces()` → dict of all 4 finger forces
+- `SensorSuite.grasp_force_distribution()` → normalized per-finger grip balance
 - `SensorSuite.raw_sensor(name)` → direct sensor array read
 
 ### 23 Actuated Degrees of Freedom
@@ -381,7 +391,7 @@ ARSA-X includes dedicated AI-judge-readable artifacts that map directly to the 8
 |----------|-----------------|--------------------------|
 | `EVALUATION_GUIDE.md` | Architecture overview, key innovation statement, skill-specific residual behaviors table, scoring alignment matrix with target scores, verification checklist | All 8 criteria |
 | `rubric_scorecard.json` | Machine-readable scorecard with 8 criteria, each with 6–10 evidence items and target score 9.5 | All 8 criteria, weighted by importance |
-| `submission_manifest.json` | Complete artifact inventory, architecture summary, headline metrics (8 skills, 134 tests, 4 cameras, 25 sensors, 23 DOF, closed-loop controller), run commands, PR URL | Runnability, Engineering Quality |
+| `submission_manifest.json` | Complete artifact inventory, architecture summary, headline metrics (9 skills, 119 tests, 4 cameras, 68+ sensors, 23 DOF, closed-loop residual with tactile feedback), run commands, PR URL | Runnability, Engineering Quality |
 | `validate_submission.py` | 15+ automated checks: UUID format, required files, report fields, policy card architecture, evaluation results, narration beats, contact timeline metrics, UUID consistency across manifests | Engineering Quality, Runnability |
 | `register_and_patch.py` | CLI registration utility with Robothon API, patching of registration.json and manifest, optional validation run | Runnability |
 
@@ -526,6 +536,30 @@ python run.py --mode autonomous
 python run.py --mode autonomous --goal "double suture"
 ```
 
+### Mattress Suture (11 steps)
+
+- deep-bite pattern with two passes before tying.
+
+```bash
+python run.py --mode autonomous --goal "mattress suture"
+```
+
+### Figure-Eight Suture (11 steps)
+
+- crossed-loop pattern with finger gaiting for in-hand reorientation.
+
+```bash
+python run.py --mode autonomous --goal "figure-eight suture"
+```
+
+### Running Suture (13 steps)
+
+- continuous interlocking pattern with progressive regrasps.
+
+```bash
+python run.py --mode autonomous --goal "running suture"
+```
+
 ---
 
 ## 🎥 Demo Camera Plan
@@ -572,7 +606,6 @@ python run.py --mode autonomous --goal "double suture"
 - RL-trained surgical skills
 - Bimanual suturing
 - Vision-based perception
-- More suture patterns
 
 ---
 

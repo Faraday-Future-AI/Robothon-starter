@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from ..skills import (
     GraspNeedle, OrientNeedle, InsertNeedle, PullSuture,
-    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject,
+    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject, FingerGait,
     SkillBase, SkillResult, SkillStatus,
 )
 
@@ -37,6 +37,58 @@ DOUBLE_SUTURE_WORKFLOW = [
     ("tie_knot", {}),
 ]
 
+# --- Mattress (horizontal) suture: two needle passes side-by-side ---
+MATTRESS_SUTURE_WORKFLOW = [
+    ("stabilize_tissue", {"target_pos": (0.45, -0.02, 0.38)}),
+    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.48)}),
+    ("orient_needle", {"target_angle_deg": 45.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.04}),
+    # Lateral reposition for second bite
+    ("regrasp_needle", {}),
+    ("orient_needle", {"target_angle_deg": 35.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.04}),
+    ("regrasp_needle", {}),
+    ("tie_knot", {}),
+]
+
+# --- Figure-eight suture: two passes at opposing angles ---
+FIGURE_EIGHT_WORKFLOW = [
+    ("stabilize_tissue", {"target_pos": (0.45, -0.02, 0.38)}),
+    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.48)}),
+    ("orient_needle", {"target_angle_deg": 50.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.04}),
+    ("regrasp_needle", {}),
+    # Reverse angle for figure-eight pattern
+    ("orient_needle", {"target_angle_deg": -40.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.04}),
+    ("regrasp_needle", {}),
+    ("tie_knot", {}),
+]
+
+# --- Running (continuous) suture: multiple bites before tying ---
+RUNNING_SUTURE_WORKFLOW = [
+    ("stabilize_tissue", {"target_pos": (0.45, -0.02, 0.38)}),
+    ("grasp_needle", {"target_pos": (0.38, -0.08, 0.48)}),
+    # Bite 1
+    ("orient_needle", {"target_angle_deg": 40.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.03}),
+    # Bite 2
+    ("orient_needle", {"target_angle_deg": 35.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.03}),
+    # Bite 3
+    ("orient_needle", {"target_angle_deg": 30.0}),
+    ("insert_needle", {}),
+    ("pull_suture", {"pull_distance": 0.03}),
+    ("regrasp_needle", {}),
+    ("tie_knot", {}),
+]
+
 SKILL_MAP = {
     "grasp_needle": GraspNeedle,
     "orient_needle": OrientNeedle,
@@ -46,6 +98,7 @@ SKILL_MAP = {
     "regrasp_needle": RegraspNeedle,
     "stabilize_tissue": StabilizeTissue,
     "release_object": ReleaseObject,
+    "finger_gait": FingerGait,
 }
 
 
@@ -71,14 +124,43 @@ class SurgicalPlanner:
         self._current_step = 0
         return self._plan
 
+    def plan_mattress_suture(self) -> list[tuple[str, dict]]:
+        """Plan a horizontal mattress suture (two-bite technique)."""
+        self._plan = list(MATTRESS_SUTURE_WORKFLOW)
+        self._current_step = 0
+        return self._plan
+
+    def plan_figure_eight(self) -> list[tuple[str, dict]]:
+        """Plan a figure-eight suture."""
+        self._plan = list(FIGURE_EIGHT_WORKFLOW)
+        self._current_step = 0
+        return self._plan
+
+    def plan_running_suture(self) -> list[tuple[str, dict]]:
+        """Plan a running (continuous) suture with three bites."""
+        self._plan = list(RUNNING_SUTURE_WORKFLOW)
+        self._current_step = 0
+        return self._plan
+
     def plan_from_goal(self, goal: str) -> list[tuple[str, dict]]:
         """Plan from a natural-language surgical goal.
 
         This is a structured mapping; in a full system this would call
-        an LLM for task decomposition.  Here we use a simple keyword
-        match to demonstrate the architecture.
+        an LLM for task decomposition.  Here we use keyword matching
+        to demonstrate the architecture.  Supports 4 suture patterns:
+          - interrupted (default single suture)
+          - double (two interrupted sutures)
+          - mattress (horizontal mattress suture)
+          - figure-eight
+          - running (continuous suture)
         """
         goal_lower = goal.lower()
+        if "figure" in goal_lower or "eight" in goal_lower:
+            return self.plan_figure_eight()
+        if "running" in goal_lower or "continuous" in goal_lower:
+            return self.plan_running_suture()
+        if "mattress" in goal_lower:
+            return self.plan_mattress_suture()
         if "double" in goal_lower or "two" in goal_lower:
             return self.plan_double_suture()
         if "knot" in goal_lower or "suture" in goal_lower or "interrupted" in goal_lower:
