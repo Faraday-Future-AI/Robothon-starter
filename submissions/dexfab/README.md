@@ -183,13 +183,13 @@ No GPU required; a full benchmark runs in well under a minute on a laptop CPU.
 
 ## Demo video
 
-`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~52 s, one continuous take, no
+`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~34 s, tight highlight reel, no
 title-card padding). It opens on the **ablation drama** — the same glass vial crushed by an
 open-loop fixed grip (peak 6.5 N, red peak-hold bars over the 6 N crush line) versus saved by the
-closed-loop tactile controller (held at 3.6 N) — then flows through force regulation → independent
-per-finger targets (3 / 5 / 8 N) → **wrist reorientation of the held vial ±30° while holding force**
-→ setpoint tracking → tactile slip recovery (with the recovery time **measured live in ms**), each
-with live force-bar + wrist-angle telemetry.
+closed-loop tactile controller (held at 3.6 N) — then **independent per-finger targets (3 / 5 / 8 N)**
+→ **wrist reorientation of the held vial ±30° while holding force** → **tactile slip recovery** (with
+the recovery time **measured live in ms**), each with live force-bar + wrist-angle telemetry. Every
+on-screen number is read from the simulation.
 
 ## Current limitations (honest)
 
