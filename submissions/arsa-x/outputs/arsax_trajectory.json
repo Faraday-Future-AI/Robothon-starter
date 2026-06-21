@@ -1,10 +1,10 @@
 {
   "project": "ARSA-X - Agentic Robotic Surgery Assistant eXtended",
   "task": "Place interrupted suture",
-  "duration_s": 12.0,
-  "fps": 12,
-  "frames": 144,
-  "video": "C:\\Users\\Temitope\\Documents\\GitHub\\Robothon-starter\\submissions\\arsa-x\\outputs\\arsax_demo.mp4",
+  "duration_s": 40.0,
+  "fps": 15,
+  "frames": 600,
+  "video": "outputs/quick_demo.mp4",
   "latency_ms": 0,
   "workflow_steps": 7,
   "trajectory_samples": [
@@ -15,235 +15,823 @@
       "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0194,
-      "needle_error_m": 0.46731,
-      "wrist_force_n": 150.0807,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43988,
+      "wrist_force_n": 417.3306,
       "wrist_force_xyz": [
-        -26.422,
-        -48.3993,
-        -139.5836
+        -27.1297,
+        -72.0251,
+        -410.1722
       ],
-      "wrist_torque_nm": 3.703,
+      "wrist_torque_nm": 13.5561,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00185,
-      "tissue_contact_force": 0.00278,
+      "tissue_displacement_m": 0.00159,
+      "tissue_contact_force": 0.00339,
       "task_completion": 0.5,
       "needle_pos": [
-        0.4199631996438092,
-        -0.01997426789760907,
-        0.37880275513715567
+        0.6660000055992213,
+        0.016999995345304796,
+        0.4533228067543035
       ]
     },
     {
       "time_s": 0.333,
-      "phase": 0.0278,
+      "phase": 0.0083,
       "stage": "stabilize",
       "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0408,
-      "needle_error_m": 0.46893,
-      "wrist_force_n": 213.5121,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 444.6166,
       "wrist_force_xyz": [
-        1.0615,
-        17.1772,
-        -212.8173
+        -43.86,
+        -48.2065,
+        -439.814
       ],
-      "wrist_torque_nm": 3.6395,
+      "wrist_torque_nm": 10.7514,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00587,
-      "tissue_contact_force": 0.00031,
+      "tissue_displacement_m": 0.00561,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.419924017913796,
-        -0.01952827712008918,
-        0.3767226023862906
+        0.6660000559494887,
+        0.017000041752545245,
+        0.45398616569850114
       ]
     },
     {
       "time_s": 0.667,
-      "phase": 0.0556,
+      "phase": 0.0167,
       "stage": "stabilize",
       "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0394,
-      "needle_error_m": 0.46912,
-      "wrist_force_n": 212.8131,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 427.6911,
       "wrist_force_xyz": [
-        -15.4753,
-        34.8303,
-        -209.3723
+        -24.0634,
+        -80.0416,
+        -419.4448
       ],
-      "wrist_torque_nm": 4.2515,
+      "wrist_torque_nm": 13.0674,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00786,
-      "tissue_contact_force": 0.0002,
+      "tissue_displacement_m": 0.00783,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.4194226556903251,
-        -0.019353281989864305,
-        0.37644985496347644
+        0.6660001484111904,
+        0.017000026311865486,
+        0.4539862196493117
       ]
     },
     {
       "time_s": 1.0,
-      "phase": 0.0833,
-      "stage": "grasp",
-      "stage_title": "Grasp Needle",
+      "phase": 0.025,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0407,
-      "needle_error_m": 0.46926,
-      "wrist_force_n": 208.4265,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 384.9264,
       "wrist_force_xyz": [
-        -16.264,
-        -26.571,
-        -206.0851
+        -46.0007,
+        5.4691,
+        -382.1287
       ],
-      "wrist_torque_nm": 6.0905,
+      "wrist_torque_nm": 9.6913,
       "force_status": "critical",
-      "tissue_displacement_m": 0.0084,
-      "tissue_contact_force": 0.0002,
+      "tissue_displacement_m": 0.00845,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.4192229381359877,
-        -0.019213835459457117,
-        0.37623426956728406
+        0.6660001554608642,
+        0.017000061973421656,
+        0.4539862345765388
       ]
     },
     {
       "time_s": 1.333,
-      "phase": 0.1111,
-      "stage": "grasp",
-      "stage_title": "Grasp Needle",
+      "phase": 0.0333,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0386,
-      "needle_error_m": 0.46935,
-      "wrist_force_n": 194.7993,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 452.5141,
       "wrist_force_xyz": [
-        -14.1302,
-        30.2814,
-        -191.9118
+        -28.2173,
+        -73.1212,
+        -445.6749
       ],
-      "wrist_torque_nm": 4.1394,
+      "wrist_torque_nm": 10.4882,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00682,
-      "tissue_contact_force": 0.00021,
+      "tissue_displacement_m": 0.0071,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.4190396423096301,
-        -0.019039655348603315,
-        0.3760510166644404
+        0.6660001263865791,
+        0.01700012032169613,
+        0.45398624333784376
       ]
     },
     {
       "time_s": 1.667,
-      "phase": 0.1389,
-      "stage": "grasp",
-      "stage_title": "Grasp Needle",
+      "phase": 0.0417,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0432,
-      "needle_error_m": 0.4694,
-      "wrist_force_n": 41.2947,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 450.2785,
       "wrist_force_xyz": [
-        -22.4649,
-        15.3046,
-        -31.0861
+        -48.0415,
+        -47.0919,
+        -445.2248
       ],
-      "wrist_torque_nm": 1.8018,
+      "wrist_torque_nm": 10.9677,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00451,
-      "tissue_contact_force": 0.00021,
+      "tissue_displacement_m": 0.00463,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.41887648571646346,
-        -0.01881375163365896,
-        0.37588515311939025
+        0.6660001858085514,
+        0.01700013085758991,
+        0.45398624239181573
       ]
     },
     {
       "time_s": 2.0,
-      "phase": 0.1667,
-      "stage": "grasp",
-      "stage_title": "Grasp Needle",
+      "phase": 0.05,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.038,
-      "needle_error_m": 0.46942,
-      "wrist_force_n": 202.4603,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 498.6533,
       "wrist_force_xyz": [
-        -14.5827,
-        36.2023,
-        -198.6628
+        -17.2486,
+        8.4888,
+        -498.2826
       ],
-      "wrist_torque_nm": 4.1676,
+      "wrist_torque_nm": 14.7783,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00533,
-      "tissue_contact_force": 0.00021,
+      "tissue_displacement_m": 0.00516,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.41874025343221816,
-        -0.018518084965806193,
-        0.37572238677111025
+        0.6660001702685597,
+        0.01700005447666624,
+        0.4539862250550203
       ]
     },
     {
       "time_s": 2.333,
-      "phase": 0.1944,
-      "stage": "grasp",
-      "stage_title": "Grasp Needle",
+      "phase": 0.0583,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.044,
-      "needle_error_m": 0.4694,
-      "wrist_force_n": 122.9204,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 531.2255,
       "wrist_force_xyz": [
-        -17.4965,
-        -34.8102,
-        -116.5828
+        -24.3779,
+        21.8609,
+        -530.2154
       ],
-      "wrist_torque_nm": 3.3114,
+      "wrist_torque_nm": 11.3252,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00798,
-      "tissue_contact_force": 0.00021,
+      "tissue_displacement_m": 0.00738,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.41863835246935943,
-        -0.018132963726259284,
-        0.37554400136566124
+        0.6660002721643762,
+        0.01700015076482679,
+        0.4539862295495806
       ]
     },
     {
       "time_s": 2.667,
-      "phase": 0.2222,
-      "stage": "orient",
-      "stage_title": "Orient Needle",
+      "phase": 0.0667,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
       "current_skill": "stabilize_tissue",
       "completed_steps": [],
-      "grip_strength": 0.0391,
-      "needle_error_m": 0.46937,
-      "wrist_force_n": 206.1617,
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 497.6605,
       "wrist_force_xyz": [
-        -11.499,
-        36.5054,
-        -202.5778
+        -17.1926,
+        8.1744,
+        -497.2962
       ],
-      "wrist_torque_nm": 4.235,
+      "wrist_torque_nm": 14.8777,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01063,
-      "tissue_contact_force": 0.0002,
+      "tissue_displacement_m": 0.0092,
+      "tissue_contact_force": 7e-05,
       "task_completion": 0.5,
       "needle_pos": [
-        0.4185813188035107,
-        -0.017624035681249175,
-        0.37531667145412045
+        0.6660002223516623,
+        0.017000086533632025,
+        0.4539862321006431
       ]
     },
     {
       "time_s": 3.0,
+      "phase": 0.075,
+      "stage": "stabilize",
+      "stage_title": "Stabilize Tissue",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 531.2894,
+      "wrist_force_xyz": [
+        -24.3064,
+        21.8543,
+        -530.283
+      ],
+      "wrist_torque_nm": 11.3068,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01465,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6660002999690181,
+        0.01700012305220091,
+        0.45398622108341424
+      ]
+    },
+    {
+      "time_s": 3.333,
+      "phase": 0.0833,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43938,
+      "wrist_force_n": 527.2296,
+      "wrist_force_xyz": [
+        -19.221,
+        14.776,
+        -526.6719
+      ],
+      "wrist_torque_nm": 11.4436,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01416,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6660003885750603,
+        0.01700006300052327,
+        0.4539862268768825
+      ]
+    },
+    {
+      "time_s": 3.667,
+      "phase": 0.0917,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43937,
+      "wrist_force_n": 533.291,
+      "wrist_force_xyz": [
+        -18.4959,
+        18.7177,
+        -532.6414
+      ],
+      "wrist_torque_nm": 11.3427,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01023,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6660003331141775,
+        0.017000141396061097,
+        0.4539862273277516
+      ]
+    },
+    {
+      "time_s": 4.0,
+      "phase": 0.1,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43863,
+      "wrist_force_n": 529.8346,
+      "wrist_force_xyz": [
+        -21.5733,
+        20.3509,
+        -529.0039
+      ],
+      "wrist_torque_nm": 11.4809,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00553,
+      "tissue_contact_force": 0.00243,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6640797728098515,
+        0.016441161159040197,
+        0.4540362132061165
+      ]
+    },
+    {
+      "time_s": 4.333,
+      "phase": 0.1083,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 519.1093,
+      "wrist_force_xyz": [
+        -8.1161,
+        13.6297,
+        -518.8669
+      ],
+      "wrist_torque_nm": 11.5546,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00882,
+      "tissue_contact_force": 8e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134433799528,
+        0.01674707961900647,
+        0.4539848974626647
+      ]
+    },
+    {
+      "time_s": 4.667,
+      "phase": 0.1167,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 541.5313,
+      "wrist_force_xyz": [
+        -25.8277,
+        24.2383,
+        -540.3717
+      ],
+      "wrist_torque_nm": 10.845,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00883,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134306025324,
+        0.01674704786435531,
+        0.4539863405829433
+      ]
+    },
+    {
+      "time_s": 5.0,
+      "phase": 0.125,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 545.4851,
+      "wrist_force_xyz": [
+        -28.0204,
+        16.339,
+        -544.5199
+      ],
+      "wrist_torque_nm": 10.8013,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00933,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134200590281,
+        0.01674705098071222,
+        0.45398634115945224
+      ]
+    },
+    {
+      "time_s": 5.333,
+      "phase": 0.1333,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 440.7279,
+      "wrist_force_xyz": [
+        -20.6968,
+        -61.1454,
+        -435.9747
+      ],
+      "wrist_torque_nm": 10.3416,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00905,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134714512761,
+        0.01674704871085652,
+        0.45398634124480497
+      ]
+    },
+    {
+      "time_s": 5.667,
+      "phase": 0.1417,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 465.318,
+      "wrist_force_xyz": [
+        -32.195,
+        -68.212,
+        -459.1639
+      ],
+      "wrist_torque_nm": 9.7303,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.009,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659133944041733,
+        0.016747057045487193,
+        0.45398634077490346
+      ]
+    },
+    {
+      "time_s": 6.0,
+      "phase": 0.15,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 523.7397,
+      "wrist_force_xyz": [
+        -15.5831,
+        22.5973,
+        -523.0199
+      ],
+      "wrist_torque_nm": 11.724,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00987,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134613657546,
+        0.01674705358254684,
+        0.45398634116600584
+      ]
+    },
+    {
+      "time_s": 6.333,
+      "phase": 0.1583,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 522.5723,
+      "wrist_force_xyz": [
+        -13.058,
+        14.2037,
+        -522.216
+      ],
+      "wrist_torque_nm": 11.7774,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00574,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.665913451947841,
+        0.016747056249934805,
+        0.4539863408616382
+      ]
+    },
+    {
+      "time_s": 6.667,
+      "phase": 0.1667,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 541.2761,
+      "wrist_force_xyz": [
+        -31.2147,
+        23.2082,
+        -539.8766
+      ],
+      "wrist_torque_nm": 10.9841,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0194,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134403207464,
+        0.016747059138031765,
+        0.4539863406484826
+      ]
+    },
+    {
+      "time_s": 7.0,
+      "phase": 0.175,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 425.1131,
+      "wrist_force_xyz": [
+        -15.0366,
+        -67.8091,
+        -419.4007
+      ],
+      "wrist_torque_nm": 9.9987,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0283,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134268971822,
+        0.016747062249778937,
+        0.45398634058631776
+      ]
+    },
+    {
+      "time_s": 7.333,
+      "phase": 0.1833,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 449.9734,
+      "wrist_force_xyz": [
+        -9.3577,
+        22.1629,
+        -449.3298
+      ],
+      "wrist_torque_nm": 9.1589,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01431,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134148303418,
+        0.016747065332458615,
+        0.4539863406954836
+      ]
+    },
+    {
+      "time_s": 7.667,
+      "phase": 0.1917,
+      "stage": "grasp",
+      "stage_title": "Grasp Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 283.6103,
+      "wrist_force_xyz": [
+        -14.278,
+        38.7217,
+        -280.5914
+      ],
+      "wrist_torque_nm": 6.9651,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00897,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134178668379,
+        0.016747067173018458,
+        0.45398634089342055
+      ]
+    },
+    {
+      "time_s": 8.0,
+      "phase": 0.2,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 237.7985,
+      "wrist_force_xyz": [
+        -16.8547,
+        39.7952,
+        -233.8384
+      ],
+      "wrist_torque_nm": 4.7404,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01106,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659134896013167,
+        0.01674706329941103,
+        0.45398634127030607
+      ]
+    },
+    {
+      "time_s": 8.333,
+      "phase": 0.2083,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0,
+      "needle_error_m": 0.43944,
+      "wrist_force_n": 213.4539,
+      "wrist_force_xyz": [
+        -11.9562,
+        2.6743,
+        -213.102
+      ],
+      "wrist_torque_nm": 4.2719,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00847,
+      "tissue_contact_force": 7e-05,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6659133965979191,
+        0.016747072958666644,
+        0.4539863407634772
+      ]
+    },
+    {
+      "time_s": 8.667,
+      "phase": 0.2167,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.0186,
+      "needle_error_m": 0.43958,
+      "wrist_force_n": 173.4084,
+      "wrist_force_xyz": [
+        -31.1971,
+        7.3441,
+        -170.4209
+      ],
+      "wrist_torque_nm": 1.2901,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00655,
+      "tissue_contact_force": 0.00098,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6661167909110718,
+        0.0164998276585076,
+        0.4540653666835615
+      ]
+    },
+    {
+      "time_s": 9.0,
+      "phase": 0.225,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.2425,
+      "needle_error_m": 0.4546,
+      "wrist_force_n": 102.6395,
+      "wrist_force_xyz": [
+        15.4499,
+        -5.6626,
+        -101.3119
+      ],
+      "wrist_torque_nm": 2.1894,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01978,
+      "tissue_contact_force": 0.01571,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.6924943259832645,
+        0.010266001046666784,
+        0.4555482494059581
+      ]
+    },
+    {
+      "time_s": 9.333,
+      "phase": 0.2333,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.41092,
+      "wrist_force_n": 121.2602,
+      "wrist_force_xyz": [
+        -13.0189,
+        6.7469,
+        -120.3703
+      ],
+      "wrist_torque_nm": 1.7091,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00841,
+      "tissue_contact_force": 0.00314,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.660691463266592,
+        0.1040992835413445,
+        0.45049445620582024
+      ]
+    },
+    {
+      "time_s": 9.667,
+      "phase": 0.2417,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.4112,
+      "wrist_force_n": 95.3786,
+      "wrist_force_xyz": [
+        11.9305,
+        -5.9436,
+        -94.4426
+      ],
+      "wrist_torque_nm": 2.2292,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00857,
+      "tissue_contact_force": 0.00222,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6679611790023958,
+        0.07761423294452706,
+        0.4635019298457219
+      ]
+    },
+    {
+      "time_s": 10.0,
       "phase": 0.25,
       "stage": "orient",
       "stage_title": "Orient Needle",
@@ -251,780 +839,2896 @@
       "completed_steps": [
         "stabilize_tissue"
       ],
-      "grip_strength": 0.0383,
-      "needle_error_m": 0.46937,
-      "wrist_force_n": 193.0868,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36683,
+      "wrist_force_n": 123.0445,
       "wrist_force_xyz": [
-        -37.904,
-        73.54,
-        -174.464
+        -11.3191,
+        6.1388,
+        -122.3689
       ],
-      "wrist_torque_nm": 7.5238,
+      "wrist_torque_nm": 1.6589,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01516,
-      "tissue_contact_force": 0.00019,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.00952,
+      "tissue_contact_force": 0.00163,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.41858735118420864,
-        -0.016931726230421853,
-        0.374960482934083
+        0.660014430937748,
+        0.1531140384491749,
+        0.49291968471695735
       ]
     },
     {
-      "time_s": 3.333,
-      "phase": 0.2778,
+      "time_s": 10.333,
+      "phase": 0.2583,
       "stage": "orient",
       "stage_title": "Orient Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "grasp_needle",
       "completed_steps": [
         "stabilize_tissue"
       ],
-      "grip_strength": 0.0415,
-      "needle_error_m": 0.46949,
-      "wrist_force_n": 191.1945,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35533,
+      "wrist_force_n": 121.6932,
       "wrist_force_xyz": [
-        -61.6478,
-        98.5388,
-        -151.8058
+        -8.7485,
+        -5.7663,
+        -121.2412
       ],
-      "wrist_torque_nm": 9.6193,
+      "wrist_torque_nm": 1.6626,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01442,
-      "tissue_contact_force": 0.00014,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.01116,
+      "tissue_contact_force": 0.00151,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.4186537110134805,
-        -0.015994581991462465,
-        0.3743263861325733
+        0.6747037485268432,
+        0.10885632441186355,
+        0.5302619804815705
       ]
     },
     {
-      "time_s": 3.667,
-      "phase": 0.3056,
+      "time_s": 10.667,
+      "phase": 0.2667,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.32814,
+      "wrist_force_n": 121.026,
+      "wrist_force_xyz": [
+        -5.6568,
+        8.4547,
+        -120.5978
+      ],
+      "wrist_torque_nm": 1.5736,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00895,
+      "tissue_contact_force": 0.00184,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.674864514358772,
+        0.11025146291567121,
+        0.5685135004899128
+      ]
+    },
+    {
+      "time_s": 11.0,
+      "phase": 0.275,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.28276,
+      "wrist_force_n": 92.1631,
+      "wrist_force_xyz": [
+        5.6739,
+        -13.7906,
+        -90.9487
+      ],
+      "wrist_torque_nm": 2.4745,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01101,
+      "tissue_contact_force": 0.00169,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6570994757913939,
+        0.16587726696305943,
+        0.6005374874741354
+      ]
+    },
+    {
+      "time_s": 11.333,
+      "phase": 0.2833,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "grasp_needle",
+      "completed_steps": [
+        "stabilize_tissue"
+      ],
+      "grip_strength": 0.8504,
+      "needle_error_m": 0.28384,
+      "wrist_force_n": 123.1508,
+      "wrist_force_xyz": [
+        -5.7296,
+        -10.7776,
+        -122.5444
+      ],
+      "wrist_torque_nm": 1.4409,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01329,
+      "tissue_contact_force": 0.00021,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6625180380967554,
+        0.12290622434380533,
+        0.6183592995027671
+      ]
+    },
+    {
+      "time_s": 11.667,
+      "phase": 0.2917,
+      "stage": "orient",
+      "stage_title": "Orient Needle",
+      "current_skill": "orient_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.29265,
+      "wrist_force_n": 130.2224,
+      "wrist_force_xyz": [
+        -4.6003,
+        -6.2402,
+        -129.9914
+      ],
+      "wrist_torque_nm": 3.4614,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01579,
+      "tissue_contact_force": 0.00176,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6663504081113851,
+        0.09740955229816517,
+        0.6217377276221726
+      ]
+    },
+    {
+      "time_s": 12.0,
+      "phase": 0.3,
       "stage": "insert",
       "stage_title": "Insert Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "orient_needle",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle"
       ],
-      "grip_strength": 0.0784,
-      "needle_error_m": 0.47393,
-      "wrist_force_n": 120.8592,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.27947,
+      "wrist_force_n": 150.8683,
       "wrist_force_xyz": [
-        -44.508,
-        89.4569,
-        -67.9959
+        -10.4691,
+        16.9149,
+        -149.5511
       ],
-      "wrist_torque_nm": 9.9141,
+      "wrist_torque_nm": 2.3923,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01125,
-      "tissue_contact_force": 0.00045,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.02216,
+      "tissue_contact_force": 0.00185,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.42042386123063,
-        -0.013211391483914208,
-        0.3677725931356963
+        0.6595000884896777,
+        0.12152423893195818,
+        0.6225048074278744
       ]
     },
     {
-      "time_s": 4.0,
+      "time_s": 12.333,
+      "phase": 0.3083,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "orient_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.26625,
+      "wrist_force_n": 130.3843,
+      "wrist_force_xyz": [
+        -4.2029,
+        -5.7006,
+        -130.1918
+      ],
+      "wrist_torque_nm": 3.5294,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.03031,
+      "tissue_contact_force": 0.00122,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6504249803342885,
+        0.14060016380883977,
+        0.6251101868104023
+      ]
+    },
+    {
+      "time_s": 12.667,
+      "phase": 0.3167,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "orient_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.25586,
+      "wrist_force_n": 150.1761,
+      "wrist_force_xyz": [
+        -10.2063,
+        13.0717,
+        -149.2576
+      ],
+      "wrist_torque_nm": 2.5498,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0146,
+      "tissue_contact_force": 0.00188,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.641963185917276,
+        0.14907748769877127,
+        0.6286855837085378
+      ]
+    },
+    {
+      "time_s": 13.0,
+      "phase": 0.325,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "orient_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.24896,
+      "wrist_force_n": 129.8981,
+      "wrist_force_xyz": [
+        -2.8971,
+        -5.0178,
+        -129.7688
+      ],
+      "wrist_torque_nm": 3.4449,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01496,
+      "tissue_contact_force": 0.00175,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.635260437842209,
+        0.14697738317566306,
+        0.6323609240142826
+      ]
+    },
+    {
+      "time_s": 13.333,
       "phase": 0.3333,
       "stage": "insert",
       "stage_title": "Insert Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "orient_needle",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle"
       ],
-      "grip_strength": 0.0711,
-      "needle_error_m": 0.47381,
-      "wrist_force_n": 105.8092,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.24301,
+      "wrist_force_n": 146.4648,
       "wrist_force_xyz": [
-        -72.4267,
-        74.9567,
-        18.2061
+        -13.8682,
+        17.6418,
+        -144.7356
       ],
-      "wrist_torque_nm": 6.8662,
+      "wrist_torque_nm": 2.3122,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01012,
-      "tissue_contact_force": 0.00017,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.01839,
+      "tissue_contact_force": 0.00183,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.4203984341485745,
-        -0.013210396344919306,
-        0.36791350987835186
+        0.629198988592282,
+        0.1426059614169654,
+        0.6362258119982527
       ]
     },
     {
-      "time_s": 4.333,
-      "phase": 0.3611,
+      "time_s": 13.667,
+      "phase": 0.3417,
       "stage": "insert",
       "stage_title": "Insert Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "orient_needle",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle"
       ],
-      "grip_strength": 0.0488,
-      "needle_error_m": 0.47381,
-      "wrist_force_n": 183.2341,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.23698,
+      "wrist_force_n": 128.839,
       "wrist_force_xyz": [
-        -45.514,
-        89.7638,
-        -153.1197
+        -1.7414,
+        -3.5348,
+        -128.7787
       ],
-      "wrist_torque_nm": 8.9692,
+      "wrist_torque_nm": 3.3786,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00934,
-      "tissue_contact_force": 0.00017,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.02055,
+      "tissue_contact_force": 0.00172,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.42039843385906217,
-        -0.013210396353317265,
-        0.36791351138778317
+        0.6231318606322475,
+        0.1391894928802213,
+        0.6400389635077169
       ]
     },
     {
-      "time_s": 4.667,
-      "phase": 0.3889,
+      "time_s": 14.0,
+      "phase": 0.35,
       "stage": "insert",
       "stage_title": "Insert Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "orient_needle",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle"
       ],
-      "grip_strength": 0.0474,
-      "needle_error_m": 0.47381,
-      "wrist_force_n": 186.0482,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.2328,
+      "wrist_force_n": 153.9849,
       "wrist_force_xyz": [
-        -50.5349,
-        100.0757,
-        -148.4756
+        -15.7455,
+        16.1667,
+        -152.3222
       ],
-      "wrist_torque_nm": 10.1335,
+      "wrist_torque_nm": 2.4983,
       "force_status": "critical",
-      "tissue_displacement_m": 0.0072,
-      "tissue_contact_force": 0.00017,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.02044,
+      "tissue_contact_force": 0.00183,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.4203984338590589,
-        -0.013210396353317486,
-        0.3679135113878014
+        0.6190242595388744,
+        0.1365295680868465,
+        0.6430310225910636
       ]
     },
     {
-      "time_s": 5.0,
+      "time_s": 14.333,
+      "phase": 0.3583,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "orient_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.23081,
+      "wrist_force_n": 128.8842,
+      "wrist_force_xyz": [
+        -0.6633,
+        -3.5243,
+        -128.8343
+      ],
+      "wrist_torque_nm": 3.3499,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02265,
+      "tissue_contact_force": 0.00172,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6166105046830309,
+        0.13358398516869446,
+        0.6447313694551405
+      ]
+    },
+    {
+      "time_s": 14.667,
+      "phase": 0.3667,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.23443,
+      "wrist_force_n": 136.9267,
+      "wrist_force_xyz": [
+        -13.6554,
+        18.0873,
+        -135.0382
+      ],
+      "wrist_torque_nm": 2.1933,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01396,
+      "tissue_contact_force": 0.00182,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6152749584326795,
+        0.131001676386067,
+        0.6387352860751151
+      ]
+    },
+    {
+      "time_s": 15.0,
+      "phase": 0.375,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.23599,
+      "wrist_force_n": 125.7822,
+      "wrist_force_xyz": [
+        -0.1178,
+        -3.4837,
+        -125.7339
+      ],
+      "wrist_torque_nm": 3.1882,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01505,
+      "tissue_contact_force": 0.00173,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6162349692779813,
+        0.12892341762030182,
+        0.6383307803333066
+      ]
+    },
+    {
+      "time_s": 15.333,
+      "phase": 0.3833,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.23787,
+      "wrist_force_n": 148.5794,
+      "wrist_force_xyz": [
+        -16.0226,
+        16.6639,
+        -146.77
+      ],
+      "wrist_torque_nm": 2.2752,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01885,
+      "tissue_contact_force": 0.00183,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6198017861426635,
+        0.12744858293406705,
+        0.6400408031433785
+      ]
+    },
+    {
+      "time_s": 15.667,
+      "phase": 0.3917,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.24065,
+      "wrist_force_n": 120.1834,
+      "wrist_force_xyz": [
+        2.9019,
+        -5.1389,
+        -120.0384
+      ],
+      "wrist_torque_nm": 3.1373,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02133,
+      "tissue_contact_force": 0.0017,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6263465034236708,
+        0.1264073448609883,
+        0.6437128126753296
+      ]
+    },
+    {
+      "time_s": 16.0,
+      "phase": 0.4,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.24664,
+      "wrist_force_n": 146.4707,
+      "wrist_force_xyz": [
+        -18.8598,
+        14.3206,
+        -144.5437
+      ],
+      "wrist_torque_nm": 2.1937,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02314,
+      "tissue_contact_force": 0.0018,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6415902639491625,
+        0.12592800632869283,
+        0.6534870972471539
+      ]
+    },
+    {
+      "time_s": 16.333,
+      "phase": 0.4083,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.25141,
+      "wrist_force_n": 119.2786,
+      "wrist_force_xyz": [
+        5.4843,
+        -6.1831,
+        -118.9919
+      ],
+      "wrist_torque_nm": 2.9652,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02305,
+      "tissue_contact_force": 0.00169,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.6527399728969983,
+        0.12508957655980163,
+        0.661579617127333
+      ]
+    },
+    {
+      "time_s": 16.667,
       "phase": 0.4167,
       "stage": "insert",
       "stage_title": "Insert Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "insert_needle",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
       ],
-      "grip_strength": 0.0386,
-      "needle_error_m": 0.47381,
-      "wrist_force_n": 186.3409,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.25827,
+      "wrist_force_n": 146.0941,
       "wrist_force_xyz": [
-        -77.1195,
-        90.0173,
-        -143.779
+        -19.8162,
+        16.7688,
+        -143.7693
       ],
-      "wrist_torque_nm": 10.1542,
+      "wrist_torque_nm": 2.3714,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00915,
-      "tissue_contact_force": 0.00017,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.02163,
+      "tissue_contact_force": 0.00177,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.4203984338590589,
-        -0.013210396353317486,
-        0.3679135113878014
+        0.6690165192772536,
+        0.12438142206474172,
+        0.6759170837589139
       ]
     },
     {
-      "time_s": 5.333,
-      "phase": 0.4444,
+      "time_s": 17.0,
+      "phase": 0.425,
       "stage": "insert",
       "stage_title": "Insert Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "insert_needle",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
       ],
-      "grip_strength": 0.0357,
-      "needle_error_m": 0.47379,
-      "wrist_force_n": 103.9335,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.27564,
+      "wrist_force_n": 117.4586,
       "wrist_force_xyz": [
-        -88.7373,
-        24.1508,
-        -48.4212
+        10.6671,
+        -8.5615,
+        -116.6595
       ],
-      "wrist_torque_nm": 10.1992,
+      "wrist_torque_nm": 2.7293,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00907,
-      "tissue_contact_force": 0.00018,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.01591,
+      "tissue_contact_force": 0.00174,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.4203831443948885,
-        -0.013163394700731074,
-        0.36791212159086223
+        0.7055626956714083,
+        0.12358825244314124,
+        0.7205346676526193
       ]
     },
     {
-      "time_s": 5.667,
-      "phase": 0.4722,
+      "time_s": 17.333,
+      "phase": 0.4333,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "insert_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.28357,
+      "wrist_force_n": 154.5992,
+      "wrist_force_xyz": [
+        -28.1719,
+        20.9922,
+        -150.5542
+      ],
+      "wrist_torque_nm": 2.7728,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02418,
+      "tissue_contact_force": 0.00221,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.7176666689693743,
+        0.1244548490327082,
+        0.7346869151477207
+      ]
+    },
+    {
+      "time_s": 17.667,
+      "phase": 0.4417,
+      "stage": "insert",
+      "stage_title": "Insert Needle",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.28911,
+      "wrist_force_n": 127.9786,
+      "wrist_force_xyz": [
+        7.0045,
+        -10.4001,
+        -127.3628
+      ],
+      "wrist_torque_nm": 3.0827,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.03211,
+      "tissue_contact_force": 0.00218,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.7219972287677662,
+        0.1236814697417962,
+        0.7285614318774866
+      ]
+    },
+    {
+      "time_s": 18.0,
+      "phase": 0.45,
       "stage": "pull",
       "stage_title": "Pull Suture",
-      "current_skill": "regrasp_needle",
+      "current_skill": "pull_suture",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
       ],
-      "grip_strength": 0.1971,
-      "needle_error_m": 0.47366,
-      "wrist_force_n": 111.0622,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.29101,
+      "wrist_force_n": 159.409,
       "wrist_force_xyz": [
-        -29.1765,
-        41.5178,
-        -98.7917
+        -33.1499,
+        22.2788,
+        -154.3242
       ],
-      "wrist_torque_nm": 10.2104,
+      "wrist_torque_nm": 2.7975,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00854,
-      "tissue_contact_force": 0.00019,
-      "task_completion": 0.5,
+      "tissue_displacement_m": 0.02228,
+      "tissue_contact_force": 0.00274,
+      "task_completion": 0.75,
       "needle_pos": [
-        0.4205424910459381,
-        -0.01288738990802211,
-        0.36790770083848184
+        0.723138145282582,
+        0.12265680031286855,
+        0.7259554605878964
       ]
     },
     {
-      "time_s": 6.0,
+      "time_s": 18.333,
+      "phase": 0.4583,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.29426,
+      "wrist_force_n": 129.0148,
+      "wrist_force_xyz": [
+        5.2295,
+        -10.8028,
+        -128.4553
+      ],
+      "wrist_torque_nm": 2.9521,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0236,
+      "tissue_contact_force": 0.00208,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.7251015300704173,
+        0.12193434174702604,
+        0.7206213447480633
+      ]
+    },
+    {
+      "time_s": 18.667,
+      "phase": 0.4667,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.30064,
+      "wrist_force_n": 154.9721,
+      "wrist_force_xyz": [
+        -29.0358,
+        23.2653,
+        -150.4394
+      ],
+      "wrist_torque_nm": 2.8233,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02395,
+      "tissue_contact_force": 0.00213,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.729077160960074,
+        0.12169329742079729,
+        0.7101942804715881
+      ]
+    },
+    {
+      "time_s": 19.0,
+      "phase": 0.475,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.31013,
+      "wrist_force_n": 128.9493,
+      "wrist_force_xyz": [
+        8.857,
+        -10.2583,
+        -128.2351
+      ],
+      "wrist_torque_nm": 3.0547,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02209,
+      "tissue_contact_force": 0.00206,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.7340280165703733,
+        0.12150451009124749,
+        0.6933258652749225
+      ]
+    },
+    {
+      "time_s": 19.333,
+      "phase": 0.4833,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.32334,
+      "wrist_force_n": 149.1205,
+      "wrist_force_xyz": [
+        -25.7068,
+        23.9783,
+        -144.9177
+      ],
+      "wrist_torque_nm": 2.7706,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01729,
+      "tissue_contact_force": 0.00223,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.7403367319531264,
+        0.12165019723958458,
+        0.6711891068872834
+      ]
+    },
+    {
+      "time_s": 19.667,
+      "phase": 0.4917,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.3391,
+      "wrist_force_n": 130.619,
+      "wrist_force_xyz": [
+        7.616,
+        -11.559,
+        -129.8834
+      ],
+      "wrist_torque_nm": 3.0468,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02478,
+      "tissue_contact_force": 0.00217,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.7461714662582869,
+        0.12192691189646639,
+        0.6444734858957077
+      ]
+    },
+    {
+      "time_s": 20.0,
       "phase": 0.5,
       "stage": "pull",
       "stage_title": "Pull Suture",
-      "current_skill": "regrasp_needle",
+      "current_skill": "pull_suture",
       "completed_steps": [
-        "stabilize_tissue"
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
       ],
-      "grip_strength": 0.281,
-      "needle_error_m": 0.47355,
-      "wrist_force_n": 111.6145,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35625,
+      "wrist_force_n": 153.6087,
       "wrist_force_xyz": [
-        -37.4335,
-        34.8294,
-        -99.2141
+        -30.9445,
+        27.1338,
+        -147.9926
       ],
-      "wrist_torque_nm": 9.3513,
+      "wrist_torque_nm": 2.7879,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00679,
-      "tissue_contact_force": 0.00019,
+      "tissue_displacement_m": 0.02072,
+      "tissue_contact_force": 0.00219,
+      "task_completion": 0.75,
+      "needle_pos": [
+        0.751059872541873,
+        0.1220168076913805,
+        0.6162283675382273
+      ]
+    },
+    {
+      "time_s": 20.333,
+      "phase": 0.5083,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "pull_suture",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37222,
+      "wrist_force_n": 125.0283,
+      "wrist_force_xyz": [
+        7.8662,
+        -14.4066,
+        -123.9462
+      ],
+      "wrist_torque_nm": 2.7725,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02212,
+      "tissue_contact_force": 0.00208,
       "task_completion": 0.5,
       "needle_pos": [
-        0.4205859985913096,
-        -0.012670825515597981,
-        0.3679116039548701
+        0.7542076413463822,
+        0.1218789111556825,
+        0.5902491228454004
       ]
     },
     {
-      "time_s": 6.333,
-      "phase": 0.5278,
+      "time_s": 20.667,
+      "phase": 0.5167,
       "stage": "pull",
       "stage_title": "Pull Suture",
-      "current_skill": "grasp_needle",
+      "current_skill": "regrasp_needle",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
       ],
-      "grip_strength": 0.3157,
-      "needle_error_m": 0.47347,
-      "wrist_force_n": 206.8754,
+      "grip_strength": 1.0,
+      "needle_error_m": 0.38551,
+      "wrist_force_n": 204.1681,
       "wrist_force_xyz": [
-        -20.3177,
-        94.671,
-        -182.8169
+        -11.2413,
+        42.9726,
+        -199.2777
       ],
-      "wrist_torque_nm": 9.8223,
+      "wrist_torque_nm": 4.717,
       "force_status": "critical",
-      "tissue_displacement_m": 0.00976,
-      "tissue_contact_force": 0.00019,
-      "task_completion": 0.25,
+      "tissue_displacement_m": 0.02289,
+      "tissue_contact_force": 0.05944,
+      "task_completion": 0.5,
       "needle_pos": [
-        0.42052840658990115,
-        -0.012472117657863673,
-        0.3679113360168032
+        0.7513757159532799,
+        0.11818587144061837,
+        0.5639575101610593
       ]
     },
     {
-      "time_s": 6.667,
-      "phase": 0.5556,
+      "time_s": 21.0,
+      "phase": 0.525,
       "stage": "pull",
       "stage_title": "Pull Suture",
-      "current_skill": "grasp_needle",
+      "current_skill": "regrasp_needle",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
       ],
-      "grip_strength": 0.3199,
-      "needle_error_m": 0.47333,
-      "wrist_force_n": 111.4706,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36804,
+      "wrist_force_n": 474.939,
       "wrist_force_xyz": [
-        -27.7842,
-        90.7713,
-        -58.432
+        11.1413,
+        -10.4204,
+        -474.6939
       ],
-      "wrist_torque_nm": 8.0776,
+      "wrist_torque_nm": 11.1852,
       "force_status": "critical",
-      "tissue_displacement_m": 0.02217,
-      "tissue_contact_force": 0.00021,
-      "task_completion": 0.25,
+      "tissue_displacement_m": 0.02338,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
       "needle_pos": [
-        0.4204343955873355,
-        -0.012146658347299078,
-        0.3679087339235582
+        0.7588171692851685,
+        0.1155460128622441,
+        0.6084635998153554
       ]
     },
     {
-      "time_s": 7.0,
+      "time_s": 21.333,
+      "phase": 0.5333,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "regrasp_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36824,
+      "wrist_force_n": 520.2839,
+      "wrist_force_xyz": [
+        -34.3114,
+        40.4395,
+        -517.5738
+      ],
+      "wrist_torque_nm": 10.8835,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02183,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7591449414878458,
+        0.11498452861972772,
+        0.6088843708106586
+      ]
+    },
+    {
+      "time_s": 21.667,
+      "phase": 0.5417,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "regrasp_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36851,
+      "wrist_force_n": 384.2579,
+      "wrist_force_xyz": [
+        -19.4562,
+        4.6828,
+        -383.7364
+      ],
+      "wrist_torque_nm": 9.2741,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01775,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.759389728188388,
+        0.11459308478923028,
+        0.6089482268863022
+      ]
+    },
+    {
+      "time_s": 22.0,
+      "phase": 0.55,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "regrasp_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37005,
+      "wrist_force_n": 465.0737,
+      "wrist_force_xyz": [
+        -48.9187,
+        -42.8456,
+        -460.5049
+      ],
+      "wrist_torque_nm": 10.0458,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01272,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7612699654595844,
+        0.11389280548604816,
+        0.6093434459702949
+      ]
+    },
+    {
+      "time_s": 22.333,
+      "phase": 0.5583,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "regrasp_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37265,
+      "wrist_force_n": 527.5062,
+      "wrist_force_xyz": [
+        -14.1246,
+        0.9705,
+        -527.3162
+      ],
+      "wrist_torque_nm": 11.4962,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01908,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7645329873845618,
+        0.11295260968181095,
+        0.6101125692148439
+      ]
+    },
+    {
+      "time_s": 22.667,
+      "phase": 0.5667,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "regrasp_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37567,
+      "wrist_force_n": 460.5022,
+      "wrist_force_xyz": [
+        -39.5655,
+        -29.2943,
+        -457.8631
+      ],
+      "wrist_torque_nm": 11.3623,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02656,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7682077966486396,
+        0.1116503053098098,
+        0.6109371163113917
+      ]
+    },
+    {
+      "time_s": 23.0,
+      "phase": 0.575,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "regrasp_needle",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.3762,
+      "wrist_force_n": 264.4294,
+      "wrist_force_xyz": [
+        -2.4514,
+        -83.1535,
+        -251.0028
+      ],
+      "wrist_torque_nm": 5.697,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.03324,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7687880631950479,
+        0.11121559520646254,
+        0.6110567824344182
+      ]
+    },
+    {
+      "time_s": 23.333,
       "phase": 0.5833,
       "stage": "pull",
       "stage_title": "Pull Suture",
       "current_skill": "regrasp_needle",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture"
       ],
-      "grip_strength": 0.2817,
-      "needle_error_m": 0.47292,
-      "wrist_force_n": 126.1524,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37636,
+      "wrist_force_n": 401.2641,
       "wrist_force_xyz": [
-        -15.1399,
-        49.8413,
-        -114.8958
+        -26.059,
+        26.7383,
+        -399.5233
       ],
-      "wrist_torque_nm": 9.6168,
+      "wrist_torque_nm": 7.9999,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01835,
-      "tissue_contact_force": 0.00019,
-      "task_completion": 0.25,
+      "tissue_displacement_m": 0.02146,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
       "needle_pos": [
-        0.4207323861725589,
-        -0.011280384105640149,
-        0.36791145934280717
+        0.7688446488788757,
+        0.11089477065428689,
+        0.6109915536059476
       ]
     },
     {
-      "time_s": 7.333,
-      "phase": 0.6111,
-      "stage": "regrasp",
-      "stage_title": "Regrasp Needle",
-      "current_skill": "regrasp_needle",
+      "time_s": 23.667,
+      "phase": 0.5917,
+      "stage": "pull",
+      "stage_title": "Pull Suture",
+      "current_skill": "tie_knot",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle"
       ],
-      "grip_strength": 0.1534,
-      "needle_error_m": 0.4726,
-      "wrist_force_n": 102.2237,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37665,
+      "wrist_force_n": 230.5388,
       "wrist_force_xyz": [
-        -36.7391,
-        80.153,
-        -51.7244
+        21.0082,
+        -18.3466,
+        -228.8454
       ],
-      "wrist_torque_nm": 8.4488,
+      "wrist_torque_nm": 5.4772,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01573,
-      "tissue_contact_force": 0.00022,
-      "task_completion": 0.25,
+      "tissue_displacement_m": 0.01987,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
       "needle_pos": [
-        0.42069402573799447,
-        -0.010548134451135498,
-        0.36790742314748354
+        0.7677550166406892,
+        0.11044027037188234,
+        0.6086908974458998
       ]
     },
     {
-      "time_s": 7.667,
-      "phase": 0.6389,
+      "time_s": 24.0,
+      "phase": 0.6,
       "stage": "regrasp",
       "stage_title": "Regrasp Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "tie_knot",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle"
       ],
-      "grip_strength": 0.0581,
-      "needle_error_m": 0.47231,
-      "wrist_force_n": 127.8157,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37588,
+      "wrist_force_n": 230.7563,
       "wrist_force_xyz": [
-        -45.2246,
-        85.1303,
-        -83.931
+        -22.4876,
+        59.8283,
+        -221.7281
       ],
-      "wrist_torque_nm": 9.6998,
+      "wrist_torque_nm": 4.8876,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01708,
-      "tissue_contact_force": 0.00022,
-      "task_completion": 0.25,
+      "tissue_displacement_m": 0.01591,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
       "needle_pos": [
-        0.42059169918318684,
-        -0.009875939956303868,
-        0.36790724609226333
+        0.7686515989303074,
+        0.11138567428946212,
+        0.611412621467423
       ]
     },
     {
-      "time_s": 8.0,
+      "time_s": 24.333,
+      "phase": 0.6083,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37285,
+      "wrist_force_n": 220.9487,
+      "wrist_force_xyz": [
+        2.0108,
+        15.5227,
+        -220.3935
+      ],
+      "wrist_torque_nm": 5.4031,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01241,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7720054468851261,
+        0.11511120344283296,
+        0.6222995063482868
+      ]
+    },
+    {
+      "time_s": 24.667,
+      "phase": 0.6167,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36932,
+      "wrist_force_n": 222.143,
+      "wrist_force_xyz": [
+        -25.4238,
+        60.4574,
+        -212.2406
+      ],
+      "wrist_torque_nm": 4.5939,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01297,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7727985008138955,
+        0.11891817307821967,
+        0.6299299206199948
+      ]
+    },
+    {
+      "time_s": 25.0,
+      "phase": 0.625,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37056,
+      "wrist_force_n": 213.9929,
+      "wrist_force_xyz": [
+        -1.7414,
+        12.3393,
+        -213.6298
+      ],
+      "wrist_torque_nm": 5.2288,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02634,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7686564233630948,
+        0.11994524710634688,
+        0.6186373363141364
+      ]
+    },
+    {
+      "time_s": 25.333,
+      "phase": 0.6333,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37215,
+      "wrist_force_n": 203.67,
+      "wrist_force_xyz": [
+        -9.425,
+        5.8527,
+        -203.3676
+      ],
+      "wrist_torque_nm": 4.3821,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01911,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.759813603185608,
+        0.12064699562508971,
+        0.5996917216509018
+      ]
+    },
+    {
+      "time_s": 25.667,
+      "phase": 0.6417,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.37314,
+      "wrist_force_n": 212.55,
+      "wrist_force_xyz": [
+        -18.5424,
+        -34.2687,
+        -208.9482
+      ],
+      "wrist_torque_nm": 5.3031,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0184,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7474821856103511,
+        0.12061709187195131,
+        0.5791953384605406
+      ]
+    },
+    {
+      "time_s": 26.0,
+      "phase": 0.65,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36818,
+      "wrist_force_n": 242.666,
+      "wrist_force_xyz": [
+        8.1822,
+        28.1243,
+        -240.8918
+      ],
+      "wrist_torque_nm": 5.0267,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01737,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7461675621051079,
+        0.12748598551098583,
+        0.5836373551713793
+      ]
+    },
+    {
+      "time_s": 26.333,
+      "phase": 0.6583,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "tie_knot",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.36157,
+      "wrist_force_n": 211.9396,
+      "wrist_force_xyz": [
+        -8.6075,
+        -37.7616,
+        -208.3707
+      ],
+      "wrist_torque_nm": 5.2733,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01298,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.7459942518247814,
+        0.13570011804768187,
+        0.5925555317520321
+      ]
+    },
+    {
+      "time_s": 26.667,
       "phase": 0.6667,
       "stage": "regrasp",
       "stage_title": "Regrasp Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
       ],
-      "grip_strength": 0.0453,
-      "needle_error_m": 0.47197,
-      "wrist_force_n": 186.9898,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35888,
+      "wrist_force_n": 241.5455,
       "wrist_force_xyz": [
-        -42.6031,
-        94.2295,
-        -155.7914
+        -13.5933,
+        62.8605,
+        -232.8261
       ],
-      "wrist_torque_nm": 9.42,
+      "wrist_torque_nm": 5.0098,
       "force_status": "critical",
-      "tissue_displacement_m": 0.01905,
-      "tissue_contact_force": 0.00023,
+      "tissue_displacement_m": 0.01093,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.42045258375750094,
-        -0.009092139348286045,
-        0.36790672908856137
+        0.7457407416257176,
+        0.13947665144036492,
+        0.5959096388208218
       ]
     },
     {
-      "time_s": 8.333,
-      "phase": 0.6944,
+      "time_s": 27.0,
+      "phase": 0.675,
       "stage": "regrasp",
       "stage_title": "Regrasp Needle",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
       ],
-      "grip_strength": 0.043,
-      "needle_error_m": 0.47156,
-      "wrist_force_n": 184.0484,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35826,
+      "wrist_force_n": 241.2383,
       "wrist_force_xyz": [
-        -51.1394,
-        94.391,
-        -149.4956
+        4.821,
+        -14.1556,
+        -240.7744
       ],
-      "wrist_torque_nm": 9.5864,
+      "wrist_torque_nm": 5.9705,
       "force_status": "critical",
-      "tissue_displacement_m": 0.02131,
-      "tissue_contact_force": 0.00024,
+      "tissue_displacement_m": 0.01375,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.42026780934877583,
-        -0.008137765336922074,
-        0.3679064671299191
+        0.7454169117154835,
+        0.14113366412819425,
+        0.5960559026575126
       ]
     },
     {
-      "time_s": 8.667,
-      "phase": 0.7222,
+      "time_s": 27.333,
+      "phase": 0.6833,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35785,
+      "wrist_force_n": 241.1392,
+      "wrist_force_xyz": [
+        10.8506,
+        28.5991,
+        -239.1913
+      ],
+      "wrist_torque_nm": 5.0616,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01504,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7451493437391313,
+        0.14241402626654998,
+        0.5960304329953641
+      ]
+    },
+    {
+      "time_s": 27.667,
+      "phase": 0.6917,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35745,
+      "wrist_force_n": 233.8974,
+      "wrist_force_xyz": [
+        8.9304,
+        -14.6752,
+        -233.2657
+      ],
+      "wrist_torque_nm": 5.6846,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01803,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7449183070785299,
+        0.14356318028059475,
+        0.5960768330875228
+      ]
+    },
+    {
+      "time_s": 28.0,
+      "phase": 0.7,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35716,
+      "wrist_force_n": 230.8136,
+      "wrist_force_xyz": [
+        -8.7926,
+        62.1681,
+        -222.1097
+      ],
+      "wrist_torque_nm": 4.8098,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02811,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7447040085912797,
+        0.14446494500221832,
+        0.5960155549000907
+      ]
+    },
+    {
+      "time_s": 28.333,
+      "phase": 0.7083,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35687,
+      "wrist_force_n": 239.7387,
+      "wrist_force_xyz": [
+        4.8947,
+        -17.4413,
+        -239.0533
+      ],
+      "wrist_torque_nm": 5.885,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.03431,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7445232341505211,
+        0.14528804971912224,
+        0.5960532025931596
+      ]
+    },
+    {
+      "time_s": 28.667,
+      "phase": 0.7167,
+      "stage": "regrasp",
+      "stage_title": "Regrasp Needle",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35666,
+      "wrist_force_n": 224.0571,
+      "wrist_force_xyz": [
+        -3.4938,
+        60.8858,
+        -215.5975
+      ],
+      "wrist_torque_nm": 4.632,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01867,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7443785330394844,
+        0.14593782853330417,
+        0.5960243891097017
+      ]
+    },
+    {
+      "time_s": 29.0,
+      "phase": 0.725,
       "stage": "tie",
       "stage_title": "Tie Knot",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
       ],
-      "grip_strength": 0.0386,
-      "needle_error_m": 0.47098,
-      "wrist_force_n": 185.6527,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35645,
+      "wrist_force_n": 214.6646,
       "wrist_force_xyz": [
-        -52.9578,
-        92.061,
-        -152.2733
+        -1.7008,
+        15.8945,
+        -214.0685
       ],
-      "wrist_torque_nm": 10.1129,
+      "wrist_torque_nm": 5.4775,
       "force_status": "critical",
-      "tissue_displacement_m": 0.02423,
-      "tissue_contact_force": 0.00025,
+      "tissue_displacement_m": 0.01409,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.4200242951479042,
-        -0.006790944448147872,
-        0.36790972799854255
+        0.7442651848890642,
+        0.14655253649763583,
+        0.5960719326599864
       ]
     },
     {
-      "time_s": 9.0,
+      "time_s": 29.333,
+      "phase": 0.7333,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35631,
+      "wrist_force_n": 240.3401,
+      "wrist_force_xyz": [
+        10.9007,
+        32.4223,
+        -237.8935
+      ],
+      "wrist_torque_nm": 5.0498,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01507,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.744144339018235,
+        0.14699522731205653,
+        0.5960186092457675
+      ]
+    },
+    {
+      "time_s": 29.667,
+      "phase": 0.7417,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35613,
+      "wrist_force_n": 224.1264,
+      "wrist_force_xyz": [
+        -15.0069,
+        -39.1025,
+        -220.1782
+      ],
+      "wrist_torque_nm": 5.5893,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01549,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7440504293837574,
+        0.14748575447322793,
+        0.5960806456442991
+      ]
+    },
+    {
+      "time_s": 30.0,
       "phase": 0.75,
       "stage": "tie",
       "stage_title": "Tie Knot",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
       ],
-      "grip_strength": 0.1403,
-      "needle_error_m": 0.47028,
-      "wrist_force_n": 100.2653,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35605,
+      "wrist_force_n": 220.3494,
       "wrist_force_xyz": [
-        -55.8453,
-        81.6114,
-        16.553
+        -14.3615,
+        7.4216,
+        -219.7556
       ],
-      "wrist_torque_nm": 7.6261,
+      "wrist_torque_nm": 4.9709,
       "force_status": "critical",
-      "tissue_displacement_m": 0.03171,
-      "tissue_contact_force": 0.00023,
+      "tissue_displacement_m": 0.02288,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.41982459182716975,
-        -0.005165387449484248,
-        0.367908752576387
+        0.7439757883981513,
+        0.14776753814583196,
+        0.5960295974007846
       ]
     },
     {
-      "time_s": 9.333,
-      "phase": 0.7778,
+      "time_s": 30.333,
+      "phase": 0.7583,
       "stage": "tie",
       "stage_title": "Tie Knot",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
       ],
-      "grip_strength": 0.2455,
-      "needle_error_m": 0.46995,
-      "wrist_force_n": 104.9499,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35593,
+      "wrist_force_n": 224.0555,
       "wrist_force_xyz": [
-        -34.4031,
-        94.1674,
-        -31.0388
+        -15.5771,
+        -39.1081,
+        -220.0654
       ],
-      "wrist_torque_nm": 8.9198,
+      "wrist_torque_nm": 5.606,
       "force_status": "critical",
-      "tissue_displacement_m": 0.03359,
-      "tissue_contact_force": 0.00018,
+      "tissue_displacement_m": 0.02796,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.41981780784331857,
-        -0.004409185838253774,
-        0.3679096049965009
+        0.7438967958290957,
+        0.14810711608561125,
+        0.5960538410027396
       ]
     },
     {
-      "time_s": 9.667,
-      "phase": 0.8056,
+      "time_s": 30.667,
+      "phase": 0.7667,
       "stage": "tie",
       "stage_title": "Tie Knot",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
-        "regrasp_needle"
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
       ],
-      "grip_strength": 0.2859,
-      "needle_error_m": 0.4697,
-      "wrist_force_n": 138.2177,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35587,
+      "wrist_force_n": 240.4849,
       "wrist_force_xyz": [
-        -51.9987,
-        24.851,
-        -125.6292
+        10.2733,
+        30.705,
+        -238.2953
       ],
-      "wrist_torque_nm": 9.1615,
+      "wrist_torque_nm": 5.0617,
       "force_status": "critical",
-      "tissue_displacement_m": 0.02679,
-      "tissue_contact_force": 0.00022,
+      "tissue_displacement_m": 0.02057,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.41984706668716987,
-        -0.0038212668281033535,
-        0.3679074322827341
+        0.7438495676762369,
+        0.1483248986124541,
+        0.5960216068793927
       ]
     },
     {
-      "time_s": 10.0,
+      "time_s": 31.0,
+      "phase": 0.775,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35576,
+      "wrist_force_n": 239.8217,
+      "wrist_force_xyz": [
+        3.871,
+        -15.9841,
+        -239.2572
+      ],
+      "wrist_torque_nm": 5.8115,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01349,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7438083977845369,
+        0.14860328352815627,
+        0.5960878711064111
+      ]
+    },
+    {
+      "time_s": 31.333,
+      "phase": 0.7833,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35574,
+      "wrist_force_n": 234.4615,
+      "wrist_force_xyz": [
+        -7.6044,
+        62.1552,
+        -225.9449
+      ],
+      "wrist_torque_nm": 4.9884,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01334,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7437644335036109,
+        0.14872114964870412,
+        0.5960278973710174
+      ]
+    },
+    {
+      "time_s": 31.667,
+      "phase": 0.7917,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35567,
+      "wrist_force_n": 219.9231,
+      "wrist_force_xyz": [
+        -5.9759,
+        16.0527,
+        -219.2551
+      ],
+      "wrist_torque_nm": 5.5853,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01492,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7437408312445719,
+        0.14892905482602595,
+        0.5960730717847784
+      ]
+    },
+    {
+      "time_s": 32.0,
+      "phase": 0.8,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35562,
+      "wrist_force_n": 229.0393,
+      "wrist_force_xyz": [
+        -7.8886,
+        61.0491,
+        -220.6123
+      ],
+      "wrist_torque_nm": 4.7407,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01567,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7436848684733574,
+        0.14904457281178007,
+        0.5960446946893937
+      ]
+    },
+    {
+      "time_s": 32.333,
+      "phase": 0.8083,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35557,
+      "wrist_force_n": 241.965,
+      "wrist_force_xyz": [
+        3.7301,
+        -14.2938,
+        -241.5136
+      ],
+      "wrist_torque_nm": 5.9074,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02294,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7436680842011453,
+        0.14919340303415765,
+        0.5960763675671572
+      ]
+    },
+    {
+      "time_s": 32.667,
+      "phase": 0.8167,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.3556,
+      "wrist_force_n": 231.9756,
+      "wrist_force_xyz": [
+        -9.0175,
+        64.1823,
+        -222.7375
+      ],
+      "wrist_torque_nm": 4.7914,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0202,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7436539759156576,
+        0.14919751981780666,
+        0.5960003435917673
+      ]
+    },
+    {
+      "time_s": 33.0,
+      "phase": 0.825,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35553,
+      "wrist_force_n": 214.324,
+      "wrist_force_xyz": [
+        -5.2371,
+        17.6345,
+        -213.5331
+      ],
+      "wrist_torque_nm": 5.5416,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01548,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.743637149951197,
+        0.1493203605933003,
+        0.596060430632948
+      ]
+    },
+    {
+      "time_s": 33.333,
       "phase": 0.8333,
       "stage": "tie",
       "stage_title": "Tie Knot",
-      "current_skill": "grasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle",
-        "regrasp_needle"
+        "tie_knot"
       ],
-      "grip_strength": 0.2923,
-      "needle_error_m": 0.4693,
-      "wrist_force_n": 242.35,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35556,
+      "wrist_force_n": 224.9744,
       "wrist_force_xyz": [
-        -7.1269,
-        110.9079,
-        -215.3652
+        -3.6927,
+        59.9556,
+        -216.8067
       ],
-      "wrist_torque_nm": 11.4612,
+      "wrist_torque_nm": 4.7588,
       "force_status": "critical",
-      "tissue_displacement_m": 0.02843,
-      "tissue_contact_force": 0.00024,
+      "tissue_displacement_m": 0.02951,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.4197440584841413,
-        -0.0028859784694698306,
-        0.36790623563944097
+        0.743624477074601,
+        0.14933053765810655,
+        0.5959826039635922
       ]
     },
     {
-      "time_s": 10.333,
-      "phase": 0.8611,
+      "time_s": 33.667,
+      "phase": 0.8417,
       "stage": "tie",
       "stage_title": "Tie Knot",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle",
-        "regrasp_needle"
+        "tie_knot"
       ],
-      "grip_strength": 0.2675,
-      "needle_error_m": 0.46903,
-      "wrist_force_n": 241.3668,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35546,
+      "wrist_force_n": 215.7889,
       "wrist_force_xyz": [
-        -6.2145,
-        115.0545,
-        -212.089
+        -6.354,
+        16.9464,
+        -215.0286
       ],
-      "wrist_torque_nm": 11.3004,
+      "wrist_torque_nm": 5.6138,
       "force_status": "critical",
-      "tissue_displacement_m": 0.02935,
-      "tissue_contact_force": 0.0002,
+      "tissue_displacement_m": 0.03514,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.41959964836204694,
-        -0.0022546628969111883,
-        0.36790867499959606
+        0.7436049852778331,
+        0.14949159036846169,
+        0.5960995410112411
       ]
     },
     {
-      "time_s": 10.667,
-      "phase": 0.8889,
+      "time_s": 34.0,
+      "phase": 0.85,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35551,
+      "wrist_force_n": 237.9443,
+      "wrist_force_xyz": [
+        14.8168,
+        30.8324,
+        -235.4726
+      ],
+      "wrist_torque_nm": 5.0309,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01894,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7436092559253896,
+        0.14945306703264558,
+        0.5960224371033168
+      ]
+    },
+    {
+      "time_s": 34.333,
+      "phase": 0.8583,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35545,
+      "wrist_force_n": 236.9212,
+      "wrist_force_xyz": [
+        6.1762,
+        -14.7014,
+        -236.384
+      ],
+      "wrist_torque_nm": 5.7545,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01445,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435817644238898,
+        0.14955187558454935,
+        0.5960693955252404
+      ]
+    },
+    {
+      "time_s": 34.667,
+      "phase": 0.8667,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35546,
+      "wrist_force_n": 235.0107,
+      "wrist_force_xyz": [
+        -9.6889,
+        62.314,
+        -226.3915
+      ],
+      "wrist_torque_nm": 4.9537,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02155,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435677912849935,
+        0.14954392442204817,
+        0.5960258689084589
+      ]
+    },
+    {
+      "time_s": 35.0,
+      "phase": 0.875,
+      "stage": "tie",
+      "stage_title": "Tie Knot",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35543,
+      "wrist_force_n": 225.2374,
+      "wrist_force_xyz": [
+        -10.4389,
+        18.0904,
+        -224.2669
+      ],
+      "wrist_torque_nm": 5.8384,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01733,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435746757460853,
+        0.14959901403197737,
+        0.5960757541315888
+      ]
+    },
+    {
+      "time_s": 35.333,
+      "phase": 0.8833,
       "stage": "complete",
       "stage_title": "Procedure Complete",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle",
-        "regrasp_needle"
+        "tie_knot"
       ],
-      "grip_strength": 0.1594,
-      "needle_error_m": 0.46876,
-      "wrist_force_n": 76.7295,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35545,
+      "wrist_force_n": 236.5635,
       "wrist_force_xyz": [
-        -43.1405,
-        26.0016,
-        -57.8811
+        14.4221,
+        27.9828,
+        -234.4595
       ],
-      "wrist_torque_nm": 8.0297,
+      "wrist_torque_nm": 4.9889,
       "force_status": "critical",
-      "tissue_displacement_m": 0.0316,
-      "tissue_contact_force": 0.00022,
+      "tissue_displacement_m": 0.01355,
+      "tissue_contact_force": 0.0,
       "task_completion": 0.25,
       "needle_pos": [
-        0.4195463270777666,
-        -0.0016167405878625056,
-        0.3679077911414111
+        0.7435653020135939,
+        0.1496050338803135,
+        0.5960261485120286
       ]
     },
     {
-      "time_s": 11.0,
+      "time_s": 35.667,
+      "phase": 0.8917,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35542,
+      "wrist_force_n": 226.3316,
+      "wrist_force_xyz": [
+        -11.0191,
+        19.7619,
+        -225.1978
+      ],
+      "wrist_torque_nm": 5.6894,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02814,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435645675898476,
+        0.1496597218558154,
+        0.5960679827686012
+      ]
+    },
+    {
+      "time_s": 36.0,
+      "phase": 0.9,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35543,
+      "wrist_force_n": 239.1906,
+      "wrist_force_xyz": [
+        -12.0732,
+        62.371,
+        -230.5998
+      ],
+      "wrist_torque_nm": 4.9727,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01328,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435538824014862,
+        0.14964918221419385,
+        0.5960397080914439
+      ]
+    },
+    {
+      "time_s": 36.333,
+      "phase": 0.9083,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35538,
+      "wrist_force_n": 244.6163,
+      "wrist_force_xyz": [
+        2.8327,
+        -14.9115,
+        -244.145
+      ],
+      "wrist_torque_nm": 5.9541,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01486,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435477953571773,
+        0.1497164455490697,
+        0.5960967465402989
+      ]
+    },
+    {
+      "time_s": 36.667,
       "phase": 0.9167,
       "stage": "complete",
       "stage_title": "Procedure Complete",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle",
-        "regrasp_needle"
+        "tie_knot"
       ],
-      "grip_strength": 0.0693,
-      "needle_error_m": 0.46841,
-      "wrist_force_n": 179.36,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35543,
+      "wrist_force_n": 220.3573,
       "wrist_force_xyz": [
-        -12.5653,
-        97.5195,
-        -150.0069
+        -4.3257,
+        10.4711,
+        -220.0658
       ],
-      "wrist_torque_nm": 9.7287,
+      "wrist_torque_nm": 4.8478,
       "force_status": "critical",
-      "tissue_displacement_m": 0.03335,
-      "tissue_contact_force": 0.00023,
-      "task_completion": 0.0,
+      "tissue_displacement_m": 0.01498,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
       "needle_pos": [
-        0.41943535422284334,
-        -0.0007706720028668676,
-        0.36790707739755696
+        0.7435461592969509,
+        0.14967911000977574,
+        0.5960247132299491
       ]
     },
     {
-      "time_s": 11.333,
-      "phase": 0.9444,
+      "time_s": 37.0,
+      "phase": 0.925,
       "stage": "complete",
       "stage_title": "Procedure Complete",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle",
-        "regrasp_needle"
+        "tie_knot"
       ],
-      "grip_strength": 0.04,
-      "needle_error_m": 0.46791,
-      "wrist_force_n": 275.5511,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.3554,
+      "wrist_force_n": 223.4886,
       "wrist_force_xyz": [
-        -19.2453,
-        90.5328,
-        -259.5416
+        -10.2489,
+        18.2047,
+        -222.51
       ],
-      "wrist_torque_nm": 11.6685,
+      "wrist_torque_nm": 5.8179,
       "force_status": "critical",
-      "tissue_displacement_m": 0.03543,
-      "tissue_contact_force": 0.00025,
-      "task_completion": 0.0,
+      "tissue_displacement_m": 0.02018,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
       "needle_pos": [
-        0.41916317129332104,
-        0.00044095233792012254,
-        0.3679081407779884
+        0.7435565839018687,
+        0.14972649994391604,
+        0.5960792846338603
       ]
     },
     {
-      "time_s": 11.667,
-      "phase": 0.9722,
+      "time_s": 37.333,
+      "phase": 0.9333,
       "stage": "complete",
       "stage_title": "Procedure Complete",
-      "current_skill": "regrasp_needle",
+      "current_skill": "",
       "completed_steps": [
         "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
         "regrasp_needle",
-        "regrasp_needle"
+        "tie_knot"
       ],
-      "grip_strength": 0.0391,
-      "needle_error_m": 0.46731,
-      "wrist_force_n": 168.6319,
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35543,
+      "wrist_force_n": 227.1168,
       "wrist_force_xyz": [
-        -31.6501,
-        77.7701,
-        -146.2423
+        -4.0135,
+        58.2505,
+        -219.4831
       ],
-      "wrist_torque_nm": 8.8631,
+      "wrist_torque_nm": 4.7826,
       "force_status": "critical",
-      "tissue_displacement_m": 0.03715,
-      "tissue_contact_force": 0.00024,
-      "task_completion": 0.0,
+      "tissue_displacement_m": 0.01686,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
       "needle_pos": [
-        0.4189022701307308,
-        0.0018846909830573344,
-        0.3679084536816719
+        0.743554796308908,
+        0.1496923690375054,
+        0.5960300785162731
+      ]
+    },
+    {
+      "time_s": 37.667,
+      "phase": 0.9417,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35538,
+      "wrist_force_n": 232.6815,
+      "wrist_force_xyz": [
+        7.3182,
+        -17.0797,
+        -231.9384
+      ],
+      "wrist_torque_nm": 5.5789,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01034,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435383388995087,
+        0.14976964835102222,
+        0.5960819135594809
+      ]
+    },
+    {
+      "time_s": 38.0,
+      "phase": 0.95,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35543,
+      "wrist_force_n": 228.6461,
+      "wrist_force_xyz": [
+        -6.3766,
+        60.472,
+        -220.4121
+      ],
+      "wrist_torque_nm": 4.7323,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00966,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435465890969191,
+        0.14969355640554355,
+        0.5960197822238834
+      ]
+    },
+    {
+      "time_s": 38.333,
+      "phase": 0.9583,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35539,
+      "wrist_force_n": 227.9031,
+      "wrist_force_xyz": [
+        -10.9341,
+        19.5098,
+        -226.8031
+      ],
+      "wrist_torque_nm": 5.7073,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01377,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435380446899021,
+        0.14975053801708202,
+        0.596058210964503
+      ]
+    },
+    {
+      "time_s": 38.667,
+      "phase": 0.9667,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35544,
+      "wrist_force_n": 235.6531,
+      "wrist_force_xyz": [
+        13.3399,
+        29.3976,
+        -233.4314
+      ],
+      "wrist_torque_nm": 4.9785,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02855,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435454599964725,
+        0.14969412191963982,
+        0.5959965741318304
+      ]
+    },
+    {
+      "time_s": 39.0,
+      "phase": 0.975,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35538,
+      "wrist_force_n": 218.5435,
+      "wrist_force_xyz": [
+        -5.031,
+        16.4787,
+        -217.8633
+      ],
+      "wrist_torque_nm": 5.5067,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.03404,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435428641886035,
+        0.14977467744540698,
+        0.5960757550583747
+      ]
+    },
+    {
+      "time_s": 39.333,
+      "phase": 0.9833,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35542,
+      "wrist_force_n": 241.9476,
+      "wrist_force_xyz": [
+        11.0534,
+        32.1542,
+        -239.5466
+      ],
+      "wrist_torque_nm": 5.0708,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0227,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.743540555084201,
+        0.14970968396034715,
+        0.5960199953779017
+      ]
+    },
+    {
+      "time_s": 39.667,
+      "phase": 0.9917,
+      "stage": "complete",
+      "stage_title": "Procedure Complete",
+      "current_skill": "",
+      "completed_steps": [
+        "stabilize_tissue",
+        "grasp_needle",
+        "orient_needle",
+        "insert_needle",
+        "pull_suture",
+        "regrasp_needle",
+        "tie_knot"
+      ],
+      "grip_strength": 0.85,
+      "needle_error_m": 0.35533,
+      "wrist_force_n": 222.7217,
+      "wrist_force_xyz": [
+        -14.6975,
+        -36.8639,
+        -219.1574
+      ],
+      "wrist_torque_nm": 5.4388,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02081,
+      "tissue_contact_force": 0.0,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.7435099844638094,
+        0.14982370058387778,
+        0.5961047453578134
       ]
     }
   ],
   "final_needle_pos": [
-    0.4187349753347518,
-    0.003009024050485261,
-    0.3679099303932982
+    0.7435363822848597,
+    0.1497872906098965,
+    0.5960790467288634
   ]
 }

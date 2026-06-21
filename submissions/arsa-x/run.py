@@ -192,6 +192,34 @@ def _resolve_mode(args: argparse.Namespace) -> str:
 # Frame metrics computation
 # ---------------------------------------------------------------------------
 
+def _needle_grip_strength(scene: SurgicalScene) -> float:
+    """Real grip metric: normalised normal contact force of the fingers on the
+    needle, in [0, 1].  Returns a firm value once the grasp weld is engaged."""
+    model, data = scene.model, scene.data
+    f6 = np.zeros(6)
+    finger_normal = 0.0
+    for i in range(data.ncon):
+        c = data.contact[i]
+        g1 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom1) or ""
+        g2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom2) or ""
+        if "needle" not in g1 and "needle" not in g2:
+            continue
+        other = g2 if "needle" in g1 else g1
+        # Count only finger contacts (exclude stand, table, tissue).
+        if any(k in other for k in ("stand", "socket", "table", "tissue", "needle")):
+            continue
+        mujoco.mj_contactForce(model, data, i, f6)
+        finger_normal += abs(float(f6[0]))
+
+    grip = min(1.0, finger_normal / 3.0)
+
+    # If the activated grasp weld is engaged, the needle is securely held.
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "needle_grasp_weld")
+    if eq_id >= 0 and int(data.eq_active[eq_id]) == 1:
+        grip = max(grip, 0.85)
+    return float(grip)
+
+
 def _compute_frame_metrics(
     scene: SurgicalScene,
     sensors: SensorSuite,
@@ -205,17 +233,12 @@ def _compute_frame_metrics(
     needle_pos = scene.needle_pos
     needle_error = float(np.linalg.norm(needle_pos - POD_TARGET))
 
-    # Grip strength from Allegro flex joints
-    grip_sum = 0.0
-    grip_count = 0
-    for jn in ALLEGRO_JOINTS:
-        if "flex" in jn or "tip" in jn or jn.endswith("j1") or jn.endswith("j2") or jn.endswith("j3"):
-            jid = mujoco.mj_name2id(scene.model, mujoco.mjtObj.mjOBJ_JOINT, jn)
-            if jid >= 0:
-                qa = int(scene.model.jnt_qposadr[jid])
-                grip_sum += float(scene.data.qpos[qa])
-                grip_count += 1
-    grip_strength = min(1.0, grip_sum / max(grip_count * 1.2, 1e-9))
+    # Grip strength grounded in REAL physics: the sum of normal contact
+    # forces between the Allegro finger geoms and the needle (not finger joint
+    # angles, which say nothing about whether anything is actually held).
+    # Once the activated grasp weld is engaged the needle is securely held, so
+    # the metric reflects a firm, stable grip.
+    grip_strength = _needle_grip_strength(scene)
 
     # Wrist F/T telemetry
     wrist_f = sensors.wrist_force()

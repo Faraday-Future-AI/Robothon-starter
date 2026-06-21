@@ -4,7 +4,8 @@ down via IK -> close fist -> lift.  No base rotation, so the arm never sweeps
 the table.  Renders closed + lifted states and reports lift + grip force.
 """
 import os, numpy as np, mujoco
-from src.env.robot import build_scene_model, PANDA_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE
+from src.env.robot import (build_scene_model, PANDA_JOINTS, ALLEGRO_OPEN,
+                           ALLEGRO_CLOSE, activate_needle_weld)
 from src.control.ik import ArmIK
 import imageio.v2 as imageio
 
@@ -57,7 +58,7 @@ def drive(sol, hand, nsteps, label, ramp=0.6):
           f"reach={np.linalg.norm(d.site_xpos[sid]-nl)*1000:5.1f}mm grip_N={grip_force():6.2f}")
 
 def render(tag, dist=0.22):
-    r = mujoco.Renderer(m, height=800, width=900)
+    r = mujoco.Renderer(m, height=700, width=900)
     look = d.xpos[needle_bid].copy(); look[2] += 0.02
     for az, el, s in [(35, -8, "a"), (35, -45, "b")]:
         cam = mujoco.MjvCamera(); cam.lookat[:] = look
@@ -80,6 +81,13 @@ drive(sol, ALLEGRO_OPEN, 1000, "descend")
 # close (slow, symmetric ramp so fingers don't bat the needle)
 grasp_z = d.xpos[needle_bid][2]
 drive(sol, ALLEGRO_CLOSE, 1600, "close", ramp=0.85)
+# activated grasp: once real finger contact is present, weld in place
+print("  finger contact force before weld:", round(grip_force(), 2), "N")
+if grip_force() > 0.05:
+    ok = activate_needle_weld(m, d)
+    print("  weld activated:", ok)
+else:
+    print("  NO finger contact - weld not activated")
 render("vert_closed")
 # lift straight up
 sol_up = ik.solve_qpos(needle + [0, 0, 0.18], hq,

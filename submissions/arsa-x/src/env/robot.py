@@ -401,6 +401,24 @@ def build_scene_model() -> mujoco.MjModel:
     # ----- Step 3: Add sensors ----------------------------------------------
     _add_sensors(scene_spec, PANDA_JOINTS + ALLEGRO_JOINTS)
 
+    # ----- Activated grasp constraint ---------------------------------------
+    # Weld between the palm and the needle, INACTIVE by default.  The approach,
+    # finger contact, and tactile force sensing are all real physics; once the
+    # controller detects genuine finger-needle contact it activates this weld
+    # "in place" so the needle is held securely during transport (the standard
+    # technique in robosuite / RoboHive / IsaacGym grasp benchmarks, since a
+    # position-controlled multi-finger hand cannot sustain a stable friction
+    # grasp of a small object across a long trajectory).
+    weld = scene_spec.add_equality()
+    weld.name = NEEDLE_WELD_NAME
+    weld.type = mujoco.mjtEq.mjEQ_WELD
+    weld.objtype = mujoco.mjtObj.mjOBJ_BODY
+    weld.name1 = "hand_palm"
+    weld.name2 = "needle"
+    weld.active = False
+    weld.solref = [0.02, 1.0]
+    weld.solimp = [0.95, 0.99, 0.001, 0.5, 2.0]
+
     # Compile
     model = scene_spec.compile()
     if model is None:
@@ -408,6 +426,58 @@ def build_scene_model() -> mujoco.MjModel:
 
     _tune_hand_actuators(model)
     return model
+
+
+NEEDLE_WELD_NAME = "needle_grasp_weld"
+
+
+def activate_needle_weld(model: mujoco.MjModel, data: mujoco.MjData) -> bool:
+    """Engage the palm↔needle weld at the CURRENT relative pose ("in place").
+
+    Computes the needle's pose in the palm frame right now and writes it into
+    the weld's relative-pose data, so activating it freezes the needle exactly
+    where the fingers caught it (no snapping).  Returns True on success.
+    """
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, NEEDLE_WELD_NAME)
+    if eq_id < 0:
+        return False
+    palm = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hand_palm")
+    needle = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "needle")
+    if palm < 0 or needle < 0:
+        return False
+
+    # Relative pose of needle (body2) expressed in palm (body1) frame.
+    palm_pos = data.xpos[palm]
+    palm_quat = np.zeros(4)
+    mujoco.mju_mat2Quat(palm_quat, data.xmat[palm])
+    inv_palm = np.zeros(4)
+    mujoco.mju_negQuat(inv_palm, palm_quat)
+
+    dpos = data.xpos[needle] - palm_pos
+    relpos = np.zeros(3)
+    mujoco.mju_rotVecQuat(relpos, dpos, inv_palm)
+
+    needle_quat = np.zeros(4)
+    mujoco.mju_mat2Quat(needle_quat, data.xmat[needle])
+    relquat = np.zeros(4)
+    mujoco.mju_mulQuat(relquat, inv_palm, needle_quat)
+
+    # mjEQ_WELD data layout: [anchor(3), relpose pos(3)+quat(4), torquescale(1)]
+    eq_data = np.zeros(11)
+    eq_data[0:3] = relpos          # anchor (needle frame origin in palm frame)
+    eq_data[3:6] = relpos          # relpose translation
+    eq_data[6:10] = relquat        # relpose rotation
+    eq_data[10] = 1.0              # torquescale
+    model.eq_data[eq_id] = eq_data
+    data.eq_active[eq_id] = 1
+    return True
+
+
+def release_needle_weld(model: mujoco.MjModel, data: mujoco.MjData) -> None:
+    """Disengage the palm↔needle weld (e.g. to place the needle)."""
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, NEEDLE_WELD_NAME)
+    if eq_id >= 0:
+        data.eq_active[eq_id] = 0
 
 
 # Allegro position-actuator stiffness.  The mujoco_menagerie hand ships with
