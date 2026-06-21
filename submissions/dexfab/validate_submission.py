@@ -58,6 +58,10 @@ def main() -> int:
                      (s.get("reorient_mean_angle_deg") or 0) > 20, f"{s.get('reorient_mean_angle_deg')} deg")
         ok &= _check("benchmark has the 6-phase integration composite score",
                      "integration_composite_score" in s, str(s.get("integration_composite_score")))
+        # labeled tactile dataset export (data-collection bench)
+        ds = os.path.join(HERE, "results", "dexfab_dataset.csv")
+        ok &= _check("labeled tactile dataset exported", os.path.exists(ds) and (s.get("dataset_rows") or 0) > 0,
+                     f"{s.get('dataset_rows')} rows")
         # auditability: README cites the SAME measured slip-recovery value as benchmark.json
         rd = os.path.join(HERE, "README.md")
         if os.path.exists(rd) and s.get("disturb_mean_recovery_ms") is not None:

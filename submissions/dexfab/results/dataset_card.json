@@ -1,0 +1,23 @@
+{
+  "name": "DexFab tactile force-control dataset",
+  "rows": 2640,
+  "dt_s": 0.01,
+  "columns": [
+    "phase",
+    "t",
+    "force_if",
+    "force_mf",
+    "force_rf",
+    "target",
+    "wrist_deg"
+  ],
+  "phases": [
+    "grip",
+    "track",
+    "reorient",
+    "disturb",
+    "recover"
+  ],
+  "object": "glass_lens (fragile vial, crush 6 N)",
+  "note": "Per-control-step tactile telemetry from a labeled 5-phase manipulation run; all contact forces read live from mj_contactForce."
+}

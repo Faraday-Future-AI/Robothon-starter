@@ -15,17 +15,18 @@ without ever crushing it.**
 
 ## TL;DR (headline numbers — all measured from simulation, none hard-coded)
 
-| Metric                                      | Result                                                                                                         |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Object handled                              | **a real vial / cylindrical component** (not a flat block)                                                     |
-| Per-finger force-regulation RMSE            | **0.019 N** (target range 3–8 N)                                                                               |
-| **Wrist reorientation under force** _(new)_ | **reorients the held vial ±30° while holding grip force to 0.135 N RMSE — 100 % crush-safe**                   |
-| **Integrated 6-phase task** _(new)_         | **composite 100 / 100** — grip → track → wrist-reorient → disturb → recover → fragile-safe, one continuous run |
-| Fragile-glass crush-avoidance rate          | **100 %** on the benchmark                                                                                     |
-| **Why it matters (ablation)**               | under ±2 mm placement jitter: **closed-loop 90 % safe vs open-loop fixed-grip 77 %** — 2.3× fewer crushes      |
-| Tactile slip recovery                       | **re-grips in ≈103 ms** after a 3 N slip / shove (measured, not a caption)                                     |
-| Stepped force-setpoint tracking RMSE        | **0.138 N**                                                                                                    |
-| Benchmark size                              | **84 trials** + 30-trial ablation · 4 vials × force levels                                                     |
+| Metric                                      | Result                                                                                                               |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Object handled                              | **a real vial / cylindrical component** (not a flat block)                                                           |
+| Per-finger force-regulation RMSE            | **0.019 N** (target range 3–8 N)                                                                                     |
+| **Wrist reorientation under force** _(new)_ | **reorients the held vial ±30° while holding grip force to 0.135 N RMSE — 100 % crush-safe**                         |
+| **Integrated 6-phase task** _(new)_         | **composite 100 / 100** — grip → track → wrist-reorient → disturb → recover → fragile-safe, one continuous run       |
+| **Labeled tactile dataset** _(new)_         | a **2 640-row** per-step, phase-labeled dataset exported by the same run — DexFab doubles as a data-collection bench |
+| Fragile-glass crush-avoidance rate          | **100 %** on the benchmark                                                                                           |
+| **Why it matters (ablation)**               | under ±2 mm placement jitter: **closed-loop 90 % safe vs open-loop fixed-grip 77 %** — 2.3× fewer crushes            |
+| Tactile slip recovery                       | **re-grips in ≈103 ms** after a 3 N slip / shove (measured, not a caption)                                           |
+| Stepped force-setpoint tracking RMSE        | **0.138 N**                                                                                                          |
+| Benchmark size                              | **84 trials** + 30-trial ablation · 4 vials × force levels                                                           |
 
 Every number above (including the ablation, the wrist reorientation and the integrated task) is
 reproduced by one command: `pip install -r requirements.txt && python run.py`
@@ -100,6 +101,10 @@ and **hold it** through stiffness changes, time-varying setpoints and external d
 - **Integrated 6-phase task** _(new)_ — grip → setpoint track → wrist-reorient → disturb →
   recover → fragile-safe, run as **one continuous sequence** and scored as a single composite
   (**100 / 100**): the coherent manipulation task, not four disconnected demos.
+- **Labeled tactile dataset export** _(new)_ — the same run writes a **2 640-row** per-control-step
+  dataset (`results/dexfab_dataset.csv` + `dataset_card.json`): phase label, per-finger contact
+  force, target and wrist angle each step. DexFab doubles as a **tactile force data-collection
+  bench** — every row sourced live from `mj_contactForce`.
 - **Fragile-part handling** — grip a component below its crush threshold; verified the peak
   force (including the contact transient) never crosses the limit.
 - **Setpoint tracking** — follow a time-varying force profile (step changes) with <0.15 N RMSE.

@@ -230,6 +230,43 @@ def ablation_open_vs_closed(n_seeds: int = 10, jitter_mm: float = 2.0):
     }
 
 
+def export_dataset(seed: int = 0):
+    """Xuat DATASET tactile CO NHAN: chay 1 chuoi 5-pha (grip->track->reorient->disturb->recover),
+    ghi MOI buoc dieu khien (phase, t, luc 3 ngon, target, goc wrist) -> CSV + card JSON.
+    DexFab dong thoi la 1 'tactile force dataset-collection bench' (pattern PandaPick/Triage)."""
+    import csv
+    wk = "glass_lens"; crush = WORKPIECES[wk].crush_force
+    safe = round(0.37 * crush, 2); bump = round(0.53 * crush, 2)
+    m, meta = build_model(wk, _seed_jitter(seed), reorient=True)
+    c = ForceController(m, meta, use_thumb=True); c.reset()
+    rows = []
+    def tag(phase, n0):
+        for s in c.telemetry[n0:]:
+            rows.append({"phase": phase, "t": round(s["t"], 4),
+                         "force_if": round(s["force"]["if"], 4), "force_mf": round(s["force"]["mf"], 4),
+                         "force_rf": round(s["force"]["rf"], 4),
+                         "target": round(list(s["target"].values())[0], 3),
+                         "wrist_deg": round(math.degrees(s.get("wrist", 0.0)), 3)})
+    n0 = len(c.telemetry); c.regulate(round(0.66 * safe, 2), 220); c.regulate(safe, 240); tag("grip", n0)
+    n0 = len(c.telemetry); c.regulate(bump, 260); c.regulate(safe, 200); tag("track", n0)
+    n0 = len(c.telemetry); c.reorient_hold(math.radians(30), safe, 1000); tag("reorient", n0)
+    n0 = len(c.telemetry); c.regulate(safe, 200); c.apply_disturbance([3.0, 0.0, 0.8]); c.regulate(safe, 160); tag("disturb", n0)
+    n0 = len(c.telemetry); c.clear_disturbance(); c.regulate(safe, 360); tag("recover", n0)
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    cols = ["phase", "t", "force_if", "force_mf", "force_rf", "target", "wrist_deg"]
+    with open(os.path.join(RESULTS_DIR, "dexfab_dataset.csv"), "w", newline="", encoding="utf-8") as fp:
+        w = csv.DictWriter(fp, fieldnames=cols); w.writeheader(); w.writerows(rows)
+    card = {"name": "DexFab tactile force-control dataset", "rows": len(rows),
+            "dt_s": round(c.substeps * m.opt.timestep, 4), "columns": cols,
+            "phases": ["grip", "track", "reorient", "disturb", "recover"],
+            "object": "glass_lens (fragile vial, crush 6 N)",
+            "note": "Per-control-step tactile telemetry from a labeled 5-phase manipulation run; "
+                    "all contact forces read live from mj_contactForce."}
+    with open(os.path.join(RESULTS_DIR, "dataset_card.json"), "w", encoding="utf-8") as fp:
+        json.dump(card, fp, indent=2, ensure_ascii=False)
+    return {"rows": len(rows)}
+
+
 def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
     rows = []
     wkeys = list(WORKPIECES.keys())
@@ -255,6 +292,10 @@ def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
         print("  [ablation] closed-loop vs open-loop on fragile parts...")
     abl = ablation_open_vs_closed()
     summary["ablation"] = abl
+    # xuat dataset tactile co nhan (dataset-collection bench)
+    if verbose:
+        print("  [dataset] xuat tactile dataset co nhan...")
+    summary["dataset_rows"] = export_dataset(seeds[0])["rows"]
     os.makedirs(RESULTS_DIR, exist_ok=True)
     with open(os.path.join(RESULTS_DIR, "benchmark.json"), "w", encoding="utf-8") as fp:
         json.dump({"summary": summary, "trials": rows}, fp, indent=2, ensure_ascii=False)
