@@ -1,15 +1,37 @@
 {
-    "tray_pos": [0, 0, 0],
-    "cell_positions": [
-        [-0.1, -0.15, 0.08],
-        [0.1, -0.15, 0.08],
-        [-0.1, 0, 0.08],
-        [0.1, 0, 0.08],
-        [-0.1, 0.15, 0.08],
-        [0.1, 0.15, 0.08]
-    ],
-    "quarantine_pos": [0.4, -0.2, 0.05],
-    "latch_pos": [0.4, 0.2, 0.1],
-    "connector_pos": [-0.3, 0.2, 0.05],
-    "button_pos": [0.4, 0.3, 0.1]
+  "z_offset": 0.22,
+  "home_tip": [0.0, -0.40, 0.24],
+  "transit_height": 0.24,
+  "cell_positions": [
+    [-0.16, -0.18, 0.055],
+    [0.00, -0.18, 0.055],
+    [0.16, -0.18, 0.055],
+    [-0.16, 0.08, 0.055],
+    [0.00, 0.08, 0.055],
+    [0.16, 0.08, 0.055]
+  ],
+  "scan_order": [0, 1, 2, 5, 4, 3],
+  "stations": {
+    "connector_pickup": [-0.40, -0.32, 0.055],
+    "quarantine": [0.40, -0.32, 0.055],
+    "service_latch": [0.28, 0.20, 0.17],
+    "connector_slot": [0.46, -0.02, 0.055],
+    "self_test_button": [0.30, 0.32, 0.080]
+  },
+  "hot_threshold_norm": 0.7,
+  "scan_xy_tolerance_m": 0.04,
+  "approach_xy_tolerance_m": 0.02,
+  "approach_z_tolerance_m": 0.02,
+  "dual_touch_threshold_n": 0.3,
+  "force_limit_n": 8.0,
+  "lift_height_threshold_m": 0.18,
+  "quarantine_half_extents_m": [0.055, 0.055],
+  "settled_speed_m_s": 0.03,
+  "latch_open_threshold_rad": 0.7,
+  "connector_xy_tolerance_m": 0.018,
+  "connector_z_tolerance_m": 0.020,
+  "button_depth_threshold_m": 0.012,
+  "button_touch_threshold_n": 0.5,
+  "state_timeout_s": 12.0,
+  "final_hold_s": 3.5
 }

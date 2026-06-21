@@ -1,72 +1,109 @@
-import numpy as np
-import mujoco
 import json
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
 
 def min_jerk(t, t0, tf, q0, qf):
-    if t < t0: return q0
-    if t > tf: return qf
-    if tf == t0: return qf
+    q0 = np.asarray(q0, dtype=float)
+    qf = np.asarray(qf, dtype=float)
+    if t <= t0:
+        return q0.copy()
+    if t >= tf or tf <= t0:
+        return qf.copy()
     tau = (t - t0) / (tf - t0)
-    return q0 + (qf - q0) * (10 * tau**3 - 15 * tau**4 + 6 * tau**5)
+    blend = 10.0 * tau**3 - 15.0 * tau**4 + 6.0 * tau**5
+    return q0 + (qf - q0) * blend
+
+
+def _name_id(model, object_type, name):
+    object_id = mujoco.mj_name2id(model, object_type, name)
+    if object_id < 0:
+        raise ValueError(f"Missing MuJoCo name: {name}")
+    return object_id
+
 
 class Controller:
     def __init__(self, model, data, config_path="configs/controller_config.json"):
         self.model = model
         self.data = data
-        with open(config_path, "r") as f:
-            self.config = json.load(f)
-            
-        self.x_act = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, 'act_x')
-        self.y_act = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, 'act_y')
-        self.z_act = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, 'act_z')
-        self.g1_act = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, 'act_grip1')
-        self.g2_act = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, 'act_grip2')
+        self.config = json.loads(Path(config_path).read_text(encoding="utf-8"))
 
-        self.x_joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'x_joint')
-        self.y_joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'y_joint')
-        self.z_joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'z_joint')
+        self.actuator_ids = [
+            _name_id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, name)
+            for name in ("act_x", "act_y", "act_z")
+        ]
+        self.gripper_actuator_ids = [
+            _name_id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, name)
+            for name in ("act_grip_left", "act_grip_right")
+        ]
+        self.joint_ids = [
+            _name_id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+            for name in ("x_joint", "y_joint", "z_joint")
+        ]
+        self.gripper_joint_ids = [
+            _name_id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+            for name in ("gripper_joint_left", "gripper_joint_right")
+        ]
+        self.tip_site_id = _name_id(model, mujoco.mjtObj.mjOBJ_SITE, "grip_site")
 
-        self.target_pos = np.zeros(3)
-        self.start_pos = np.zeros(3)
-        self.gripper_target = 0.02 # open by default
+        self.start_pos = self.get_pos()
+        self.target_pos = self.start_pos.copy()
         self.t0 = 0.0
         self.tf = 0.0
-
-    def move_to(self, pos, duration, current_time):
-        self.start_pos = self.get_pos()
-        self.target_pos = np.array(pos)
-        self.t0 = current_time
-        self.tf = current_time + duration
-
-    def set_gripper(self, width):
-        # width is the total distance between fingers, each finger moves width/2
-        self.gripper_target = width / 2.0
+        self.gripper_target = float(self.config["gripper_open"])
 
     def get_pos(self):
-        return np.array([
-            self.data.qpos[self.model.jnt_qposadr[self.x_joint]],
-            self.data.qpos[self.model.jnt_qposadr[self.y_joint]],
-            self.data.qpos[self.model.jnt_qposadr[self.z_joint]]
-        ])
+        return np.array(
+            [self.data.qpos[self.model.jnt_qposadr[joint_id]] for joint_id in self.joint_ids],
+            dtype=float,
+        )
+
+    def get_velocity(self):
+        return np.array(
+            [self.data.qvel[self.model.jnt_dofadr[joint_id]] for joint_id in self.joint_ids],
+            dtype=float,
+        )
+
+    def get_tip_pos(self):
+        return self.data.site_xpos[self.tip_site_id].copy()
+
+    def get_gripper_qpos(self):
+        return np.array(
+            [self.data.qpos[self.model.jnt_qposadr[joint_id]] for joint_id in self.gripper_joint_ids],
+            dtype=float,
+        )
+
+    def move_to(self, qpos_target, duration, current_time):
+        lower = np.asarray(self.config["xyz_min"], dtype=float)
+        upper = np.asarray(self.config["xyz_max"], dtype=float)
+        self.start_pos = self.get_pos()
+        self.target_pos = np.clip(np.asarray(qpos_target, dtype=float), lower, upper)
+        self.t0 = float(current_time)
+        self.tf = float(current_time + max(duration, 0.0))
+
+    def move_tip_to(self, world_xyz, duration, current_time, z_offset):
+        target = np.asarray(world_xyz, dtype=float).copy()
+        target[2] -= float(z_offset)
+        self.move_to(target, duration, current_time)
+
+    def set_gripper(self, g):
+        self.gripper_target = float(
+            np.clip(g, self.config["gripper_min"], self.config["gripper_max"])
+        )
 
     def is_done(self, current_time):
         if current_time < self.tf:
             return False
-        dist = np.linalg.norm(self.get_pos() - self.target_pos)
-        return dist < self.config['position_tolerance']
+        position_ok = np.linalg.norm(self.get_pos() - self.target_pos) <= self.config["position_tolerance"]
+        velocity_ok = np.linalg.norm(self.get_velocity()) <= self.config["velocity_tolerance"]
+        return bool(position_ok and velocity_ok)
 
     def step(self, current_time):
-        cmd = np.zeros(3)
-        for i in range(3):
-            cmd[i] = min_jerk(current_time, self.t0, self.tf, self.start_pos[i], self.target_pos[i])
-        
-        cmd[0] = np.clip(cmd[0], -0.5, 0.5)
-        cmd[1] = np.clip(cmd[1], -0.5, 0.5)
-        cmd[2] = np.clip(cmd[2], -0.5, 0.2)
-        gripper_cmd = np.clip(self.gripper_target, 0.0, 0.02)
+        command = min_jerk(current_time, self.t0, self.tf, self.start_pos, self.target_pos)
+        for index, actuator_id in enumerate(self.actuator_ids):
+            self.data.ctrl[actuator_id] = command[index]
+        for actuator_id in self.gripper_actuator_ids:
+            self.data.ctrl[actuator_id] = self.gripper_target
 
-        self.data.ctrl[self.x_act] = cmd[0]
-        self.data.ctrl[self.y_act] = cmd[1]
-        self.data.ctrl[self.z_act] = cmd[2]
-        self.data.ctrl[self.g1_act] = gripper_cmd
-        self.data.ctrl[self.g2_act] = gripper_cmd
