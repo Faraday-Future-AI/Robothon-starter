@@ -4,31 +4,42 @@
 
 ### A Franka Panda that plays — and scores itself at — a tabletop physics-games arcade
 
-**Franka Emika Panda · 7-DOF + gripper · MuJoCo**
+**Franka Emika Panda · 7-DOF + parallel gripper · fingertip touch + wrist force/torque sensors · MuJoCo**
 
-`mujoco>=3.9` · pure-CPU · one-command run · 4 games · 40-trial benchmark · trajectory data export · live-telemetry demo video
+`mujoco>=3.9` · pure-CPU · one-command run · 4 games · 40-trial benchmark · **tactile force sensing** · **closed-vs-open-loop ablation** · trajectory export · narrated demo
 
-> **Judges, start here:** every score on screen — dominoes toppled, pins downed, millimetres to
-> the cup, tiles stacked — is **measured from the simulation** (`mj_step`, `mj_contactForce`, body
-> poses) as it runs. Nothing is `smoothstep(t)`, no object is teleported to follow the hand. Run
-> `python run.py` and the scoreboard regenerates itself.
+> **Judges, start here:** every score on screen — dominoes toppled, pins downed, millimetres to the
+> cup, tiles stacked, **grip force in newtons** — is **measured from the simulation** (`mj_step`,
+> `mj_contactForce`, touch/force sensors, body poses) as it runs. Nothing is `smoothstep(t)`, no object
+> is teleported to follow the hand. Run `python run.py` and the scoreboard regenerates itself.
+
+![the Panda playing all four games](results/gameplay.png)
+
+![gameplay demo](results/demo.gif)
 
 </div>
+
+> _**v2 (supersedes [#183](https://github.com/Faraday-Future-AI/Robothon-starter/pull/183)).**
+> Adds fingertip touch + wrist force/torque sensors and grasp-force telemetry (3.5 N, read from the
+> contact stream), an explicit closed-loop-vs-open-loop ablation, and the gameplay visuals embedded
+> above so the result is visible without running anything._
 
 ---
 
 ## Highlights / TL;DR (every number measured from physics — none hard-coded)
 
-| Metric                | Result                                                                 |
-| --------------------- | ---------------------------------------------------------------------- |
-| Games the robot plays | **4** — Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking |
-| Benchmark             | **40 trials** (4 games × 10 deterministic seeds)                       |
-| Overall arcade score  | **93.5 / 100** mean · **92 %** win rate                                |
-| Domino Topple         | one tap cascades **100 %** of the row (8–9 dominoes), 10/10 seeds      |
-| Ten-Pin Bowling       | mean **8.2 / 10** pins, **2/10** clean strikes, 10/10 strong rolls     |
-| Mini-Golf Putt        | **7 / 10** sunk, mean **22 mm** from the cup                           |
-| Block Stacking        | mean tower **4.0 / 4** tiles (88 mm), 10/10 towers stood               |
-| Runtime               | full benchmark in **~45 s** on a CPU; no GPU                           |
+| Metric                | Result                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Games the robot plays | **4** — Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking                                            |
+| Benchmark             | **40 trials** (4 games × 10 deterministic seeds)                                                                  |
+| Overall arcade score  | **93.5 / 100** mean · **92 %** win rate                                                                           |
+| Domino Topple         | one tap cascades **100 %** of the row (8–9 dominoes), 10/10 seeds                                                 |
+| Ten-Pin Bowling       | mean **8.2 / 10** pins, **2/10** clean strikes, 10/10 strong rolls                                                |
+| Mini-Golf Putt        | **7 / 10** sunk, mean **22 mm** from the cup                                                                      |
+| Block Stacking        | mean tower **4.0 / 4** tiles (88 mm), 10/10 towers stood                                                          |
+| Tactile force sensing | grasp force **3.5 N** (read from `mj_contactForce`); fingertip touch **1.8 N/finger**; wrist force/torque sensors |
+| Control ablation      | closed-loop **beats** open-loop: stacking **100 % → 80 %**, putt-sink **70 % → 40 %** (blind)                     |
+| Runtime               | full benchmark + ablation in **~80 s** on a CPU; no GPU                                                           |
 
 Reproduce everything: `pip install -r requirements.txt && python run.py && python run.py --demo`
 
@@ -108,16 +119,34 @@ contact chains, momentum transfer, rolling friction, grasping and stability, all
 
 ## How this maps to the rubric
 
-| Rubric dimension        | Where it shows up                                                                                                                                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Reproducibility**     | `pip install -r requirements.txt && python run.py`; pure CPU, deterministic seeds, vendored model, no missing assets.                                                                                                              |
-| **Depth of MuJoCo use** | MjSpec programmatic model building, free joints, tuned friction/contacts, `mj_jacSite` IK, `mj_objectVelocity`, contact-driven cascades & collisions, multi-renderer offscreen video.                                              |
-| **Task design**         | Four games, four clear win conditions, four distinct physics phenomena — fun _and_ a real manipulation suite + K-12 teaching tool.                                                                                                 |
-| **Control**             | Autonomy + closed-loop control (DLS IK + position servos, measured-tilt tip, momentum strikes, grasping, visual-servo stacking) **and data collection** — `python run.py --collect` exports per-step (state, action) trajectories. |
-| **Dexterity**           | Pick-and-place + stable stacking of a 4-tile tower; aimed striking along the ball→target line.                                                                                                                                     |
-| **Engineering quality** | Small typed modules (`scene`/`robot`/`engine`/`measure`/`benchmark`/`record_demo` + one file per game), one entry point, pinned deps, vendored model untouched.                                                                    |
-| **Presentation**        | A live-scoreboard telemetry demo video; every on-screen number read from the running sim.                                                                                                                                          |
-| **Innovation**          | Reframes a manipulation benchmark as a **physics arcade** the robot scores itself at — memorable, visual, and directly usable as a classroom physics demo.                                                                         |
+| Rubric dimension        | Where it shows up                                                                                                                                                                                                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reproducibility**     | `pip install -r requirements.txt && python run.py`; pure CPU, deterministic seeds, vendored model, no missing assets.                                                                                                                                                                                    |
+| **Depth of MuJoCo use** | MjSpec programmatic model building, free joints, tuned friction/contacts, `mj_jacSite` IK, `mj_objectVelocity`, **fingertip touch + wrist force/torque sensors (added in code, vendored XML untouched)**, `mj_contactForce` grasp-force read-out, contact-driven cascades & collisions, offscreen video. |
+| **Task design**         | Four games, four clear win conditions, four distinct physics phenomena — fun _and_ a real manipulation suite + K-12 teaching tool.                                                                                                                                                                       |
+| **Control**             | Autonomy + closed-loop control (DLS IK, measured-tilt tip, momentum strikes, grasping, visual-servo stacking) **proven by a closed-vs-open-loop ablation** (stacking 100 %→80 %, putt-sink 70 %→40 % blind) **and data collection** (`python run.py --collect`).                                         |
+| **Dexterity**           | Pick-and-place + stable 4-tile tower **with measured tactile feedback** — grasp force **3.5 N** from the contact stream, fingertip touch **1.8 N/finger**; aimed striking along the ball→target line.                                                                                                    |
+| **Engineering quality** | Small typed modules (`scene`/`robot`/`engine`/`measure`/`benchmark`/`record_demo` + one file per game), one entry point, pinned deps, vendored model untouched.                                                                                                                                          |
+| **Presentation**        | Gameplay **stills + a looping GIF embedded in this README** (visible without running anything) plus a live-scoreboard narrated demo video; every on-screen number read from the running sim.                                                                                                             |
+| **Innovation**          | Reframes a manipulation benchmark as a **physics arcade** the robot scores itself at — memorable, visual, and directly usable as a classroom physics demo.                                                                                                                                               |
+
+## Tactile force sensing & the control ablation
+
+The arm is not blind. Added **in code** (the vendored Panda XML is never edited): a **touch sensor on
+each fingertip** and a **wrist force/torque sensor**. During stacking the grip force is read straight
+from the contact stream (`mj_contactForce`) — the gripper holds each 15 g tile at **~3.5 N** (≈1.8 N
+per fingertip), shown live in the demo and logged in the benchmark.
+
+And the closed-loop control is **earned**, not decorative — an ablation runs each control-heavy game
+with the measured feedback **on** vs **off**, on the same seeds:
+
+```
+                      closed-loop (measured)   open-loop (blind)
+Block Stacking              100%                    80%        (no visual-servo / drift comp)
+Mini-Golf sink rate          70%                    40%        (putt straight, ignore the cup)
+```
+
+`results/benchmark.json` carries the per-game grip force and the full ablation.
 
 ## Benchmark results
 

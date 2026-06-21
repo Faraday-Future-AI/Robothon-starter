@@ -35,8 +35,19 @@
         "success_rate": 1.0,
         "mean_points": 100.0,
         "mean_score01": 1.0,
-        "headline": "mean tower 4.0 tiles high"
+        "headline": "mean tower 4.0 tiles, grip 3.5 N (tactile)"
       }
+    },
+    "ablation": {
+      "minigolf": {
+        "closed_loop_success": 0.7,
+        "open_loop_success": 0.4
+      },
+      "stacking": {
+        "closed_loop_success": 1.0,
+        "open_loop_success": 0.8
+      },
+      "note": "closed-loop = measured feedback (visual-servo / aim-at-cup); open-loop = blind"
     }
   },
   "trials": [
@@ -588,7 +599,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.77
       }
     },
     {
@@ -602,7 +615,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.55,
+        "fingertip_touch_N": 1.79
       }
     },
     {
@@ -616,7 +631,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.79
       }
     },
     {
@@ -630,7 +647,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.77
       }
     },
     {
@@ -644,7 +663,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.55,
+        "fingertip_touch_N": 1.79
       }
     },
     {
@@ -658,7 +679,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.79
       }
     },
     {
@@ -672,7 +695,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.79
       }
     },
     {
@@ -686,7 +711,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.78
       }
     },
     {
@@ -700,7 +727,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.79
       }
     },
     {
@@ -714,7 +743,9 @@
       "raw": {
         "n_blocks": 4,
         "tower_tiers": 4,
-        "tower_height_mm": 88.0
+        "tower_height_mm": 88.0,
+        "peak_grip_N": 3.54,
+        "fingertip_touch_N": 1.77
       }
     }
   ]

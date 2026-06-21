@@ -6,14 +6,16 @@ Registration UUID: `ef1f045d-03ae-4a86-bcc6-be32560cf7ce`
 
 > The same UUID is in `submissions/roboplay-arcade/registration.json`.
 
+> **This PR supersedes #183 (same UUID).** v2 adds fingertip touch + wrist force/torque sensors and grasp-force telemetry (3.5 N, from `mj_contactForce`), an explicit closed-loop-vs-open-loop ablation, and gameplay stills + a GIF embedded in the README so the robot is visible without running anything.
+
 ## Project Summary
 
 - **Project name**: RoboPlay Arcade
-- **Robot platform**: Franka Emika Panda (7-DOF arm + tendon-driven parallel gripper), MuJoCo, from `mujoco_menagerie`
+- **Robot platform**: Franka Emika Panda (7-DOF arm + parallel gripper) with **fingertip touch + wrist force/torque sensors added in code** (vendored XML untouched), MuJoCo, from `mujoco_menagerie`
 - **Task goal**: One Franka Panda autonomously plays — and self-scores at — four tabletop physics games (Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking). Each game has a clear win condition and every score is measured from the running simulation.
-- **Technical approach**: Programmatic MjSpec scene building (props per game, vendored robot XML untouched) + damped-least-squares IK (`mj_jacSite`) + closed-loop motion primitives (measured-tilt domino tip, momentum swipe, visual-servo stacking with drift compensation). All scores read from `mj_step` / `mj_contactForce` / body poses — nothing scripted or teleported (the official examples animate `qpos` with `smoothstep`; this runs real physics).
-- **Core features**: 4 games on one arm with measured win conditions; a 40-trial deterministic-seed benchmark (JSON + CSV); a per-step (state, action) trajectory data-collection export; a live-scoreboard demo video — all produced by the code.
-- **Highlights**: 93.5 / 100 overall arcade score, 92% win rate across 40 trials; one tap cascades 100% of the domino row; full benchmark in ~45 s on CPU (no GPU).
+- **Technical approach**: Programmatic MjSpec scene building (props per game, vendored robot XML untouched) + damped-least-squares IK (`mj_jacSite`) + closed-loop motion primitives (measured-tilt domino tip, momentum swipe, visual-servo stacking with drift compensation). **Tactile force read from the contact stream**; all scores from `mj_step` / `mj_contactForce` / sensors / body poses — nothing scripted or teleported (the official examples animate `qpos` with `smoothstep`; this runs real physics).
+- **Core features**: 4 games on one arm with measured win conditions; **tactile grasp-force telemetry (3.5 N) + touch/force sensors**; a **closed-vs-open-loop ablation** (stacking 100%→80%, putt-sink 70%→40% blind); a 40-trial deterministic-seed benchmark; a (state, action) trajectory export; **gameplay stills + GIF embedded in the README**; a narrated demo video — all produced by the code.
+- **Highlights**: 93.5 / 100 overall, 92% win across 40 trials; one tap cascades 100% of the domino row; grasp force 3.5 N (1.8 N/fingertip); closed-loop beats open-loop on the ablation; full benchmark + ablation in ~80 s on CPU (no GPU).
 - **Current limitations**: bowling/mini-golf use a fixed calibrated stroke and vary the aim (not stroke distance); stacking uses wide flat tiles to stay in reach; the parallel-jaw gripper means dexterity is pick-place + aimed contact, not in-hand manipulation.
 - **Future improvements**: modulate stroke energy to a measured target distance; a 5th projectile game (basketball); learn stroke/placement from the exported (state, action) rollouts; cube towers via re-grasping.
 

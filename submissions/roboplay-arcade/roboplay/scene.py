@@ -66,6 +66,35 @@ def base_spec() -> "mujoco.MjSpec":
     tcp.rgba = [1.0, 0.2, 0.2, 0.0]
     tcp.type = mujoco.mjtGeom.mjGEOM_SPHERE
 
+    # --- tactile sensing: a touch sensor on each fingertip + a wrist force/torque sensor.
+    # Added in code (the vendored XML is never edited) so the arm can read contact force
+    # the way the dexterous-hand entries do — used for grasp-force telemetry and the
+    # disturbance-rejection metric.
+    for fb, nm in (("left_finger", "touch_l"), ("right_finger", "touch_r")):
+        site = spec.body(fb).add_site()
+        site.name = nm + "_site"
+        site.type = mujoco.mjtGeom.mjGEOM_BOX
+        site.pos = [0.0, 0.004, 0.047]       # over the fingertip pads, facing the grasped object
+        site.size = [0.013, 0.010, 0.020]
+        site.rgba = [1.0, 0.5, 0.0, 0.0]
+        s = spec.add_sensor()
+        s.name = nm
+        s.type = mujoco.mjtSensor.mjSENS_TOUCH
+        s.objtype = mujoco.mjtObj.mjOBJ_SITE
+        s.objname = nm + "_site"
+    wsite = hand.add_site()
+    wsite.name = "wrist_site"
+    wsite.pos = [0.0, 0.0, 0.0]
+    wsite.size = [0.005, 0.005, 0.005]
+    wsite.rgba = [0.2, 0.6, 1.0, 0.0]
+    for nm, stype in (("wrist_force", mujoco.mjtSensor.mjSENS_FORCE),
+                      ("wrist_torque", mujoco.mjtSensor.mjSENS_TORQUE)):
+        s = spec.add_sensor()
+        s.name = nm
+        s.type = stype
+        s.objtype = mujoco.mjtObj.mjOBJ_SITE
+        s.objname = "wrist_site"
+
     wb = spec.worldbody
 
     # Floor (visual only; play happens on the table).

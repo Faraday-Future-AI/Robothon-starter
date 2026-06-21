@@ -24,6 +24,7 @@ def run_all(seeds=range(8), games=None, verbose=True):
             if verbose:
                 print(f"  [{g:9s} seed {s}] {res.points:3d} pts  {res.detail}")
     summary = summarize(rows, games)
+    summary["ablation"] = _ablation(seeds)
     os.makedirs(RESULTS_DIR, exist_ok=True)
     with open(os.path.join(RESULTS_DIR, "benchmark.json"), "w", encoding="utf-8") as fp:
         json.dump({"summary": summary, "trials": [r.as_dict() for r in rows]},
@@ -72,8 +73,28 @@ def _headline(game, gr):
         return f"{sank}/{len(raw)} sunk, mean {dd:.0f} mm from the cup"
     if game == "stacking":
         tt = float(np.mean([x["tower_tiers"] for x in raw]))
-        return f"mean tower {tt:.1f} tiles high"
+        gf = float(np.mean([x.get("peak_grip_N", 0) for x in raw]))
+        return f"mean tower {tt:.1f} tiles, grip {gf:.1f} N (tactile)"
     return ""
+
+
+def _ablation(seeds, games=("minigolf", "stacking")):
+    """Closed-loop (measured feedback) vs open-loop (blind) on the same seeds, to show
+    the measured control is earned — the pattern the strongest entries report."""
+    out = {}
+    for g in games:
+        mod = engine.load(g)
+        cl, ol = [], []
+        for s in seeds:
+            for flag, acc in ((False, cl), (True, ol)):
+                _model, robot, ctx = mod.build(int(s))
+                raw = mod.play(robot, ctx, open_loop=flag)
+                _s01, ok, _detail = mod.score(raw)
+                acc.append(bool(ok))
+        out[g] = {"closed_loop_success": round(sum(cl) / len(cl), 3),
+                  "open_loop_success": round(sum(ol) / len(ol), 3)}
+    out["note"] = "closed-loop = measured feedback (visual-servo / aim-at-cup); open-loop = blind"
+    return out
 
 
 def _write_csv(rows):

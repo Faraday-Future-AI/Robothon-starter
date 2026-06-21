@@ -68,13 +68,16 @@ def build(seed: int):
     return model, robot, ctx
 
 
-def play(robot: Robot, ctx) -> dict:
+def play(robot: Robot, ctx, open_loop=False) -> dict:
     m, d = robot.m, robot.d
     cup = ctx["cup"]
     ball0 = M.body_pos(m, d, "ball")
     cz = scene.TABLE_H + BALL_R
-    aim = cup - ball0[:2]
-    aim = aim / (np.linalg.norm(aim) + 1e-9)      # unit ball->cup direction
+    if open_loop:
+        aim = np.array([1.0, 0.0])                # blind: putt straight down the lane, ignore the cup
+    else:
+        aim = cup - ball0[:2]
+        aim = aim / (np.linalg.norm(aim) + 1e-9)  # closed-loop: aim along the measured ball->cup line
     behind = np.array([ball0[0] - 0.09 * aim[0], ball0[1] - 0.09 * aim[1], cz])
     follow = np.array([ball0[0] + 0.18 * aim[0], ball0[1] + 0.18 * aim[1], cz])
 

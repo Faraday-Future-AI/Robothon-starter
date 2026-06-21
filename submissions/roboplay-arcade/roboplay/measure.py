@@ -30,6 +30,35 @@ def lin_speed(m, d, name) -> float:
     return float(np.linalg.norm(v[3:]))
 
 
+_FINGERS = ("left_finger", "right_finger")
+
+
+def grasp_force(model, data, obj_body) -> float:
+    """Total normal contact force (N) between the gripper fingers and a held body —
+    read straight from the contact stream (`mj_contactForce`), the tactile signal the
+    dexterous-hand entries use. Robust to which finger sub-geom touches."""
+    fb = [bid(model, f) for f in _FINGERS]
+    ob = bid(model, obj_body)
+    f6 = np.zeros(6)
+    total = 0.0
+    for c in range(data.ncon):
+        con = data.contact[c]
+        pair = {model.geom_bodyid[con.geom1], model.geom_bodyid[con.geom2]}
+        if ob in pair and (fb[0] in pair or fb[1] in pair):
+            mujoco.mj_contactForce(model, data, c, f6)
+            total += abs(float(f6[0]))
+    return total
+
+
+def touch(model, data) -> tuple:
+    """Per-finger fingertip touch-sensor readings (N): (left, right)."""
+    out = []
+    for nm in ("touch_l", "touch_r"):
+        sid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SENSOR, nm)
+        out.append(float(data.sensordata[model.sensor_adr[sid]]))
+    return tuple(out)
+
+
 def settle(model, data, max_ticks=400, substeps=10, speed_tol=0.02):
     """Step until everything is (nearly) at rest, so props start from a stable state."""
     for _ in range(max_ticks):

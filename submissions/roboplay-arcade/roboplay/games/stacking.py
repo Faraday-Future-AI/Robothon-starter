@@ -61,32 +61,50 @@ def build(seed: int):
     return model, robot, ctx
 
 
-def play(robot: Robot, ctx) -> dict:
+def play(robot: Robot, ctx, open_loop=False) -> dict:
     m, d = robot.m, robot.d
     names = ctx["names"]
     cx, cy = ctx["base"]
     surface = scene.TABLE_H                       # top surface to stack onto
     placed = 0
+    peak_grip = 0.0                               # tactile telemetry (mj_contactForce)
+    touch_peak = 0.0
     for nm in names:
         p = M.body_pos(m, d, nm)
         robot.pick([float(p[0]), float(p[1]), scene.TABLE_H + HZ], approach=0.11, lift_h=0.13)
+        peak_grip = max(peak_grip, M.grasp_force(m, d, nm))   # how hard the gripper holds the tile
+        touch_peak = max(touch_peak, max(M.touch(m, d)))
         robot.move_to([cx, cy, surface + 0.14], settle=120)   # above the column, holding tile
         if (M.body_pos(m, d, nm) - robot.tcp_pos())[2] < -0.08:   # slipped out in transit
             robot.gripper(True)
             continue
-        # Visual-servo the HELD tile to (column + drift compensation): nudge the tool in
-        # xy until the tile sits there. Robust to any grasp offset; the drift term makes
-        # the tile land straight above the one below after it is released.
-        aim = np.array([cx + DRIFT[0], cy + DRIFT[1]])
-        for _ in range(4):
-            tile = M.body_pos(m, d, nm)
-            err = aim - tile[:2]
-            if float(np.linalg.norm(err)) < 0.004:
-                break
-            cur = robot.tcp_pos()
-            robot.move_to([cur[0] + err[0], cur[1] + err[1], cur[2]], settle=45)
-        # Descend so the tile lands RELEASE_GAP above the stack, settle to kill any
-        # horizontal velocity, THEN release straight down (drift-free) and lift.
+        # Closed-loop: visual-servo the HELD tile to (column + drift compensation), nudging
+        # the tool in xy until the tile sits there. Robust to any grasp offset; the drift
+        # term lands the tile straight above the one below. (Open-loop ablation skips this:
+        # the tile is dropped at the nominal column with no measured correction.)
+        if not open_loop:
+            aim = np.array([cx + DRIFT[0], cy + DRIFT[1]])
+            for _ in range(4):
+                tile = M.body_pos(m, d, nm)
+                err = aim - tile[:2]
+                if float(np.linalg.norm(err)) < 0.004:
+                    break
+                cur = robot.tcp_pos()
+                robot.move_to([cur[0] + err[0], cur[1] + err[1], cur[2]], settle=45)
+        if open_loop:
+            # Blind placement: drop at the FIXED base column and a NOMINAL tier height,
+            # with NO measured reads — so the ~2 cm grasp offset and drift compound and the
+            # tower topples. This is the open-loop arm of the ablation.
+            bx, by = ctx["base"]
+            target_z = scene.TABLE_H + placed * 2 * HZ + HZ + RELEASE_GAP
+            robot.move_to([bx, by, target_z + 0.06], settle=90, reach_tol=8e-3)
+            robot.move_to([bx, by, target_z], settle=90, reach_tol=8e-3)
+            robot.hold(35); robot.gripper(True); robot.hold(40)
+            robot.move_to([bx, by, target_z + 0.16], settle=110); robot.hold(25)
+            placed += 1
+            continue
+        # Closed-loop: descend so the tile lands RELEASE_GAP above the measured stack top,
+        # settle to kill horizontal velocity, release straight down, then track the column.
         tile = M.body_pos(m, d, nm)
         cur = robot.tcp_pos()
         drop_to = cur[2] - (tile[2] - (surface + HZ + RELEASE_GAP))
@@ -126,6 +144,8 @@ def play(robot: Robot, ctx) -> dict:
         "n_blocks": len(names),
         "tower_tiers": int(tiers),
         "tower_height_mm": round(tiers * 2 * HZ * 1000, 1),
+        "peak_grip_N": round(float(peak_grip), 2),
+        "fingertip_touch_N": round(float(touch_peak), 2),
     }
 
 
@@ -142,4 +162,6 @@ def live(model, data, ctx):
     names = ctx["names"]
     top = max((M.body_pos(model, data, nm)[2] - scene.TABLE_H for nm in names), default=0.0)
     tiers = int(round(top / (2 * HZ))) if top > 0 else 0
-    return f"{tiers} / {N} tiles stacked", min(tiers, N) / N
+    grip = max((M.grasp_force(model, data, nm) for nm in names), default=0.0)
+    cap = f"{tiers}/{N} tiles  ·  grip {grip:.1f} N" if grip > 0.1 else f"{tiers} / {N} tiles stacked"
+    return cap, min(tiers, N) / N
