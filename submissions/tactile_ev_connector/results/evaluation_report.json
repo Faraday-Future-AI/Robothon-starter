@@ -1,0 +1,44 @@
+{
+  "project": "Tactile EV Connector Clinic",
+  "trials_per_mode": 50,
+  "target_depth_m": 0.135,
+  "closed_loop": {
+    "mode": "closed_loop",
+    "trials": 50,
+    "success_rate": 1.0,
+    "mean_depth_m": 0.14985,
+    "mean_y_error_m": 0.00869,
+    "mean_z_error_m": 0.00489,
+    "mean_peak_normal_n": 226.245,
+    "mean_contact_steps": 2500.0,
+    "total_slip_recoveries": 281
+  },
+  "baseline": {
+    "mode": "baseline",
+    "trials": 50,
+    "success_rate": 0.68,
+    "mean_depth_m": 0.20927,
+    "mean_y_error_m": 0.01678,
+    "mean_z_error_m": 0.00589,
+    "mean_peak_normal_n": 227.079,
+    "mean_contact_steps": 2500.0,
+    "total_slip_recoveries": 0
+  },
+  "rubric_signals": {
+    "closed_loop_success_count": 50,
+    "baseline_success_count": 34,
+    "success_count_delta": 16,
+    "success_rate_delta": 0.32,
+    "mean_y_error_reduction_pct": 48.2,
+    "mean_z_error_reduction_pct": 17.0,
+    "controller": "tactile state machine with per-finger slip recovery and pose feedback",
+    "ablation": "closed_loop versus open_loop_baseline"
+  },
+  "evidence_files": {
+    "scene": "scene.xml",
+    "metrics": "results/metrics.csv",
+    "demo": "results/demo.mp4",
+    "dataset_manifest": "results/dataset_manifest.json",
+    "policy_eval": "results/policy_eval.json"
+  }
+}

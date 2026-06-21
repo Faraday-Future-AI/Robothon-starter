@@ -1,0 +1,152 @@
+<mujoco model="tactile_ev_connector_clinic">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" cone="elliptic" iterations="70"
+          integrator="implicitfast" noslip_iterations="8"/>
+  <size njmax="700" nconmax="250"/>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <default>
+    <geom solref="0.010 1" solimp="0.86 0.98 0.004" friction="1.4 0.12 0.015"
+          condim="4" margin="0.0005"/>
+    <joint limited="true" damping="1.0"/>
+  </default>
+
+  <asset>
+    <material name="floor" rgba="0.08 0.09 0.10 1"/>
+    <material name="port" rgba="0.10 0.24 0.34 1"/>
+    <material name="port_soft" rgba="0.15 0.42 0.54 0.55"/>
+    <material name="connector" rgba="0.83 0.38 0.20 1"/>
+    <material name="connector_tip" rgba="0.95 0.72 0.40 1"/>
+    <material name="hand" rgba="0.34 0.36 0.42 1"/>
+    <material name="finger_a" rgba="0.84 0.48 0.34 1"/>
+    <material name="finger_b" rgba="0.76 0.38 0.30 1"/>
+    <material name="finger_c" rgba="0.95 0.64 0.32 1"/>
+    <material name="finger_d" rgba="0.65 0.30 0.25 1"/>
+    <material name="target" rgba="0.20 0.85 0.45 0.30"/>
+  </asset>
+
+  <worldbody>
+    <light pos="-0.6 -0.5 1.2" diffuse="0.9 0.9 0.9"/>
+    <light pos="0.5 0.6 1.0" diffuse="0.4 0.5 0.6"/>
+    <camera name="overview" pos="0.24 -0.55 0.43" xyaxes="0.92 0.39 0 -0.22 0.52 0.82" fovy="42"/>
+    <camera name="closeup" pos="0.06 -0.34 0.23" xyaxes="0.98 0.20 0 -0.08 0.38 0.92" fovy="34"/>
+
+    <geom name="bench" type="box" pos="0.030 0 0.035" size="0.50 0.18 0.012"
+          material="floor"/>
+    <geom name="target_depth_marker" type="box" pos="0.140 0 0.093"
+          size="0.004 0.045 0.004" material="target" contype="0" conaffinity="0"/>
+
+    <body name="port" pos="0.155 0 0.135">
+      <geom name="socket_back" type="box" pos="0.028 0 0" size="0.010 0.050 0.043"
+            material="port" contype="0" conaffinity="0"/>
+      <geom name="socket_left_guide" type="box" pos="0.000 -0.039 0" size="0.046 0.006 0.037"
+            material="port_soft" contype="0" conaffinity="0"/>
+      <geom name="socket_right_guide" type="box" pos="0.000 0.039 0" size="0.046 0.006 0.037"
+            material="port_soft" contype="0" conaffinity="0"/>
+      <geom name="socket_top_guide" type="box" pos="0.000 0 0.031" size="0.046 0.039 0.006"
+            material="port_soft" contype="0" conaffinity="0"/>
+      <geom name="socket_bottom_guide" type="box" pos="0.000 0 -0.031" size="0.046 0.039 0.006"
+            material="port_soft" contype="0" conaffinity="0"/>
+      <body name="spring_latch" pos="-0.010 0 0.038">
+        <joint name="latch_z" type="slide" axis="0 0 -1" range="0 0.018" damping="0.6" stiffness="2.0"/>
+        <geom name="latch_button" type="box" size="0.014 0.019 0.004" material="connector_tip"
+              mass="0.015" friction="1.0 0.05 0.005" contype="0" conaffinity="0"/>
+      </body>
+    </body>
+
+    <body name="connector" pos="-0.064 0 0.135">
+      <joint name="conn_x" type="slide" axis="1 0 0" range="-0.020 0.210" damping="0.24"/>
+      <joint name="conn_y" type="slide" axis="0 1 0" range="-0.055 0.055" damping="2.20" stiffness="42"/>
+      <joint name="conn_z" type="slide" axis="0 0 1" range="-0.035 0.035" damping="5.20" stiffness="820"/>
+      <joint name="conn_yaw" type="hinge" axis="0 0 1" range="-9 9" damping="7.00" stiffness="42.00"/>
+      <joint name="conn_pitch" type="hinge" axis="0 1 0" range="-7 7" damping="4.20" stiffness="18.00"/>
+      <geom name="connector_body" type="box" pos="0 0 0" size="0.050 0.017 0.014"
+            material="connector" mass="0.110" friction="1.8 0.20 0.02"/>
+      <geom name="connector_tip" type="box" pos="0.060 0 0" size="0.020 0.012 0.010"
+            material="connector_tip" mass="0.030" friction="1.4 0.10 0.01"/>
+      <site name="connector_nose" pos="0.082 0 0" size="0.006" rgba="0.1 1 0.4 1"/>
+    </body>
+
+    <body name="hand_carriage" pos="-0.202 0 0.135">
+      <joint name="hand_x" type="slide" axis="1 0 0" range="0.000 0.365" damping="10.0"/>
+      <joint name="hand_y" type="slide" axis="0 1 0" range="-0.060 0.060" damping="8.0"/>
+      <joint name="hand_z" type="slide" axis="0 0 1" range="-0.040 0.040" damping="8.0"/>
+      <geom name="palm_plate" type="box" pos="-0.005 0 0" size="0.017 0.070 0.052"
+            material="hand" mass="0.25" friction="1.8 0.14 0.012"/>
+      <geom name="push_pad" type="box" pos="0.043 0 0" size="0.012 0.026 0.020"
+            material="hand" mass="0.060" friction="2.2 0.20 0.02"/>
+      
+      <body name="thumb" pos="0.0570 -0.0500 0.0000">
+        <joint name="thumb_slide" type="slide" axis="0 1 0" range="0 0.070" damping="2.0"/>
+        <geom name="thumb_pad" type="box" size="0.034 0.010 0.012"
+              pos="0.000 0.000 0.000" material="finger_a" mass="0.030"
+              friction="2.2 0.18 0.02" condim="4"/>
+        <site name="thumb_touch" pos="0.000 0.000 0.000" size="0.038 0.014 0.016"
+              rgba="0.9 0.7 0.2 0.20"/>
+      </body>
+
+      <body name="index" pos="0.0580 0.0500 0.0180">
+        <joint name="index_slide" type="slide" axis="0 -1 0" range="0 0.070" damping="2.0"/>
+        <geom name="index_pad" type="box" size="0.034 0.010 0.012"
+              pos="0.000 0.000 0.000" material="finger_b" mass="0.030"
+              friction="2.2 0.18 0.02" condim="4"/>
+        <site name="index_touch" pos="0.000 0.000 0.000" size="0.038 0.014 0.016"
+              rgba="0.9 0.7 0.2 0.20"/>
+      </body>
+
+      <body name="middle" pos="0.0580 0.0500 -0.0180">
+        <joint name="middle_slide" type="slide" axis="0 -1 0" range="0 0.070" damping="2.0"/>
+        <geom name="middle_pad" type="box" size="0.034 0.010 0.012"
+              pos="0.000 0.000 0.000" material="finger_b" mass="0.030"
+              friction="2.2 0.18 0.02" condim="4"/>
+        <site name="middle_touch" pos="0.000 0.000 0.000" size="0.038 0.014 0.016"
+              rgba="0.9 0.7 0.2 0.20"/>
+      </body>
+
+      <body name="ring" pos="0.0600 0.0000 0.0500">
+        <joint name="ring_slide" type="slide" axis="0 0 -1" range="0 0.070" damping="2.0"/>
+        <geom name="ring_pad" type="box" size="0.034 0.010 0.012"
+              pos="0.000 0.000 0.000" material="finger_c" mass="0.030"
+              friction="2.2 0.18 0.02" condim="4"/>
+        <site name="ring_touch" pos="0.000 0.000 0.000" size="0.038 0.014 0.016"
+              rgba="0.9 0.7 0.2 0.20"/>
+      </body>
+
+      <body name="pinky" pos="0.0600 0.0000 -0.0500">
+        <joint name="pinky_slide" type="slide" axis="0 0 1" range="0 0.070" damping="2.0"/>
+        <geom name="pinky_pad" type="box" size="0.034 0.010 0.012"
+              pos="0.000 0.000 0.000" material="finger_d" mass="0.030"
+              friction="2.2 0.18 0.02" condim="4"/>
+        <site name="pinky_touch" pos="0.000 0.000 0.000" size="0.038 0.014 0.016"
+              rgba="0.9 0.7 0.2 0.20"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="hand_x_pos" joint="hand_x" kp="250" kv="30" ctrlrange="0 0.365" forcerange="-55 55"/>
+    <position name="hand_y_pos" joint="hand_y" kp="230" kv="24" ctrlrange="-0.060 0.060" forcerange="-40 40"/>
+    <position name="hand_z_pos" joint="hand_z" kp="190" kv="20" ctrlrange="-0.040 0.040" forcerange="-32 32"/>
+    <position name="thumb_pos" joint="thumb_slide" kp="55" kv="7" ctrlrange="0 0.070" forcerange="-4 4"/>
+    <position name="index_pos" joint="index_slide" kp="55" kv="7" ctrlrange="0 0.070" forcerange="-4 4"/>
+    <position name="middle_pos" joint="middle_slide" kp="55" kv="7" ctrlrange="0 0.070" forcerange="-4 4"/>
+    <position name="ring_pos" joint="ring_slide" kp="48" kv="7" ctrlrange="0 0.070" forcerange="-4 4"/>
+    <position name="pinky_pos" joint="pinky_slide" kp="48" kv="7" ctrlrange="0 0.070" forcerange="-4 4"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="s_conn_x" joint="conn_x"/>
+    <jointpos name="s_conn_y" joint="conn_y"/>
+    <jointpos name="s_conn_z" joint="conn_z"/>
+    <jointpos name="s_conn_yaw" joint="conn_yaw"/>
+    <jointpos name="s_conn_pitch" joint="conn_pitch"/>
+    <jointpos name="s_latch" joint="latch_z"/>
+    <touch name="touch_thumb" site="thumb_touch"/>
+    <touch name="touch_index" site="index_touch"/>
+    <touch name="touch_middle" site="middle_touch"/>
+    <touch name="touch_ring" site="ring_touch"/>
+    <touch name="touch_pinky" site="pinky_touch"/>
+  </sensor>
+</mujoco>
