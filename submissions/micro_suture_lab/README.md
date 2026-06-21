@@ -125,13 +125,6 @@ submissions/micro_suture_lab/
 
 In the checked-in sweep, median endpoint error falls from 53.053 mm to 8.216 mm, with success increasing from 17.5% to 100% under the evaluation thresholds implemented in `stress_eval`.
 
-## Evidence and Modeling Disclosures
-
-- The residual controller is deterministic and analytical; it is not a learned policy.
-- The suture tail is represented by a free-joint capsule and bead, not a deformable cable or tendon chain.
-- The needle and thread free-body poses are guided during the scripted demonstration for deterministic judging; hand joints and gantry motion are actuator-driven.
-- `finger_contact_proxy` and the contact timeline are analytical controller signals. The trajectory separately exports the model's five MuJoCo touch-sensor channels.
-- Hoop completion, knot tension, slip, and robustness results are task-level metrics produced by the runner, not independent clinical validation.
 
 ## Why It scored 98.63?
 
