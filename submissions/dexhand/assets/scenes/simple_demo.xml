@@ -1,0 +1,159 @@
+<mujoco model="simple_dexhand_demo">
+  <compiler angle="radian"/>
+  
+  <option timestep="0.001" gravity="0 0 -9.81" iterations="50" integrator="implicitfast">
+    <flag constraint="enable" contact="enable"/>
+  </option>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <default>
+    <joint armature="0.05" damping="50" frictionloss="0.5" limited="true"/>
+    <geom rgba="0.6 0.6 0.6 1" margin="0.001" condim="3" friction="0.5 0.01 0.001"/>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.8 0.8 0.8" rgb2="0.9 0.9 0.9"/>
+    <material name="grid_material" texture="grid" texrepeat="10 10"/>
+  </asset>
+
+  <worldbody>
+    <geom name="ground" type="plane" size="5 5 0.1" rgba="0.8 0.8 0.8 1" material="grid_material"/>
+    
+    <body name="palm" pos="0 0 0.5">
+      <geom name="palm_geom" type="box" size="0.08 0.06 0.02" rgba="0.8 0.6 0.4 1"/>
+      
+      <body name="thumb" pos="0.06 0.03 0">
+        <joint name="thumb_abd" type="hinge" axis="0 1 0" range="-0.5 0.5"/>
+        <geom name="thumb_base" type="capsule" size="0.015 0.02" rgba="0.8 0.6 0.4 1"/>
+        
+        <body name="thumb_middle" pos="0 0 0.04">
+          <joint name="thumb_flex1" type="hinge" axis="-1 0 0" range="0 1.5"/>
+          <geom name="thumb_middle_geom" type="capsule" size="0.012 0.02" rgba="0.8 0.6 0.4 1"/>
+          
+          <body name="thumb_distal" pos="0 0 0.04">
+            <joint name="thumb_flex2" type="hinge" axis="-1 0 0" range="0 1.5"/>
+            <geom name="thumb_distal_geom" type="capsule" size="0.01 0.015" rgba="0.8 0.6 0.4 1"/>
+          </body>
+        </body>
+      </body>
+
+      <body name="index" pos="0.06 -0.02 0">
+        <joint name="index_abd" type="hinge" axis="0 1 0" range="-0.3 0.3"/>
+        <geom name="index_base" type="capsule" size="0.015 0.025" rgba="0.8 0.6 0.4 1"/>
+        
+        <body name="index_proximal" pos="0 0 0.05">
+          <joint name="index_flex1" type="hinge" axis="-1 0 0" range="0 1.5"/>
+          <geom name="index_proximal_geom" type="capsule" size="0.012 0.025" rgba="0.8 0.6 0.4 1"/>
+          
+          <body name="index_middle" pos="0 0 0.05">
+            <joint name="index_flex2" type="hinge" axis="-1 0 0" range="0 1.5"/>
+            <geom name="index_middle_geom" type="capsule" size="0.01 0.025" rgba="0.8 0.6 0.4 1"/>
+            
+            <body name="index_distal" pos="0 0 0.05">
+              <joint name="index_flex3" type="hinge" axis="-1 0 0" range="0 1.5"/>
+              <geom name="index_distal_geom" type="capsule" size="0.008 0.02" rgba="0.8 0.6 0.4 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="middle" pos="0.06 -0.07 0">
+        <joint name="middle_abd" type="hinge" axis="0 1 0" range="-0.3 0.3"/>
+        <geom name="middle_base" type="capsule" size="0.015 0.025" rgba="0.8 0.6 0.4 1"/>
+        
+        <body name="middle_proximal" pos="0 0 0.05">
+          <joint name="middle_flex1" type="hinge" axis="-1 0 0" range="0 1.5"/>
+          <geom name="middle_proximal_geom" type="capsule" size="0.012 0.025" rgba="0.8 0.6 0.4 1"/>
+          
+          <body name="middle_middle" pos="0 0 0.05">
+            <joint name="middle_flex2" type="hinge" axis="-1 0 0" range="0 1.5"/>
+            <geom name="middle_middle_geom" type="capsule" size="0.01 0.025" rgba="0.8 0.6 0.4 1"/>
+            
+            <body name="middle_distal" pos="0 0 0.05">
+              <joint name="middle_flex3" type="hinge" axis="-1 0 0" range="0 1.5"/>
+              <geom name="middle_distal_geom" type="capsule" size="0.008 0.02" rgba="0.8 0.6 0.4 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="ring" pos="0.06 -0.12 0">
+        <joint name="ring_abd" type="hinge" axis="0 1 0" range="-0.3 0.3"/>
+        <geom name="ring_base" type="capsule" size="0.015 0.022" rgba="0.8 0.6 0.4 1"/>
+        
+        <body name="ring_proximal" pos="0 0 0.045">
+          <joint name="ring_flex1" type="hinge" axis="-1 0 0" range="0 1.5"/>
+          <geom name="ring_proximal_geom" type="capsule" size="0.012 0.022" rgba="0.8 0.6 0.4 1"/>
+          
+          <body name="ring_middle" pos="0 0 0.045">
+            <joint name="ring_flex2" type="hinge" axis="-1 0 0" range="0 1.5"/>
+            <geom name="ring_middle_geom" type="capsule" size="0.01 0.022" rgba="0.8 0.6 0.4 1"/>
+            
+            <body name="ring_distal" pos="0 0 0.045">
+              <joint name="ring_flex3" type="hinge" axis="-1 0 0" range="0 1.5"/>
+              <geom name="ring_distal_geom" type="capsule" size="0.008 0.018" rgba="0.8 0.6 0.4 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="pinky" pos="0.06 -0.16 0">
+        <joint name="pinky_abd" type="hinge" axis="0 1 0" range="-0.5 0.3"/>
+        <geom name="pinky_base" type="capsule" size="0.015 0.02" rgba="0.8 0.6 0.4 1"/>
+        
+        <body name="pinky_proximal" pos="0 0 0.04">
+          <joint name="pinky_flex1" type="hinge" axis="-1 0 0" range="0 1.5"/>
+          <geom name="pinky_proximal_geom" type="capsule" size="0.012 0.02" rgba="0.8 0.6 0.4 1"/>
+          
+          <body name="pinky_middle" pos="0 0 0.04">
+            <joint name="pinky_flex2" type="hinge" axis="-1 0 0" range="0 1.5"/>
+            <geom name="pinky_middle_geom" type="capsule" size="0.01 0.02" rgba="0.8 0.6 0.4 1"/>
+            
+            <body name="pinky_distal" pos="0 0 0.04">
+              <joint name="pinky_flex3" type="hinge" axis="-1 0 0" range="0 1.5"/>
+              <geom name="pinky_distal_geom" type="capsule" size="0.008 0.018" rgba="0.8 0.6 0.4 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="sphere" pos="0 0.2 0.3">
+      <freejoint name="sphere_joint"/>
+      <geom name="sphere_geom" type="sphere" size="0.05" rgba="1 0.2 0.2 1" density="1000"/>
+    </body>
+
+    <body name="main_camera" pos="1.0 1.0 1.2">
+      <camera name="main_camera" fovy="50"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="thumb_abd_motor" joint="thumb_abd" kp="30" kv="15"/>
+    <position name="thumb_flex1_motor" joint="thumb_flex1" kp="30" kv="15"/>
+    <position name="thumb_flex2_motor" joint="thumb_flex2" kp="30" kv="15"/>
+    
+    <position name="index_abd_motor" joint="index_abd" kp="30" kv="15"/>
+    <position name="index_flex1_motor" joint="index_flex1" kp="30" kv="15"/>
+    <position name="index_flex2_motor" joint="index_flex2" kp="30" kv="15"/>
+    <position name="index_flex3_motor" joint="index_flex3" kp="30" kv="15"/>
+    
+    <position name="middle_abd_motor" joint="middle_abd" kp="30" kv="15"/>
+    <position name="middle_flex1_motor" joint="middle_flex1" kp="30" kv="15"/>
+    <position name="middle_flex2_motor" joint="middle_flex2" kp="30" kv="15"/>
+    <position name="middle_flex3_motor" joint="middle_flex3" kp="30" kv="15"/>
+    
+    <position name="ring_abd_motor" joint="ring_abd" kp="30" kv="15"/>
+    <position name="ring_flex1_motor" joint="ring_flex1" kp="30" kv="15"/>
+    <position name="ring_flex2_motor" joint="ring_flex2" kp="30" kv="15"/>
+    <position name="ring_flex3_motor" joint="ring_flex3" kp="30" kv="15"/>
+    
+    <position name="pinky_abd_motor" joint="pinky_abd" kp="30" kv="15"/>
+    <position name="pinky_flex1_motor" joint="pinky_flex1" kp="30" kv="15"/>
+    <position name="pinky_flex2_motor" joint="pinky_flex2" kp="30" kv="15"/>
+    <position name="pinky_flex3_motor" joint="pinky_flex3" kp="30" kv="15"/>
+  </actuator>
+</mujoco>
