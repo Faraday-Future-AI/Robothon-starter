@@ -330,15 +330,15 @@ def build_scene_model() -> mujoco.MjModel:
                 size=(0.003,),
             )
     # Grasp-center site on the palm: the Cartesian point the arm IK servos
-    # onto the needle.  Position empirically measured (diag_pinch) as the
-    # palm-local location where the thumb + index/middle fingertips converge
-    # when the hand closes into a pinch, so IK places the needle exactly at
-    # the point the fingers clamp.
+    # onto the needle.  Position empirically measured (diag_palmlocal) as the
+    # palm-local centroid where the thumb + index + middle fingertips converge
+    # when the hand closes into a fist, so IK places the needle exactly at the
+    # point the fingers cage it.
     palm_body = panda_spec.body("hand_palm")
     if palm_body is not None:
         palm_body.add_site(
             name="grasp_center",
-            pos=(0.067, 0.049, 0.0),
+            pos=(0.074, 0.0335, -0.013),
             size=(0.005,),
             rgba=(0.1, 0.9, 0.4, 0.6),
         )
