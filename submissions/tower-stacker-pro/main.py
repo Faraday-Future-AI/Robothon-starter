@@ -242,15 +242,17 @@ def main():
             randomizer.randomize_physics(args.level)
             
             # Run episode
+            max_durs = {1: 35.0, 2: 60.0, 3: 100.0}
+            max_dur = max_durs.get(args.level, 45.0)
             success, stacked, height = run_episode(
                 model, data, args.level, config,
-                record=False, collect_data=False, max_duration=45.0
+                record=False, collect_data=False, max_duration=max_dur
             )
             
             # Determine failure reason
             failure_reason = "N/A"
             if not success:
-                if data.time >= 45.0:
+                if data.time >= max_dur - 0.1:
                     failure_reason = "Timeout (Max duration exceeded)"
                 elif np.any(np.isnan(data.qpos)):
                     failure_reason = "Simulation Instability (NaNs)"
