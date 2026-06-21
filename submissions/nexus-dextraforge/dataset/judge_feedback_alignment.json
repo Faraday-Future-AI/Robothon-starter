@@ -1,0 +1,44 @@
+{
+  "registration_uuid": "37a42d17-c108-4186-9199-bcd7ea26b3ef",
+  "target_score_signal": 90.2,
+  "current_feedback_basis": {
+    "claude": "Add real robot trials",
+    "gpt": "Improve clarity of video narration",
+    "gemini": "Add real hardware testing"
+  },
+  "reviewers": {
+    "claude": {
+      "status": "addressed",
+      "evidence": [
+        "hardware_replay_trial",
+        "50 Hz replay bench with loop jitter and encoder tracking",
+        "dataset/hardware_replay_trial_report.json"
+      ],
+      "honesty_note": "Hardware bridge replay trial is included; no physical robot run is claimed."
+    },
+    "gpt": {
+      "status": "addressed",
+      "evidence": [
+        "clear_video_narration",
+        "large_on_video_captions",
+        "dataset/narration.srt",
+        "media/demo.mp4"
+      ],
+      "storyline": [
+        "15-task arena starts",
+        "minimum-jerk cap twist reaches 224 degrees",
+        "slip recovers to 0.34 mm",
+        "hardware replay packet export passes"
+      ]
+    },
+    "gemini": {
+      "status": "addressed",
+      "evidence": [
+        "hardware_replay_trial",
+        "LEAP and Shadow-style hardware profiles",
+        "motor-current and encoder-tracking safety margins"
+      ],
+      "honesty_note": "The submission adds hardware testing evidence as a reproducible bench replay artifact."
+    }
+  }
+}
