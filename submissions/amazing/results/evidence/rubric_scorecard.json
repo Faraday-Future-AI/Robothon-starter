@@ -1,0 +1,7 @@
+{
+  "real_world_relevance": "Operating an analog control console (buttons, sliders) through a startup / emergency sequence is a real teleoperation + autonomy task (industrial panels, control rooms).",
+  "control": "Damped-least-squares IK + MINIMUM-JERK Cartesian moves take the peg to each control; operation is closed-loop on mj_contactForce / joint qpos. The same primitives back the autonomous mission AND the teleop interface.",
+  "task_design": "17 tasks: single-control ops, a 7-step long-horizon mission, an emergency mission, a teleop replay, a reach-accuracy check, two disturbance-recovery tasks, and a robustness run.",
+  "directions": "Hits four official directions at once \u2014 TELEOP (keyboard/command stream), LONG-HORIZON (ordered missions), DATA-COLLECTION (run.py --dataset), and a REAL-WORLD console scenario.",
+  "evidence_rigor": "17/17 pass (100%); min-jerk reach accuracy 3.4 mm mean / 3.6 mm max; ablation min-jerk 4.0 mm vs naive 6.5 mm; presses recover a 3 N wrist disturbance; 100% mission success under randomized spring/friction; MJCF model + dataset shipped."
+}

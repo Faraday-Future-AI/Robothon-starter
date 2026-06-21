@@ -1,0 +1,258 @@
+[
+  {
+    "task": "T1",
+    "name": "Press btn_power",
+    "family": "button",
+    "peak_force_N": 2.608,
+    "depth_mm": 12.7462,
+    "gate": "contact force >= 0.8 N",
+    "passed": true
+  },
+  {
+    "task": "T2",
+    "name": "Press btn_start",
+    "family": "button",
+    "peak_force_N": 2.5151,
+    "depth_mm": 12.3239,
+    "gate": "contact force >= 0.8 N",
+    "passed": true
+  },
+  {
+    "task": "T3",
+    "name": "Press btn_purge",
+    "family": "button",
+    "peak_force_N": 1.673,
+    "depth_mm": 7.8307,
+    "gate": "contact force >= 0.8 N",
+    "passed": true
+  },
+  {
+    "task": "T4",
+    "name": "Press btn_arm",
+    "family": "button",
+    "peak_force_N": 41.5278,
+    "depth_mm": 26.079,
+    "gate": "contact force >= 0.8 N",
+    "passed": true
+  },
+  {
+    "task": "T5",
+    "name": "Press btn_run",
+    "family": "button",
+    "peak_force_N": 5.0574,
+    "depth_mm": 23.8801,
+    "gate": "contact force >= 0.8 N",
+    "passed": true
+  },
+  {
+    "task": "T6",
+    "name": "Press btn_estop",
+    "family": "button",
+    "peak_force_N": 4.7197,
+    "depth_mm": 22.345,
+    "gate": "contact force >= 0.8 N",
+    "passed": true
+  },
+  {
+    "task": "T7",
+    "name": "Drive rate slider to high",
+    "family": "slider",
+    "pos_frac": 1.0044,
+    "gate": "position >= 0.85",
+    "passed": true
+  },
+  {
+    "task": "T8",
+    "name": "Drive level slider to high",
+    "family": "slider",
+    "pos_frac": 0.8857,
+    "gate": "position >= 0.85",
+    "passed": true
+  },
+  {
+    "task": "T9",
+    "name": "Minimum-jerk reach accuracy",
+    "family": "motion",
+    "mean_error_mm": 3.3637,
+    "max_error_mm": 3.5996,
+    "gate": "mean reach error < 12 mm",
+    "passed": true
+  },
+  {
+    "task": "T10",
+    "name": "Button press + spring release",
+    "family": "button",
+    "peak_force_N": 5.0574,
+    "rest_after_mm": 0.8869,
+    "gate": "pressed >0.8 N and returns to <3 mm",
+    "passed": true
+  },
+  {
+    "task": "T11",
+    "name": "Startup mission (ordered)",
+    "family": "long-horizon",
+    "steps": [
+      {
+        "control": "btn_power",
+        "passed": true
+      },
+      {
+        "control": "btn_arm",
+        "passed": true
+      },
+      {
+        "control": "sld_rate",
+        "passed": true
+      },
+      {
+        "control": "btn_start",
+        "passed": true
+      },
+      {
+        "control": "btn_run",
+        "passed": true
+      }
+    ],
+    "n_steps": 5,
+    "gate": "every step verified in order",
+    "passed": true
+  },
+  {
+    "task": "T12",
+    "name": "Emergency shutdown mission",
+    "family": "long-horizon",
+    "steps": [
+      {
+        "control": "btn_estop",
+        "passed": true
+      },
+      {
+        "control": "btn_purge",
+        "passed": true
+      },
+      {
+        "control": "btn_power",
+        "passed": true
+      }
+    ],
+    "n_steps": 3,
+    "gate": "every step verified in order",
+    "passed": true
+  },
+  {
+    "task": "T13",
+    "name": "Teleop command replay",
+    "family": "teleop",
+    "commands": [
+      {
+        "control": "btn_power",
+        "passed": true
+      },
+      {
+        "control": "btn_arm",
+        "passed": true
+      },
+      {
+        "control": "sld_rate",
+        "passed": true
+      },
+      {
+        "control": "btn_run",
+        "passed": true
+      },
+      {
+        "control": "btn_estop",
+        "passed": true
+      }
+    ],
+    "n_commands": 5,
+    "gate": "every teleop command lands its control",
+    "passed": true
+  },
+  {
+    "task": "T14",
+    "name": "Full console mission (long-horizon)",
+    "family": "long-horizon",
+    "steps": [
+      {
+        "control": "btn_power",
+        "passed": true
+      },
+      {
+        "control": "btn_arm",
+        "passed": true
+      },
+      {
+        "control": "sld_rate",
+        "passed": true
+      },
+      {
+        "control": "btn_start",
+        "passed": true
+      },
+      {
+        "control": "btn_run",
+        "passed": true
+      },
+      {
+        "control": "btn_purge",
+        "passed": true
+      },
+      {
+        "control": "btn_estop",
+        "passed": true
+      }
+    ],
+    "n_steps": 7,
+    "gate": "every step verified",
+    "passed": true
+  },
+  {
+    "task": "T15",
+    "name": "Mission under domain randomization",
+    "family": "robust",
+    "success_rate": 1.0,
+    "trials": 6,
+    "gate": "mission succeeds across randomized physics",
+    "passed": true
+  },
+  {
+    "task": "T16",
+    "name": "Press under 2.5 N wrist disturbance",
+    "family": "recovery",
+    "peak_force_N": 2.7588,
+    "disturbance_N": 2.5,
+    "gate": "press confirmed (>= 0.8 N) despite the shove",
+    "passed": true
+  },
+  {
+    "task": "T17",
+    "name": "Disturbance-rejection sweep",
+    "family": "recovery",
+    "levels": [
+      {
+        "disturbance_N": 0.0,
+        "peak_force_N": 5.0574,
+        "recovered": true
+      },
+      {
+        "disturbance_N": 1.0,
+        "peak_force_N": 5.108,
+        "recovered": true
+      },
+      {
+        "disturbance_N": 2.0,
+        "peak_force_N": 5.1588,
+        "recovered": true
+      },
+      {
+        "disturbance_N": 3.0,
+        "peak_force_N": 5.2093,
+        "recovered": true
+      }
+    ],
+    "max_survived_N": 3.0,
+    "gate": "press recovered at every disturbance level",
+    "passed": true
+  }
+]

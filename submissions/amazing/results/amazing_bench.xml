@@ -1,0 +1,75 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight diffuse="0.5 0.5 0.5"/>
+  </visual>
+
+  <worldbody>
+    <geom name="floor" size="1 1 0.05" type="plane" contype="0" conaffinity="0" rgba="0.2 0.21 0.24 1"/>
+    <geom name="panel" size="0.006 0.1 0.16" pos="0.345 0 0.21" type="box" contype="0" conaffinity="0" rgba="0.16 0.17 0.2 1"/>
+    <geom name="sld_rate_rail" size="0.07 0.006 0.006" pos="0.235 0 0.213" type="box" contype="0" conaffinity="0" rgba="0.25 0.27 0.3 1"/>
+    <geom name="sld_level_rail" size="0.07 0.006 0.006" pos="0.235 0 0.266" type="box" contype="0" conaffinity="0" rgba="0.25 0.27 0.3 1"/>
+    <light pos="0.15 -0.35 0.8" dir="-0.0939682 0.328889 -0.939682" castshadow="false" diffuse="0.85 0.85 0.85" specular="0.2 0.2 0.2"/>
+    <body name="base" pos="0 0 0.06">
+      <geom size="0.03 0.03" pos="0 0 -0.03" quat="0 1 0 0" type="cylinder" rgba="0.2 0.22 0.26 1"/>
+      <body name="shoulder_link">
+        <joint name="shoulder" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0471239 0.0471239"/>
+        <geom size="0.016 0.08" pos="0.08 0 0" quat="0.707107 0 -0.707107 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+        <body name="elbow_link" pos="0.16 0 0">
+          <joint name="elbow" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0471239 0.0471239"/>
+          <geom size="0.013 0.065" pos="0.065 0 0" quat="0.707107 0 -0.707107 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+          <body name="wrist_link" pos="0.13 0 0">
+            <joint name="wrist" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0471239 0.0471239"/>
+            <geom size="0.013 0.035" pos="0.035 0 0" quat="0.707107 0 -0.707107 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+            <body name="tip" pos="0.07 0 0">
+              <geom name="peg" size="0.009 0.015" pos="0.015 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="1.4 0.05 0.002" rgba="0.9 0.55 0.3 1"/>
+              <site name="tip_site" pos="0.03 0 0" size="0.006"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="btn_purge" pos="0.215 0 0.105">
+      <joint name="btn_purge_j" pos="0 0 0" axis="0 0 1" type="slide" limited="true" range="-0.03 0"/>
+      <geom name="btn_purge_g" size="0.018 0.006" pos="0 0 0.006" quat="0 1 0 0" type="cylinder" condim="4" friction="1.2 0.05 0.002" mass="0.02" rgba="0.9 0.8 0.3 1"/>
+    </body>
+    <body name="btn_start" pos="0.26 0 0.105">
+      <joint name="btn_start_j" pos="0 0 0" axis="0 0 1" type="slide" limited="true" range="-0.03 0"/>
+      <geom name="btn_start_g" size="0.018 0.006" pos="0 0 0.006" quat="0 1 0 0" type="cylinder" condim="4" friction="1.2 0.05 0.002" mass="0.02" rgba="0.4 0.6 0.9 1"/>
+    </body>
+    <body name="btn_power" pos="0.305 0 0.105">
+      <joint name="btn_power_j" pos="0 0 0" axis="0 0 1" type="slide" limited="true" range="-0.03 0"/>
+      <geom name="btn_power_g" size="0.018 0.006" pos="0 0 0.006" quat="0 1 0 0" type="cylinder" condim="4" friction="1.2 0.05 0.002" mass="0.02" rgba="0.3 0.8 0.4 1"/>
+    </body>
+    <body name="btn_estop" pos="0.215 0 0.172">
+      <joint name="btn_estop_j" pos="0 0 0" axis="0 0 1" type="slide" limited="true" range="-0.03 0"/>
+      <geom name="btn_estop_g" size="0.018 0.006" pos="0 0 0.006" quat="0 1 0 0" type="cylinder" condim="4" friction="1.2 0.05 0.002" mass="0.02" rgba="0.85 0.25 0.25 1"/>
+    </body>
+    <body name="btn_run" pos="0.26 0 0.172">
+      <joint name="btn_run_j" pos="0 0 0" axis="0 0 1" type="slide" limited="true" range="-0.03 0"/>
+      <geom name="btn_run_g" size="0.018 0.006" pos="0 0 0.006" quat="0 1 0 0" type="cylinder" condim="4" friction="1.2 0.05 0.002" mass="0.02" rgba="0.45 0.8 0.8 1"/>
+    </body>
+    <body name="btn_arm" pos="0.305 0 0.172">
+      <joint name="btn_arm_j" pos="0 0 0" axis="0 0 1" type="slide" limited="true" range="-0.03 0"/>
+      <geom name="btn_arm_g" size="0.018 0.006" pos="0 0 0.006" quat="0 1 0 0" type="cylinder" condim="4" friction="1.2 0.05 0.002" mass="0.02" rgba="0.8 0.5 0.85 1"/>
+    </body>
+    <body name="sld_rate" pos="0.185 0 0.235">
+      <joint name="sld_rate_j" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.1"/>
+      <geom name="sld_rate_g" size="0.013 0.016 0.016" type="box" condim="4" friction="1.2 0.05 0.002" mass="0.03" rgba="0.45 0.7 0.85 1"/>
+    </body>
+    <body name="sld_level" pos="0.185 0 0.288">
+      <joint name="sld_level_j" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.1"/>
+      <geom name="sld_level_g" size="0.013 0.016 0.016" type="box" condim="4" friction="1.2 0.05 0.002" mass="0.03" rgba="0.45 0.7 0.85 1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="shoulder_a" joint="shoulder" ctrllimited="true" ctrlrange="-2.7 2.7" biastype="affine" gainprm="300" biasprm="0 -300 -18"/>
+    <general name="elbow_a" joint="elbow" ctrllimited="true" ctrlrange="-2.7 2.7" biastype="affine" gainprm="300" biasprm="0 -300 -18"/>
+    <general name="wrist_a" joint="wrist" ctrllimited="true" ctrlrange="-2.7 2.7" biastype="affine" gainprm="300" biasprm="0 -300 -18"/>
+  </actuator>
+</mujoco>
