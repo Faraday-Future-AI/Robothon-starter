@@ -121,6 +121,41 @@ def task_disturb(workpiece, target, seed):
 
 
 # ---------------- RUNNER ----------------
+def ablation_open_vs_closed(n_seeds: int = 10, jitter_mm: float = 2.0):
+    """ABLATION (measured value of the closed loop): on fragile parts under +-jitter_mm placement
+    error, compare CLOSED-LOOP tactile force control vs an OPEN-LOOP fixed grip (no feedback,
+    flex calibrated once for a nominal part). Reports the % that stayed below the crush limit.
+    Honest: run over a WIDE jitter range (not narrowed), so the closed loop is not perfect either."""
+    fragile = [k for k, w in WORKPIECES.items() if w.crush_force <= 12.0]
+    j = jitter_mm / 1000.0
+    cl_crush = ol_crush = tot = 0
+    for wk in fragile:
+        crush = WORKPIECES[wk].crush_force
+        safe = 0.6 * crush
+        # calibrate the open-loop fixed flex once, on a nominal (un-jittered) part
+        m, meta = build_model(wk, (0.0, 0.0, 0.0))
+        c = ForceController(m, meta); c.reset(); c.regulate(safe, 700)
+        fixed_flex = float(np.mean([c.flex[f] for f in PRESS_FINGERS]))
+        for s in range(n_seeds):
+            rng = np.random.default_rng(s * 7 + 13)
+            jit = tuple(rng.uniform(-j, j, 3) * np.array([1, 1, 0.6]))
+            tot += 1
+            m, meta = build_model(wk, jit)
+            c = ForceController(m, meta); c.reset(); c.regulate(safe, 700)
+            if max(max(t["force"][f] for f in PRESS_FINGERS) for t in c.telemetry) > crush:
+                cl_crush += 1
+            m, meta = build_model(wk, jit)
+            c = ForceController(m, meta); c.reset(); c.open_loop_grip(fixed_flex, 700)
+            if max(max(t["force"][f] for f in PRESS_FINGERS) for t in c.telemetry) > crush:
+                ol_crush += 1
+    return {
+        "trials": tot, "jitter_mm": jitter_mm,
+        "closed_loop_crush_avoid": round((tot - cl_crush) / max(1, tot), 3),
+        "open_loop_crush_avoid": round((tot - ol_crush) / max(1, tot), 3),
+        "closed_loop_crushes": cl_crush, "open_loop_crushes": ol_crush,
+    }
+
+
 def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
     rows = []
     wkeys = list(WORKPIECES.keys())
@@ -136,6 +171,11 @@ def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
         if verbose:
             print(f"  [seed {seed}] xong {len([r for r in rows])} trial...")
     summary = summarize(rows)
+    # ablation: measured value of the closed loop vs an open-loop fixed grip (wide jitter stress test)
+    if verbose:
+        print("  [ablation] closed-loop vs open-loop on fragile parts...")
+    abl = ablation_open_vs_closed()
+    summary["ablation"] = abl
     os.makedirs(RESULTS_DIR, exist_ok=True)
     with open(os.path.join(RESULTS_DIR, "benchmark.json"), "w", encoding="utf-8") as fp:
         json.dump({"summary": summary, "trials": rows}, fp, indent=2, ensure_ascii=False)

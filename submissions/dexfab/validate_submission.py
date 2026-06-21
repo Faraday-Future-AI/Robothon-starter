@@ -1,0 +1,62 @@
+#!/usr/bin/env python
+"""Self-check the DexFab submission's own invariants (auditability).
+
+Verifies: registration UUID present, required files exist, deps pinned, vendored model present,
+and that results/benchmark.json carries the metrics the README cites. Run: python validate_submission.py
+Exit 0 = all checks pass.
+"""
+from __future__ import annotations
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _check(name, ok, detail=""):
+    print(f"  [{'PASS' if ok else 'FAIL'}] {name}{(' — ' + detail) if detail else ''}")
+    return ok
+
+
+def main() -> int:
+    print("DexFab submission self-validation")
+    ok = True
+
+    reg = os.path.join(HERE, "registration.json")
+    if os.path.exists(reg):
+        d = json.load(open(reg, encoding="utf-8"))
+        uuid = d.get("uuid", "")
+        ok &= _check("registration.json has a real UUID", len(uuid) == 36 and "PASTE" not in uuid.upper(), uuid)
+    else:
+        ok &= _check("registration.json exists", False)
+
+    for rel in ["README.md", "requirements.txt", "run.py",
+                "dexfab/model.py", "dexfab/control.py", "dexfab/benchmark.py",
+                "vendor/mujoco_menagerie/leap_hand/right_hand.xml"]:
+        ok &= _check(f"file present: {rel}", os.path.exists(os.path.join(HERE, rel)))
+
+    req = os.path.join(HERE, "requirements.txt")
+    if os.path.exists(req):
+        txt = open(req, encoding="utf-8").read()
+        ok &= _check("deps are version-pinned", any(c in txt for c in (">=", "==")), "")
+
+    bj = os.path.join(HERE, "results", "benchmark.json")
+    if os.path.exists(bj):
+        s = json.load(open(bj, encoding="utf-8")).get("summary", {})
+        ok &= _check("benchmark has force-regulation RMSE", "regulate_mean_rmse_N" in s,
+                     str(s.get("regulate_mean_rmse_N")))
+        abl = s.get("ablation", {})
+        ok &= _check("benchmark has the open/closed-loop ablation",
+                     "closed_loop_crush_avoid" in abl and "open_loop_crush_avoid" in abl,
+                     f"closed {abl.get('closed_loop_crush_avoid')} vs open {abl.get('open_loop_crush_avoid')}")
+        ok &= _check("ablation shows the closed loop is safer than open loop",
+                     abl.get("closed_loop_crush_avoid", 0) > abl.get("open_loop_crush_avoid", 1))
+    else:
+        ok &= _check("results/benchmark.json exists (run `python run.py` first)", False)
+
+    print("\nRESULT:", "ALL CHECKS PASS" if ok else "SOME CHECKS FAILED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

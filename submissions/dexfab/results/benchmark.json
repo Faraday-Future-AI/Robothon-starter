@@ -7,7 +7,15 @@
     "fragile_min_margin_N": 1.05,
     "track_mean_rmse_N": 0.138,
     "disturb_mean_recovery_s": 0.103,
-    "disturb_mean_max_dev_N": 1.697
+    "disturb_mean_max_dev_N": 1.697,
+    "ablation": {
+      "trials": 30,
+      "jitter_mm": 2.0,
+      "closed_loop_crush_avoid": 0.9,
+      "open_loop_crush_avoid": 0.767,
+      "closed_loop_crushes": 3,
+      "open_loop_crushes": 7
+    }
   },
   "trials": [
     {

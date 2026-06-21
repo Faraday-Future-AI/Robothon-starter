@@ -114,6 +114,17 @@ class ForceController:
             self.step(1)
         return self.report()
 
+    def open_loop_grip(self, fixed_flex: float, steps: int):
+        """BASELINE khong feedback (ablation): dong ngon den flex CO DINH da hieu chinh cho
+        1 part danh dinh, ap MU cho moi part + jitter vi tri. Khong co tactile feedback ->
+        khong bu duoc sai lech -> tren part gan/cung hon thi BOP QUA NGUONG = vo."""
+        for _ in range(steps):
+            for f in self.fingers:
+                df = float(np.clip(fixed_flex - self.flex[f], -APPROACH_RATE * 2, APPROACH_RATE * 2))
+                self.flex[f] = float(np.clip(self.flex[f] + df, 0.0, FLEX_MAX))
+            self.step(1)
+        return self.report()
+
     def apply_disturbance(self, fxyz):
         """Ap ngoai luc len cac dot dau ngon dang an (mo phong bi huých/rung) -> giam luc
         tiep xuc, buoc controller phai bu lai. workpiece la static nen nhieu dat len ngon."""
