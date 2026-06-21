@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "check": "no_actuator_on_shared_object",
+      "actuators_on_beam": [],
+      "passed": true,
+      "note": "the shared beam moves only under the two robots' contact forces"
+    },
+    {
+      "check": "both_robots_contribute",
+      "equal": {
+        "FL": 4.0,
+        "FR": 4.0
+      },
+      "asymmetric": {
+        "FL": 6.0,
+        "FR": 2.0
+      },
+      "passed": true,
+      "note": "both robots carry real load that sums to the commanded total"
+    },
+    {
+      "check": "handoff_invariance",
+      "beam_drift_deg": 0.659,
+      "start_FL": 8.0,
+      "end_FR": 8.0,
+      "passed": true,
+      "note": "the load is handed between robots while the shared object stays put"
+    },
+    {
+      "check": "no_time_driven_outputs",
+      "files_scanned": [
+        "__init__.py",
+        "bench.py",
+        "benchmark.py",
+        "collect.py",
+        "control.py",
+        "evaluate.py",
+        "record_demo.py",
+        "sensors.py",
+        "tasks.py"
+      ],
+      "hits": [],
+      "passed": true,
+      "note": "no reported metric is a function of wall-clock time"
+    }
+  ],
+  "all_passed": true
+}
