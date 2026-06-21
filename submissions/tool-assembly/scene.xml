@@ -1,0 +1,612 @@
+<?xml version="1.0"?>
+<mujoco model="two hand hammering">
+  <compiler angle="radian" meshdir="vendor/leap_hand/assets/"/>
+  <statistic center="0.0 0.0 0.25" extent="0.7"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="45" elevation="-30" offwidth="1280" offheight="720"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="gp" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="gp" texture="gp" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="table" rgba="0.5 0.5 0.55 1"/>
+    <material name="metal" rgba="0.6 0.6 0.65 1"/>
+    <material name="handle" rgba="0.85 0.6 0.1 1"/>
+    <material name="base" rgba="0.3 0.3 0.35 1"/>
+    <material name="screw" rgba="0.7 0.7 0.75 1"/>
+    <mesh name="palm" file="palm_right.obj"/>
+    <mesh name="palm_left" file="palm_left.obj"/>
+    <mesh name="base" file="base.obj"/>
+    <mesh name="proximal" file="proximal.obj"/>
+    <mesh name="medial" file="medial.obj"/>
+    <mesh name="distal" file="distal.obj"/>
+    <mesh name="tip" file="tip.obj"/>
+    <mesh name="thumb_base" file="thumb_base.obj"/>
+    <mesh name="thumb_proximal" file="thumb_proximal.obj"/>
+    <mesh name="thumb_distal" file="thumb_distal.obj"/>
+    <mesh name="thumb_tip" file="thumb_tip.obj"/>
+    <mesh name="thumb_mp_left" file="thumb_mp_left.obj"/>
+  </asset>
+  <default>
+    <geom solimp="0.999 0.999 0.001 0.0001 1" solref="0.0001 1" friction="0.3"/>
+    <position kp="3.0" kv="0.01"/>
+    <joint damping="0.03" frictionloss="0.001"/>
+    <default class="visual"><geom group="1" type="mesh" contype="0" conaffinity="0" density="0" material="metal"/></default>
+    <default class="collision"><geom material="metal"/></default>
+    <default class="tip"><geom type="mesh" mesh="tip" friction="0.5" material="metal"/></default>
+    <default class="thumb_tip"><geom type="mesh" mesh="thumb_tip" friction="0.5" material="metal"/></default>
+    <default class="mcp"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.314 2.23"/><position ctrlrange="-0.314 2.23"/></default>
+    <default class="rot"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-1.047 1.047"/><position ctrlrange="-1.047 1.047"/></default>
+    <default class="pip"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.506 1.885"/><position ctrlrange="-0.506 1.885"/></default>
+    <default class="dip"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.366 2.042"/><position ctrlrange="-0.366 2.042"/></default>
+    <default class="thumb_cmc"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.349 2.094"/><position ctrlrange="-0.349 2.094"/></default>
+    <default class="thumb_axl"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.349 2.094"/><position ctrlrange="-0.349 2.094"/></default>
+    <default class="thumb_mcp"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-0.47 2.443"/><position ctrlrange="-0.47 2.443"/></default>
+    <default class="thumb_ipl"><joint pos="0 0 0" axis="0 0 -1" limited="true" range="-1.34 1.88"/><position ctrlrange="-1.34 1.88"/></default>
+  </default>
+  <contact>
+    <exclude body1="rh_palm" body2="rh_if_bs"/><exclude body1="rh_palm" body2="rh_mf_bs"/><exclude body1="rh_palm" body2="rh_rf_bs"/><exclude body1="rh_palm" body2="rh_th_mp"/>
+    <exclude body1="rh_palm" body2="rh_if_px"/><exclude body1="rh_palm" body2="rh_mf_px"/><exclude body1="rh_palm" body2="rh_rf_px"/><exclude body1="rh_palm" body2="rh_th_bs"/>
+    <exclude body1="rh_palm" body2="rh_if_md"/><exclude body1="rh_palm" body2="rh_mf_md"/><exclude body1="rh_palm" body2="rh_rf_md"/><exclude body1="rh_palm" body2="rh_th_px"/>
+    <exclude body1="rh_if_bs" body2="rh_mf_bs"/><exclude body1="rh_if_bs" body2="rh_rf_bs"/><exclude body1="rh_mf_bs" body2="rh_rf_bs"/>
+    <exclude body1="rh_th_mp" body2="rh_if_bs"/><exclude body1="rh_th_mp" body2="rh_mf_bs"/><exclude body1="rh_th_mp" body2="rh_rf_bs"/>
+    <exclude body1="lh_palm" body2="lh_if_bs"/><exclude body1="lh_palm" body2="lh_mf_bs"/><exclude body1="lh_palm" body2="lh_rf_bs"/><exclude body1="lh_palm" body2="lh_th_mp"/>
+    <exclude body1="lh_palm" body2="lh_if_px"/><exclude body1="lh_palm" body2="lh_mf_px"/><exclude body1="lh_palm" body2="lh_rf_px"/><exclude body1="lh_palm" body2="lh_th_bs"/>
+    <exclude body1="lh_palm" body2="lh_if_md"/><exclude body1="lh_palm" body2="lh_mf_md"/><exclude body1="lh_palm" body2="lh_rf_md"/><exclude body1="lh_palm" body2="lh_th_px"/>
+    <exclude body1="lh_if_bs" body2="lh_mf_bs"/><exclude body1="lh_if_bs" body2="lh_rf_bs"/><exclude body1="lh_mf_bs" body2="lh_rf_bs"/>
+    <exclude body1="lh_th_mp" body2="lh_if_bs"/><exclude body1="lh_th_mp" body2="lh_mf_bs"/><exclude body1="lh_th_mp" body2="lh_rf_bs"/>
+  </contact>
+  <actuator>
+    <position name="rh_gx" joint="rh_gantry_x" kp="5000" kv="70" ctrlrange="-0.50 0.50" ctrllimited="true"/>
+    <position name="rh_gy" joint="rh_gantry_y" kp="5000" kv="70" ctrlrange="-0.30 0.30" ctrllimited="true"/>
+    <position name="rh_gz" joint="rh_gantry_z" kp="5000" kv="70" ctrlrange="0 0.50" ctrllimited="true"/>
+    <position name="rh_if_mcp" joint="rh_if_mcp" class="mcp"/>
+    <position name="rh_if_rot" joint="rh_if_rot" class="rot"/>
+    <position name="rh_if_pip" joint="rh_if_pip" class="pip"/>
+    <position name="rh_if_dip" joint="rh_if_dip" class="dip"/>
+    <position name="rh_mf_mcp" joint="rh_mf_mcp" class="mcp"/>
+    <position name="rh_mf_rot" joint="rh_mf_rot" class="rot"/>
+    <position name="rh_mf_pip" joint="rh_mf_pip" class="pip"/>
+    <position name="rh_mf_dip" joint="rh_mf_dip" class="dip"/>
+    <position name="rh_rf_mcp" joint="rh_rf_mcp" class="mcp"/>
+    <position name="rh_rf_rot" joint="rh_rf_rot" class="rot"/>
+    <position name="rh_rf_pip" joint="rh_rf_pip" class="pip"/>
+    <position name="rh_rf_dip" joint="rh_rf_dip" class="dip"/>
+    <position name="rh_th_cmc" joint="rh_th_cmc" class="thumb_cmc"/>
+    <position name="rh_th_axl" joint="rh_th_axl" class="thumb_axl"/>
+    <position name="rh_th_mcp" joint="rh_th_mcp" class="thumb_mcp"/>
+    <position name="rh_th_ipl" joint="rh_th_ipl" class="thumb_ipl"/>
+    <position name="lh_gx" joint="lh_gantry_x" kp="5000" kv="70" ctrlrange="-0.50 0.50" ctrllimited="true"/>
+    <position name="lh_gy" joint="lh_gantry_y" kp="5000" kv="70" ctrlrange="-0.30 0.30" ctrllimited="true"/>
+    <position name="lh_gz" joint="lh_gantry_z" kp="5000" kv="70" ctrlrange="0 0.50" ctrllimited="true"/>
+    <position name="lh_if_mcp" joint="lh_if_mcp" class="mcp"/>
+    <position name="lh_if_rot" joint="lh_if_rot" class="rot"/>
+    <position name="lh_if_pip" joint="lh_if_pip" class="pip"/>
+    <position name="lh_if_dip" joint="lh_if_dip" class="dip"/>
+    <position name="lh_mf_mcp" joint="lh_mf_mcp" class="mcp"/>
+    <position name="lh_mf_rot" joint="lh_mf_rot" class="rot"/>
+    <position name="lh_mf_pip" joint="lh_mf_pip" class="pip"/>
+    <position name="lh_mf_dip" joint="lh_mf_dip" class="dip"/>
+    <position name="lh_rf_mcp" joint="lh_rf_mcp" class="mcp"/>
+    <position name="lh_rf_rot" joint="lh_rf_rot" class="rot"/>
+    <position name="lh_rf_pip" joint="lh_rf_pip" class="pip"/>
+    <position name="lh_rf_dip" joint="lh_rf_dip" class="dip"/>
+    <position name="lh_th_cmc" joint="lh_th_cmc" class="thumb_cmc"/>
+    <position name="lh_th_axl" joint="lh_th_axl" class="thumb_axl"/>
+    <position name="lh_th_mcp" joint="lh_th_mcp" class="thumb_mcp"/>
+    <position name="lh_th_ipl" joint="lh_th_ipl" class="thumb_ipl"/>
+  </actuator>
+  <worldbody>
+    <light pos="0.8 0.5 1.5" dir="-0.2 -0.1 -1" directional="true"/>
+    <light pos="-0.5 -0.5 1.2" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="gp"/>
+    <body name="table" pos="0 0 0.22">
+      <geom name="top" type="box" size="0.40 0.30 0.025" material="table"/>
+      <geom name="l1" type="cylinder" size="0.015 0.2" pos="-0.35 -0.25 -0.225" material="table"/>
+      <geom name="l2" type="cylinder" size="0.015 0.2" pos="0.35 -0.25 -0.225" material="table"/>
+      <geom name="l3" type="cylinder" size="0.015 0.2" pos="-0.35 0.25 -0.225" material="table"/>
+      <geom name="l4" type="cylinder" size="0.015 0.2" pos="0.35 0.25 -0.225" material="table"/>
+    </body>
+    <body name="rh_rail_x" pos="0 0 0">
+      <joint name="rh_gantry_x" type="slide" axis="1 0 0" limited="true" range="-0.50 0.50"/>
+      <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+      <body name="rh_rail_y" pos="0 0 0">
+        <joint name="rh_gantry_y" type="slide" axis="0 1 0" limited="true" range="-0.30 0.30"/>
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+        <body name="rh_rail_z" pos="0 0 0">
+          <joint name="rh_gantry_z" type="slide" axis="0 0 1" limited="true" range="0 0.50"/>
+          <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+<body name="rh_palm" pos="0 0 0.1" quat="0 1 0 0">
+      <!-- palm -->
+      <inertial pos="-0.049542 -0.042914 -0.010227" quat="0.565586 0.427629 -0.574956 0.408254" mass="0.237"
+        diaginertia="0.000407345 0.000304759 0.000180736"/>
+      <geom name="rh_palm_visual" pos="-0.02 0.02575 -0.0347" quat="1 0 0 0" class="visual" mesh="palm"/>
+      <geom name="rh_palm_collision_1" size="0.011 0.013 0.017" pos="-0.009 0.008 -0.011" type="box" class="collision"/>
+      <geom name="rh_palm_collision_2" size="0.011 0.013 0.017" pos="-0.009 -0.037 -0.011" type="box" class="collision"/>
+      <geom name="rh_palm_collision_3" size="0.011 0.013 0.017" pos="-0.009 -0.082 -0.011" type="box" class="collision"/>
+      <geom name="rh_palm_collision_4" size="0.029 0.01 0.023" pos="-0.066 -0.078 -0.0115" quat="0.989016 0 0 -0.147806"
+        type="box" class="collision"/>
+      <geom name="rh_palm_collision_5" size="0.01 0.06 0.015" pos="-0.03 -0.035 -0.003" type="box" class="collision"/>
+      <geom name="rh_palm_collision_6" size="0.005 0.06 0.01" pos="-0.032 -0.035 -0.024" quat="0.923956 0 0.382499 0"
+        type="box" class="collision"/>
+      <geom name="rh_palm_collision_7" size="0.012 0.058 0.023" pos="-0.048 -0.033 -0.0115" type="box" class="collision"/>
+      <geom name="rh_palm_collision_8" size="0.022 0.026 0.023" pos="-0.078 -0.053 -0.0115" type="box" class="collision"/>
+      <geom name="rh_palm_collision_9" size="0.002 0.018 0.017" pos="-0.098 -0.009 -0.006" type="box" class="collision"/>
+      <geom name="rh_palm_collision_10" size="0.022 0.028 0.002" pos="-0.078 -0.003 0.01" type="box" class="collision"/>
+
+      <!-- index -->
+      <body name="rh_if_bs" pos="-0.007 0.023 -0.0187" quat="0.500003 0.5 0.5 -0.499997">
+        <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044"
+          diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+        <joint name="rh_if_mcp" class="mcp"/>
+        <geom name="rh_if_bs_visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" class="visual" mesh="base"/>
+        <geom name="rh_if_bs_collision_1" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" class="collision"/>
+        <geom name="rh_if_bs_collision_2" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" class="collision"/>
+        <geom name="rh_if_bs_collision_3" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" class="collision"/>
+        <geom name="rh_if_bs_collision_4" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" class="collision"/>
+        <geom name="rh_if_bs_collision_5" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" class="collision"/>
+        <geom name="rh_if_bs_collision_6" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" class="collision"/>
+
+        <body name="rh_if_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+            diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="rh_if_rot" class="rot"/>
+          <geom name="rh_if_px_visual" pos="0.0096 0.0002 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+            mesh="proximal"/>
+          <geom name="rh_if_px_collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box"
+            class="collision"/>
+
+          <body name="rh_if_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+            <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037"
+              diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+            <joint name="rh_if_pip" class="pip"/>
+            <geom name="rh_if_md_visual" pos="0.0211 -0.0084 0.0097" quat="2.67949e-08 -1 0 0" class="visual"
+              mesh="medial"/>
+            <geom name="rh_if_md_collision_1" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" class="collision"/>
+            <geom name="rh_if_md_collision_2" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" class="collision"/>
+            <geom name="rh_if_md_collision_3" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" class="collision"/>
+            <geom name="rh_if_md_collision_4" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" class="collision"/>
+            <geom name="rh_if_md_collision_5" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box"
+              class="collision"/>
+
+            <body name="rh_if_ds" pos="0 -0.0361 0.0002">
+              <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016"
+                diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+              <joint name="rh_if_dip" class="dip"/>
+              <geom name="rh_if_ds_visual" pos="0.0132 -0.0061 0.0144" quat="2.67949e-08 1 0 0" class="visual"
+                mesh="distal"/>
+              <geom name="rh_if_ds_collision_1" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" class="collision"/>
+              <geom name="rh_if_ds_collision_2" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" class="collision"/>
+              <geom name="rh_if_ds_collision_3" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box"
+                class="collision"/>
+
+              <geom name="rh_if_tip" class="tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- index -->
+
+      <!-- middle -->
+      <body name="rh_mf_bs" pos="-0.0071 -0.0224 -0.0187" quat="0.500003 0.5 0.5 -0.499997">
+        <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044"
+          diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+        <joint name="rh_mf_mcp" class="mcp"/>
+        <geom name="rh_mf_bs_visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" class="visual" mesh="base"/>
+        <geom name="rh_mf_bs_collision_1" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" class="collision"/>
+        <geom name="rh_mf_bs_collision_2" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" class="collision"/>
+        <geom name="rh_mf_bs_collision_3" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" class="collision"/>
+        <geom name="rh_mf_bs_collision_4" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" class="collision"/>
+        <geom name="rh_mf_bs_collision_5" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" class="collision"/>
+        <geom name="rh_mf_bs_collision_6" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" class="collision"/>
+
+        <body name="rh_mf_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+            diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="rh_mf_rot" class="rot"/>
+          <geom name="rh_mf_px_visual" pos="0.0096 0.0003 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+            mesh="proximal"/>
+          <geom name="rh_mf_px_collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box"
+            class="collision"/>
+
+          <body name="rh_mf_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+            <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037"
+              diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+            <joint name="rh_mf_pip" class="pip"/>
+            <geom name="rh_mf_md_visual" pos="0.0211 -0.0084 0.0097" quat="1.32679e-06 -1 0 0" class="visual"
+              mesh="medial"/>
+            <geom name="rh_mf_md_collision_1" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" class="collision"/>
+            <geom name="rh_mf_md_collision_2" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" class="collision"/>
+            <geom name="rh_mf_md_collision_3" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" class="collision"/>
+            <geom name="rh_mf_md_collision_4" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" class="collision"/>
+            <geom name="rh_mf_md_collision_5" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box"
+              class="collision"/>
+
+            <body name="rh_mf_ds" pos="0 -0.0361 0.0002">
+              <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016"
+                diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+              <joint name="rh_mf_dip" class="dip"/>
+              <geom name="rh_mf_ds_visual" pos="0.0132 -0.0061 0.0145" quat="1.32679e-06 1 0 0" class="visual"
+                mesh="distal"/>
+              <geom name="rh_mf_ds_collision_1" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" class="collision"/>
+              <geom name="rh_mf_ds_collision_2" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" class="collision"/>
+              <geom name="rh_mf_ds_collision_3" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box"
+                class="collision"/>
+
+              <geom name="rh_mf_tip" class="tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- middle -->
+
+      <!-- ring -->
+      <body name="rh_rf_bs" pos="-0.00709 -0.0678 -0.0187" quat="0.500003 0.5 0.5 -0.499997">
+        <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044"
+          diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+        <joint name="rh_rf_mcp" class="mcp"/>
+        <geom name="rh_rf_bs_visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" class="visual" mesh="base"/>
+        <geom name="rh_rf_bs_collision_1" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" class="collision"/>
+        <geom name="rh_rf_bs_collision_2" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" class="collision"/>
+        <geom name="rh_rf_bs_collision_3" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" class="collision"/>
+        <geom name="rh_rf_bs_collision_4" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" class="collision"/>
+        <geom name="rh_rf_bs_collision_5" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" class="collision"/>
+        <geom name="rh_rf_bs_collision_6" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" class="collision"/>
+
+        <body name="rh_rf_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+            diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="rh_rf_rot" class="rot"/>
+          <geom name="rh_rf_px_visual" pos="0.0096 0.0003 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+            mesh="proximal"/>
+          <geom name="rh_rf_px_collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box"
+            class="collision"/>
+
+          <body name="rh_rf_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+            <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037"
+              diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+            <joint name="rh_rf_pip" class="pip"/>
+            <geom name="rh_rf_md_visual" pos="0.0211 -0.0084 0.0097" quat="1.32679e-06 -1 0 0" class="visual"
+              mesh="medial"/>
+            <geom name="rh_rf_md_collision_1" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" class="collision"/>
+            <geom name="rh_rf_md_collision_2" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" class="collision"/>
+            <geom name="rh_rf_md_collision_3" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" class="collision"/>
+            <geom name="rh_rf_md_collision_4" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" class="collision"/>
+            <geom name="rh_rf_md_collision_5" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box"
+              class="collision"/>
+
+            <body name="rh_rf_ds" pos="0 -0.03609 0.0002">
+              <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016"
+                diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+              <joint name="rh_rf_dip" class="dip"/>
+              <geom name="rh_rf_ds_visual" pos="0.0132 -0.0061 0.0145" quat="1.32679e-06 1 0 0" class="visual"
+                mesh="distal"/>
+              <geom name="rh_rf_ds_collision_1" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" class="collision"/>
+              <geom name="rh_rf_ds_collision_2" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" class="collision"/>
+              <geom name="rh_rf_ds_collision_3" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box"
+                class="collision"/>
+
+              <geom name="rh_rf_tip" class="tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- ring -->
+
+      <!-- thumb -->
+      <body name="rh_th_mp" pos="-0.0693 -0.0012 -0.0216" quat="0.707109 0 0.707105 0">
+        <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+          diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+        <joint name="rh_th_cmc" class="thumb_cmc"/>
+        <geom name="rh_th_mp_visual" pos="-0.0053 0.0003 0.00078" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+          mesh="proximal"/>
+        <geom name="rh_th_mp_collision" size="0.017 0.013 0.011" pos="-0.0075 -0.0002 -0.011" type="box"
+          class="collision"/>
+
+        <body name="rh_th_bs" pos="0 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+          <inertial pos="0 0 -0.0070806" quat="0.707107 0.707107 0 0" mass="0.003"
+            diaginertia="6.1932e-07 5.351e-07 2.1516e-07"/>
+          <joint name="rh_th_axl" class="thumb_axl"/>
+          <geom name="rh_th_bs_visual" pos="0.01196 0 -0.0158" quat="0.707109 0.707105 0 0" class="visual"
+            mesh="thumb_base"/>
+          <geom name="rh_th_bs_collision_1" size="0.009 0.0165 0.002" pos="0 0 -0.0015" type="box" class="collision"/>
+          <geom name="rh_th_bs_collision_2" size="0.007 0.002 0.01" pos="0 -0.015 -0.013" type="box" class="collision"/>
+          <geom name="rh_th_bs_collision_3" size="0.007 0.002 0.01" pos="0 0.015 -0.013" type="box" class="collision"/>
+
+          <body name="rh_th_px" pos="0 0.0145 -0.017" quat="0.707109 -0.707105 0 0">
+            <inertial pos="-0.0020593 0.015912 -0.013733" quat="0.698518 0.697382 -0.104933 0.121324" mass="0.038"
+              diaginertia="9.87104e-06 9.32653e-06 4.36203e-06"/>
+            <joint name="rh_th_mcp" class="thumb_mcp"/>
+            <geom name="rh_th_px_visual" pos="0.0439 0.0579 -0.0086" quat="1 0 0 0" class="visual" mesh="thumb_proximal"/>
+            <geom name="rh_th_px_collision_1" size="0.01 0.02 0.012" pos="0 0.0105 -0.014" type="box" class="collision"/>
+            <geom name="rh_th_px_collision_2" size="0.01 0.002 0.016" pos="0 0.031 -0.015" type="box" class="collision"/>
+            <geom name="rh_th_px_collision_3" size="0.007 0.01 0.002" pos="0 0.042 0.001" type="box" class="collision"/>
+            <geom name="rh_th_px_collision_4" size="0.007 0.01 0.002" pos="0 0.042 -0.029" type="box" class="collision"/>
+            <geom name="rh_th_px_collision_5" size="0.005 0.012 0.009" pos="-0.0135 0.0175 -0.011656" type="box"
+              class="collision"/>
+
+            <body name="rh_th_ds" pos="0 0.0466 0.0002" quat="1.32679e-06 0 0 1">
+              <inertial pos="0.00096191 -0.024203 -0.014419" quat="0.35287 0.311272 -0.632839 0.614904" mass="0.049"
+                diaginertia="2.08591e-05 2.0402e-05 4.71335e-06"/>
+              <joint name="rh_th_ipl" class="thumb_ipl"/>
+              <geom name="rh_th_ds_visual" pos="0.0625 0.0784 0.0489" quat="1 0 0 0" class="visual" mesh="thumb_distal"/>
+              <geom name="rh_th_ds_collision_1" size="0.01 0.018 0.012" pos="0 -0.0085 -0.015" type="box"
+                class="collision"/>
+              <geom name="rh_th_ds_collision_2" size="0.01 0.002 0.015" pos="0 -0.029 -0.014" type="box"
+                class="collision"/>
+              <geom name="rh_th_ds_collision_3" size="0.004 0.012 0.009" pos="0.015 -0.0175 -0.0115" type="box"
+                class="collision"/>
+
+              <geom name="rh_th_tip" class="thumb_tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- thumb -->
+    </body>
+    <!-- palm -->
+        </body>
+      </body>
+    </body>
+    <body name="lh_rail_x" pos="0 0 0">
+      <joint name="lh_gantry_x" type="slide" axis="1 0 0" limited="true" range="-0.50 0.50"/>
+      <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+      <body name="lh_rail_y" pos="0 0 0">
+        <joint name="lh_gantry_y" type="slide" axis="0 1 0" limited="true" range="-0.30 0.30"/>
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+        <body name="lh_rail_z" pos="0 0 0">
+          <joint name="lh_gantry_z" type="slide" axis="0 0 1" limited="true" range="0 0.50"/>
+          <inertial pos="0 0 0" mass="0.01" diaginertia="0.0001 0.0001 0.0001"/>
+<body name="lh_palm" pos="0 0 0.1" quat="0 1 0 0">
+      <!-- palm -->
+      <inertial pos="-0.12546 -0.047739 0.015867" quat="0.423786 0.570263 -0.402758 0.577054" mass="0.235"
+        diaginertia="0.000405067 0.000304529 0.000179484"/>
+      <geom name="lh_palm_visual" pos="-0.0955 -0.117 0.0207" quat="9.38189e-07 9.38183e-07 0.707105 0.707109"
+        class="visual" mesh="palm"/>
+      <geom name="lh_palm_collision_1" size="0.011 0.013 0.017" pos="-0.0848 -0.0996 0.0152" type="box" class="collision"/>
+      <geom name="lh_palm_collision_2" size="0.011 0.013 0.017" pos="-0.0848 -0.0546 0.0152" type="box" class="collision"/>
+      <geom name="lh_palm_collision_3" size="0.011 0.013 0.017" pos="-0.0848 -0.0096 0.0152" type="box" class="collision"/>
+      <geom name="lh_palm_collision_4" size="0.029 0.01 0.023" pos="-0.1428 -0.0126 0.0147" quat="0.989016 0 0 0.147806"
+        type="box" class="collision"/>
+      <geom name="lh_palm_collision_5" size="0.01 0.06 0.015" pos="-0.1058 -0.0555 0.0232" type="box" class="collision"/>
+      <geom name="lh_palm_collision_6" size="0.005 0.06 0.01" pos="-0.1078 -0.0555 0.0002" quat="0.923956 0 0.382499 0"
+        type="box" class="collision"/>
+      <geom name="lh_palm_collision_7" size="0.012 0.058 0.023" pos="-0.1238 -0.0575 0.0147" type="box" class="collision"/>
+      <geom name="lh_palm_collision_8" size="0.022 0.026 0.023" pos="-0.1538 -0.0375 0.0147" type="box" class="collision"/>
+      <geom name="lh_palm_collision_9" size="0.002 0.018 0.017" pos="-0.1738 -0.0815 0.0202" type="box" class="collision"/>
+      <geom name="lh_palm_collision_10" size="0.022 0.028 0.002" pos="-0.1538 -0.0875 0.0362" type="box"
+        class="collision"/>
+
+      <!-- index -->
+      <body name="lh_if_bs" pos="-0.0825 -0.0857 0.0078" quat="0.500003 0.5 0.5 -0.499997">
+        <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044"
+          diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+        <joint name="lh_if_mcp" class="mcp"/>
+        <geom name="lh_if_bs_visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" class="visual" mesh="base"/>
+        <geom name="lh_if_bs_collision_1" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" class="collision"/>
+        <geom name="lh_if_bs_collision_2" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" class="collision"/>
+        <geom name="lh_if_bs_collision_3" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" class="collision"/>
+        <geom name="lh_if_bs_collision_4" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" class="collision"/>
+        <geom name="lh_if_bs_collision_5" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" class="collision"/>
+        <geom name="lh_if_bs_collision_6" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" class="collision"/>
+
+        <body name="lh_if_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+            diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="lh_if_rot" class="rot"/>
+          <geom name="lh_if_px_visual" pos="0.0096 0.0002 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+            mesh="proximal"/>
+          <geom name="lh_if_px_collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box"
+            class="collision"/>
+
+          <body name="lh_if_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+            <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037"
+              diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+            <joint name="lh_if_pip" class="pip"/>
+            <geom name="lh_if_md_visual" pos="0.0211 -0.0084 0.0097" quat="2.67949e-08 -1 0 0" class="visual"
+              mesh="medial"/>
+            <geom name="lh_if_md_collision_1" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" class="collision"/>
+            <geom name="lh_if_md_collision_2" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" class="collision"/>
+            <geom name="lh_if_md_collision_3" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" class="collision"/>
+            <geom name="lh_if_md_collision_4" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" class="collision"/>
+            <geom name="lh_if_md_collision_5" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box"
+              class="collision"/>
+
+            <body name="lh_if_ds" pos="0 -0.0361 0.0002">
+              <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016"
+                diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+              <joint name="lh_if_dip" class="dip"/>
+              <geom name="lh_if_ds_visual" pos="0.0132 -0.0061 0.0144" quat="2.67949e-08 1 0 0" class="visual"
+                mesh="distal"/>
+              <geom name="lh_if_ds_collision_1" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" class="collision"/>
+              <geom name="lh_if_ds_collision_2" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" class="collision"/>
+              <geom name="lh_if_ds_collision_3" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box"
+                class="collision"/>
+
+              <geom name="lh_if_tip" class="tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- index -->
+
+      <!-- middle -->
+      <body name="lh_mf_bs" pos="-0.0825 -0.0403 0.0078" quat="0.500003 0.5 0.5 -0.499997">
+        <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044"
+          diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+        <joint name="lh_mf_mcp" class="mcp"/>
+        <geom name="lh_mf_bs_visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" class="visual" mesh="base"/>
+        <geom name="lh_mf_bs_collision_1" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" class="collision"/>
+        <geom name="lh_mf_bs_collision_2" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" class="collision"/>
+        <geom name="lh_mf_bs_collision_3" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" class="collision"/>
+        <geom name="lh_mf_bs_collision_4" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" class="collision"/>
+        <geom name="lh_mf_bs_collision_5" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" class="collision"/>
+        <geom name="lh_mf_bs_collision_6" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" class="collision"/>
+
+        <body name="lh_mf_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+            diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="lh_mf_rot" class="rot"/>
+          <geom name="lh_mf_px_visual" pos="0.0096 0.0003 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+            mesh="proximal"/>
+          <geom name="lh_mf_px_collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box"
+            class="collision"/>
+
+          <body name="lh_mf_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+            <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037"
+              diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+            <joint name="lh_mf_pip" class="pip"/>
+            <geom name="lh_mf_md_visual" pos="0.0211 -0.0084 0.0097" quat="1.32679e-06 -1 0 0" class="visual"
+              mesh="medial"/>
+            <geom name="lh_mf_md_collision_1" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" class="collision"/>
+            <geom name="lh_mf_md_collision_2" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" class="collision"/>
+            <geom name="lh_mf_md_collision_3" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" class="collision"/>
+            <geom name="lh_mf_md_collision_4" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" class="collision"/>
+            <geom name="lh_mf_md_collision_5" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box"
+              class="collision"/>
+
+            <body name="lh_mf_ds" pos="0 -0.0361 0.0002">
+              <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016"
+                diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+              <joint name="lh_mf_dip" class="dip"/>
+              <geom name="lh_mf_ds_visual" pos="0.0132 -0.0061 0.0145" quat="1.32679e-06 1 0 0" class="visual"
+                mesh="distal"/>
+              <geom name="lh_mf_ds_collision_1" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" class="collision"/>
+              <geom name="lh_mf_ds_collision_2" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" class="collision"/>
+              <geom name="lh_mf_ds_collision_3" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box"
+                class="collision"/>
+
+              <geom name="lh_mf_tip" class="tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- middle -->
+
+      <!-- ring -->
+      <body name="lh_rf_bs" pos="-0.0825 0.0051 0.0078" quat="0.500003 0.5 0.5 -0.499997">
+        <inertial pos="-0.022516 0.033882 0.016359" quat="0.388092 0.677951 -0.247713 0.573067" mass="0.044"
+          diaginertia="1.74972e-05 1.61504e-05 7.21342e-06"/>
+        <joint name="lh_rf_mcp" class="mcp"/>
+        <geom name="lh_rf_bs_visual" pos="0.0084 0.0077 0.01465" quat="1 0 0 0" class="visual" mesh="base"/>
+        <geom name="lh_rf_bs_collision_1" size="0.01 0.003 0.017" pos="0 0.018 0.0147" type="box" class="collision"/>
+        <geom name="lh_rf_bs_collision_2" size="0.014 0.02 0.01" pos="-0.027 0.042 0.015" type="box" class="collision"/>
+        <geom name="lh_rf_bs_collision_3" size="0.017 0.003 0.01" pos="-0.0262 0.02 0.0146" type="box" class="collision"/>
+        <geom name="lh_rf_bs_collision_4" size="0.01 0.012 0.004" pos="-0.0295 0.035 0.029" type="box" class="collision"/>
+        <geom name="lh_rf_bs_collision_5" size="0.007 0.01 0.002" pos="0 0.005 0.03" type="box" class="collision"/>
+        <geom name="lh_rf_bs_collision_6" size="0.007 0.01 0.002" pos="0 0.005 -0.001" type="box" class="collision"/>
+
+        <body name="lh_rf_px" pos="-0.0122 0.0381 0.0145" quat="0.500003 -0.5 -0.499997 0.5">
+          <inertial pos="0.0075 -0.0002 -0.011" quat="0 0.707107 0 0.707107" mass="0.032"
+            diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+          <joint name="lh_rf_rot" class="rot"/>
+          <geom name="lh_rf_px_visual" pos="0.0096 0.0003 0.0007" quat="0.500003 -0.5 -0.5 -0.499997" class="visual"
+            mesh="proximal"/>
+          <geom name="lh_rf_px_collision" size="0.017 0.013 0.011" pos="0.0075 -0.0002 -0.011" type="box"
+            class="collision"/>
+
+          <body name="lh_rf_md" pos="0.015 0.0143 -0.013" quat="0.500003 0.5 -0.5 0.499997">
+            <inertial pos="0.0054215 -0.029148 0.015" quat="0.687228 0.687228 0.166487 0.166487" mass="0.037"
+              diaginertia="8.28004e-06 8.1598e-06 5.39516e-06"/>
+            <joint name="lh_rf_pip" class="pip"/>
+            <geom name="lh_rf_md_visual" pos="0.0211 -0.0084 0.0097" quat="1.32679e-06 -1 0 0" class="visual"
+              mesh="medial"/>
+            <geom name="lh_rf_md_collision_1" size="0.008 0.003 0.013" pos="0 -0.02 0.015" type="box" class="collision"/>
+            <geom name="lh_rf_md_collision_2" size="0.01 0.002 0.017" pos="0 -0.016 0.015" type="box" class="collision"/>
+            <geom name="lh_rf_md_collision_3" size="0.007 0.01 0.002" pos="0 -0.0045 0.03" type="box" class="collision"/>
+            <geom name="lh_rf_md_collision_4" size="0.007 0.01 0.002" pos="0 -0.0045 0" type="box" class="collision"/>
+            <geom name="lh_rf_md_collision_5" size="0.017 0.011 0.013" pos="0.0075 -0.035 0.015" type="box"
+              class="collision"/>
+
+            <body name="lh_rf_ds" pos="0 -0.03609 0.0002">
+              <inertial pos="-0.0008794 -0.027019 0.014594" quat="0.702905 0.710643 -0.0212937 -0.0214203" mass="0.016"
+                diaginertia="3.71863e-06 3.02396e-06 1.6518e-06"/>
+              <joint name="lh_rf_dip" class="dip"/>
+              <geom name="lh_rf_ds_visual" pos="0.0132 -0.0061 0.0145" quat="1.32679e-06 1 0 0" class="visual"
+                mesh="distal"/>
+              <geom name="lh_rf_ds_collision_1" size="0.01 0.003 0.015" pos="0 -0.017 0.015" type="box" class="collision"/>
+              <geom name="lh_rf_ds_collision_2" size="0.007 0.011 0.002" pos="0 -0.006 0.03" type="box" class="collision"/>
+              <geom name="lh_rf_ds_collision_3" size="0.007 0.011 0.002" pos="0 -0.006 -0.001" type="box"
+                class="collision"/>
+
+              <geom name="lh_rf_tip" class="tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- ring -->
+
+      <!-- thumb -->
+      <body name="lh_th_mp" pos="-0.1448 -0.09 0.0049" quat="0.707109 0 0.707105 0">
+        <inertial pos="-0.0069 0 -0.0109" quat="0 0.707107 0 0.707107" mass="0.032"
+          diaginertia="4.8853e-06 4.3733e-06 3.0933e-06"/>
+        <joint name="lh_th_cmc" class="thumb_cmc"/>
+        <geom name="lh_th_mp_visual" pos="0.0439 0.0068 0.02146" quat="0.707109 0.707105 0 0" class="visual"
+          mesh="thumb_mp_left"/>
+        <geom name="lh_th_mp_collision" size="0.017 0.013 0.011" pos="-0.0069 0 -0.0109" type="box" class="collision"/>
+
+        <body name="lh_th_bs" pos="0 -0.0143 -0.013" quat="0.500003 -0.5 -0.5 -0.499997">
+          <inertial pos="0 0 -0.0070806" quat="0.707107 0.707107 0 0" mass="0.003"
+            diaginertia="6.1932e-07 5.351e-07 2.1516e-07"/>
+          <joint name="lh_th_axl" class="thumb_axl"/>
+          <geom name="lh_th_bs_visual" pos="0.01196 0 -0.0158" quat="0.707109 0.707105 0 0" class="visual"
+            mesh="thumb_base"/>
+          <geom name="lh_th_bs_collision_1" size="0.009 0.0165 0.002" pos="0 0 -0.0015" type="box" class="collision"/>
+          <geom name="lh_th_bs_collision_2" size="0.007 0.002 0.01" pos="0 -0.015 -0.013" type="box" class="collision"/>
+          <geom name="lh_th_bs_collision_3" size="0.007 0.002 0.01" pos="0 0.015 -0.013" type="box" class="collision"/>
+
+          <body name="lh_th_px" pos="0 0.0145 -0.017" quat="0.707109 -0.707105 0 0">
+            <inertial pos="-0.0020593 0.015912 -0.013733" quat="0.698518 0.697382 -0.104933 0.121324" mass="0.038"
+              diaginertia="9.87104e-06 9.32653e-06 4.36203e-06"/>
+            <joint name="lh_th_mcp" class="thumb_mcp"/>
+            <geom name="lh_th_px_visual" pos="0.0439 0.0579 -0.0086" quat="1 0 0 0" class="visual" mesh="thumb_proximal"/>
+            <geom name="lh_th_px_collision_1" size="0.01 0.02 0.012" pos="0 0.0105 -0.014" type="box" class="collision"/>
+            <geom name="lh_th_px_collision_2" size="0.01 0.002 0.016" pos="0 0.031 -0.015" type="box" class="collision"/>
+            <geom name="lh_th_px_collision_3" size="0.007 0.01 0.002" pos="0 0.042 0.001" type="box" class="collision"/>
+            <geom name="lh_th_px_collision_4" size="0.007 0.01 0.002" pos="0 0.042 -0.029" type="box" class="collision"/>
+            <geom name="lh_th_px_collision_5" size="0.005 0.012 0.009" pos="-0.0135 0.0175 -0.011656" type="box"
+              class="collision"/>
+
+            <body name="lh_th_ds" pos="0 0.0466 0.0002" quat="1.32679e-06 0 0 1">
+              <inertial pos="0.00096191 -0.024203 -0.014419" quat="0.35287 0.311272 -0.632839 0.614904" mass="0.049"
+                diaginertia="2.08591e-05 2.0402e-05 4.71335e-06"/>
+              <joint name="lh_th_ipl" class="thumb_ipl"/>
+              <geom name="lh_th_ds_visual" pos="0.0625 0.0784 0.0489" quat="1 0 0 0" class="visual" mesh="thumb_distal"/>
+              <geom name="lh_th_ds_collision_1" size="0.01 0.018 0.012" pos="0 -0.0085 -0.015" type="box"
+                class="collision"/>
+              <geom name="lh_th_ds_collision_2" size="0.01 0.002 0.015" pos="0 -0.029 -0.014" type="box"
+                class="collision"/>
+              <geom name="lh_th_ds_collision_3" size="0.004 0.012 0.009" pos="0.015 -0.0175 -0.0115" type="box"
+                class="collision"/>
+
+              <geom name="lh_th_tip" class="thumb_tip"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- thumb -->
+    </body>
+    <!-- palm -->
+        </body>
+      </body>
+    </body>
+    <body name="wood_block" pos="0.35 0.0 0.24">
+      <geom name="wb_body" type="box" size="0.025 0.025 0.03" material="table"/>
+      <geom name="wb_top" type="box" size="0.025 0.025 0.001" pos="0 0 0.031" material="base" contype="0" conaffinity="0"/>
+    </body>
+    <body name="nail" pos="0.05 0.10 0.255">
+      <freejoint/>
+      <geom name="n_shaft" type="cylinder" size="0.002 0.035" material="metal" friction="0.5" euler="0 1.57 0"/>
+      <geom name="n_head" type="cylinder" size="0.005 0.002" pos="0.035 0 0" material="screw" friction="0.5" euler="0 1.57 0"/>
+      <geom name="n_tip" type="sphere" size="0.001" pos="-0.035 0 0" material="metal" contype="0" conaffinity="0"/>
+    </body>
+    <body name="hammer" pos="0.05 -0.10 0.255">
+      <freejoint/>
+      <geom name="h_handle" type="cylinder" size="0.008 0.035" pos="0 0 0" material="handle" friction="0.8" euler="0 1.57 0"/>
+      <geom name="h_head" type="box" size="0.015 0.012 0.015" pos="0.045 0 0" material="metal" friction="0.5"/>
+      <geom name="h_face" type="box" size="0.001 0.008 0.010" pos="0.053 0 0" material="metal" friction="0.8"/>
+    </body>
+  </worldbody>
+</mujoco>
