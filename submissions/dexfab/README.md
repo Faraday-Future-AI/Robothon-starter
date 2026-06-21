@@ -31,11 +31,13 @@ without ever crushing it.**
 Every number above (including the ablation, the wrist reorientation and the integrated task) is
 reproduced by one command: `pip install -r requirements.txt && python run.py`
 
-![DexFab — open-loop crushes the glass vial, the closed-loop tactile controller saves it](results/dexfab_demo.gif)
+![DexFab — the wrist reorients the held glass vial ±30° while the tactile loop holds grip force](results/dexfab_demo.gif)
 
-_Same fragile glass vial, two controllers: an **open-loop fixed grip overshoots to 6.5 N and cracks
-the glass**, while the **closed-loop tactile controller holds it at 3.6 N — safely under the 6 N crush
-limit**. Every force bar is read live from the simulation. Full video: `results/dexfab_demo.mp4`._
+_The hand grips a fragile glass vial and the **wrist reorients it ±30°** while the closed-loop tactile
+controller **holds each finger at 3.0 N** — green bars stay pinned to the setpoint, well under the 6 N
+crush line, as the vial turns. Every force bar is read live from the simulation. Full video
+(ablation crush-vs-save, per-finger control, this wrist reorientation, slip recovery):
+`results/dexfab_demo.mp4`._
 
 ---
 
@@ -189,12 +191,14 @@ No GPU required; a full benchmark runs in well under a minute on a laptop CPU.
 ## Demo video
 
 `results/dexfab_demo.mp4` — produced by `python run.py --demo` (~31 s, fast-paced, no title-card
-padding). It opens on the **ablation drama** — the same glass vial crushed by an open-loop fixed
-grip (peak 6.5 N, red peak-hold bars over the 6 N crush line) versus saved by the closed-loop
-tactile controller (held at 3.6 N) — then flows briskly through **force regulation** → **independent
-per-finger targets (3 / 5 / 8 N)** → **wrist reorientation of the held vial ±30° while holding force**
-→ **setpoint tracking** → **tactile slip recovery** (recovery time **measured live in ms**), each with
-live force-bar + wrist-angle telemetry. Every on-screen number is read from the simulation.
+padding). Framed as one **micro-assembly operation on a fragile glass vial**. It opens on the
+**ablation drama** — the same vial crushed by an open-loop fixed grip (peak 6.5 N, red peak-hold
+bars over the 6 N crush line) versus saved by the closed-loop tactile controller (held at 3.6 N) —
+then flows briskly through **force regulation** → **independent per-finger targets (3 / 5 / 8 N)** →
+**wrist reorientation of the held vial ±30° while holding force** (with a slow camera orbit so the 3-D
+motion reads clearly) → **setpoint tracking** → **tactile slip recovery** (recovery time **measured
+live in ms**), each with live force-bar + wrist-angle telemetry. Every on-screen number is read from
+the simulation.
 
 ## Current limitations (honest)
 
