@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "n_trials": 12,
+    "overall_success_rate": 1.0,
+    "valve": {
+      "n": 3,
+      "success_rate": 1.0,
+      "mean_opened_deg": 20.2,
+      "mean_held_deg": 28.6,
+      "mean_grip_force_N": 38.9
+    },
+    "button": {
+      "n": 3,
+      "success_rate": 1.0,
+      "mean_peak_force_N": 8.88,
+      "mean_hold_force_N": 5.58,
+      "max_peak_force_N": 8.88,
+      "mean_return_mm": 4.0
+    },
+    "lever": {
+      "n": 3,
+      "success_rate": 1.0,
+      "mean_flipped_deg": 53.2
+    },
+    "slider": {
+      "n": 3,
+      "success_rate": 1.0,
+      "mean_track_err_mm": 3.3
+    }
+  },
+  "trials": [
+    {
+      "task": "valve",
+      "target_deg": 15.0,
+      "turned_deg": 15.1,
+      "held_deg": 24.3,
+      "grip_force_N": 20.5,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "valve",
+      "target_deg": 20.0,
+      "turned_deg": 20.4,
+      "held_deg": 28.1,
+      "grip_force_N": 31.1,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "valve",
+      "target_deg": 25.0,
+      "turned_deg": 25.0,
+      "held_deg": 33.5,
+      "grip_force_N": 65.2,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "button",
+      "actuate_force_N": 3.0,
+      "press_depth_mm": 14.0,
+      "peak_force_N": 8.88,
+      "hold_force_N": 5.58,
+      "released_mm": 4.0,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "button",
+      "actuate_force_N": 3.5,
+      "press_depth_mm": 14.0,
+      "peak_force_N": 8.88,
+      "hold_force_N": 5.58,
+      "released_mm": 4.0,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "button",
+      "actuate_force_N": 4.0,
+      "press_depth_mm": 14.0,
+      "peak_force_N": 8.88,
+      "hold_force_N": 5.58,
+      "released_mm": 4.0,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "lever",
+      "target_deg": 40.0,
+      "flipped_deg": 49.8,
+      "held_deg": 25.3,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "lever",
+      "target_deg": 45.0,
+      "flipped_deg": 49.8,
+      "held_deg": 25.3,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "lever",
+      "target_deg": 55.0,
+      "flipped_deg": 59.9,
+      "held_deg": 3.2,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "slider",
+      "target_mm": 12.0,
+      "pos_mm": 17.8,
+      "held_mm": 26.2,
+      "error_mm": 5.8,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "slider",
+      "target_mm": 16.0,
+      "pos_mm": 19.8,
+      "held_mm": 26.1,
+      "error_mm": 3.8,
+      "success": true,
+      "seed": 0
+    },
+    {
+      "task": "slider",
+      "target_mm": 20.0,
+      "pos_mm": 20.2,
+      "held_mm": 26.0,
+      "error_mm": 0.2,
+      "success": true,
+      "seed": 0
+    }
+  ]
+}
