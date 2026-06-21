@@ -27,10 +27,11 @@ and handling fragile glass without ever crushing it.**
 Every number above (including the ablation) is reproduced by one command:
 `pip install -r requirements.txt && python run.py`
 
-![DexFab — 16-DOF hand gripping a vial with tactile force control + slip recovery](results/dexfab_demo.gif)
+![DexFab — open-loop crushes the glass vial, the closed-loop tactile controller saves it](results/dexfab_demo.gif)
 
-_The LEAP Hand grips a vial and regulates per-finger force; when a slip knocks the fingers off,
-the tactile loop re-grips in ~0.12 s. Full video: `results/dexfab_demo.mp4`._
+_Same fragile glass vial, two controllers: an **open-loop fixed grip overshoots to 6.5 N and cracks
+the glass**, while the **closed-loop tactile controller holds it at 3.6 N — safely under the 6 N crush
+limit**. Every force bar is read live from the simulation. Full video: `results/dexfab_demo.mp4`._
 
 ---
 
@@ -159,9 +160,11 @@ No GPU required; a full benchmark runs in well under a minute on a laptop CPU.
 
 ## Demo video
 
-`results/dexfab_demo.mp4` — produced by `python run.py --demo`. Five segments:
-force regulation → independent per-finger targets → fragile-part handling →
-setpoint tracking → disturbance rejection, each with live force telemetry.
+`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~53 s). It opens on the
+**ablation drama** — the same glass vial crushed by an open-loop fixed grip (peak 6.5 N, red
+peak-hold bars over the 6 N crush line) versus saved by the closed-loop tactile controller
+(held at 3.6 N) — then four capability segments: force regulation → independent per-finger
+targets (3 / 5 / 8 N) → setpoint tracking → tactile slip recovery, each with live force telemetry.
 
 ## Current limitations (honest)
 

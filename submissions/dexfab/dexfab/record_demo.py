@@ -17,7 +17,7 @@ RESULTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 W, H = 1280, 720
 PANEL_W = 360
 FMAX_BAR = 10.0     # thang thanh luc (N)
-FING_LABEL = {"if": "NGON TRO", "mf": "NGON GIUA", "rf": "NGON AP UT"}
+FING_LABEL = {"if": "index", "mf": "middle", "rf": "ring"}
 COL = {"bg": (16, 18, 22), "panel": (26, 29, 36), "ink": (236, 232, 226),
        "muted": (150, 156, 166), "accent": (201, 138, 125), "ok": (90, 200, 130),
        "warn": (235, 120, 90), "set": (240, 210, 120)}
@@ -37,8 +37,8 @@ def _camera():
     return cam
 
 
-def _overlay(scene_img, forces, target, crush, title, subtitle, metric):
-    """Ghep overlay telemetry len frame 3D."""
+def _overlay(scene_img, forces, target, crush, title, subtitle, metric, peak_hold=None):
+    """Ghep overlay telemetry len frame 3D. peak_hold: dict luc dinh giu lai moi ngon (kich vo)."""
     img = Image.fromarray(scene_img).convert("RGB").resize((W - PANEL_W, H))
     canvas = Image.new("RGB", (W, H), COL["bg"])
     canvas.paste(img, (0, 0))
@@ -71,17 +71,25 @@ def _overlay(scene_img, forces, target, crush, title, subtitle, metric):
         if crush is not None and crush <= FMAX_BAR:
             cy = bar_top + bar_h - int(bar_h * crush / FMAX_BAR)
             d.line([bx - 4, cy, bx + bar_w + 4, cy], fill=COL["warn"], width=2)
-        d.text((bx + bar_w / 2, bar_top + bar_h + 8), FING_LABEL[f].split()[1],
+        # peak-hold: giu vach do o luc DINH da dat (cho thay da cham nguong vo du lực tuc thoi da giam)
+        if peak_hold is not None and peak_hold.get(f, 0) > 0:
+            pv = float(np.clip(peak_hold[f], 0, FMAX_BAR))
+            py = bar_top + bar_h - int(bar_h * pv / FMAX_BAR)
+            pk_over = crush is not None and peak_hold[f] > crush
+            d.line([bx - 6, py, bx + bar_w + 6, py], fill=COL["warn"] if pk_over else COL["set"], width=4)
+            d.text((bx + bar_w / 2, py - 20), f"peak {peak_hold[f]:.1f}", font=f_lab,
+                   fill=COL["warn"] if pk_over else COL["muted"], anchor="ma")
+        d.text((bx + bar_w / 2, bar_top + bar_h + 8), FING_LABEL[f],
                font=f_lab, fill=COL["muted"], anchor="ma")
         d.text((bx + bar_w / 2, bar_top - 24), f"{forces[f]:.1f}N", font=f_val, fill=COL["ink"], anchor="ma")
 
     # chu giai
     ly = bar_top + bar_h + 44
     d.line([x0 + pad, ly, x0 + pad + 26, ly], fill=COL["set"], width=3)
-    d.text((x0 + pad + 34, ly - 8), "setpoint (luc dat)", font=f_small, fill=COL["muted"])
+    d.text((x0 + pad + 34, ly - 8), "setpoint", font=f_small, fill=COL["muted"])
     if crush is not None:
         d.line([x0 + pad, ly + 24, x0 + pad + 26, ly + 24], fill=COL["warn"], width=2)
-        d.text((x0 + pad + 34, ly + 16), f"nguong vo = {crush:.0f}N", font=f_small, fill=COL["muted"])
+        d.text((x0 + pad + 34, ly + 16), f"crush limit = {crush:.0f} N", font=f_small, fill=COL["muted"])
 
     # metric readout
     d.text((x0 + pad, H - 132), metric, font=_font(19), fill=COL["accent"])
@@ -121,11 +129,32 @@ def _run_segment(c, renderer, cam, target, steps, title, subtitle, metric_fn, cr
     return out
 
 
-def _new_renderer(workpiece):
-    m, meta = build_model(workpiece)
+def _new_renderer(workpiece, jit=(0.0, 0.0, 0.0)):
+    m, meta = build_model(workpiece, jit)
     r = mujoco.Renderer(m, H, W - PANEL_W)
     c = ForceController(m, meta); c.reset()
     return m, meta, r, c
+
+
+def _run_open_loop_segment(c, renderer, cam, fixed_flex, steps, title, subtitle, metric_fn, crush, frame_every=4):
+    """Render an OPEN-LOOP fixed-grip segment (no force feedback) — used for the ablation drama.
+    Giu peak-hold per-ngon de khan gia thay ro luc da cham nguong vo du luc tuc thoi da settle."""
+    from .control import APPROACH_RATE, FLEX_MAX
+    out = []
+    peak_hold = {f: 0.0 for f in c.fingers}
+    for i in range(steps):
+        for f in c.fingers:
+            df = float(np.clip(fixed_flex - c.flex[f], -APPROACH_RATE * 2, APPROACH_RATE * 2))
+            c.flex[f] = float(np.clip(c.flex[f] + df, 0.0, FLEX_MAX))
+        c.step(1)
+        for f in c.fingers:
+            peak_hold[f] = max(peak_hold[f], c.force(f))
+        if i % frame_every == 0:
+            renderer.update_scene(c.d, cam)
+            forces = {f: c.force(f) for f in c.fingers}
+            out.append(_overlay(renderer.render(), forces, {f: 0 for f in c.fingers},
+                                crush, title, subtitle, metric_fn(forces), peak_hold=dict(peak_hold)))
+    return out
 
 
 def record(out_path=None, fps=20):
@@ -139,55 +168,63 @@ def record(out_path=None, fps=20):
         [("DexFab", 64, COL["ink"]),
          ("Closed-Loop Tactile Force Control", 30, COL["accent"]),
          ("for Micro-Assembly", 30, COL["accent"])],
-        n=85, sub_lines=["LEAP Hand (16-DOF)  x  MuJoCo", "every number on screen is read live from the simulation"])
+        n=70, sub_lines=["LEAP Hand (16-DOF)  x  MuJoCo", "every number on screen is read live from the simulation"])
+
+    # --- COLD OPEN / ablation drama: same fragile vial, two controllers ---
+    jit = tuple(np.random.default_rng(2 * 7 + 13).uniform(-0.002, 0.002, 3) * np.array([1, 1, 0.6]))
+    frames += _title_card([("the stakes", 24, COL["muted"]), ("Why the tactile loop matters", 38, COL["ink"])],
+                          n=46, sub_lines=["one fragile glass vial · crush limit 6 N · two controllers"])
+    # open-loop fixed grip -> crushes the glass
+    m, meta, r, c = _new_renderer("glass_lens", jit)
+    peak = [0.0]
+    def ol_metric(fx):
+        peak[0] = max(peak[0], max(fx.values()))
+        return (f"GLASS CRUSHED   peak {peak[0]:.1f} N  >  6 N"
+                if peak[0] > 6.0 else f"open-loop grip   {peak[0]:.1f} N rising...")
+    frames += _run_open_loop_segment(c, r, cam, 0.295, 340, "Open-loop fixed grip", "no force feedback",
+                                     ol_metric, crush=6.0)
+    del r
+    # closed-loop tactile -> saves the same glass
+    m, meta, r, c = _new_renderer("glass_lens", jit)
+    frames += _run_segment(c, r, cam, 3.6, 440, "Closed-loop tactile", "same vial, force feedback ON",
+                           lambda fx: f"GLASS SAFE   {np.mean(list(fx.values())):.1f} N  <  6 N", crush=6.0)
+    del r
 
     # --- Doan 1: PCB — regulate 5N ---
-    frames += _title_card([("1 / 5", 24, COL["muted"]), ("Force regulation", 40, COL["ink"])],
-                          n=42, sub_lines=["drive 3 fingers to the same 5.0 N setpoint"])
+    frames += _title_card([("1 / 4", 24, COL["muted"]), ("Force regulation", 40, COL["ink"])],
+                          n=38, sub_lines=["drive 3 fingers to the same 5.0 N setpoint"])
     m, meta, r, c = _new_renderer("pcb_module")
-    frames += _run_segment(c, r, cam, 5.0, 640, "Force regulation", "3 fingers -> 5.0 N",
+    frames += _run_segment(c, r, cam, 5.0, 460, "Force regulation", "3 fingers -> 5.0 N",
                            lambda fx: f"mean force {np.mean(list(fx.values())):.2f} N  (target 5.0)", crush=12.0)
     # --- Doan 2: per-finger doc lap ---
-    frames += _title_card([("2 / 5", 24, COL["muted"]), ("Independent per-finger control", 38, COL["ink"])],
-                          n=42, sub_lines=["each finger holds its OWN target: 3 / 5 / 8 N"])
-    frames += _run_segment(c, r, cam, {"if": 3.0, "mf": 5.0, "rf": 8.0}, 640,
+    frames += _title_card([("2 / 4", 24, COL["muted"]), ("Independent per-finger control", 38, COL["ink"])],
+                          n=38, sub_lines=["each finger holds its OWN target: 3 / 5 / 8 N"])
+    frames += _run_segment(c, r, cam, {"if": 3.0, "mf": 5.0, "rf": 8.0}, 480,
                            "Per-finger targets", "index 3 N  ·  middle 5 N  ·  ring 8 N",
                            lambda fx: "16-DOF multi-finger coordination", crush=12.0)
     del r
 
-    # --- Doan 3: fragile ---
-    frames += _title_card([("3 / 5", 24, COL["muted"]), ("Fragile-part handling", 40, COL["ink"])],
-                          n=42, sub_lines=["glass lens, crush limit 6 N — stay safely under it"])
-    m, meta, r, c = _new_renderer("glass_lens")
-    peak = [0.0]
-    def fr_metric(fx):
-        peak[0] = max(peak[0], max(fx.values()))
-        return f"peak {peak[0]:.1f} N  <  crush 6.0 N   [SAFE]"
-    frames += _run_segment(c, r, cam, 4.0, 620, "Fragile-part handling",
-                           "hold a safe grip below the crush limit", fr_metric, crush=6.0)
-    del r
-
-    # --- Doan 4: tracking ---
-    frames += _title_card([("4 / 5", 24, COL["muted"]), ("Setpoint tracking", 40, COL["ink"])],
-                          n=42, sub_lines=["follow a time-varying force profile"])
+    # --- Doan 3: tracking ---
+    frames += _title_card([("3 / 4", 24, COL["muted"]), ("Setpoint tracking", 40, COL["ink"])],
+                          n=38, sub_lines=["follow a time-varying force profile"])
     m, meta, r, c = _new_renderer("foam_seal")
-    for tgt in (3.0, 6.5, 4.0, 7.0):
+    for tgt in (3.0, 6.5, 4.0):
         frames += _run_segment(c, r, cam, tgt, 200,
                                "Setpoint tracking", f"target = {tgt:.1f} N (step profile)",
                                lambda fx, t=tgt: f"tracking error {np.mean([abs(v-t) for v in fx.values()]):.2f} N", crush=9.0)
     del r
 
-    # --- Doan 5: tactile slip recovery ---
-    frames += _title_card([("5 / 5", 24, COL["muted"]), ("Tactile slip recovery", 40, COL["ink"])],
-                          n=42, sub_lines=["a slip knocks the fingers off the vial — the loop re-grips in ~0.12 s"])
+    # --- Doan 4: tactile slip recovery ---
+    frames += _title_card([("4 / 4", 24, COL["muted"]), ("Tactile slip recovery", 40, COL["ink"])],
+                          n=38, sub_lines=["a slip knocks the fingers off the vial — the loop re-grips in ~0.12 s"])
     m, meta, r, c = _new_renderer("glass_lens")
-    frames += _run_segment(c, r, cam, 5.0, 220, "Tactile slip recovery", "gripping the vial at 5.0 N",
+    frames += _run_segment(c, r, cam, 5.0, 180, "Tactile slip recovery", "gripping the vial at 5.0 N",
                            lambda fx: "stable grip...", crush=None)
     c.apply_disturbance([3.0, 0.0, 0.8])
-    frames += _run_segment(c, r, cam, 5.0, 110, "Tactile slip recovery", "SLIP — fingers knocked off",
+    frames += _run_segment(c, r, cam, 5.0, 90, "Tactile slip recovery", "SLIP — fingers knocked off",
                            lambda fx: f"grip force dipped to {np.mean(list(fx.values())):.1f} N", crush=None)
     c.clear_disturbance()
-    frames += _run_segment(c, r, cam, 5.0, 240, "Tactile slip recovery", "re-gripped the vial",
+    frames += _run_segment(c, r, cam, 5.0, 200, "Tactile slip recovery", "re-gripped the vial",
                            lambda fx: f"recovered  ·  {np.mean(list(fx.values())):.1f} N in ~0.12 s", crush=None)
     del r
 
