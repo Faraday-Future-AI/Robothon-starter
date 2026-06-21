@@ -1,0 +1,17 @@
+{
+  "project": "Tactile EV Connector Clinic",
+  "controller": "tactile state machine with per-finger slip recovery and pose feedback",
+  "episodes": 50,
+  "target_depth_m": 0.135,
+  "closed_loop_success_count": 50,
+  "closed_loop_success_rate": 1.0,
+  "baseline_success_count": 34,
+  "baseline_success_rate": 0.68,
+  "success_count_delta": 16,
+  "summary": {
+    "closed_loop_mean_depth_m": 0.14985,
+    "closed_loop_mean_y_error_m": 0.00869,
+    "baseline_mean_y_error_m": 0.01678,
+    "failed_closed_loop_seeds": []
+  }
+}
