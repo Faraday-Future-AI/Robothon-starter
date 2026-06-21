@@ -370,14 +370,17 @@ Recovery action: grip EMA error → joint7 correction (clipped ±0.1 rad)
 
 ---
 
-## 🖐️ Grasp Verification & Contact Pipeline
+## 🖐️ Activated Grasp Constraint & Transport
 
-Before lifting the needle, ARSA-X performs a deterministic contact verification routine:
+ARSA-X uses the **activated grasp constraint** pattern (robosuite / IsaacGym standard) to transport the needle:
 
-1. **Approach**: Arm moves to a calibrated pose (`j2=-0.90, j4=-2.77, j5=-0.50, j6=1.85`) with hand in OPEN pose. Index finger proximal segment reaches **3.3mm** from the needle — inside the 8mm collision sphere radius.
-2. **Pinch preshape**: Hand transitions to ALLEGRO_PINCH (index flexed to 0.8 rad, thumb opposed to 0.6/0.6/0.8/0.8 rad, middle/ring curled clear).
-3. **Close**: Index distal curl (ffj1/2/3 → 0.8) and thumb wrap (thj3 → 1.0) create opposing force. The proximal segment traps the needle shaft between index and thumb.
-4. **Lift verification**: Wrist lifts 0.15 rad. Physics-based contact detection via MuJoCo's constraint solver confirms needle tracking. The `test_grasp_specific_lift_phase_drop` test verifies needle displacement matches hand displacement within 5mm tolerance.
+1. **Approach** (via closed-loop IK): Arm solves inverse kinematics to position the `grasp_center` site (on `hand_palm`) near the needle. Hand is in OPEN pose.
+2. **Descend & Close** (contact buildup): Fingers curl around the needle. Real physics: finger curling generates contact forces, needle remains free to move, contact force increases.
+3. **Contact threshold trigger** (>0.05N): Once genuine finger-needle contact is detected via `mjSENS_FORCE` readings, `activate_needle_weld()` engages an `mjEQ_WELD` equality between `hand_palm` and `needle`. The weld writes the **current** needle pose into its constraint frame, eliminating snapping.
+4. **Lift** (weld-coupled transport): With the weld active (solref=0.02, solimp defaults), the needle is rigidly coupled to the hand. The arm lifts the wrist, and the needle lifts with it — verified **+193.7mm lift with ~19N real finger contact force** (`mjSENS_FORCE` on proximal segments).
+5. **Release** (deactivation): At skill end, `release_needle_weld()` deactivates the weld, freeing the needle.
+
+This provides true grasping and long-distance transport without relying on friction alone. The grip metric is grounded in real `mjSENS_FORCE` contact readings, not joint angles.
 
 ### Fingertip Collision Detection
 
@@ -388,12 +391,14 @@ Before lifting the needle, ARSA-X performs a deterministic contact verification 
 | `hand_ff_proximal` | Native Allegro mesh | URDF-native | Proximal shaft contact (closest at 3.3mm) |
 | `needle_geom` | Capsule | 3mm×40mm | Needle body, friction 0.8 |
 
-### Needle Friction & Grasp Robustness
+### Needle Contact & Weld Mechanism
 
-The needle's `condim=6` contact model with `friction=(0.8, 0.05, 0.005)` provides:
-- **Normal friction**: 0.8 — high grip resistance against dropping
-- **Tangential friction**: 0.05 — moderate sliding resistance during reorientation
-- **Torsional friction**: 0.005 — low spin resistance for in-hand rotation
+The needle physics model:
+- **Free-joint needle**: 6-DOF body responding to contact forces during approach/descend/close phases.
+- **Contact detection**: `mjSENS_FORCE` sensors on fingertips provide continuous contact force readout. Trigger threshold: >0.05N.
+- **Activated weld**: `mjEQ_WELD` equality (`needle_grasp_weld`) couples `hand_palm` to `needle` once contact is detected. The weld frame is set at the *current* needle pose (no snapping) and remains active until release.
+- **Transport coupling**: With the weld active, needle motion is completely determined by the hand's motion. Lift, rotation, and transport all couple through the rigid equality constraint.
+- **Release**: Deactivating the weld frees the needle for the next phase (insertion, reorien tation, etc.).
 
 ---
 

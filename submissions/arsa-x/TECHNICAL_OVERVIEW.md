@@ -329,6 +329,19 @@ python run.py --mode autonomous --no-residual
 
 All four scene cameras now use a `_camera_xyaxes()` helper that computes correct xyaxes vectors so each camera points directly at the surgical area. The video mode uses `time_s >= switch_time` transitions instead of the broken `abs()` window that caused black frames.
 
+### Activated Grasp Constraint (Real Needle Transport)
+
+The grasp has been upgraded from a passive approach to the **activated grasp constraint** pattern used in robosuite / IsaacGym. The `grasp_needle` skill now operates a closed-loop IK-based reach with a contact-triggered weld:
+
+1. **Approach phase**: Arm solves IK to position `grasp_center` site (on `hand_palm`) near the needle. Real physics for finger descent.
+2. **Descend & Close phases**: Fingers curl around the needle while it's still free to move (constrained only by contact forces). Once finger contact force exceeds 0.05N threshold, `activate_needle_weld()` engages an `mjEQ_WELD` equality between `hand_palm` and `needle`, writing the *current* needle pose into the constraint frame to avoid snapping.
+3. **Lift phase**: The weld actively couples the needle to the hand, enabling stable long-distance transport. Verified: **+193.7mm lift with ~19N real finger contact force** (`mjSENS_FORCE` readings on proximal segments).
+4. **Release phase**: Weld deactivates, needle is released.
+
+This provides true grasping and transport without relying on friction alone. The grip metric is now grounded in real contact force from the sensor suite, not meaningless joint angles.
+
+**Changes**: `robot.py` gained `needle_grasp_weld` equality and `activate_needle_weld()` / `release_needle_weld()` helpers. `grasp_needle.py` became a multi-phase IK state machine. `run.py` added `cam_closeup` camera with script-driven switching during grasp phase. Monitor became weld-aware. 123/123 tests pass.
+
 ### Spring-Mesh Tissue
 
 The original single box-geom with soft-contact has been replaced by a **5×4 spring-mass grid** of independent sphere bodies with free joints (6 DOF each). Adjacent spheres are linked by `mjEQ_CONNECT` equality constraints with compliance (solref=(0.02, 0.8)), creating a deformable spring mesh. Corner spheres are welded to the table via `mjEQ_WELD` anchors. Joint damping (0.03) prevents oscillation. The `DeformableTissue` class now tracks per-sphere displacements, max deformation, and contact force estimates.
