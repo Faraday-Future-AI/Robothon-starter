@@ -601,7 +601,11 @@ def _overlay_frame(
         by_t = by
         by_b = by + 8
         draw.rectangle((bx_l, by_t, bx_r, by_b), outline=(210, 225, 235, 140), width=1)
-        bar_color = color if metrics["force_status"] == "safe" else force_color
+        # Only the force bar reflects force status; other bars keep their own
+        # color so a healthy grip/task doesn't get wrongly flagged red.
+        bar_color = color
+        if label == "force" and metrics["force_status"] != "safe":
+            bar_color = force_color
         bw = max(1, bx_l + int(164 * min(1.0, max(0.0, value))))
         draw.rectangle((bx_l, by_t, bw, by_b), fill=bar_color)
 
@@ -1213,6 +1217,10 @@ def video_mode(
                     active_cam = cam_name
                 else:
                     break
+            # Cut to the close-up whenever the robot is actively grasping the
+            # needle, so the pick-up — the key result — is clearly framed.
+            if autonomous and autonomous.current_skill == "grasp_needle":
+                active_cam = "cam_closeup"
             scene.set_camera(active_cam)
             if autonomous:
                 # Each frame represents 1/fps seconds of real time.

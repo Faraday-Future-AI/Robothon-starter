@@ -297,6 +297,9 @@ def build_scene_model() -> mujoco.MjModel:
     table_center = (0.5, 0.0, 0.35)
     tissue_center = (0.45, -0.02, 0.37)
     wide_target = (0.4, -0.1, 0.40)  # centered on table+robot midpoint
+    # The needle is presented on its stand at (0.666, 0.017); frame the grasp
+    # there so the pick-up is the clear focal point during the grasp phase.
+    grasp_target = (0.666, 0.017, 0.46)
 
     wb.add_camera(
         name="cam_wide", pos=(-0.2, -1.8, 1.8),
@@ -305,6 +308,13 @@ def build_scene_model() -> mujoco.MjModel:
     wb.add_camera(
         name="cam_overhead", pos=(0.45, -0.3, 1.9),
         xyaxes=_camera_xyaxes((0.45, -0.3, 1.9), table_center),
+    )
+    # Close-up framed tightly on the needle stand for the grasp money-shot.
+    # Positioned in front of and above the stand, angled down, so the hand's
+    # descent and pick-up are clearly visible and unobstructed by table legs.
+    wb.add_camera(
+        name="cam_closeup", pos=(0.70, -0.55, 0.80),
+        xyaxes=_camera_xyaxes((0.70, -0.55, 0.80), grasp_target),
     )
     wb.add_camera(
         name="cam_endoscopic", pos=(0.30, -0.50, 1.2),
