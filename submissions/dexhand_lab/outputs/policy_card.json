@@ -1,0 +1,111 @@
+{
+  "project": "DexHand Lab",
+  "policy_type": "heuristic_contact_aware_dexterous_controller",
+  "perception": "simulation-native object pose perception from MuJoCo state",
+  "learned_policy": false,
+  "camera_vision": false,
+  "hybrid_carry_used": true,
+  "hybrid_cap_rotation_used": true,
+  "hybrid_carry_condition": "only after stable_grasp_verified and required finger contacts are active",
+  "cap_rotation_policy": "224 degree tactile-inspired minimum-jerk twist after five-finger contact verification",
+  "tactile_controller": "five MuJoCo fingertip touch sensors plus contact parser and controller pressure proxy",
+  "no_snap_policy": {
+    "object_moves_before_stability_verify": false,
+    "attach_before_verification_allowed": false,
+    "relative_transform_preserved_at_attach": true,
+    "instant_recenter_to_palm": false
+  },
+  "controller_pipeline": [
+    "RESET",
+    "SHOW_HAND_OPEN_CLOSE",
+    "OBJECT_CLASSIFY",
+    "GRASP_REFERENCE_SELECT",
+    "HAND_PRESHAPE",
+    "APPROACH_OBJECT",
+    "CONTACT_SEEK",
+    "SOFT_CLOSE",
+    "CONTACT_ESTIMATION",
+    "STABILITY_VERIFY",
+    "SECURE_GRASP",
+    "HOLD_STABLE",
+    "IN_HAND_ROTATION",
+    "SLIP_MONITOR",
+    "SLIP_RECOVERY",
+    "TRIPOD_TOOL_PICK",
+    "CHECKPOINT_TOUCH",
+    "INDEX_BUTTON_PRESS",
+    "CONTROLLED_RELEASE",
+    "FINAL_REPORT",
+    "FINISH"
+  ],
+  "grasp_primitives": [
+    "CAPSULE_CENTER_SUPPORT_GRASP",
+    "CAP_KNOB_ROTATION_224",
+    "CONTROLLED_RELEASE",
+    "INDEX_FINGERTIP_PRESS",
+    "IN_HAND_ROTATION",
+    "LATERAL_CYLINDER_BODY_GRASP",
+    "OPPOSING_FACE_CUBE_GRASP",
+    "SHOW_HAND",
+    "SLIP_RECOVERY_REGRASP",
+    "SPHERICAL_ENCLOSURE_GRASP",
+    "TACTILE_COMBINATION_LOCK",
+    "TRIPOD_PRECISION_GRASP"
+  ],
+  "active_tactile_perception_policy": {
+    "policy_type": "deterministic tactile classifier + adaptive heuristic controller",
+    "available_via_cli": "--blind-tactile",
+    "unknown_arena_cli": "--arena unknown --blind-tactile",
+    "input_signals": [
+      "fingertip contacts",
+      "MuJoCo touch sensor values",
+      "contact normal proxies",
+      "normal force/shear proxies",
+      "finger joint state",
+      "slip estimate",
+      "curvature proxy",
+      "edge response",
+      "long-axis proxy"
+    ],
+    "output_actions": [
+      "next_probe",
+      "grasp_strategy",
+      "pressure_correction",
+      "regrasp_action"
+    ],
+    "not_learned_rl": true,
+    "no_camera_vision": true,
+    "simulation_native_validation": true
+  },
+  "tactile_pose_estimation_policy": {
+    "policy_type": "deterministic tactile/contact pose estimator + compliant assembly controller",
+    "available_via_cli": "--arena assembly --blind-tactile --no-ground-truth-pose",
+    "ground_truth_pose_hidden_from_controller": true,
+    "ground_truth_used_only_for_scoring": true,
+    "input_signals": [
+      "fingertip contact points",
+      "fingertip positions",
+      "MuJoCo touch sensor values",
+      "contact normal proxies",
+      "pressure proxies",
+      "joint angles",
+      "prior tactile probe history"
+    ],
+    "output_actions": [
+      "pose_lock",
+      "precision_grasp",
+      "in_hand_orientation_correction",
+      "socket_alignment",
+      "compliant_insertion",
+      "jam_recovery_action"
+    ],
+    "not_learned_rl": true,
+    "no_camera_vision": true,
+    "simulation_native_validation_after_episode": true
+  },
+  "limitations": [
+    "The policy is not trained with reinforcement learning.",
+    "Contact measurements combine MuJoCo fingertip touch sensors with reproducible controller pressure proxies.",
+    "Hybrid carry and rotation are used for visual stability after verification."
+  ]
+}
