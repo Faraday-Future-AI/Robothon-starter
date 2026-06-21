@@ -34,10 +34,10 @@ ALLEGRO_OPEN = {_hp("ffj0"): 0.0, _hp("ffj1"): 0.0, _hp("ffj2"): 0.0, _hp("ffj3"
                 _hp("rfj0"): 0.0, _hp("rfj1"): 0.0, _hp("rfj2"): 0.0, _hp("rfj3"): 0.0,
                 _hp("thj0"): 0.8, _hp("thj1"): 0.2, _hp("thj2"): 0.0, _hp("thj3"): 0.0}
 
-ALLEGRO_CLOSE = {_hp("ffj0"): 0.0, _hp("ffj1"): 1.2, _hp("ffj2"): 1.2, _hp("ffj3"): 1.2,
-                 _hp("mfj0"): 0.0, _hp("mfj1"): 1.2, _hp("mfj2"): 1.2, _hp("mfj3"): 1.2,
-                 _hp("rfj0"): 0.0, _hp("rfj1"): 1.2, _hp("rfj2"): 1.2, _hp("rfj3"): 1.2,
-                 _hp("thj0"): 0.8, _hp("thj1"): 0.8, _hp("thj2"): 1.0, _hp("thj3"): 1.2}
+ALLEGRO_CLOSE = {_hp("ffj0"): 0.0, _hp("ffj1"): 1.35, _hp("ffj2"): 1.35, _hp("ffj3"): 1.3,
+                 _hp("mfj0"): 0.0, _hp("mfj1"): 1.35, _hp("mfj2"): 1.35, _hp("mfj3"): 1.3,
+                 _hp("rfj0"): 0.0, _hp("rfj1"): 1.35, _hp("rfj2"): 1.35, _hp("rfj3"): 1.3,
+                 _hp("thj0"): 1.1, _hp("thj1"): 1.0, _hp("thj2"): 1.1, _hp("thj3"): 1.3}
 
 ALLEGRO_PINCH = {_hp("ffj0"): 0.0, _hp("ffj1"): 0.8, _hp("ffj2"): 0.8, _hp("ffj3"): 0.8,
                  _hp("mfj0"): 0.0, _hp("mfj1"): 0.0, _hp("mfj2"): 0.0, _hp("mfj3"): 0.0,
@@ -186,21 +186,40 @@ def build_scene_model() -> mujoco.MjModel:
     # because nothing opposes the downward fingers.  This thin static post
     # raises the needle ~4cm so the Allegro fingers can close around its
     # sides and lift it clear.  Slim footprint so it doesn't block fingers.
-    stand = wb.add_body(name="needle_stand", pos=(0.42, 0.12, 0.0))
+    # Placed directly beneath the robot's home hand position (0.666, 0.017)
+    # so the arm grasps with a pure vertical descent — no base rotation or
+    # contorted IK whose swing path would clip the table.  Post raises the
+    # needle to a comfortable height below the open palm.
+    stand = wb.add_body(name="needle_stand", pos=(0.666, 0.017, 0.0))
     stand.add_geom(
         name="stand_post", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-        size=(0.006, 0.185), pos=(0.0, 0.0, 0.185),
+        size=(0.007, 0.205), pos=(0.0, 0.0, 0.205),
         rgba=(0.25, 0.27, 0.30, 1.0),
         contype=1, conaffinity=1,
     )
-    # Small saddle the needle rests in (low friction so it lifts off easily).
+    # Saddle plate the needle base rests on (low friction so it lifts off).
     stand.add_geom(
-        name="stand_saddle", type=mujoco.mjtGeom.mjGEOM_BOX,
-        size=(0.010, 0.012, 0.004), pos=(0.0, 0.0, 0.374),
+        name="stand_saddle", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.020, 0.005), pos=(0.0, 0.0, 0.410),
         rgba=(0.30, 0.32, 0.36, 1.0),
-        condim=3, friction=(0.4, 0.02, 0.001),
+        condim=3, friction=(0.5, 0.02, 0.001),
         contype=1, conaffinity=1,
     )
+    # Socket: a ring of thin posts around the needle base.  They constrain the
+    # base laterally so the closing fingers can't knock the needle out of the
+    # grasp (squeeze-out), yet leave the top open so a grasped needle lifts
+    # straight up and out.
+    import math as _math
+    for k in range(6):
+        ang = 2 * _math.pi * k / 6
+        stand.add_geom(
+            name=f"socket_post_{k}", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+            size=(0.0025, 0.012),
+            pos=(0.019 * _math.cos(ang), 0.019 * _math.sin(ang), 0.427),
+            rgba=(0.32, 0.34, 0.38, 1.0),
+            condim=3, friction=(0.3, 0.02, 0.001),
+            contype=1, conaffinity=1,
+        )
 
     # Surgical needle — a REAL graspable, liftable rigid body.
     # The needle has a free joint so it can be picked up and moved by the
@@ -209,33 +228,47 @@ def build_scene_model() -> mujoco.MjModel:
     # Allegro fingertips can pinch, plus a thin tapered tip for realism.
     # High tangential friction + condim=6 lets a friction grasp hold the
     # needle once the fingertips make contact.  Rests on the stand saddle.
-    needle = wb.add_body(name="needle", pos=(0.42, 0.12, 0.384))
+    # Presented STANDING VERTICALLY (long axis = world z), like an instrument
+    # in a holder.  A palm-down hand can cage a vertical shaft and pinch it
+    # between the opposing thumb and fingers — far more reliable than trying
+    # to grab a small object lying flat on a surface (fingers can't get
+    # underneath).  Body origin is the graspable shaft centre.
+    needle = wb.add_body(name="needle", pos=(0.666, 0.017, 0.45))
     needle.add_freejoint(name="needle_freejoint")
-    # Graspable mid-body (the part the hand pinches).
+    # Graspable vertical shaft (the part the hand pinches).
     needle.add_geom(
         name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-        size=(0.006, 0.018), pos=(0.0, 0.0, 0.0),
-        quat=(0.7071, 0.0, 0.7071, 0.0),
+        size=(0.006, 0.030), pos=(0.0, 0.0, 0.0),
         rgba=(0.82, 0.82, 0.86, 1.0),
-        condim=6, friction=(2.5, 0.05, 0.005),
+        condim=6, friction=(3.5, 0.1, 0.01),
         solref=(0.01, 1.0), solimp=(0.95, 0.99, 0.001, 0.5, 2.0),
         mass=0.01,
         contype=1, conaffinity=1,
     )
-    # Fine needle tip (thin, collidable so it reads as a needle but slender).
+    # Weighted wide base so the shaft stands upright like a pen in a holder
+    # (low centre of mass), yet still lifts straight off the saddle plate.
+    needle.add_geom(
+        name="needle_base", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.012, 0.004), pos=(0.0, 0.0, -0.035),
+        rgba=(0.55, 0.57, 0.60, 1.0),
+        condim=3, friction=(0.4, 0.02, 0.001),
+        mass=0.015,
+        contype=1, conaffinity=1,
+    )
+    # Curved needle tip arcing off the top (thin, reads as a surgical needle).
     needle.add_geom(
         name="needle_tip", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
-        size=(0.0025, 0.014), pos=(0.030, 0.0, 0.0),
+        size=(0.0025, 0.014), pos=(0.012, 0.0, 0.040),
         quat=(0.7071, 0.0, 0.7071, 0.0),
         rgba=(0.9, 0.9, 0.94, 1.0),
         condim=6, friction=(2.5, 0.05, 0.005),
         mass=0.001,
         contype=1, conaffinity=1,
     )
-    # Suture thread (visual-only)
+    # Suture thread (visual-only), trailing down from the base.
     needle.add_geom(
         name="suture_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
-        size=(0.0008, 0.08), pos=(-0.045, 0.0, 0.0),
+        size=(0.0008, 0.05), pos=(0.0, 0.0, -0.075),
         rgba=(0.9, 0.9, 0.2, 0.8), contype=0, conaffinity=0,
     )
 

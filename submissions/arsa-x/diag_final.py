@@ -59,16 +59,27 @@ def check_sol(sol, target, label):
     err = np.linalg.norm(sc.site_xpos[sid] - target) * 1000
     print(f"   <{label}> SOLVED fk_err={err:.1f}mm")
 
-def drive(sol, hand, nsteps, label):
-    for _ in range(nsteps):
-        for jn in PANDA_JOINTS: set_ctrl(jn, sol[jn])
-        for jn, v in hand.items(): set_ctrl(jn, v)
+def drive(sol, hand, nsteps, label, ramp=0.6):
+    """Interpolate arm + hand ctrl smoothly from current to target so the arm
+    follows a gradual path (no diving through the table)."""
+    start_arm = {jn: d.ctrl[amap[jn]] for jn in PANDA_JOINTS}
+    start_hand = {jn: d.ctrl[amap[jn]] for jn in hand}
+    rsteps = max(1, int(nsteps * ramp))
+    for k in range(nsteps):
+        a = min(1.0, k / rsteps)
+        for jn in PANDA_JOINTS:
+            set_ctrl(jn, start_arm[jn] + a * (sol[jn] - start_arm[jn]))
+        for jn, v in hand.items():
+            set_ctrl(jn, start_hand[jn] + a * (v - start_hand[jn]))
         mujoco.mj_step(m, d)
     site = d.site_xpos[sid]; nl = d.xpos[needle_bid]
     print(f"[{label}] site={np.round(site,3)} needle={np.round(nl,3)} "
           f"site->needle={np.linalg.norm(site-nl)*1000:5.1f}mm needle_z={nl[2]:.3f} grip_N={grip_force():6.2f}")
 
 YAW = np.pi/2
+# hold the home pose in ctrl so the arm doesn't sag before we command it
+for jn in PANDA_JOINTS: set_ctrl(jn, get_q(jn))
+for jn, v in ALLEGRO_OPEN.items(): set_ctrl(jn, v)
 # settle
 for _ in range(1200): mujoco.mj_step(m, d)
 needle = d.xpos[needle_bid].copy()
