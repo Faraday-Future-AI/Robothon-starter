@@ -1,0 +1,257 @@
+<mujoco model="edubot_inspector">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" iterations="50" tolerance="1e-8" gravity="0 0 -9.81"/>
+
+  <size njmax="1000" nconmax="100"/>
+
+  <default>
+    <geom type="capsule" condim="4" friction="0.8 0.5 0.3" solimp="0.95 0.99 0.001" solref="0.01 1"/>
+    <joint type="hinge" damping="1.0" stiffness="0" armature="0.015" limited="true"/>
+    <position ctrlrange="-3.14 3.14" ctrllimited="true" kp="120" kv="12"/>
+    <site size="0.01" rgba="0 0 0 0" group="3"/>
+  </default>
+
+  <worldbody>
+    <body name="torso" pos="0 0 0.35">
+      <freejoint/>
+      <inertial pos="0 0 0" mass="4.5" diaginertia="0.0205 0.0624 0.0782"/>
+      <geom name="torso" type="box" size="0.20 0.11 0.04" rgba="0.12 0.20 0.50 1" mass="4.5" friction="0.6 0.4 0.2"/>
+
+      <site name="torso_front" pos="0.18 0 0" group="2"/>
+      <site name="torso_back" pos="-0.18 0 0" group="2"/>
+      <site name="imu_site" pos="0 0 0.02" group="2"/>
+      <site name="rangefinder_site" pos="0.22 0 -0.02" group="2"/>
+      <site name="rangefinder_down_site" pos="0 -0.04 -0.04" group="2"/>
+      <site name="front_cam_mount" pos="0.21 0 0.03" group="2"/>
+      <site name="back_cam_mount" pos="-0.21 0 0.03" group="2"/>
+
+      <!-- FRONT LEFT LEG -->
+      <body name="FL_hip" pos="0.12 0.10 0">
+        <joint name="FL_abduction" axis="1 0 0" range="-0.5 0.5" damping="1.5" armature="0.025"/>
+        <inertial pos="0 0 0" mass="0.30" diaginertia="0.000094 0.000094 0.000094"/>
+        <geom name="FL_hip_joint" type="sphere" size="0.028" rgba="0.65 0.30 0.12 1" mass="0.30" friction="0.6 0.4 0.2"/>
+
+        <body name="FL_hip_rot" pos="0 0 0">
+          <joint name="FL_rotation" axis="0 0 1" range="-0.4 0.4" damping="1.0" armature="0.015"/>
+          <inertial pos="0 0 0" mass="0.15" diaginertia="0.000029 0.000029 0.000029"/>
+          <geom name="FL_hip_rot_geom" type="sphere" size="0.022" rgba="0.65 0.30 0.12 1" mass="0.15" friction="0.6 0.4 0.2"/>
+
+          <body name="FL_thigh" pos="0 0 0">
+            <joint name="FL_hip" axis="0 1 0" range="-1.6 1.6" damping="2.0" armature="0.030"/>
+            <inertial pos="0 0 -0.11" mass="0.50" diaginertia="0.00208 0.00208 0.000121"/>
+            <geom name="FL_thigh" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.022" mass="0.50" rgba="0.50 0.60 0.72 1" friction="0.7 0.4 0.2"/>
+
+            <body name="FL_knee" pos="0 0 -0.22">
+              <joint name="FL_knee" axis="0 1 0" range="-2.5 0.0" damping="1.5" armature="0.020"/>
+              <inertial pos="0 0 -0.11" mass="0.20" diaginertia="0.000822 0.000822 0.0000324"/>
+              <geom name="FL_shin" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.018" mass="0.20" rgba="0.42 0.52 0.65 1" friction="0.7 0.4 0.2"/>
+
+              <body name="FL_foot" pos="0 0 -0.22">
+                <inertial pos="0 0 0" mass="0.05" diaginertia="0.0000065 0.0000065 0.0000065"/>
+                <geom name="FL_foot" type="sphere" size="0.018" rgba="0.85 0.12 0.12 1" mass="0.05" friction="1.2 0.8 0.4" solref="0.005 1"/>
+                <site name="FL_foot_site"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- FRONT RIGHT LEG -->
+      <body name="FR_hip" pos="0.12 -0.10 0">
+        <joint name="FR_abduction" axis="-1 0 0" range="-0.5 0.5" damping="1.5" armature="0.025"/>
+        <inertial pos="0 0 0" mass="0.30" diaginertia="0.000094 0.000094 0.000094"/>
+        <geom name="FR_hip_joint" type="sphere" size="0.028" rgba="0.65 0.30 0.12 1" mass="0.30" friction="0.6 0.4 0.2"/>
+
+        <body name="FR_hip_rot" pos="0 0 0">
+          <joint name="FR_rotation" axis="0 0 -1" range="-0.4 0.4" damping="1.0" armature="0.015"/>
+          <inertial pos="0 0 0" mass="0.15" diaginertia="0.000029 0.000029 0.000029"/>
+          <geom name="FR_hip_rot_geom" type="sphere" size="0.022" rgba="0.65 0.30 0.12 1" mass="0.15" friction="0.6 0.4 0.2"/>
+
+          <body name="FR_thigh" pos="0 0 0">
+            <joint name="FR_hip" axis="0 1 0" range="-1.6 1.6" damping="2.0" armature="0.030"/>
+            <inertial pos="0 0 -0.11" mass="0.50" diaginertia="0.00208 0.00208 0.000121"/>
+            <geom name="FR_thigh" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.022" mass="0.50" rgba="0.50 0.60 0.72 1" friction="0.7 0.4 0.2"/>
+
+            <body name="FR_knee" pos="0 0 -0.22">
+              <joint name="FR_knee" axis="0 1 0" range="-2.5 0.0" damping="1.5" armature="0.020"/>
+              <inertial pos="0 0 -0.11" mass="0.20" diaginertia="0.000822 0.000822 0.0000324"/>
+              <geom name="FR_shin" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.018" mass="0.20" rgba="0.42 0.52 0.65 1" friction="0.7 0.4 0.2"/>
+
+              <body name="FR_foot" pos="0 0 -0.22">
+                <inertial pos="0 0 0" mass="0.05" diaginertia="0.0000065 0.0000065 0.0000065"/>
+                <geom name="FR_foot" type="sphere" size="0.018" rgba="0.85 0.12 0.12 1" mass="0.05" friction="1.2 0.8 0.4" solref="0.005 1"/>
+                <site name="FR_foot_site"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- REAR LEFT LEG -->
+      <body name="RL_hip" pos="-0.12 0.10 0">
+        <joint name="RL_abduction" axis="1 0 0" range="-0.5 0.5" damping="1.5" armature="0.025"/>
+        <inertial pos="0 0 0" mass="0.30" diaginertia="0.000094 0.000094 0.000094"/>
+        <geom name="RL_hip_joint" type="sphere" size="0.028" rgba="0.65 0.30 0.12 1" mass="0.30" friction="0.6 0.4 0.2"/>
+
+        <body name="RL_hip_rot" pos="0 0 0">
+          <joint name="RL_rotation" axis="0 0 1" range="-0.4 0.4" damping="1.0" armature="0.015"/>
+          <inertial pos="0 0 0" mass="0.15" diaginertia="0.000029 0.000029 0.000029"/>
+          <geom name="RL_hip_rot_geom" type="sphere" size="0.022" rgba="0.65 0.30 0.12 1" mass="0.15" friction="0.6 0.4 0.2"/>
+
+          <body name="RL_thigh" pos="0 0 0">
+            <joint name="RL_hip" axis="0 1 0" range="-1.6 1.6" damping="2.0" armature="0.030"/>
+            <inertial pos="0 0 -0.11" mass="0.50" diaginertia="0.00208 0.00208 0.000121"/>
+            <geom name="RL_thigh" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.022" mass="0.50" rgba="0.50 0.60 0.72 1" friction="0.7 0.4 0.2"/>
+
+            <body name="RL_knee" pos="0 0 -0.22">
+              <joint name="RL_knee" axis="0 1 0" range="-2.5 0.0" damping="1.5" armature="0.020"/>
+              <inertial pos="0 0 -0.11" mass="0.20" diaginertia="0.000822 0.000822 0.0000324"/>
+              <geom name="RL_shin" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.018" mass="0.20" rgba="0.42 0.52 0.65 1" friction="0.7 0.4 0.2"/>
+
+              <body name="RL_foot" pos="0 0 -0.22">
+                <inertial pos="0 0 0" mass="0.05" diaginertia="0.0000065 0.0000065 0.0000065"/>
+                <geom name="RL_foot" type="sphere" size="0.018" rgba="0.85 0.12 0.12 1" mass="0.05" friction="1.2 0.8 0.4" solref="0.005 1"/>
+                <site name="RL_foot_site"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- REAR RIGHT LEG -->
+      <body name="RR_hip" pos="-0.12 -0.10 0">
+        <joint name="RR_abduction" axis="-1 0 0" range="-0.5 0.5" damping="1.5" armature="0.025"/>
+        <inertial pos="0 0 0" mass="0.30" diaginertia="0.000094 0.000094 0.000094"/>
+        <geom name="RR_hip_joint" type="sphere" size="0.028" rgba="0.65 0.30 0.12 1" mass="0.30" friction="0.6 0.4 0.2"/>
+
+        <body name="RR_hip_rot" pos="0 0 0">
+          <joint name="RR_rotation" axis="0 0 -1" range="-0.4 0.4" damping="1.0" armature="0.015"/>
+          <inertial pos="0 0 0" mass="0.15" diaginertia="0.000029 0.000029 0.000029"/>
+          <geom name="RR_hip_rot_geom" type="sphere" size="0.022" rgba="0.65 0.30 0.12 1" mass="0.15" friction="0.6 0.4 0.2"/>
+
+          <body name="RR_thigh" pos="0 0 0">
+            <joint name="RR_hip" axis="0 1 0" range="-1.6 1.6" damping="2.0" armature="0.030"/>
+            <inertial pos="0 0 -0.11" mass="0.50" diaginertia="0.00208 0.00208 0.000121"/>
+            <geom name="RR_thigh" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.022" mass="0.50" rgba="0.50 0.60 0.72 1" friction="0.7 0.4 0.2"/>
+
+            <body name="RR_knee" pos="0 0 -0.22">
+              <joint name="RR_knee" axis="0 1 0" range="-2.5 0.0" damping="1.5" armature="0.020"/>
+              <inertial pos="0 0 -0.11" mass="0.20" diaginertia="0.000822 0.000822 0.0000324"/>
+              <geom name="RR_shin" type="capsule" fromto="0 0 0 0 0 -0.22" size="0.018" mass="0.20" rgba="0.42 0.52 0.65 1" friction="0.7 0.4 0.2"/>
+
+              <body name="RR_foot" pos="0 0 -0.22">
+                <inertial pos="0 0 0" mass="0.05" diaginertia="0.0000065 0.0000065 0.0000065"/>
+                <geom name="RR_foot" type="sphere" size="0.018" rgba="0.85 0.12 0.12 1" mass="0.05" friction="1.2 0.8 0.4" solref="0.005 1"/>
+                <site name="RR_foot_site"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <camera name="front_cam" pos="0.30 0 0.15" xyaxes="1 0 0 0 0 1" fovy="90" mode="trackcom"/>
+    <camera name="back_cam" pos="-0.30 0 0.15" xyaxes="-1 0 0 0 0 1" fovy="90" mode="trackcom"/>
+    <camera name="follow" pos="0.5 -0.5 0.4" xyaxes="0.707 -0.707 0 0.707 0.707 0" fovy="55" mode="trackcom"/>
+  </worldbody>
+
+  <tendon>
+    <spatial name="spine" limited="true" range="0.33 0.42" width="0.012" stiffness="500" damping="50">
+      <site site="torso_front"/>
+      <site site="torso_back"/>
+    </spatial>
+  </tendon>
+
+  <actuator>
+    <position name="FL_abduction" joint="FL_abduction"/>
+    <position name="FL_rotation" joint="FL_rotation"/>
+    <position name="FL_hip" joint="FL_hip"/>
+    <position name="FL_knee" joint="FL_knee"/>
+
+    <position name="FR_abduction" joint="FR_abduction"/>
+    <position name="FR_rotation" joint="FR_rotation"/>
+    <position name="FR_hip" joint="FR_hip"/>
+    <position name="FR_knee" joint="FR_knee"/>
+
+    <position name="RL_abduction" joint="RL_abduction"/>
+    <position name="RL_rotation" joint="RL_rotation"/>
+    <position name="RL_hip" joint="RL_hip"/>
+    <position name="RL_knee" joint="RL_knee"/>
+
+    <position name="RR_abduction" joint="RR_abduction"/>
+    <position name="RR_rotation" joint="RR_rotation"/>
+    <position name="RR_hip" joint="RR_hip"/>
+    <position name="RR_knee" joint="RR_knee"/>
+  </actuator>
+
+  <sensor>
+    <!-- Joint position sensors (16) -->
+    <jointpos name="FL_abduction_pos" joint="FL_abduction"/>
+    <jointpos name="FL_rotation_pos" joint="FL_rotation"/>
+    <jointpos name="FL_hip_pos" joint="FL_hip"/>
+    <jointpos name="FL_knee_pos" joint="FL_knee"/>
+    <jointpos name="FR_abduction_pos" joint="FR_abduction"/>
+    <jointpos name="FR_rotation_pos" joint="FR_rotation"/>
+    <jointpos name="FR_hip_pos" joint="FR_hip"/>
+    <jointpos name="FR_knee_pos" joint="FR_knee"/>
+    <jointpos name="RL_abduction_pos" joint="RL_abduction"/>
+    <jointpos name="RL_rotation_pos" joint="RL_rotation"/>
+    <jointpos name="RL_hip_pos" joint="RL_hip"/>
+    <jointpos name="RL_knee_pos" joint="RL_knee"/>
+    <jointpos name="RR_abduction_pos" joint="RR_abduction"/>
+    <jointpos name="RR_rotation_pos" joint="RR_rotation"/>
+    <jointpos name="RR_hip_pos" joint="RR_hip"/>
+    <jointpos name="RR_knee_pos" joint="RR_knee"/>
+
+    <!-- Joint velocity sensors (16) -->
+    <jointvel name="FL_abduction_vel" joint="FL_abduction"/>
+    <jointvel name="FL_rotation_vel" joint="FL_rotation"/>
+    <jointvel name="FL_hip_vel" joint="FL_hip"/>
+    <jointvel name="FL_knee_vel" joint="FL_knee"/>
+    <jointvel name="FR_abduction_vel" joint="FR_abduction"/>
+    <jointvel name="FR_rotation_vel" joint="FR_rotation"/>
+    <jointvel name="FR_hip_vel" joint="FR_hip"/>
+    <jointvel name="FR_knee_vel" joint="FR_knee"/>
+    <jointvel name="RL_abduction_vel" joint="RL_abduction"/>
+    <jointvel name="RL_rotation_vel" joint="RL_rotation"/>
+    <jointvel name="RL_hip_vel" joint="RL_hip"/>
+    <jointvel name="RL_knee_vel" joint="RL_knee"/>
+    <jointvel name="RR_abduction_vel" joint="RR_abduction"/>
+    <jointvel name="RR_rotation_vel" joint="RR_rotation"/>
+    <jointvel name="RR_hip_vel" joint="RR_hip"/>
+    <jointvel name="RR_knee_vel" joint="RR_knee"/>
+
+    <!-- Foot contact force sensors (4) -->
+    <force name="FL_foot_force" site="FL_foot_site"/>
+    <force name="FR_foot_force" site="FR_foot_site"/>
+    <force name="RL_foot_force" site="RL_foot_site"/>
+    <force name="RR_foot_force" site="RR_foot_site"/>
+
+    <!-- IMU (2) -->
+    <gyro name="torso_gyro" site="imu_site"/>
+    <accelerometer name="torso_accel" site="imu_site"/>
+
+    <!-- Rangefinder (2) -->
+    <rangefinder name="rangefinder" site="rangefinder_site"/>
+    <rangefinder name="rangefinder_down" site="rangefinder_down_site"/>
+
+    <!-- Foot positions (4) -->
+    <framepos name="FL_foot_pos" objtype="site" objname="FL_foot_site"/>
+    <framepos name="FR_foot_pos" objtype="site" objname="FR_foot_site"/>
+    <framepos name="RL_foot_pos" objtype="site" objname="RL_foot_site"/>
+    <framepos name="RR_foot_pos" objtype="site" objname="RR_foot_site"/>
+
+    <!-- Torso orientation and position (2) -->
+    <framequat name="torso_quat" objtype="site" objname="imu_site"/>
+    <framepos name="torso_pos" objtype="site" objname="imu_site"/>
+  </sensor>
+
+  <keyframe>
+    <key name="standing" qpos="0 0 0.35 1 0 0 0  0 0 0 -0.85  0 0 0 -0.85  0 0 0 -0.85  0 0 0 -0.85"/>
+  </keyframe>
+
+  <equality>
+    <weld body1="torso" body2="FL_foot" active="false"/>
+  </equality>
+</mujoco>

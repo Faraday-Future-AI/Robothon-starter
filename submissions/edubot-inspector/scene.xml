@@ -1,0 +1,431 @@
+<mujoco model="school_scene">
+  <compiler angle="radian" autolimits="true"/>
+
+  <include file="robot.xml"/>
+
+  <option timestep="0.002" iterations="50" tolerance="1e-8" cone="elliptic" jacobian="dense"/>
+  <size njmax="1000" nconmax="100"/>
+
+  <asset>
+    <texture name="concrete_floor" type="2d" builtin="checker" rgb1="0.65 0.63 0.6" rgb2="0.55 0.53 0.5" width="512" height="512"/>
+    <texture name="wall_paint" type="2d" builtin="gradient" rgb1="0.88 0.85 0.8" rgb2="0.78 0.75 0.7" width="256" height="256"/>
+    <texture name="ceiling_tile" type="2d" builtin="checker" rgb1="0.92 0.92 0.9" rgb2="0.82 0.82 0.8" width="256" height="256"/>
+    <texture name="wood_grain" type="2d" builtin="checker" rgb1="0.55 0.35 0.18" rgb2="0.45 0.28 0.12" width="128" height="128"/>
+    <texture name="metal_surface" type="2d" builtin="flat" rgb1="0.55 0.55 0.58" width="64" height="64"/>
+    <texture name="glass_tex" type="2d" builtin="flat" rgb1="0.7 0.85 0.9" width="64" height="64"/>
+    <texture name="rubber_tex" type="2d" builtin="flat" rgb1="0.15 0.15 0.15" width="32" height="32"/>
+    <texture name="ceramic_tile" type="2d" builtin="checker" rgb1="0.75 0.72 0.68" rgb2="0.65 0.62 0.58" width="128" height="128"/>
+    <texture name="hazard_stripe" type="2d" builtin="checker" rgb1="0.95 0.85 0.1" rgb2="0.1 0.1 0.1" width="64" height="64"/>
+    <texture name="cracked_concrete" type="2d" builtin="checker" rgb1="0.5 0.48 0.45" rgb2="0.35 0.33 0.3" width="128" height="128"/>
+    <texture name="brick_tex" type="2d" builtin="checker" rgb1="0.65 0.35 0.25" rgb2="0.55 0.28 0.18" width="128" height="128"/>
+    <texture name="water_tex" type="2d" builtin="flat" rgb1="0.3 0.5 0.7" width="64" height="64"/>
+    <texture name="exit_sign_tex" type="2d" builtin="flat" rgb1="0.1 0.8 0.1" width="32" height="32"/>
+    <texture name="red_emergency" type="2d" builtin="flat" rgb1="0.9 0.1 0.05" width="32" height="32"/>
+    <texture name="blue_chem" type="2d" builtin="flat" rgb1="0.1 0.3 0.9" width="32" height="32"/>
+
+    <material name="floor_concrete" texture="concrete_floor" texrepeat="14 6" roughness="0.9" specular="0.05"/>
+    <material name="wall_interior" texture="wall_paint" texrepeat="4 2" roughness="0.7" specular="0.1"/>
+    <material name="wall_exterior" texture="brick_tex" texrepeat="8 4" roughness="0.85" specular="0.05"/>
+    <material name="ceiling_mat" texture="ceiling_tile" texrepeat="7 3" roughness="0.6" specular="0.15"/>
+    <material name="desk_wood" texture="wood_grain" texrepeat="2 1" roughness="0.5" specular="0.2" rgba="0.55 0.35 0.18 1"/>
+    <material name="chair_metal" texture="metal_surface" texrepeat="1 1" roughness="0.3" specular="0.4" rgba="0.4 0.4 0.42 1"/>
+    <material name="window_glass" texture="glass_tex" texrepeat="1 1" rgba="0.7 0.85 0.9 0.35" specular="0.9" shininess="1" roughness="0.05"/>
+    <material name="door_wood" texture="wood_grain" texrepeat="1 2" roughness="0.4" specular="0.25" rgba="0.5 0.3 0.15 1"/>
+    <material name="baseboard_rubber" texture="rubber_tex" rgba="0.12 0.12 0.12 1" roughness="0.95" specular="0.02"/>
+    <material name="floor_tile_ceramic" texture="ceramic_tile" texrepeat="7 4" roughness="0.4" specular="0.3"/>
+    <material name="hazard_fire_mat" rgba="0.95 0.3 0.05 1" emission="0.6" roughness="0.3" specular="0.5"/>
+    <material name="hazard_chem_mat" rgba="0.1 0.85 0.15 1" emission="0.15" roughness="0.2" specular="0.3"/>
+    <material name="hazard_struct_mat" rgba="0.75 0.55 0.2 1" roughness="0.8" specular="0.05"/>
+    <material name="hazard_water_mat" texture="water_tex" rgba="0.25 0.45 0.7 0.6" roughness="0.1" specular="0.7"/>
+    <material name="hazard_stripe_mat" texture="hazard_stripe" texrepeat="4 1" emission="0.1"/>
+    <material name="debris_concrete" texture="cracked_concrete" texrepeat="2 2" roughness="0.9" specular="0.05"/>
+    <material name="debris_brick" texture="brick_tex" texrepeat="2 1" roughness="0.85" specular="0.05"/>
+    <material name="pipe_metal" texture="metal_surface" rgba="0.45 0.45 0.48 1" roughness="0.25" specular="0.5"/>
+    <material name="tendon_mat" rgba="0.6 0.6 0.6 0.8"/>
+    <material name="sign_green" texture="exit_sign_tex" rgba="0.1 0.85 0.1 1" emission="0.4"/>
+    <material name="sign_red" texture="red_emergency" rgba="0.9 0.1 0.05 1" emission="0.5"/>
+    <material name="hazard_chem_blue" texture="blue_chem" rgba="0.1 0.3 0.9 0.7" emission="0.1" roughness="0.15" specular="0.5"/>
+    <material name="cabinet_metal" texture="metal_surface" rgba="0.5 0.52 0.55 1" roughness="0.35" specular="0.35"/>
+    <material name="ceiling_fallen" texture="ceiling_tile" rgba="0.85 0.85 0.82 1" roughness="0.6" specular="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light name="sun" pos="100 50 150" dir="-0.5 -0.3 -1" diffuse="0.85 0.85 0.8" specular="0.3 0.3 0.3" castshadow="true"/>
+    <light name="fill" pos="-30 20 40" diffuse="0.25 0.25 0.3" dir="0.5 -0.3 -1" castshadow="false"/>
+
+    <light name="hall_light_1" pos="-10 0 2.8" dir="0 0 -1" diffuse="0.7 0.68 0.6" specular="0.2 0.2 0.2" castshadow="true" attenuation="0 0.5 0.02"/>
+    <light name="hall_light_2" pos="0 0 2.8" dir="0 0 -1" diffuse="0.7 0.68 0.6" specular="0.2 0.2 0.2" castshadow="true" attenuation="0 0.5 0.02"/>
+    <light name="hall_light_3" pos="10 0 2.8" dir="0 0 -1" diffuse="0.65 0.63 0.55" specular="0.15 0.15 0.15" castshadow="true" attenuation="0 0.5 0.02"/>
+
+    <light name="c1_light" pos="-9.5 -3.5 2.8" dir="0 0 -1" diffuse="0.6 0.58 0.5" specular="0.15 0.15 0.15" castshadow="true" attenuation="0 0.6 0.03"/>
+    <light name="c2_light" pos="-9.5 3.5 2.8" dir="0 0 -1" diffuse="0.55 0.53 0.45" specular="0.1 0.1 0.1" castshadow="true" attenuation="0 0.6 0.03"/>
+    <light name="c3_light" pos="0 -3.5 2.8" dir="0 0 -1" diffuse="0.5 0.48 0.4" specular="0.1 0.1 0.1" castshadow="true" attenuation="0 0.6 0.03"/>
+    <light name="c4_light" pos="0 3.5 2.8" dir="0 0 -1" diffuse="0.55 0.53 0.45" specular="0.1 0.1 0.1" castshadow="true" attenuation="0 0.6 0.03"/>
+
+    <light name="emergency_1" pos="-14 0 2.5" dir="1 0 -0.5" diffuse="0.8 0.05 0.02" specular="0.5 0 0" castshadow="false" attenuation="0 0.8 0.05"/>
+    <light name="hazard_fire_light" pos="-1.5 0.3 0.8" dir="0 0 -1" diffuse="0.9 0.4 0.05" specular="0.3 0.1 0" castshadow="false" attenuation="0 0.3 0.01"/>
+
+    <geom name="ground" type="plane" size="50 50 0.1" material="floor_concrete" condim="3" friction="0.8 0.05 0.01"/>
+
+    <!-- ==================== BUILDING FLOOR SLAB ==================== -->
+    <geom name="floor_slab" type="box" size="14.5 6.5 0.05" pos="0 0 -0.025" material="floor_concrete" mass="500"/>
+
+    <!-- ==================== EXTERIOR WALLS ==================== -->
+    <geom name="ext_wall_south_1" type="box" size="7 0.12 1.5" pos="-7 -6.62 1.5" material="wall_exterior" mass="80"/>
+    <geom name="ext_wall_south_2" type="box" size="7 0.12 1.5" pos="7 -6.62 1.5" material="wall_exterior" mass="80"/>
+    <geom name="ext_wall_north_1" type="box" size="7 0.12 1.5" pos="-7 6.62 1.5" material="wall_exterior" mass="80"/>
+    <geom name="ext_wall_north_2" type="box" size="7 0.12 1.5" pos="7 6.62 1.5" material="wall_exterior" mass="80"/>
+    <geom name="ext_wall_west" type="box" size="0.12 6.5 1.5" pos="-14.12 0 1.5" material="wall_exterior" mass="70"/>
+    <geom name="ext_wall_east_1" type="box" size="0.12 3 1.5" pos="14.12 -3.5 1.5" material="wall_exterior" mass="40"/>
+    <geom name="ext_wall_east_2" type="box" size="0.12 3 1.5" pos="14.12 3.5 1.5" material="wall_exterior" mass="40"/>
+
+    <!-- ==================== CORRIDOR WALLS (y = -1.5 and y = +1.5) ==================== -->
+    <!-- South corridor wall segments (y = -1.5), with door gaps for C1, C3 -->
+    <geom name="hall_wall_s_1" type="box" size="2.2 0.08 1.5" pos="-12.3 -1.58 1.5" material="wall_interior" mass="20"/>
+    <geom name="hall_wall_s_2" type="box" size="1.5 0.08 1.5" pos="-8.8 -1.58 1.5" material="wall_interior" mass="15"/>
+    <geom name="hall_wall_s_3" type="box" size="1.8 0.08 1.5" pos="-5.8 -1.58 1.5" material="wall_interior" mass="18"/>
+    <geom name="hall_wall_s_4" type="box" size="1.2 0.08 1.5" pos="-3.2 -1.58 1.5" material="wall_interior" mass="12"/>
+    <geom name="hall_wall_s_5" type="box" size="2.5 0.08 1.5" pos="0.5 -1.58 1.5" material="wall_interior" mass="22"/>
+    <geom name="hall_wall_s_6" type="box" size="2.0 0.08 1.5" pos="5.0 -1.58 1.5" material="wall_interior" mass="18"/>
+    <geom name="hall_wall_s_7" type="box" size="3.5 0.08 1.5" pos="10.0 -1.58 1.5" material="wall_interior" mass="30"/>
+
+    <!-- North corridor wall segments (y = +1.5), with door gaps for C2, C4 -->
+    <geom name="hall_wall_n_1" type="box" size="2.2 0.08 1.5" pos="-12.3 1.58 1.5" material="wall_interior" mass="20"/>
+    <geom name="hall_wall_n_2" type="box" size="1.5 0.08 1.5" pos="-8.8 1.58 1.5" material="wall_interior" mass="15"/>
+    <geom name="hall_wall_n_3" type="box" size="1.8 0.08 1.5" pos="-5.8 1.58 1.5" material="wall_interior" mass="18"/>
+    <geom name="hall_wall_n_4" type="box" size="1.2 0.08 1.5" pos="-3.2 1.58 1.5" material="wall_interior" mass="12"/>
+    <geom name="hall_wall_n_5" type="box" size="2.5 0.08 1.5" pos="0.5 1.58 1.5" material="wall_interior" mass="22"/>
+    <geom name="hall_wall_n_6" type="box" size="2.0 0.08 1.5" pos="5.0 1.58 1.5" material="wall_interior" mass="18"/>
+    <geom name="hall_wall_n_7" type="box" size="3.5 0.08 1.5" pos="10.0 1.58 1.5" material="wall_interior" mass="30"/>
+
+    <!-- ==================== CLASSROOM 1 (SW: x -13 to -6, y -6.5 to -1.5) ==================== -->
+    <geom name="c1_wall_w" type="box" size="0.08 2.5 1.5" pos="-13.08 -4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c1_wall_e" type="box" size="0.08 2.5 1.5" pos="-5.92 -4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c1_wall_s" type="box" size="3.5 0.08 1.5" pos="-9.5 -6.58 1.5" material="wall_interior" mass="30"/>
+    <geom name="c1_floor" type="box" size="3.5 2.5 0.03" pos="-9.5 -4 0.03" material="floor_tile_ceramic" mass="30"/>
+    <geom name="c1_ceiling" type="box" size="3.5 2.5 0.04" pos="-9.5 -4 2.96" material="ceiling_mat" mass="15"/>
+
+    <!-- Classroom 1 windows (south exterior wall) -->
+    <geom name="c1_window_1" type="box" size="0.8 0.05 0.6" pos="-11 -6.62 2.0" material="window_glass" mass="3"/>
+    <geom name="c1_window_2" type="box" size="0.8 0.05 0.6" pos="-8 -6.62 2.0" material="window_glass" mass="3"/>
+
+    <!-- ==================== CLASSROOM 2 (NW: x -13 to -6, y +1.5 to +6.5) ==================== -->
+    <geom name="c2_wall_w" type="box" size="0.08 2.5 1.5" pos="-13.08 4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c2_wall_e" type="box" size="0.08 2.5 1.5" pos="-5.92 4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c2_wall_n" type="box" size="3.5 0.08 1.5" pos="-9.5 6.58 1.5" material="wall_interior" mass="30"/>
+    <geom name="c2_floor" type="box" size="3.5 2.5 0.03" pos="-9.5 4 0.03" material="floor_tile_ceramic" mass="30"/>
+    <geom name="c2_ceiling" type="box" size="3.5 2.5 0.04" pos="-9.5 4 2.96" material="ceiling_mat" mass="15"/>
+
+    <geom name="c2_window_1" type="box" size="0.8 0.05 0.6" pos="-11 6.62 2.0" material="window_glass" mass="3"/>
+    <geom name="c2_window_2" type="box" size="0.8 0.05 0.6" pos="-8 6.62 2.0" material="window_glass" mass="3"/>
+
+    <!-- ==================== CLASSROOM 3 (SE: x -4 to +3, y -6.5 to -1.5) ==================== -->
+    <geom name="c3_wall_w" type="box" size="0.08 2.5 1.5" pos="-4.08 -4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c3_wall_e" type="box" size="0.08 2.5 1.5" pos="3.08 -4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c3_wall_s" type="box" size="3.5 0.08 1.5" pos="-0.5 -6.58 1.5" material="wall_interior" mass="30"/>
+    <geom name="c3_floor" type="box" size="3.5 2.5 0.03" pos="-0.5 -4 0.03" material="floor_tile_ceramic" mass="30"/>
+    <geom name="c3_ceiling" type="box" size="3.5 2.5 0.04" pos="-0.5 -4 2.96" material="ceiling_mat" mass="15"/>
+
+    <geom name="c3_window_1" type="box" size="0.8 0.05 0.6" pos="-2 -6.62 2.0" material="window_glass" mass="3"/>
+    <geom name="c3_window_2" type="box" size="0.8 0.05 0.6" pos="1 -6.62 2.0" material="window_glass" mass="3"/>
+
+    <!-- ==================== CLASSROOM 4 (NE: x -4 to +3, y +1.5 to +6.5) ==================== -->
+    <geom name="c4_wall_w" type="box" size="0.08 2.5 1.5" pos="-4.08 4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c4_wall_e" type="box" size="0.08 2.5 1.5" pos="3.08 4 1.5" material="wall_interior" mass="22"/>
+    <geom name="c4_wall_n" type="box" size="3.5 0.08 1.5" pos="-0.5 6.58 1.5" material="wall_interior" mass="30"/>
+    <geom name="c4_floor" type="box" size="3.5 2.5 0.03" pos="-0.5 4 0.03" material="floor_tile_ceramic" mass="30"/>
+    <geom name="c4_ceiling" type="box" size="3.5 2.5 0.04" pos="-0.5 4 2.96" material="ceiling_mat" mass="15"/>
+
+    <geom name="c4_window_1" type="box" size="0.8 0.05 0.6" pos="-2 6.62 2.0" material="window_glass" mass="3"/>
+    <geom name="c4_window_2" type="box" size="0.8 0.05 0.6" pos="1 6.62 2.0" material="window_glass" mass="3"/>
+
+    <!-- ==================== STORAGE ROOM (E: x +5 to +14) ==================== -->
+    <geom name="storage_wall_s" type="box" size="4.5 0.08 1.5" pos="9.5 -3.08 1.5" material="wall_interior" mass="35"/>
+    <geom name="storage_wall_n" type="box" size="4.5 0.08 1.5" pos="9.5 3.08 1.5" material="wall_interior" mass="35"/>
+    <geom name="storage_wall_e" type="box" size="0.08 3 1.5" pos="14.08 0 1.5" material="wall_interior" mass="25"/>
+    <geom name="storage_floor" type="box" size="4.5 3 0.03" pos="9.5 0 0.03" material="floor_concrete" mass="40"/>
+    <geom name="storage_ceiling" type="box" size="4.5 3 0.04" pos="9.5 0 2.96" material="ceiling_mat" mass="20"/>
+
+    <!-- ==================== CORRIDOR CEILING ==================== -->
+    <geom name="hall_ceiling" type="box" size="14 1.5 0.04" pos="0 0 2.96" material="ceiling_mat" mass="40"/>
+
+    <!-- ==================== BASEBOARDS ==================== -->
+    <geom name="base_s_1" type="box" size="14 0.03 0.06" pos="0 -1.53 0.06" material="baseboard_rubber" mass="2"/>
+    <geom name="base_s_2" type="box" size="14 0.03 0.06" pos="0 1.53 0.06" material="baseboard_rubber" mass="2"/>
+
+    <!-- ==================== CLASSROOM FURNITURE ==================== -->
+    <!-- Classroom 1 desks -->
+    <geom name="c1_desk_1" type="box" size="0.55 0.35 0.38" pos="-11 -3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c1_desk_2" type="box" size="0.55 0.35 0.38" pos="-11 -4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c1_desk_3" type="box" size="0.55 0.35 0.38" pos="-9 -3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c1_desk_4" type="box" size="0.55 0.35 0.38" pos="-9 -4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c1_desk_5" type="box" size="0.55 0.35 0.38" pos="-7.5 -3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c1_desk_6" type="box" size="0.55 0.35 0.38" pos="-7.5 -4.5 0.38" material="desk_wood" mass="12"/>
+    <!-- Classroom 1 chairs -->
+    <geom name="c1_chair_1" type="cylinder" size="0.18 0.02 0.04" pos="-11 -3.0 0.22" material="chair_metal" mass="3"/>
+    <geom name="c1_chair_2" type="cylinder" size="0.18 0.02 0.04" pos="-11 -4.0 0.22" material="chair_metal" mass="3"/>
+    <geom name="c1_chair_3" type="cylinder" size="0.18 0.02 0.04" pos="-9 -3.0 0.22" material="chair_metal" mass="3"/>
+    <geom name="c1_chair_4" type="cylinder" size="0.18 0.02 0.04" pos="-9 -4.0 0.22" material="chair_metal" mass="3"/>
+    <!-- Classroom 1 bookshelf -->
+    <geom name="c1_shelf" type="box" size="0.3 1.2 0.9" pos="-12.7 -4 0.9" material="desk_wood" mass="25"/>
+
+    <!-- Classroom 2 desks -->
+    <geom name="c2_desk_1" type="box" size="0.55 0.35 0.38" pos="-11 3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c2_desk_2" type="box" size="0.55 0.35 0.38" pos="-11 4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c2_desk_3" type="box" size="0.55 0.35 0.38" pos="-9 3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c2_desk_4" type="box" size="0.55 0.35 0.38" pos="-9 4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c2_desk_5" type="box" size="0.55 0.35 0.38" pos="-7.5 3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c2_desk_6" type="box" size="0.55 0.35 0.38" pos="-7.5 4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c2_shelf" type="box" size="0.3 1.2 0.9" pos="-12.7 4 0.9" material="desk_wood" mass="25"/>
+
+    <!-- Classroom 3 desks -->
+    <geom name="c3_desk_1" type="box" size="0.55 0.35 0.38" pos="-2.5 -3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c3_desk_2" type="box" size="0.55 0.35 0.38" pos="-2.5 -4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c3_desk_3" type="box" size="0.55 0.35 0.38" pos="-0.5 -3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c3_desk_4" type="box" size="0.55 0.35 0.38" pos="-0.5 -4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c3_desk_5" type="box" size="0.55 0.35 0.38" pos="1.5 -3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c3_desk_6" type="box" size="0.55 0.35 0.38" pos="1.5 -4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c3_shelf" type="box" size="0.3 1.2 0.9" pos="-3.7 -4 0.9" material="desk_wood" mass="25"/>
+
+    <!-- Classroom 4 desks -->
+    <geom name="c4_desk_1" type="box" size="0.55 0.35 0.38" pos="-2.5 3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c4_desk_2" type="box" size="0.55 0.35 0.38" pos="-2.5 4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c4_desk_3" type="box" size="0.55 0.35 0.38" pos="-0.5 3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c4_desk_4" type="box" size="0.55 0.35 0.38" pos="-0.5 4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c4_desk_5" type="box" size="0.55 0.35 0.38" pos="1.5 3.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c4_desk_6" type="box" size="0.55 0.35 0.38" pos="1.5 4.5 0.38" material="desk_wood" mass="12"/>
+    <geom name="c4_shelf" type="box" size="0.3 1.2 0.9" pos="-3.7 4 0.9" material="desk_wood" mass="25"/>
+
+    <!-- ==================== STORAGE ROOM FURNITURE ==================== -->
+    <geom name="storage_cabinet_1" type="box" size="0.4 0.8 1.0" pos="8 -2 0.5" material="cabinet_metal" mass="30"/>
+    <geom name="storage_cabinet_2" type="box" size="0.4 0.8 1.0" pos="8 2 0.5" material="cabinet_metal" mass="30"/>
+    <geom name="storage_shelf_1" type="box" size="0.3 2.0 1.2" pos="11 0 1.2" material="desk_wood" mass="35"/>
+    <geom name="storage_crate_1" type="box" size="0.5 0.5 0.4" pos="12.5 -1.5 0.4" material="desk_wood" mass="15"/>
+
+    <!-- ==================== CORRIDOR PIPES ==================== -->
+    <geom name="pipe_1" type="cylinder" size="0.04 14" pos="0 -1.45 2.7" material="pipe_metal" mass="8" xyaxes="0 1 0 1 0 0"/>
+    <geom name="pipe_2" type="cylinder" size="0.04 14" pos="0 1.45 2.7" material="pipe_metal" mass="8" xyaxes="0 1 0 1 0 0"/>
+
+    <!-- ======================================================================== -->
+    <!--                         COLLAPSED DEBRIS                                  -->
+    <!-- ======================================================================== -->
+
+    <!-- HALLWAY DEBRIS — scattered rubble in main corridor -->
+    <geom name="debris_concrete_1" type="box" size="0.35 0.25 0.12" pos="-2.5 -0.4 0.12" material="debris_concrete" mass="8" condim="4" friction="1.2 0.1 0.05"/>
+    <geom name="debris_concrete_2" type="sphere" size="0.15" pos="3.2 0.6 0.15" material="debris_concrete" mass="5" condim="4" friction="1.0 0.1 0.05"/>
+    <geom name="debris_concrete_3" type="box" size="0.2 0.2 0.08" pos="-5.5 -0.8 0.08" material="debris_concrete" mass="4" condim="4"/>
+    <geom name="debris_brick_1" type="box" size="0.12 0.08 0.06" pos="1.5 -0.3 0.06" material="debris_brick" mass="2" condim="4"/>
+    <geom name="debris_brick_2" type="box" size="0.15 0.1 0.07" pos="-8.2 0.5 0.07" material="debris_brick" mass="3" condim="4"/>
+    <geom name="debris_brick_3" type="box" size="0.1 0.1 0.05" pos="6.8 -0.7 0.05" material="debris_brick" mass="2" condim="4"/>
+
+    <!-- Fallen ceiling tiles in corridor -->
+    <geom name="ceiling_fallen_1" type="box" size="0.5 0.5 0.015" pos="-3.5 0.2 0.015" material="ceiling_fallen" mass="1" condim="3" friction="0.6 0.05 0.01"/>
+    <geom name="ceiling_fallen_2" type="box" size="0.4 0.6 0.015" pos="5.5 -0.1 0.015" material="ceiling_fallen" mass="1" condim="3" friction="0.6 0.05 0.01"/>
+    <geom name="ceiling_fallen_3" type="box" size="0.45 0.45 0.015" pos="8.5 0.4 0.015" material="ceiling_fallen" mass="1" condim="3" friction="0.6 0.05 0.01"/>
+
+    <!-- Overturned desk in corridor -->
+    <geom name="desk_overturned_1" type="box" size="0.55 0.35 0.38" pos="2.2 0.1 0.2" material="desk_wood" mass="12" condim="4" friction="0.8 0.1 0.05" euler="0.3 0 0.5"/>
+    <geom name="desk_overturned_2" type="box" size="0.55 0.35 0.38" pos="-7.0 -0.2 0.18" material="desk_wood" mass="12" condim="4" friction="0.8 0.1 0.05" euler="0.15 0 -0.3"/>
+
+    <!-- Fallen shelf blocking corridor section -->
+    <geom name="shelf_fallen_1" type="box" size="0.3 1.5 0.9" pos="6.0 0.0 0.45" material="desk_wood" mass="25" condim="4" friction="0.9 0.1 0.05" euler="0 0 1.2"/>
+
+    <!-- Scattered books in corridor -->
+    <geom name="book_1" type="box" size="0.15 0.1 0.02" pos="-4.0 0.5 0.02" rgba="0.8 0.2 0.2 1" mass="0.5" condim="3"/>
+    <geom name="book_2" type="box" size="0.15 0.1 0.02" pos="-4.1 0.3 0.02" rgba="0.2 0.2 0.8 1" mass="0.5" condim="3"/>
+    <geom name="book_3" type="box" size="0.12 0.08 0.02" pos="4.0 -0.4 0.02" rgba="0.2 0.7 0.2 1" mass="0.4" condim="3"/>
+    <geom name="book_4" type="box" size="0.15 0.1 0.02" pos="9.2 0.2 0.02" rgba="0.7 0.5 0.1 1" mass="0.5" condim="3"/>
+
+    <!-- CLASSROOM 1 DEBRIS — structural collapse near west wall -->
+    <geom name="c1_debris_beam" type="box" size="0.15 0.15 1.8" pos="-12.5 -4.0 0.9" material="debris_concrete" mass="40" condim="4" friction="1.0 0.1 0.05" euler="0.2 0 0.1"/>
+    <geom name="c1_debris_chunk_1" type="box" size="0.3 0.2 0.15" pos="-11.5 -5.0 0.15" material="debris_concrete" mass="8" condim="4"/>
+    <geom name="c1_debris_chunk_2" type="sphere" size="0.12" pos="-8.0 -5.5 0.12" material="debris_concrete" mass="4" condim="4"/>
+    <geom name="c1_desk_overturned" type="box" size="0.55 0.35 0.38" pos="-10.0 -5.2 0.2" material="desk_wood" mass="12" condim="4" euler="0 0.4 0.8"/>
+    <geom name="c1_ceiling_tile_1" type="box" size="0.5 0.5 0.015" pos="-8.5 -5.0 0.015" material="ceiling_fallen" mass="1" condim="3"/>
+    <geom name="c1_ceiling_tile_2" type="box" size="0.4 0.4 0.015" pos="-10.5 -3.5 0.015" material="ceiling_fallen" mass="1" condim="3"/>
+
+    <!-- CLASSROOM 2 DEBRIS — water damage and scattered furniture -->
+    <geom name="c2_debris_pile" type="box" size="0.4 0.3 0.2" pos="-7.5 5.5 0.2" material="debris_concrete" mass="10" condim="4"/>
+    <geom name="c2_desk_overturned" type="box" size="0.55 0.35 0.38" pos="-10.5 5.0 0.2" material="desk_wood" mass="12" condim="4" euler="0 -0.3 1.1"/>
+    <geom name="c2_book_1" type="box" size="0.15 0.1 0.02" pos="-9.0 5.8 0.02" rgba="0.6 0.1 0.1 1" mass="0.5" condim="3"/>
+    <geom name="c2_book_2" type="box" size="0.12 0.08 0.02" pos="-8.0 3.8 0.02" rgba="0.1 0.1 0.6 1" mass="0.4" condim="3"/>
+
+    <!-- CLASSROOM 3 DEBRIS — heavy structural damage, collapsed shelving -->
+    <geom name="c3_shelf_collapsed" type="box" size="0.3 1.2 0.9" pos="-1.5 -5.0 0.45" material="desk_wood" mass="25" condim="4" friction="0.9 0.1 0.05" euler="0.3 0 0.6"/>
+    <geom name="c3_debris_beam" type="box" size="0.12 0.12 2.0" pos="0.5 -5.5 1.0" material="debris_concrete" mass="35" condim="4" euler="0 0.15 0.2"/>
+    <geom name="c3_debris_chunk_1" type="box" size="0.25 0.2 0.1" pos="2.0 -5.8 0.1" material="debris_concrete" mass="6" condim="4"/>
+    <geom name="c3_debris_chunk_2" type="sphere" size="0.1" pos="-3.0 -5.3 0.1" material="debris_brick" mass="3" condim="4"/>
+    <geom name="c3_desk_1_overturned" type="box" size="0.55 0.35 0.38" pos="0.0 -5.5 0.18" material="desk_wood" mass="12" condim="4" euler="0.1 0 0.4"/>
+    <geom name="c3_ceiling_tile_1" type="box" size="0.5 0.5 0.015" pos="1.0 -4.0 0.015" material="ceiling_fallen" mass="1" condim="3"/>
+    <geom name="c3_ceiling_tile_2" type="box" size="0.4 0.6 0.015" pos="-2.5 -5.8 0.015" material="ceiling_fallen" mass="1" condim="3"/>
+
+    <!-- CLASSROOM 4 DEBRIS — moderate damage, scattered items -->
+    <geom name="c4_debris_chunk" type="box" size="0.3 0.25 0.12" pos="-1.0 5.5 0.12" material="debris_concrete" mass="7" condim="4"/>
+    <geom name="c4_book_1" type="box" size="0.15 0.1 0.02" pos="-2.0 5.8 0.02" rgba="0.8 0.6 0.1 1" mass="0.5" condim="3"/>
+    <geom name="c4_book_2" type="box" size="0.12 0.08 0.02" pos="0.5 4.2 0.02" rgba="0.3 0.6 0.1 1" mass="0.4" condim="3"/>
+    <geom name="c4_desk_shifted" type="box" size="0.55 0.35 0.38" pos="-1.8 5.0 0.38" material="desk_wood" mass="12" condim="4" euler="0 0 0.2"/>
+
+    <!-- STORAGE ROOM DEBRIS — collapsed ceiling beam, scattered crates -->
+    <geom name="storage_beam" type="box" size="0.15 0.15 3.0" pos="10 0 1.5" material="debris_concrete" mass="50" condim="4" friction="1.0 0.1 0.05" euler="0 0 0.8"/>
+    <geom name="storage_crate_overturned" type="box" size="0.5 0.5 0.4" pos="12 1.0 0.25" material="desk_wood" mass="15" condim="4" euler="0.3 0 0.5"/>
+    <geom name="storage_chunk_1" type="sphere" size="0.15" pos="8.5 -1.5 0.15" material="debris_concrete" mass="5" condim="4"/>
+    <geom name="storage_chunk_2" type="box" size="0.2 0.15 0.1" pos="11.5 -2.0 0.1" material="debris_brick" mass="4" condim="4"/>
+
+    <!-- ======================================================================== -->
+    <!--                         BLOCKED EXITS                                     -->
+    <!-- ======================================================================== -->
+
+    <!-- EXIT A — West exit (x = -14): completely blocked by collapsed beam + rubble -->
+    <geom name="exit_a_beam" type="box" size="0.12 0.12 2.8" pos="-14.0 0 1.4" material="debris_concrete" mass="60" condim="4" friction="1.2 0.1 0.05" euler="0 0 0.15"/>
+    <geom name="exit_a_rubble_1" type="box" size="0.4 0.3 0.2" pos="-13.7 -0.8 0.2" material="debris_concrete" mass="12" condim="4"/>
+    <geom name="exit_a_rubble_2" type="box" size="0.35 0.25 0.15" pos="-13.8 0.6 0.15" material="debris_concrete" mass="8" condim="4"/>
+    <geom name="exit_a_rubble_3" type="sphere" size="0.18" pos="-13.5 0.0 0.18" material="debris_brick" mass="6" condim="4"/>
+    <geom name="exit_a_rubble_4" type="box" size="0.3 0.2 0.12" pos="-13.6 -0.3 0.12" material="debris_concrete" mass="7" condim="4"/>
+    <geom name="exit_a_sign" type="box" size="0.15 0.08 0.05" pos="-13.8 0.0 2.5" material="sign_red" mass="0.5"/>
+
+    <!-- EXIT B — East exit (x = +14): partially blocked by overturned cabinet + debris -->
+    <geom name="exit_b_cabinet" type="box" size="0.4 0.8 1.0" pos="14.0 0.5 0.5" material="cabinet_metal" mass="35" condim="4" friction="0.7 0.1 0.05" euler="0 0 1.4"/>
+    <geom name="exit_b_debris_1" type="box" size="0.3 0.25 0.15" pos="13.8 -0.3 0.15" material="debris_concrete" mass="8" condim="4"/>
+    <geom name="exit_b_debris_2" type="box" size="0.25 0.2 0.12" pos="14.0 -0.8 0.12" material="debris_brick" mass="5" condim="4"/>
+    <geom name="exit_b_pipe" type="cylinder" size="0.04 1.5" pos="13.9 0.0 0.8" material="pipe_metal" mass="4" condim="4" euler="0 1.2 0"/>
+
+    <!-- EXIT C — South emergency exit (y = -6.5): blocked by concrete rubble pile -->
+    <geom name="exit_c_rubble_1" type="box" size="0.5 0.4 0.25" pos="-6.5 -6.3 0.25" material="debris_concrete" mass="15" condim="4"/>
+    <geom name="exit_c_rubble_2" type="box" size="0.4 0.35 0.2" pos="-6.0 -6.4 0.2" material="debris_concrete" mass="10" condim="4"/>
+    <geom name="exit_c_rubble_3" type="sphere" size="0.2" pos="-6.8 -6.2 0.2" material="debris_concrete" mass="8" condim="4"/>
+    <geom name="exit_c_rubble_4" type="box" size="0.3 0.25 0.18" pos="-5.5 -6.35 0.18" material="debris_brick" mass="7" condim="4"/>
+    <geom name="exit_c_rubble_5" type="sphere" size="0.15" pos="-6.3 -6.1 0.15" material="debris_concrete" mass="5" condim="4"/>
+    <geom name="exit_c_sign" type="box" size="0.15 0.08 0.05" pos="-6.0 -6.4 2.5" material="sign_red" mass="0.5"/>
+
+    <!-- ======================================================================== -->
+    <!--                         HAZARD ZONES                                      -->
+    <!-- ======================================================================== -->
+
+    <!-- HAZARD: Fire zone — corridor near x=-1.5, active fire with heat glow -->
+    <geom name="hazard_fire_core" type="cylinder" size="0.4 0.02" pos="-1.5 0.3 0.02" material="hazard_fire_mat" mass="1" condim="4" friction="0.3 0.05 0.01"/>
+    <geom name="hazard_fire_spread" type="cylinder" size="0.7 0.01" pos="-1.5 0.3 0.01" rgba="0.9 0.3 0.05 0.3" mass="0.5" condim="3"/>
+    <geom name="hazard_fire_smoke" type="sphere" size="0.3" pos="-1.5 0.3 0.8" rgba="0.4 0.4 0.4 0.15" mass="0.1" condim="1"/>
+    <geom name="hazard_fire_debris_1" type="box" size="0.2 0.15 0.08" pos="-1.8 0.5 0.08" material="debris_concrete" mass="3" condim="4"/>
+    <geom name="hazard_fire_debris_2" type="box" size="0.15 0.12 0.06" pos="-1.2 0.1 0.06" material="debris_brick" mass="2" condim="4"/>
+
+    <!-- HAZARD: Chemical spill — classroom 3, blue toxic puddle -->
+    <geom name="hazard_chem_puddle" type="cylinder" size="0.6 0.015" pos="1.5 -4.5 0.015" material="hazard_chem_blue" mass="0.5" condim="3" friction="0.1 0.01 0.005"/>
+    <geom name="hazard_chem_spill_1" type="cylinder" size="0.25 0.01" pos="2.0 -4.0 0.01" material="hazard_chem_mat" mass="0.3" condim="3"/>
+    <geom name="hazard_chem_container" type="cylinder" size="0.08 0.15" pos="2.2 -4.8 0.15" rgba="0.8 0.8 0.1 1" mass="2" condim="4"/>
+    <geom name="hazard_chem_container_2" type="cylinder" size="0.06 0.12" pos="1.0 -5.0 0.12" rgba="0.9 0.1 0.1 1" mass="1.5" condim="4"/>
+
+    <!-- HAZARD: Structural damage — classroom 1, unstable ceiling section -->
+    <geom name="hazard_struct_beam" type="box" size="0.1 0.1 1.2" pos="-10.5 -5.5 2.4" material="debris_concrete" mass="20" condim="4" friction="0.8 0.1 0.05" euler="0.1 0 0.3"/>
+    <geom name="hazard_struct_chunk_1" type="box" size="0.25 0.2 0.1" pos="-11.0 -5.0 0.1" material="debris_concrete" mass="6" condim="4"/>
+    <geom name="hazard_struct_chunk_2" type="box" size="0.2 0.15 0.08" pos="-10.0 -5.8 0.08" material="debris_concrete" mass="4" condim="4"/>
+    <geom name="hazard_struct_crack" type="box" size="0.8 0.02 0.01" pos="-10.5 -5.5 0.01" rgba="0.2 0.2 0.2 0.8" mass="0.1" condim="3"/>
+
+    <!-- HAZARD: Water damage — classroom 2, flooding from burst pipe -->
+    <geom name="hazard_water_pool_1" type="cylinder" size="0.8 0.02" pos="-9.0 5.0 0.02" material="hazard_water_mat" mass="1" condim="3" friction="0.05 0.01 0.005"/>
+    <geom name="hazard_water_pool_2" type="cylinder" size="0.5 0.015" pos="-10.5 4.0 0.015" material="hazard_water_mat" mass="0.5" condim="3" friction="0.05 0.01 0.005"/>
+    <geom name="hazard_water_drip" type="sphere" size="0.05" pos="-10.0 5.5 2.5" rgba="0.4 0.6 0.9 0.4" mass="0.1" condim="1"/>
+
+    <!-- HAZARD: Gas leak — storage room, invisible danger zone marker -->
+    <geom name="hazard_gas_zone" type="cylinder" size="1.5 0.01" pos="11 0 0.01" rgba="0.9 0.9 0.1 0.08" mass="0.1" condim="1"/>
+    <geom name="hazard_gas_valve" type="cylinder" size="0.04 0.15" pos="13.5 2.5 1.5" material="pipe_metal" mass="2" condim="4"/>
+
+    <!-- HAZARD: Fallen electrical wire — corridor, sparking -->
+    <geom name="hazard_wire_1" type="cylinder" size="0.015 2.0" pos="4.5 0 0.3" rgba="0.1 0.1 0.1 1" mass="0.5" condim="4" euler="0 0 1.5"/>
+    <geom name="hazard_wire_2" type="cylinder" size="0.015 1.5" pos="4.5 0.5 0.2" rgba="0.1 0.1 0.1 1" mass="0.3" condim="4" euler="0.5 0 0.8"/>
+    <geom name="hazard_spark" type="sphere" size="0.04" pos="4.5 0 0.3" rgba="1 1 0.5 0.8" mass="0.01" condim="1"/>
+
+    <!-- HAZARD: Collapsed wall section — storage room -->
+    <geom name="hazard_wall_chunk_1" type="box" size="0.6 0.12 0.8" pos="12.5 -2.5 0.4" material="debris_concrete" mass="30" condim="4" euler="0.2 0 0.15"/>
+    <geom name="hazard_wall_chunk_2" type="box" size="0.4 0.12 0.5" pos="13.0 2.0 0.25" material="debris_concrete" mass="18" condim="4" euler="0 0 -0.3"/>
+
+    <!-- HAZARD WARNING MARKERS — hazard stripe floor markings -->
+    <geom name="hazard_stripe_fire" type="box" size="0.8 0.05 0.005" pos="-1.5 -1.3 0.005" material="hazard_stripe_mat" mass="0.1" condim="3"/>
+    <geom name="hazard_stripe_chem" type="box" size="0.8 0.05 0.005" pos="1.5 -1.3 0.005" material="hazard_stripe_mat" mass="0.1" condim="3"/>
+    <geom name="hazard_stripe_struct" type="box" size="0.05 0.8 0.005" pos="-12.8 -1.3 0.005" material="hazard_stripe_mat" mass="0.1" condim="3"/>
+
+    <!-- ======================================================================== -->
+    <!--                         WAYPOINT SITES                                   -->
+    <!-- ======================================================================== -->
+
+    <!-- HALLWAY WAYPOINTS — main corridor spine -->
+    <site name="wp_entry" pos="-12.5 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_1" pos="-9 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_2" pos="-5.5 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_3" pos="-2 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_4" pos="2 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_5" pos="6 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_6" pos="10 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+    <site name="wp_hall_end" pos="13 0 0.05" rgba="1 0 0 0.5" size="0.08" group="3"/>
+
+    <!-- CLASSROOM 1 (SW) WAYPOINTS -->
+    <site name="wp_c1_door" pos="-8.0 -2.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c1_center" pos="-9.5 -4.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c1_back" pos="-11.5 -5.5 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+
+    <!-- CLASSROOM 2 (NW) WAYPOINTS -->
+    <site name="wp_c2_door" pos="-8.0 2.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c2_center" pos="-9.5 4.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c2_back" pos="-11.5 5.5 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+
+    <!-- CLASSROOM 3 (SE) WAYPOINTS -->
+    <site name="wp_c3_door" pos="-2.0 -2.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c3_center" pos="-0.5 -4.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c3_back" pos="2.0 -5.5 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+
+    <!-- CLASSROOM 4 (NE) WAYPOINTS -->
+    <site name="wp_c4_door" pos="-2.0 2.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c4_center" pos="-0.5 4.0 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+    <site name="wp_c4_back" pos="2.0 5.5 0.05" rgba="0 1 0 0.5" size="0.08" group="3"/>
+
+    <!-- HAZARD MARKER SITES — for planner hazard classification -->
+    <site name="hz_fire" pos="-1.5 0.3 0.3" rgba="1 0.2 0 0.7" size="0.12" group="3"/>
+    <site name="hz_chem" pos="1.5 -4.5 0.2" rgba="0 0.3 1 0.7" size="0.12" group="3"/>
+    <site name="hz_struct" pos="-10.5 -5.5 1.0" rgba="0.8 0.5 0.1 0.7" size="0.12" group="3"/>
+    <site name="hz_water" pos="-9.5 5.0 0.2" rgba="0.2 0.5 0.9 0.7" size="0.12" group="3"/>
+    <site name="hz_gas" pos="11 0 0.3" rgba="0.9 0.9 0 0.5" size="0.12" group="3"/>
+    <site name="hz_wire" pos="4.5 0 0.3" rgba="1 1 0.3 0.7" size="0.12" group="3"/>
+
+    <!-- BLOCKED EXIT MARKER SITES -->
+    <site name="hz_exit_a" pos="-14.0 0 1.0" rgba="1 0 0 0.8" size="0.15" group="3"/>
+    <site name="hz_exit_b" pos="14.0 0 0.8" rgba="1 0.5 0 0.8" size="0.15" group="3"/>
+    <site name="hz_exit_c" pos="-6.0 -6.5 0.5" rgba="1 0 0 0.8" size="0.15" group="3"/>
+
+    <!-- CAMERA DEFINITIONS -->
+    <camera name="cam_top_down" pos="0 0 18" quat="1 0 0 0" fovy="45"/>
+    <camera name="cam_hallway_west" pos="-13 0 2.0" xyaxes="0 1 0 0 0 1" fovy="60"/>
+    <camera name="cam_hallway_east" pos="13 0 2.0" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+    <camera name="cam_classroom_1" pos="-9.5 -4 2.5" xyaxes="0.5 1 0 -0.15 0 1" fovy="55"/>
+    <camera name="cam_classroom_3" pos="-0.5 -4 2.5" xyaxes="0.5 1 0 -0.15 0 1" fovy="55"/>
+    <camera name="cam_storage" pos="9 0 2.5" xyaxes="0 1 0 0 0 1" fovy="55"/>
+    <camera name="cam_fire_hazard" pos="-1.5 -2 1.5" xyaxes="0 1 0 0 0 1" fovy="50"/>
+    <camera name="cam_overview" pos="0 -12 12" xyaxes="1 0 0 0 0.5 0.87" fovy="50"/>
+  </worldbody>
+
+  <!-- ==================== CONTACT FILTERING ==================== -->
+  <contact>
+    <pair geom1="FL_foot" geom2="ground" condim="4" friction="1.2 0.1 0.05"/>
+    <pair geom1="FR_foot" geom2="ground" condim="4" friction="1.2 0.1 0.05"/>
+    <pair geom1="RL_foot" geom2="ground" condim="4" friction="1.2 0.1 0.05"/>
+    <pair geom1="RR_foot" geom2="ground" condim="4" friction="1.2 0.1 0.05"/>
+    <!-- Exclude foot-fire contact to prevent numerical issues -->
+    <pair geom1="FL_foot" geom2="hazard_fire_core" condim="1" friction="0 0 0"/>
+    <pair geom1="FR_foot" geom2="hazard_fire_core" condim="1" friction="0 0 0"/>
+    <pair geom1="RL_foot" geom2="hazard_fire_core" condim="1" friction="0 0 0"/>
+    <pair geom1="RR_foot" geom2="hazard_fire_core" condim="1" friction="0 0 0"/>
+    <!-- Exclude foot-chemical puddle friction -->
+    <pair geom1="FL_foot" geom2="hazard_chem_puddle" condim="3" friction="0.3 0 0"/>
+    <pair geom1="FR_foot" geom2="hazard_chem_puddle" condim="3" friction="0.3 0 0"/>
+    <pair geom1="RL_foot" geom2="hazard_chem_puddle" condim="3" friction="0.3 0 0"/>
+    <pair geom1="RR_foot" geom2="hazard_chem_puddle" condim="3" friction="0.3 0 0"/>
+    <!-- Exclude foot-water pool low friction -->
+    <pair geom1="FL_foot" geom2="hazard_water_pool_1" condim="3" friction="0.2 0 0"/>
+    <pair geom1="FR_foot" geom2="hazard_water_pool_1" condim="3" friction="0.2 0 0"/>
+    <pair geom1="RL_foot" geom2="hazard_water_pool_1" condim="3" friction="0.2 0 0"/>
+    <pair geom1="RR_foot" geom2="hazard_water_pool_1" condim="3" friction="0.2 0 0"/>
+  </contact>
+
+  <!-- ==================== KEYFRAME ==================== -->
+  <keyframe>
+    <key name="scene_start" qpos="-12.5 0 0.40 1 0 0 0  0 0 0.42 -0.85  0 0 0.42 -0.85  0 0 0.42 -0.85  0 0 0.42 -0.85"/>
+  </keyframe>
+</mujoco>
