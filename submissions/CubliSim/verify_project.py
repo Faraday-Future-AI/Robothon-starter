@@ -8,6 +8,14 @@ REQUIRED_FILES = [
     ROOT / "APPLICATIONS.md",
     ROOT / "requirements.txt",
     ROOT / "run_demo.py",
+    ROOT / "run_rescue_demo.py",
+    ROOT / "rescue_smoke.py",
+    ROOT / "rescue_benchmark.py",
+    ROOT / "record_rescue_mission.py",
+    ROOT / "validate_submission.py",
+    ROOT / "JUDGE_BRIEF.md",
+    ROOT / "rubric_scorecard.json",
+    ROOT / "submission_manifest.json",
     ROOT / "evaluate.py",
     ROOT / "ablation.py",
     ROOT / "record_story.py",
@@ -21,6 +29,7 @@ REQUIRED_FILES = [
     ROOT / "assets" / "cubli.xml",
     ROOT / "cubli_balancer" / "controller.py",
     ROOT / "cubli_balancer" / "sim.py",
+    ROOT / "cubli_balancer" / "rescue.py",
 ]
 
 

@@ -1,0 +1,26 @@
+{
+  "project_name": "CubliSim Rescue Sensor Node",
+  "registration_uuid": "b68f3ff1-9ac6-4bfa-b701-79b728f49775",
+  "entrypoint": "run_rescue_demo.py",
+  "quick_check": "rescue_smoke.py",
+  "benchmark": "rescue_benchmark.py",
+  "validator": "validate_submission.py",
+  "model": "assets/cubli.xml",
+  "primary_artifacts": [
+    "outputs/cubli_rescue_mission.mp4",
+    "outputs/cubli_rescue_thumbnail.png",
+    "outputs/cubli_rescue_mission.csv",
+    "outputs/rescue_benchmark.json",
+    "outputs/rescue_benchmark.csv",
+    "outputs/rescue_benchmark.md",
+    "outputs/rescue_benchmark.svg"
+  ],
+  "documentation": [
+    "README.md",
+    "JUDGE_BRIEF.md",
+    "PROJECT_REPORT.md",
+    "APPLICATIONS.md",
+    "SCORECARD.md",
+    "rubric_scorecard.json"
+  ]
+}

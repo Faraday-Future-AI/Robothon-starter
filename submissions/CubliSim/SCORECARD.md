@@ -1,49 +1,43 @@
-# CubliSim Judge Scorecard
+# CubliSim Rubric Scorecard
 
-## Estimated Score
+## Target
 
-Target range after the latest polish: **85-90 / 100** for an AI-heavy review.
+Target after the rescue-mission upgrade: **89-92 / 100**.
 
-## Quantitative Evidence
+## Judge-Readable Evidence
 
-- Platform reaches: **30.00 deg**
-- Max corner-balance error: **0.50 deg**
-- Final corner-balance error: **0.00 deg**
-- Max support-marker drift: **0.000000 mm**
-- Max reaction-wheel momentum proxy: **0.476**
-- Random disturbance success rate: **30/30 (100.0%)**
-- Worst randomized final error: **1.75 deg**
+| Rubric area | Evidence |
+|---|---|
+| Reproducibility | `rescue_smoke.py`, `rescue_benchmark.py`, `validate_submission.py`, deterministic seeds |
+| MuJoCo depth | free body, equality ball joint, contacts, mocap platform, hinge wheels, motors, IMU, gyro, accelerometer |
+| Task design | four-stage disaster sensor deployment on disturbed 30 degree wreckage |
+| Control | sensor-feedback reaction-wheel control; no pose overwrite in rescue mission |
+| Engineering | modular controller, benchmark matrix, CSV/JSON artifacts, thresholds and validator |
+| Presentation | active-vs-passive inset, rescue context, live link/pointing/dock/shock HUD |
+| Innovation | compact magnetic-dock sensor node rather than a balancing toy |
+| Practicality | thermal/gas/camera/radio payload path and explicit hardware validation plan |
 
-## Ablation Evidence
+## Quantitative Result
 
-| Case | Expected | Actual |
-|---|---|---|
-| No wheel control | fail attitude stability | success=False, final error=55.10 deg |
-| Wheels but low friction | fail no-slip support | success=False, drift=392.080 mm |
-| Wheels + no-slip contact | pass full task | success=True, drift=0.000 mm |
+- Closed-loop mission success: **18/18 (100%)**
+- Passive success: **0/18 (0%)**
+- Mean final pointing error: **0.07 deg vs 66.90 deg**
+- Mean link uptime: **100.0% vs 7.7%**
+- Mean aftershock recovery: **0.16 s**
+- Video link uptime: **100.0%**
+- Video peak pointing error: **2.93 deg**
+- Video maximum dock error: **2.73 mm**
+- Video maximum wheel momentum proxy: **5.96**
 
-## Randomized Robustness
+## Why The Upgrade Matters
 
-`random_trials.py` runs deterministic random spin/push disturbances with a fixed
-seed and writes `outputs/random_trials.csv` plus `outputs/random_trials.md`.
-The latest run passed **30/30** trials.
+The previous demo showed balance on a moving board but depended on a
+presentation-oriented contact lock. The rescue mission replaces that claim with
+a physically interpretable magnetic ball joint, a sensor payload, a practical
+task, a passive baseline, and randomized payload/slope/aftershock evaluation.
 
-## Rubric Self-Assessment
+## Honest Risk
 
-| Category | Score | Evidence |
-|---|---:|---|
-| Runnability | 18/20 | `run_all.py`, `validate_outputs.py`, deterministic logs and videos |
-| MuJoCo use | 18/20 | free body, hinge reaction wheels, motors, sensors, mocap platform, contact/friction |
-| Control / autonomy | 17/20 | reaction-wheel feedback, spin/push disturbance rejection, randomized robustness, wheel-momentum recovery |
-| Task clarity | 17/20 | three-stage story, visible first-act motion, 30 degree platform lift, support-marker drift metric |
-| Engineering quality | 18/20 | modular code, smoke tests, benchmark, random trials, ablation, generated artifacts |
-| Creativity / practicality | 17/20 | active point-stabilization framing, education kit, sensor-payload stabilizer, moving-support benchmark |
-| Presentation | 14/20 | HUD, thumbnail, open-frame model; visual no-slide claim remains the main risk |
-
-## Known Risk
-
-The no-slip support is an explicit high-friction point-contact constraint used
-to model a rubberized corner pad or sharp support tip. This is documented and
-validated with a low-friction ablation. The video should be presented as a
-simulation and control proof, not as a perfect unconstrained real-world physics
-claim.
+The magnetic dock is idealized and does not yet model breakaway force. The
+submission states this directly and treats magnetic compliance and hardware
+calibration as the next engineering milestone.

@@ -1,5 +1,5 @@
 <mujoco model="cubli_balance">
-  <compiler angle="degree" autolimits="true"/>
+  <compiler angle="degree" autolimits="true" alignfree="false"/>
   <option timestep="0.002" gravity="0 0 -9.81"/>
   <visual>
     <global offwidth="1280" offheight="720"/>
@@ -18,12 +18,23 @@
     <material name="platform_mat" rgba="0.88 0.88 0.82 1"/>
     <material name="target_mat" rgba="1.0 0.92 0.15 1"/>
     <material name="pin_mat" rgba="1.0 0.05 0.02 1"/>
+    <material name="sensor_mat" rgba="0.05 0.85 0.95 1"/>
+    <material name="beacon_mat" rgba="1.0 0.35 0.05 1"/>
+    <material name="hazard_mat" rgba="0.95 0.75 0.05 1"/>
   </asset>
 
   <worldbody>
     <light pos="0 -3 4" dir="0 1 -1"/>
     <geom name="floor" type="plane" pos="0 0 -0.08" size="4 4 0.1" material="floor_mat" friction="1.2 0.03 0.003"/>
     <geom name="world_anchor_pin" type="capsule" fromto="0 0 -0.055 0 0 0.28" size="0.009" material="pin_mat" contype="0" conaffinity="0"/>
+
+    <!-- Disaster-response context: debris and a communications beacon. -->
+    <geom name="debris_left" type="box" pos="-1.45 0.72 0.02" euler="4 12 18" size="0.28 0.16 0.10" rgba="0.20 0.22 0.24 1"/>
+    <geom name="debris_right" type="box" pos="1.35 0.62 0.04" euler="-7 -15 -12" size="0.24 0.20 0.12" rgba="0.24 0.20 0.18 1"/>
+    <geom name="hazard_post" type="cylinder" pos="-1.05 -0.62 0.28" size="0.035 0.28" material="hazard_mat" contype="0" conaffinity="0"/>
+    <geom name="hazard_bar" type="box" pos="-1.05 -0.62 0.54" size="0.22 0.018 0.05" material="hazard_mat" contype="0" conaffinity="0"/>
+    <geom name="rescue_beacon" type="cylinder" pos="1.05 -0.58 0.32" size="0.09 0.32" material="beacon_mat" contype="0" conaffinity="0"/>
+    <geom name="beacon_light" type="sphere" pos="1.05 -0.58 0.69" size="0.11" material="sensor_mat" contype="0" conaffinity="0"/>
 
     <body name="tilting_platform" mocap="true" pos="0 0 0.052">
       <geom name="platform_geom" type="box" pos="0 0 -0.025" size="1.25 0.65 0.025" material="platform_mat" friction="5.0 0.18 0.02"/>
@@ -57,6 +68,15 @@
       <geom name="board_top" type="box" pos="0 0 0.125" size="0.115 0.055 0.004" mass="0.025" material="board_mat" contype="0" conaffinity="0"/>
       <geom name="board_side" type="box" pos="-0.125 0 0" size="0.004 0.055 0.115" mass="0.025" material="board_mat" contype="0" conaffinity="0"/>
       <geom name="board_front" type="box" pos="0 -0.125 0" size="0.115 0.004 0.055" mass="0.025" material="board_mat" contype="0" conaffinity="0"/>
+      <geom name="payload_trim_weight" type="box" pos="0.14 0.14 -0.14" size="0.025 0.025 0.018" mass="0.035" material="electronics_mat" contype="0" conaffinity="0"/>
+
+      <!-- The practical payload points along the balanced body diagonal. -->
+      <geom name="sensor_mast" type="capsule" fromto="0.07 0.07 0.07 0.20 0.20 0.20" size="0.013" mass="0.025" material="sensor_mat" contype="0" conaffinity="0"/>
+      <body name="sensor_payload" pos="0.225 0.225 0.225">
+        <geom name="sensor_head" type="cylinder" axisangle="0 1 0 54.7356" size="0.055 0.045" mass="0.12" material="sensor_mat" contype="0" conaffinity="0"/>
+        <geom name="sensor_lens" type="sphere" pos="0.035 0.035 0.035" size="0.027" mass="0.01" material="electronics_mat" contype="0" conaffinity="0"/>
+        <site name="payload_axis_site" pos="0 0 0" size="0.014" rgba="0.1 1 1 1"/>
+      </body>
 
       <body name="wheel_x" pos="0 0 0">
         <joint name="wheel_x_hinge" type="hinge" axis="1 0 0" damping="0.01"/>
@@ -81,9 +101,15 @@
     <motor name="wheel_z_motor" joint="wheel_z_hinge" gear="1" ctrlrange="-18 18"/>
   </actuator>
 
+  <equality>
+    <!-- Enabled by the rescue mission to model a magnetic ball-joint dock. -->
+    <connect name="magnetic_dock" body1="cubli" body2="tilting_platform" anchor="0 0 0" active="false"/>
+  </equality>
+
   <sensor>
-    <framequat name="cube_orientation" objtype="body" objname="cubli"/>
+    <framequat name="cube_orientation" objtype="site" objname="imu_site"/>
     <gyro name="cube_gyro" site="imu_site"/>
+    <accelerometer name="payload_accel" site="payload_axis_site"/>
   </sensor>
 
 </mujoco>

@@ -1,12 +1,72 @@
-# Cubli Balance MuJoCo
+# CubliSim Rescue Sensor Node
 
-Self-balancing cube project for the FFAI Robothon Summer 2026.
+**A magnetically docked, reaction-wheel-stabilized sensor node for disaster
+sites, damaged infrastructure, vehicle beds, and other unstable supports.**
 
-## Demo Video
+## Primary Demo
 
-[Watch the 24-second judged demo](outputs/cubli_story.mp4)
+[Watch the 32-second rescue mission](outputs/cubli_rescue_mission.mp4)
 
-![CubliSim demo thumbnail](outputs/cubli_thumbnail.png)
+![CubliSim Rescue Sensor Node](outputs/cubli_rescue_thumbnail.png)
+
+The main video runs two independent MuJoCo simulations side by side. The active
+node keeps its cyan sensor payload upright while the passive baseline falls
+under the same slope and aftershock sequence.
+
+## Real-World Task
+
+After an earthquake or structural failure, a compact sensor may need to remain
+upright on tilted steel, concrete, a vehicle bed, or a temporary mast. CubliSim
+models a magnetic ball-joint dock that fixes one support point but leaves
+attitude physically free. Three reaction wheels use IMU and gyro feedback to
+maintain telemetry orientation through:
+
+1. deployment and beacon acquisition;
+2. a smooth climb from 0 to 30 degrees;
+3. multiple aftershock impulses;
+4. platform recovery and telemetry upload.
+
+The controller does not overwrite cube position or orientation in this mission.
+The magnetic dock is a MuJoCo equality constraint, and attitude is produced by
+motor torque and rigid-body dynamics.
+
+## Verified Result
+
+| Metric | Closed-loop node | Passive baseline |
+|---|---:|---:|
+| Mission success | **18/18 (100%)** | **0/18 (0%)** |
+| Mean final pointing error | **0.07 deg** | **66.90 deg** |
+| Worst final pointing error | **0.12 deg** | **69.32 deg** |
+| Mean data-link uptime | **100.0%** | **7.7%** |
+| Mean recovery after aftershock | **0.16 s** | no recovery |
+
+The deterministic matrix covers 10/20/30 degree slopes, three aftershock
+levels, and 0.75x/1.25x sensor-payload mass variants. See
+[`outputs/rescue_benchmark.json`](outputs/rescue_benchmark.json) for all trials.
+
+## One-Command Evaluation
+
+From this submission folder:
+
+```powershell
+python -m pip install -r requirements.txt
+python run_rescue_demo.py
+python rescue_benchmark.py
+python record_rescue_mission.py
+python validate_submission.py
+```
+
+For a quick no-window physics check:
+
+```powershell
+python rescue_smoke.py
+```
+
+## Original Cubli Control Lab
+
+The original interactive corner-balance demo remains included as an educational
+mode and contact-model ablation. The rescue mission above is the primary judged
+application.
 
 The goal is to build a MuJoCo simulation of a Cubli-like cube that uses
 internal reaction wheels to stand up, balance on an edge or corner, and recover
@@ -23,10 +83,10 @@ the support point does not slide along the board.
 - MuJoCo depth: rigid-body dynamics, contact, friction, hinge joints, motors,
   sensors, a moving support platform, and external perturbations.
 - Control: reaction-wheel angular-momentum control, state estimation, recovery logic.
-- Task design: corner balancing on a moving inclined support surface.
+- Task design: keep a disaster-response sensor online on disturbed, inclined wreckage.
 - Engineering quality: one-command demo, readable config, clear documentation.
-- Presentation: the demo video shows a simple story: spin/push rejection, platform
-  lift, and recovery while the support returns from 30 degrees to flat.
+- Presentation: active-vs-passive video, live pointing/link metrics, benchmark JSON,
+  and a visible rescue beacon make the result immediately judgeable.
 
 ## Quick Start
 

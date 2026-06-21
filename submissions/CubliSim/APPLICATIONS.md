@@ -1,47 +1,42 @@
-# CubliSim Applications
+# CubliSim Practical Applications
 
-## Core Idea
+## Primary Application: Rapid-Deploy Rescue Sensor
 
-CubliSim can be framed as an active point-stabilization module: a compact
-reaction-wheel device that keeps a single support point stable while the support
-surface moves underneath it.
+CubliSim is a compact sensor node that magnetically docks to tilted steel or an
+instrumented mounting plate while reaction wheels keep its sensing axis upright.
+The simulated payload can represent a thermal camera, gas sensor, radio relay,
+structural monitor, or compact lidar.
 
-## Practical Scenarios
+This architecture is useful when a conventional tripod is too large, the ground
+is uneven, or a temporary sensor must be attached quickly after an earthquake,
+industrial accident, vehicle rollover, or infrastructure failure.
 
-1. **Unstable platform demonstration**
+## Mission Value
 
-   The tilting board represents a moving support surface, such as a handheld
-   tray, inspection ramp, vehicle bed, or shipboard platform. The cube shows how
-   internal angular momentum can maintain balance without external legs.
+- **Rapid placement:** one magnetic support point instead of a leveled tripod.
+- **Stable telemetry:** IMU feedback maintains an upright payload during slope
+  changes and aftershocks.
+- **Inspectable safety margin:** pointing error, dock error, payload shock,
+  wheel momentum, and link uptime are logged for every simulation step.
+- **Adaptation evidence:** the benchmark changes slope, impulse, and payload mass.
+- **Fail-visible behavior:** the same mission is replayed with a passive baseline.
 
-2. **Robotics education kit**
+## Secondary Applications
 
-   The open-frame cube exposes reaction wheels, boards, and the support point,
-   making it suitable for teaching rigid-body dynamics, feedback control,
-   friction/contact modeling, and system identification.
+- temporary cameras on construction equipment or vehicle beds;
+- shipboard and offshore sensing on moving supports;
+- self-leveling calibration targets for robotics labs;
+- reaction-wheel and attitude-control education;
+- testbed for momentum saturation, payload trim, and sensor-placement studies.
 
-3. **Self-stabilizing sensor payload**
+## Path To Hardware
 
-   The cube can be interpreted as a miniature stabilizer for cameras, lidar
-   modules, or measurement devices that must keep orientation while the base
-   tilts.
+1. Replace the ideal magnetic ball joint with a measured magnetic socket model.
+2. Calibrate wheel inertia, bearing friction, and motor torque against a Cubli Mini.
+3. Add wheel-speed-aware momentum unloading through a controlled dock brake.
+4. Validate the 10/20/30 degree slope matrix on an instrumented tilting plate.
+5. Mount a real thermal camera or gas sensor and measure image/telemetry stability.
 
-4. **Contact-model benchmark**
-
-   The project provides a reproducible MuJoCo benchmark for comparing contact
-   assumptions: no wheel control, low friction, and high-friction point contact.
-
-## Why This Is Creative
-
-- The demo combines a Cubli-style reaction-wheel robot with a moving inclined
-  support, rather than a static floor.
-- The first stage includes visible spin/push disturbances, while later stages
-  demonstrate controlled recovery on a 30 degree moving support.
-- The project includes judge-readable evidence: videos, logs, plots, randomized
-  robustness trials, ablations, and validation thresholds.
-
-## Practical Next Step
-
-The strongest physical extension would be replacing the explicit no-slip point
-constraint with a modeled rubber foot or small textured contact patch, then
-calibrating friction and wheel inertia against a real Cubli Mini prototype.
+The simulation does not claim that a free cube can remain stationary on an
+arbitrary smooth slope. It models a deliberate magnetic docking interface, while
+leaving the attitude degrees of freedom for the reaction wheels to control.
