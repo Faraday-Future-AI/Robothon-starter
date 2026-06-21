@@ -37,7 +37,7 @@ def download_models() -> None:
     _VENDOR.mkdir(parents=True, exist_ok=True)
 
     if check_models():
-        print("✓ MuJoCo Menagerie models already present.")
+        print("[OK] MuJoCo Menagerie models already present.")
         return
 
     print("Downloading MuJoCo Menagerie (sparse checkout)...")
@@ -53,9 +53,9 @@ def download_models() -> None:
             ["git", "sparse-checkout", "set", "franka_emika_panda", "wonik_allegro"],
             cwd=target, check=True, capture_output=True, text=True,
         )
-        print("✓ Models downloaded successfully.")
+        print("[OK] Models downloaded successfully.")
     except subprocess.CalledProcessError as e:
-        print(f"✗ Failed to download models: {e}")
+        print(f"[FAIL] Failed to download models: {e}")
         print(f"  stderr: {e.stderr}")
         print("\nManually clone the repository:")
         print(f"  git clone --depth 1 {repo_url} {target}")
@@ -76,7 +76,7 @@ def install_deps() -> None:
             [sys.executable, "-m", "pip", "install", "mujoco", "numpy", "imageio[ffmpeg]"],
             check=True,
         )
-    print("✓ Dependencies installed.")
+    print("[OK] Dependencies installed.")
 
 
 def main() -> int:
@@ -87,7 +87,7 @@ def main() -> int:
     check_system_deps()
     install_deps()
     download_models()
-    print("\n✓ Setup complete. Run the demo with:")
+    print("\n[OK] Setup complete. Run the demo with:")
     print("  python run.py                   # Interactive teleoperation")
     print("  python run.py --mode autonomous  # Autonomous suture demo")
     print("  python run.py --mode video       # Generate demo video")

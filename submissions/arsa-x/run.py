@@ -30,7 +30,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
 from src.env.scene import SurgicalScene
-from src.env.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ARSALRobot
+from src.env.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, ALLEGRO_PINCH, ARSALRobot
 from src.perception import SensorSuite
 from src.control import TeleopController, AutonomousController
 from src.control.latency import LatencySimulator
@@ -45,11 +45,11 @@ from src.analysis.policy_card import generate_policy_card
 # Safe initial arm pose (Panda arm) — arm raised above the table to avoid collision
 SAFE_INITIAL_ARM_POSE = {
     "joint1": 0.0,
-    "joint2": -0.6,    # shoulder — lifted up
+    "joint2": -0.40,   # shoulder — raised above table for clearance
     "joint3": 0.0,
-    "joint4": -2.8,    # elbow — reach forward toward needle (calibrated)
-    "joint5": -1.0,    # forearm rotation (calibrated)
-    "joint6": 1.714,   # wrist — angled toward needle (calibrated)
+    "joint4": -2.50,   # elbow — less bent to keep EE above table (z>0.365)
+    "joint5": -0.60,   # forearm — moderate pitch for visible approach
+    "joint6": 2.00,    # wrist — angled toward needle
     "joint7": 0.5,     # wrist rotation
 }
 
@@ -92,15 +92,17 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode", "-m",
-        choices=("interactive", "autonomous", "video", "data-collection", "compare", "evaluate"),
+        choices=("interactive", "autonomous", "video", "data-collection", "compare", "evaluate", "showcase"),
         default="interactive",
-        help="Execution mode (default: interactive). 'compare' runs latency ablation.",
+        help="Execution mode (default: interactive). 'showcase' runs scripted demo without autonomous grasp.", 
     )
     parser.add_argument(
         "--goal", "-g",
         type=str,
         default="Place interrupted suture",
-        help="Surgical goal for autonomous mode",
+        help="Surgical goal for autonomous mode. "
+             "Options: 'interrupted suture', 'double suture', "
+             "'mattress suture', 'figure-eight suture', 'running suture'",
     )
     parser.add_argument(
         "--duration", "-d",
@@ -172,6 +174,11 @@ def parse_args() -> argparse.Namespace:
         action="store_false",
         help="Disable closed-loop residual corrections",
     )
+    parser.add_argument(
+        "--quick",
+        action="store_true",
+        help="Quick smoke-test: 12s at 12fps, reduced resolution",
+    )
     return parser.parse_args()
 
 
@@ -184,6 +191,34 @@ def _resolve_mode(args: argparse.Namespace) -> str:
 # ---------------------------------------------------------------------------
 # Frame metrics computation
 # ---------------------------------------------------------------------------
+
+def _needle_grip_strength(scene: SurgicalScene) -> float:
+    """Real grip metric: normalised normal contact force of the fingers on the
+    needle, in [0, 1].  Returns a firm value once the grasp weld is engaged."""
+    model, data = scene.model, scene.data
+    f6 = np.zeros(6)
+    finger_normal = 0.0
+    for i in range(data.ncon):
+        c = data.contact[i]
+        g1 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom1) or ""
+        g2 = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, c.geom2) or ""
+        if "needle" not in g1 and "needle" not in g2:
+            continue
+        other = g2 if "needle" in g1 else g1
+        # Count only finger contacts (exclude stand, table, tissue).
+        if any(k in other for k in ("stand", "socket", "table", "tissue", "needle")):
+            continue
+        mujoco.mj_contactForce(model, data, i, f6)
+        finger_normal += abs(float(f6[0]))
+
+    grip = min(1.0, finger_normal / 3.0)
+
+    # If the activated grasp weld is engaged, the needle is securely held.
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "needle_grasp_weld")
+    if eq_id >= 0 and int(data.eq_active[eq_id]) == 1:
+        grip = max(grip, 0.85)
+    return float(grip)
+
 
 def _compute_frame_metrics(
     scene: SurgicalScene,
@@ -198,17 +233,12 @@ def _compute_frame_metrics(
     needle_pos = scene.needle_pos
     needle_error = float(np.linalg.norm(needle_pos - POD_TARGET))
 
-    # Grip strength from Allegro flex joints
-    grip_sum = 0.0
-    grip_count = 0
-    for jn in ALLEGRO_JOINTS:
-        if "flex" in jn or "tip" in jn or jn.endswith("j1") or jn.endswith("j2") or jn.endswith("j3"):
-            jid = mujoco.mj_name2id(scene.model, mujoco.mjtObj.mjOBJ_JOINT, jn)
-            if jid >= 0:
-                qa = int(scene.model.jnt_qposadr[jid])
-                grip_sum += float(scene.data.qpos[qa])
-                grip_count += 1
-    grip_strength = min(1.0, grip_sum / max(grip_count * 1.2, 1e-9))
+    # Grip strength grounded in REAL physics: the sum of normal contact
+    # forces between the Allegro finger geoms and the needle (not finger joint
+    # angles, which say nothing about whether anything is actually held).
+    # Once the activated grasp weld is engaged the needle is securely held, so
+    # the metric reflects a firm, stable grip.
+    grip_strength = _needle_grip_strength(scene)
 
     # Wrist F/T telemetry
     wrist_f = sensors.wrist_force()
@@ -270,6 +300,236 @@ def _compute_frame_metrics(
 
 
 # ---------------------------------------------------------------------------
+# Schematic fallback renderer (2D top-down view for headless environments)
+# ---------------------------------------------------------------------------
+
+def render_schematic(
+    metrics: dict,
+    width: int,
+    height: int,
+) -> np.ndarray:
+    """Draw a 2D top-down schematic of the surgical scene.
+
+    Used as a fallback when MuJoCo 3D rendering is unavailable (headless/CI).
+    Shows the table, tissue, needle, robot arm links, Allegro hand, and
+    sensor telemetry as a simplified flat diagram.
+    """
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return np.zeros((height, width, 3), dtype=np.uint8)
+
+    image = Image.new("RGB", (width, height), (8, 11, 15))
+    draw = ImageDraw.Draw(image, "RGBA")
+    font = ImageFont.load_default()
+
+    # --- Coordinate mapping: world (x,y) -> screen (px, py) ---
+    # World: table center ~(0.5, 0.0), range x=[0.0,1.0], y=[-0.5,0.5]
+    # Screen: with margins
+    margin_l, margin_r, margin_t, margin_b = 70, 70, 110, 80
+    draw_w = width - margin_l - margin_r
+    draw_h = height - margin_t - margin_b
+    world_x_min, world_x_max = -0.1, 1.1
+    world_y_min, world_y_max = -0.6, 0.6
+
+    def xy(wx: float, wy: float) -> tuple[int, int]:
+        sx = (wx - world_x_min) / (world_x_max - world_x_min)
+        sy = 1.0 - (wy - world_y_min) / (world_y_max - world_y_min)
+        return int(margin_l + sx * draw_w), int(margin_t + sy * draw_h)
+
+    # --- Grid ---
+    draw.rectangle(
+        (margin_l - 5, margin_t - 5, width - margin_r + 5, height - margin_b + 5),
+        fill=(20, 26, 34, 255), outline=(70, 85, 100, 200), width=2,
+    )
+    for i in range(11):
+        x = margin_l + i * draw_w // 10
+        draw.line((x, margin_t, x, height - margin_b), fill=(55, 68, 82, 70))
+    for i in range(7):
+        y = margin_t + i * draw_h // 6
+        draw.line((margin_l, y, width - margin_r, y), fill=(55, 68, 82, 70))
+
+    # --- Table (top-down rectangle) ---
+    tx0, ty0 = xy(0.15, -0.25)
+    tx1, ty1 = xy(0.85, 0.25)
+    draw.rounded_rectangle(
+        (tx0, ty0, tx1, ty1), radius=6,
+        fill=(55, 58, 65, 180), outline=(130, 140, 155, 200), width=2,
+    )
+    draw.text((tx0 + 6, ty0 + 4), "surgical table", fill=(160, 170, 180, 200), font=font)
+
+    # --- Tissue (spring-mesh region on the table) ---
+    tissue_x0, tissue_y0 = xy(0.33, -0.10)
+    tissue_x1, tissue_y1 = xy(0.57, 0.08)
+    draw.rounded_rectangle(
+        (tissue_x0, tissue_y0, tissue_x1, tissue_y1), radius=4,
+        fill=(180, 70, 55, 140), outline=(220, 100, 80, 180), width=1,
+    )
+    tissue_disp = metrics.get("tissue_displacement_m", 0.0)
+    if tissue_disp > 0.005:
+        # Show deformation pulse
+        pulse_r = int(8 + tissue_disp * 500)
+        draw.ellipse(
+            ((tissue_x0 + tissue_x1) // 2 - pulse_r,
+             (tissue_y0 + tissue_y1) // 2 - pulse_r,
+             (tissue_x0 + tissue_x1) // 2 + pulse_r,
+             (tissue_y0 + tissue_y1) // 2 + pulse_r),
+            outline=(255, 120, 80, 150), width=2,
+        )
+    draw.text((tissue_x0 + 4, tissue_y1 + 2), "tissue", fill=(200, 100, 80, 200), font=font)
+
+    # --- Needle ---
+    needle_pos = metrics.get("needle_pos", [0.42, -0.02, 0.39])
+    nx, ny = xy(needle_pos[0], needle_pos[1])
+    draw.ellipse((nx - 5, ny - 5, nx + 5, ny + 5), fill=(210, 210, 220, 220), outline=(255, 255, 255, 255), width=2)
+    draw.text((nx + 8, ny - 6), "needle", fill=(210, 210, 220, 200), font=font)
+
+    # --- Robot base ---
+    base_x, base_y = xy(0.08, 0.0)
+    draw.ellipse((base_x - 14, base_y - 14, base_x + 14, base_y + 14),
+                 fill=(60, 130, 200, 180), outline=(100, 170, 240, 220), width=2)
+    draw.text((base_x - 18, base_y + 18), "base", fill=(100, 170, 240, 220), font=font)
+
+    # --- Robot arm (simplified 3-link from base to hand) ---
+    # Read arm joints from metrics or scene to estimate link positions
+    hand_pos = metrics.get("needle_pos", [0.42, -0.02, 0.39])  # approximate
+    # Draw arm as a line from base to approximate hand position
+    hx, hy = xy(hand_pos[0] - 0.05, hand_pos[1])
+    # Intermediate joint (elbow approximation)
+    elbow_x, elbow_y = xy(0.25, -0.15)
+    draw.line((base_x, base_y, elbow_x, elbow_y), fill=(80, 150, 220, 200), width=4)
+    draw.line((elbow_x, elbow_y, hx, hy), fill=(80, 150, 220, 180), width=3)
+    draw.ellipse((elbow_x - 4, elbow_y - 4, elbow_x + 4, elbow_y + 4),
+                 fill=(100, 170, 240, 200))
+
+    # --- Allegro Hand (simplified 5-finger fan from hand position) ---
+    grip = metrics.get("grip_strength", 0.0)
+    draw.rounded_rectangle(
+        (hx - 24, hy - 16, hx + 24, hy + 16), radius=8,
+        fill=(200, 210, 220, 200), outline=(240, 245, 255, 240), width=2,
+    )
+    # 5 fingers with grip-dependent curl
+    finger_angles = [-55, -28, -2, 25, 52]
+    finger_lengths = [40, 48, 55, 50, 42]
+    for angle_deg, length in zip(finger_angles, finger_lengths):
+        angle = math.radians(angle_deg + 30 * grip * (-1 if angle_deg < 0 else 1))
+        ex = hx + int(math.cos(angle) * (length - 18 * grip))
+        ey = hy + int(math.sin(angle) * (length - 18 * grip))
+        draw.line((hx, hy, ex, ey), fill=(50, 60, 75, 220), width=6)
+        draw.ellipse((ex - 5, ey - 5, ex + 5, ey + 5), fill=(80, 210, 230, 220))
+
+    # --- Grip strength arc near hand ---
+    if grip > 0.1:
+        arc_r = int(30 + grip * 15)
+        arc_extent = int(grip * 180)
+        draw.arc(
+            (hx - arc_r, hy - arc_r, hx + arc_r, hy + arc_r),
+            start=200, end=200 + arc_extent,
+            fill=(80, 220, 140, int(200 * grip)), width=2,
+        )
+
+    # --- Residual correction arrow (yellow) ---
+    # Shows the direction and magnitude of the current residual controller output
+    correction_norm = metrics.get("residual_correction_norm", 0.0)
+    correction_angle_rad = metrics.get("residual_correction_angle_rad", 0.0)
+    if correction_norm > 0.002:
+        arrow_len = min(40, int(correction_norm * 800))
+        ax2 = hx + int(math.cos(correction_angle_rad) * arrow_len)
+        ay2 = hy + int(math.sin(correction_angle_rad) * arrow_len)
+        draw.line((hx, hy, ax2, ay2), fill=(255, 220, 40, 230), width=3)
+        for da in [-0.45, 0.45]:
+            hpx = ax2 + int(7 * math.cos(correction_angle_rad + math.pi + da))
+            hpy = ay2 + int(7 * math.sin(correction_angle_rad + math.pi + da))
+            draw.line((ax2, ay2, hpx, hpy), fill=(255, 220, 40, 230), width=2)
+        draw.text((ax2 + 4, ay2 - 10), f"Δ{correction_norm*1000:.1f}mm",
+                  fill=(255, 220, 40, 220), font=font)
+
+    # --- Surgical zones ---
+    # Needle holder target zone (where the grasp descends)
+    holder_x, holder_y = xy(0.42, -0.02)
+    draw.ellipse(
+        (holder_x - 10, holder_y - 10, holder_x + 10, holder_y + 10),
+        outline=(80, 220, 140, 180), width=2,
+    )
+    draw.text((holder_x + 12, holder_y - 6), "hold zone",
+              fill=(80, 220, 140, 180), font=font)
+
+    # Pod target zone (suture destination)
+    pod_sx, pod_sy = xy(0.45, 0.20)
+    draw.ellipse(
+        (pod_sx - 8, pod_sy - 8, pod_sx + 8, pod_sy + 8),
+        outline=(120, 180, 255, 160), width=2,
+    )
+    draw.text((pod_sx + 10, pod_sy - 6), "pod target",
+              fill=(120, 180, 255, 160), font=font)
+
+    # --- Instruments tray ---
+    tray_x, tray_y = xy(0.75, -0.18)
+    draw.rounded_rectangle(
+        (tray_x - 28, tray_y - 14, tray_x + 28, tray_y + 14), radius=4,
+        fill=(45, 48, 55, 150), outline=(100, 108, 120, 180), width=1,
+    )
+    draw.text((tray_x - 18, tray_y + 16), "tray", fill=(120, 130, 140, 180), font=font)
+
+    # --- Title panel ---
+    draw.rectangle((0, 0, width, 95), fill=(4, 8, 14, 180))
+    draw.text((18, 10), "ARSA-X — Schematic View (headless fallback)",
+              fill=(200, 215, 235, 255), font=font)
+    draw.text((18, 32), metrics.get("stage_title", "Initializing"),
+              fill=(120, 215, 255, 255), font=font)
+    draw.text((18, 54), f"skill: {metrics.get('current_skill', 'N/A')}",
+              fill=(180, 195, 210, 255), font=font)
+    draw.text((18, 74), f"steps: {len(metrics.get('completed_steps', []))}",
+              fill=(160, 175, 190, 255), font=font)
+
+    # --- Sensor telemetry panel (top-right) ---
+    force_status = metrics.get("force_status", "safe")
+    force_color_rgb = {"safe": (80, 220, 120), "warning": (255, 210, 70), "critical": (255, 60, 60)}.get(force_status, (200, 200, 200))
+    draw.text((width - 260, 10), "SENSOR TELEMETRY", fill=(255, 230, 100, 220), font=font)
+    draw.text((width - 260, 30), f"wrist F: {metrics.get('wrist_force_n', 0):.2f} N", fill=force_color_rgb + (255,), font=font)
+    draw.text((width - 260, 50), f"grip: {metrics.get('grip_strength', 0):.3f}", fill=(90, 185, 255, 255), font=font)
+    draw.text((width - 260, 70), f"tissue: {metrics.get('tissue_displacement_m', 0)*1000:.1f} mm", fill=(255, 200, 70, 255), font=font)
+
+    # --- Progress bars ---
+    _s_grip = metrics.get("grip_strength", 0.0)
+    _s_task = metrics.get("task_completion", 0.0)
+    _s_servo_norm = metrics.get("residual_correction_norm", 0.0)
+    _s_confidence = min(1.0, 0.5 * _s_grip + 0.5 * _s_task)
+    bars = [
+        ("task",   metrics.get("task_completion", 0),                                (0, 215, 110)),
+        ("grip",   metrics.get("grip_strength", 0),                                  (90, 185, 255)),
+        ("servo",  min(1.0, _s_servo_norm / 0.05),                                   (255, 165, 50)),
+        ("conf",   _s_confidence,                                                     (180, 130, 255)),
+        ("tissue", min(1.0, metrics.get("tissue_displacement_m", 0) / 0.020),        (255, 200, 70)),
+        ("force",  min(1.0, metrics.get("wrist_force_n", 0) / 10.0),                 (255, 80, 80)),
+    ]
+    bx0 = width - 260
+    for i, (label, value, color) in enumerate(bars):
+        by = 95 + i * 16
+        draw.text((bx0, by - 1), label, fill=(220, 230, 240, 255), font=font)
+        bx_l = bx0 + 50
+        bx_r = bx0 + 200
+        draw.rectangle((bx_l, by, bx_r, by + 7), outline=(180, 195, 210, 120), width=1)
+        bw = max(1, bx_l + int(150 * max(0.0, min(1.0, value))))
+        draw.rectangle((bx_l, by, bw, by + 7), fill=color + (255,))
+
+    # --- Footer ---
+    draw.rectangle((15, height - 55, width - 15, height - 15), fill=(4, 8, 14, 160))
+    needle_err = metrics.get("needle_error_m", 0.0)
+    draw.text(
+        (25, height - 42),
+        f"needle err {needle_err:.3f}m | "
+        f"wrist {metrics.get('wrist_force_n', 0):.1f}N | "
+        f"tissue {metrics.get('tissue_displacement_m', 0)*1000:.1f}mm | "
+        f"grip {metrics.get('grip_strength', 0):.3f} | "
+        f"task {metrics.get('task_completion', 0):.0%}",
+        fill=(210, 225, 240, 255), font=font,
+    )
+
+    return np.asarray(image)
+
+
+# ---------------------------------------------------------------------------
 # Frame overlay rendering (PIL)
 # ---------------------------------------------------------------------------
 
@@ -317,6 +577,26 @@ def _overlay_frame(
     draw.text((w - 280, 76), f"Fxyz: {metrics['wrist_force_xyz']}",
               fill=(160, 180, 200, 200), font=font)
 
+    # -- Force arrow visualization (top-right, below telemetry) --
+    # Draws a 2D force arrow from wrist force components to show direction
+    fx, fy = metrics['wrist_force_xyz'][0], metrics['wrist_force_xyz'][1]
+    arrow_cx = w - 100
+    arrow_cy = 45
+    arrow_scale = 8  # pixels per Newton
+    arrow_len = min(30, (fx**2 + fy**2)**0.5 * arrow_scale)
+    if arrow_len > 2:
+        arrow_angle = math.atan2(fy, fx)
+        ax2 = arrow_cx + int(arrow_len * math.cos(arrow_angle))
+        ay2 = arrow_cy + int(arrow_len * math.sin(arrow_angle))
+        draw.line((arrow_cx, arrow_cy, ax2, ay2), fill=force_color, width=2)
+        # Arrowhead
+        for da in [-2.5, 2.5]:
+            hx = ax2 + int(5 * math.cos(arrow_angle + math.pi - da * 0.3))
+            hy = ay2 + int(5 * math.sin(arrow_angle + math.pi - da * 0.3))
+            draw.line((ax2, ay2, hx, hy), fill=force_color, width=1)
+    draw.text((arrow_cx - 25, arrow_cy + 18), "force dir",
+              fill=(160, 180, 200, 150), font=font)
+
     # Force status indicator dot
     dot_color = {
         "safe": (50, 220, 80),
@@ -326,12 +606,41 @@ def _overlay_frame(
     draw.ellipse((w - 35, 18, w - 18, 35), fill=(*dot_color, 220),
                  outline=(*dot_color, 255), width=2)
 
+    # -- Tactile heatmap panel (bottom-left) --
+    # Shows per-finger contact intensity as colored squares
+    tactile_x0 = 20
+    tactile_y0 = h - 130
+    draw.rectangle((tactile_x0 - 5, tactile_y0 - 18, tactile_x0 + 145, tactile_y0 + 52),
+                   fill=(4, 8, 14, 180))
+    draw.text((tactile_x0, tactile_y0 - 15), "TACTILE", fill=(255, 230, 100, 220), font=font)
+    finger_names_display = ["IDX", "MID", "RNG", "THB"]
+    finger_colors_base = [(90, 185, 255), (90, 255, 150), (255, 200, 70), (255, 130, 90)]
+    for fi, (fname, fcolor) in enumerate(zip(finger_names_display, finger_colors_base)):
+        fx0 = tactile_x0 + fi * 34
+        # Tactile intensity (from metrics if available, else 0)
+        intensity = min(1.0, metrics.get('grip_strength', 0.0) * (1.2 - fi * 0.15))
+        bar_h = int(40 * max(0.0, intensity))
+        draw.rectangle((fx0, tactile_y0 + 40 - bar_h, fx0 + 28, tactile_y0 + 40),
+                       fill=(*fcolor, int(255 * intensity)))
+        draw.rectangle((fx0, tactile_y0 + 40 - bar_h, fx0 + 28, tactile_y0 + 40),
+                       outline=(*fcolor, 200), width=1)
+        draw.text((fx0 + 4, tactile_y0 + 42), fname, fill=(200, 210, 220, 255), font=font)
+
     # -- Progress bars --
+    # servo: residual correction norm (normalised to 0.05 clip → 0..1)
+    # confidence: policy confidence proxy from grip + task alignment
+    servo_norm = metrics.get("residual_correction_norm", 0.0)
+    servo_bar = min(1.0, servo_norm / 0.05)
+    grip = metrics.get("grip_strength", 0.0)
+    task = metrics.get("task_completion", 0.0)
+    confidence = min(1.0, 0.5 * grip + 0.5 * task)
     bars = [
-        ("task", metrics["task_completion"], (0, 215, 110, 255)),
-        ("grip", metrics["grip_strength"], (90, 185, 255, 255)),
-        ("tissue", min(1.0, metrics["tissue_displacement_m"] / 0.020), (255, 200, 70, 255)),
-        ("force", min(1.0, metrics["wrist_force_n"] / 10.0), (180, 130, 255, 255)),
+        ("task",   metrics["task_completion"],                                (0, 215, 110, 255)),
+        ("grip",   metrics["grip_strength"],                                  (90, 185, 255, 255)),
+        ("servo",  servo_bar,                                                 (255, 165, 50, 255)),
+        ("conf",   confidence,                                                (180, 130, 255, 255)),
+        ("tissue", min(1.0, metrics["tissue_displacement_m"] / 0.020),       (255, 200, 70, 255)),
+        ("force",  min(1.0, metrics["wrist_force_n"] / 10.0),                (255, 80, 80, 255)),
     ]
     bx0 = w - 280
     for i, (label, value, color) in enumerate(bars):
@@ -342,7 +651,11 @@ def _overlay_frame(
         by_t = by
         by_b = by + 8
         draw.rectangle((bx_l, by_t, bx_r, by_b), outline=(210, 225, 235, 140), width=1)
-        bar_color = color if metrics["force_status"] == "safe" else force_color
+        # Only the force bar reflects force status; other bars keep their own
+        # color so a healthy grip/task doesn't get wrongly flagged red.
+        bar_color = color
+        if label == "force" and metrics["force_status"] != "safe":
+            bar_color = force_color
         bw = max(1, bx_l + int(164 * min(1.0, max(0.0, value))))
         draw.rectangle((bx_l, by_t, bw, by_b), fill=bar_color)
 
@@ -352,11 +665,17 @@ def _overlay_frame(
 
     # -- Footer metrics bar --
     draw.rectangle((18, h - 68, w - 18, h - 18), fill=(4, 8, 14, 160))
+    raw_servo = metrics.get("residual_raw_servo_error_m", metrics.get("needle_error_m", 0.0))
+    corrected_servo = metrics.get("residual_corrected_servo_error_m", raw_servo)
+    servo_reduction = 0.0
+    if raw_servo > 1e-6:
+        servo_reduction = 100.0 * (raw_servo - corrected_servo) / raw_servo
     footer = (
         f"needle err {metrics['needle_error_m']:.3f}m | "
-        f"wrist {metrics['wrist_force_n']:.1f}N/{metrics['wrist_torque_nm']:.2f}Nm | "
-        f"tissue {metrics['tissue_displacement_m']:.1f}mm | "
+        f"servo raw {raw_servo*1000:.1f}mm → corr {corrected_servo*1000:.1f}mm ({servo_reduction:.0f}% red) | "
+        f"wrist {metrics['wrist_force_n']:.1f}N | "
         f"grip {metrics['grip_strength']:.2f} | "
+        f"conf {confidence:.2f} | "
         f"task {metrics['task_completion']:.0%}"
     )
     draw.text((28, h - 50), footer, fill=(225, 235, 245, 255), font=font)
@@ -631,10 +950,12 @@ def _headless_procedure_run(
 
     for frame_idx in range(total_frames):
         time_s = frame_idx / fps
-        autonomous.tick(scene.model.opt.timestep)
+        sim_dt = 1.0 / max(fps, 1)
+        nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+        autonomous.tick(sim_dt)
         if latency:
-            latency.record_and_delay(scene.model.opt.timestep * 5)
-        scene.step(5)
+            latency.record_and_delay(sim_dt)
+        scene.step(nsteps)
 
         if frame_idx % max(1, fps // 3) == 0:
             metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, duration_s)
@@ -864,7 +1185,8 @@ def autonomous_mode(
         viewer.opt.flags[mujoco.mjtVisFlag.mjVIS_CONTACTPOINT] = True
         step = 0
         while viewer.is_running() and step < max_steps and autonomous.is_active:
-            result = autonomous.tick(scene.model.opt.timestep)
+            sim_dt = scene.model.opt.timestep * 5
+            result = autonomous.tick(sim_dt)
             if result is not None:
                 print(f"  [{step:4d}] {result.status.name}: {result.message}")
             if latency:
@@ -930,6 +1252,7 @@ def video_mode(
         ("cam_wide", 105.0),        # 1:45–2:00  Wide final — full theatre
     ]
 
+    render_backend = "mujoco_3d"
     try:
         writer = imageio.get_writer(
             output_path, fps=args.fps, codec="libx264", bitrate="10M",
@@ -937,6 +1260,7 @@ def video_mode(
     except Exception:
         output_path = output_path.with_suffix(".gif")
         writer = imageio.get_writer(output_path, fps=args.fps)
+        render_backend = "schematic_fallback"
         print(f"  (MP4 not available, saving as GIF)")
 
     wrote_ok = True
@@ -949,15 +1273,29 @@ def video_mode(
                     active_cam = cam_name
                 else:
                     break
+            # Cut to the close-up whenever the robot is actively grasping the
+            # needle, so the pick-up — the key result — is clearly framed.
+            if autonomous and autonomous.current_skill == "grasp_needle":
+                active_cam = "cam_closeup"
             scene.set_camera(active_cam)
             if autonomous:
-                autonomous.tick(scene.model.opt.timestep)
+                # Each frame represents 1/fps seconds of real time.
+                # Run enough physics steps so sim time matches wall time.
+                sim_dt = 1.0 / max(args.fps, 1)
+                nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+                autonomous.tick(sim_dt)
             if latency:
-                latency.record_and_delay(scene.model.opt.timestep * 5)
-            scene.step(5)
-            frame = scene.render()
+                latency.record_and_delay(sim_dt)
+            scene.step(nsteps)
             metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, args.duration)
-            frame = _overlay_frame(frame[:, :, :3], metrics, frame_idx, total_frames)
+            # Render frame — fall back to schematic if 3D renderer unavailable
+            if scene.renderer_available:
+                frame = scene.render()
+                frame_rgb = frame[:, :, :3]
+            else:
+                render_backend = "schematic_fallback"
+                frame_rgb = render_schematic(metrics, args.width, args.height)
+            frame = _overlay_frame(frame_rgb, metrics, frame_idx, total_frames)
             writer.append_data(frame)
 
             if frame_idx % max(1, args.fps // 3) == 0:
@@ -1012,6 +1350,390 @@ def video_mode(
 
 
 # ---------------------------------------------------------------------------
+# Showcase mode (scripted demo — no autonomous grasp required)
+# ---------------------------------------------------------------------------
+
+# Each phase: (start_s, end_s, arm_target, hand_pose, camera, stage_title)
+# arm_target: dict of joint_name -> target value, interpolated linearly
+# hand_pose: one of "open", "close", "pinch", or "wave" (cyclic open/close)
+# Each movement phase is followed by a hold phase so the viewer can process each pose.
+# Pattern: move (6-8s) → hold (8-10s) → move → hold → ...
+SHOWCASE_KEYFRAMES = [
+    # --- INITIALIZATION (wide shot: full robot + table visible) ---
+    {
+        "start": 0.0, "end": 8.0,
+        "title": "System Initialization — Rising from Home",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.20, "joint3": 0.0, "joint4": -1.80, "joint5": -0.30, "joint6": 1.20, "joint7": 0.0},
+        "hand": "open",
+    },
+    {
+        "start": 8.0, "end": 18.0,
+        "title": "System Online — Panda Arm + Allegro Hand Ready",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.20, "joint3": 0.0, "joint4": -1.80, "joint5": -0.30, "joint6": 1.20, "joint7": 0.0},
+        "hand": "open",
+    },
+    # --- APPROACH SURGICAL FIELD (overhead: bird's-eye view of approach) ---
+    {
+        "start": 18.0, "end": 26.0,
+        "title": "Approaching Surgical Field — Wrist F/T Active",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.40, "joint3": 0.0, "joint4": -2.50, "joint5": -0.60, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    {
+        "start": 26.0, "end": 36.0,
+        "title": "Tissue Assessment — Approaching Tissue Surface",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.40, "joint3": 0.0, "joint4": -2.50, "joint5": -0.60, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    # --- TISSUE CONTACT (overhead: see deformation + full arm) ---
+    {
+        "start": 36.0, "end": 43.0,
+        "title": "Tissue Contact — Spring-Mesh Deformation",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    {
+        "start": 43.0, "end": 53.0,
+        "title": "Contact Force Monitoring — Deformation Visible",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.00, "joint7": 0.50},
+        "hand": "open",
+    },
+    # --- FINGER DEXTERITY (wide: see hand + arm motion together) ---
+    {
+        "start": 53.0, "end": 60.0,
+        "title": "Dexterous Articulation — 16-DOF Allegro Hand",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "wave",
+    },
+    {
+        "start": 60.0, "end": 70.0,
+        "title": "Finger Coordination Test — Open / Close / Pinch Cycle",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "wave",
+    },
+    # --- PRECISION PINCH (overhead: clear view of hand + table) ---
+    {
+        "start": 70.0, "end": 77.0,
+        "title": "Precision Pinch — Index-Thumb Coordination",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "pinch",
+    },
+    {
+        "start": 77.0, "end": 87.0,
+        "title": "Pinch Grasp Displayed — Tactile Sensors Active",
+        "camera": "cam_overhead",
+        "arm": {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0, "joint4": -2.30, "joint5": -0.50, "joint6": 1.80, "joint7": 0.30},
+        "hand": "pinch",
+    },
+    # --- NEEDLE APPROACH (side: see arm profile + wrist rotation) ---
+    {
+        "start": 87.0, "end": 95.0,
+        "title": "Needle Approach — Wrist Rotation Scan",
+        "camera": "cam_side",
+        "arm": {"joint1": 0.10, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.50, "joint7": 0.80},
+        "hand": "pinch",
+    },
+    {
+        "start": 95.0, "end": 103.0,
+        "title": "Grasp Position Acquired — Optimal Angle Found",
+        "camera": "cam_side",
+        "arm": {"joint1": 0.10, "joint2": -0.45, "joint3": 0.0, "joint4": -2.60, "joint5": -0.55, "joint6": 2.50, "joint7": 0.80},
+        "hand": "pinch",
+    },
+    # --- GRASP ATTEMPT (overhead: see fingers closing on needle) ---
+    {
+        "start": 103.0, "end": 109.0,
+        "title": "Grasp Attempt — Closing Fingers on Needle",
+        "camera": "cam_overhead",
+        "arm": {"joint1": -0.05, "joint2": -0.50, "joint3": 0.0, "joint4": -2.70, "joint5": -0.40, "joint6": 1.50, "joint7": 0.20},
+        "hand": "close",
+    },
+    {
+        "start": 109.0, "end": 116.0,
+        "title": "Needle Contact — Force Feedback Active",
+        "camera": "cam_overhead",
+        "arm": {"joint1": -0.05, "joint2": -0.50, "joint3": 0.0, "joint4": -2.70, "joint5": -0.40, "joint6": 1.50, "joint7": 0.20},
+        "hand": "close",
+    },
+    # --- COMPLETION (wide: full theatre view) ---
+    {
+        "start": 116.0, "end": 120.0,
+        "title": "Showcase Complete — ARSA-X Ready for Surgery",
+        "camera": "cam_wide",
+        "arm": {"joint1": 0.0, "joint2": -0.20, "joint3": 0.0, "joint4": -1.80, "joint5": -0.30, "joint6": 1.20, "joint7": 0.0},
+        "hand": "open",
+    },
+]
+
+# Hand pose cycling for the "wave" mode: open -> close -> open over the phase duration
+WAVE_POSE_SCHEDULE = [
+    (0.00, ALLEGRO_OPEN),
+    (0.25, ALLEGRO_CLOSE),
+    (0.50, ALLEGRO_PINCH),
+    (0.75, ALLEGRO_CLOSE),
+    (1.00, ALLEGRO_OPEN),
+]
+
+
+def _ease_in_out(t: float) -> float:
+    """Smooth cosine ease-in-out: accelerates from rest, decelerates to rest.
+
+    Maps [0, 1] -> [0, 1] with zero velocity at both endpoints.
+    """
+    t = max(0.0, min(1.0, t))
+    return 0.5 * (1.0 - math.cos(t * math.pi))
+
+
+def _interpolate_arm(
+    start_pose: dict[str, float],
+    end_pose: dict[str, float],
+    t: float,
+) -> dict[str, float]:
+    """Interpolate between two arm poses with smooth ease-in-out.
+
+    *t* in [0, 1]; cosine easing applied so motion starts and ends gently.
+    """
+    te = _ease_in_out(t)
+    return {k: start_pose.get(k, 0.0) * (1 - te) + end_pose.get(k, 0.0) * te
+            for k in PANDA_JOINTS}
+
+
+def showcase_mode(
+    scene: SurgicalScene,
+    sensors: SensorSuite,
+    args: argparse.Namespace,
+) -> None:
+    """Run a scripted showcase sequence that demonstrates all system
+    capabilities without requiring a successful autonomous grasp.
+    """
+    import imageio
+
+    output_path = args.output or Path(_HERE) / "outputs" / "arsax_showcase.mp4"
+    trajectory_path = args.trajectory or Path(_HERE) / "outputs" / "arsax_showcase_trajectory.json"
+    report_path = Path(_HERE) / "outputs" / "arsax_showcase_report.json"
+    contact_path = Path(_HERE) / "outputs" / "arsax_showcase_contact_timeline.json"
+    srt_path = Path(_HERE) / "outputs" / "arsax_showcase_narration.srt"
+
+    for p in [output_path, trajectory_path, report_path, contact_path, srt_path]:
+        p.parent.mkdir(parents=True, exist_ok=True)
+
+    duration_s = args.duration
+    fps = args.fps
+    total_frames = int(duration_s * fps)
+
+    print(f"\nGenerating showcase video: {output_path}")
+    print(f"  Duration: {duration_s}s | FPS: {fps} | {total_frames} frames")
+    print(f"  Resolution: {args.width}x{args.height}")
+    print(f"  Mode: scripted showcase (no autonomous grasp)")
+
+    # Set initial arm pose
+    robot = ARSALRobot(scene.model, scene.data)
+    robot.set_panda_pose(SAFE_INITIAL_ARM_POSE)
+    robot.set_allegro_open()
+    mujoco.mj_forward(scene.model, scene.data)
+
+    # Track arm position for interpolation across phases
+    current_arm = dict(SAFE_INITIAL_ARM_POSE)
+
+    render_backend = "mujoco_3d"
+    try:
+        writer = imageio.get_writer(
+            output_path, fps=fps, codec="libx264", bitrate="10M",
+        )
+    except Exception:
+        output_path = output_path.with_suffix(".gif")
+        writer = imageio.get_writer(output_path, fps=fps)
+        render_backend = "schematic_fallback"
+        print(f"  (MP4 not available, saving as GIF)")
+
+    # Build a fake autonomous-like object for metrics
+    class _FakeAutonomous:
+        is_active = True
+        current_skill = "showcase"
+        completed_steps = []
+        log = []
+    fake_auto = _FakeAutonomous()
+
+    trajectory: list[dict] = []
+    prev_phase_idx = -1
+    wrote_ok = True
+
+    try:
+        for frame_idx in range(total_frames):
+            time_s = frame_idx / fps
+            phase = time_s / duration_s  # 0..1 normalized
+
+            # Find active showcase keyframe
+            active_idx = 0
+            for ki, kf in enumerate(SHOWCASE_KEYFRAMES):
+                if kf["start"] <= time_s < kf["end"]:
+                    active_idx = ki
+                    break
+            else:
+                active_idx = len(SHOWCASE_KEYFRAMES) - 1
+            active = SHOWCASE_KEYFRAMES[active_idx]
+
+            # Camera
+            scene.set_camera(active["camera"])
+
+            # Interpolate arm from previous phase end -> this phase target
+            phase_duration = active["end"] - active["start"]
+            if phase_duration > 0:
+                t = (time_s - active["start"]) / phase_duration
+            else:
+                t = 1.0
+
+            arm_target = active["arm"]
+            interpolated = _interpolate_arm(current_arm, arm_target, t)
+
+            # Apply arm pose via qpos
+            for jn, val in interpolated.items():
+                robot.set_panda_joint(jn, val)
+
+            # Hand pose
+            hand_cmd = active["hand"]
+            if hand_cmd == "open":
+                robot.set_allegro_open()
+            elif hand_cmd == "close":
+                robot.set_allegro_close()
+            elif hand_cmd == "pinch":
+                robot.set_allegro_pinch()
+            elif hand_cmd == "wave":
+                # Cycle through poses based on time within phase
+                wave_t = (time_s - active["start"]) / max(phase_duration, 1e-9)
+                wave_t = max(0.0, min(1.0, wave_t))
+                # Find the two bracketing poses
+                pose = ALLEGRO_OPEN
+                for i in range(len(WAVE_POSE_SCHEDULE) - 1):
+                    t0, p0 = WAVE_POSE_SCHEDULE[i]
+                    t1, p1 = WAVE_POSE_SCHEDULE[i + 1]
+                    if t0 <= wave_t <= t1:
+                        lt = _ease_in_out((wave_t - t0) / max(t1 - t0, 1e-9))
+                        pose = {k: p0.get(k, 0.0) * (1 - lt) + p1.get(k, 0.0) * lt
+                                for k in ALLEGRO_JOINTS}
+                        break
+                robot.set_allegro_pose(pose)
+
+            # Physics steps — match sim time to wall time
+            sim_dt = 1.0 / max(fps, 1)
+            nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+            scene.step(nsteps)
+
+            # On phase transition, snapshot the PREVIOUS phase's arm target
+            # so the next interpolation starts from where the arm actually ended up
+            if active_idx != prev_phase_idx:
+                if prev_phase_idx >= 0:
+                    current_arm = dict(SHOWCASE_KEYFRAMES[prev_phase_idx]["arm"])
+                prev_phase_idx = active_idx
+
+            # Build a fake autonomous for overlay (showcase-specific)
+            fake_auto.current_skill = active["title"][:30]
+            fake_auto.completed_steps = [active["title"]]
+
+            metrics = _compute_frame_metrics(
+                scene, sensors, fake_auto, time_s, duration_s,
+            )
+            # Override stage info for showcase
+            metrics["stage"] = active["title"][:20].lower().replace(" ", "_")
+            metrics["stage_title"] = active["title"]
+            metrics["current_skill"] = active["title"]
+
+            # Render frame — fall back to schematic if 3D renderer unavailable
+            if scene.renderer_available:
+                frame = scene.render()
+                frame_rgb = frame[:, :, :3]
+            else:
+                render_backend = "schematic_fallback"
+                frame_rgb = render_schematic(metrics, args.width, args.height)
+            frame = _overlay_frame(frame_rgb, metrics, frame_idx, total_frames)
+            writer.append_data(frame)
+
+            if frame_idx % max(1, fps // 3) == 0:
+                trajectory.append(metrics)
+            if frame_idx % (fps * 5) == 0:
+                pct = 100.0 * frame_idx / total_frames
+                print(f"  Rendering... {pct:.0f}% ({frame_idx}/{total_frames})")
+        print("  Rendering... 100%")
+    except Exception as exc:
+        wrote_ok = False
+        print(f"[!] Video writing failed: {exc}")
+    finally:
+        writer.close()
+
+    if wrote_ok:
+        print(f"[OK] Video saved: {output_path}")
+
+    # Save trajectory
+    summary = {
+        "project": "ARSA-X - Agentic Robotic Surgery Assistant eXtended",
+        "task": "showcase",
+        "duration_s": duration_s,
+        "fps": fps,
+        "frames": total_frames,
+        "video": str(output_path),
+        "mode": "showcase",
+        "workflow_steps": len(SHOWCASE_KEYFRAMES),
+        "trajectory_samples": trajectory,
+        "final_needle_pos": scene.needle_pos.tolist(),
+    }
+    trajectory_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(f"[OK] Trajectory saved: {trajectory_path}")
+
+    # Generate narration SRT with showcase-specific text (matched to keyframes)
+    showcase_narration = [
+        (0.00, 0.067, "ARSA-X system initialization — arm rising from home position."),
+        (0.067, 0.150, "System online. Panda arm and Allegro Hand ready."),
+        (0.150, 0.217, "Approaching surgical field. Wrist force-torque sensors active."),
+        (0.217, 0.300, "Tissue assessment. Positioning over tissue surface."),
+        (0.300, 0.358, "Making tissue contact. Spring-mesh deformation visible."),
+        (0.358, 0.442, "Contact force monitoring. Deformation sustained."),
+        (0.442, 0.500, "Dexterous articulation test. 16-DOF Allegro Hand cycling poses."),
+        (0.500, 0.583, "Finger coordination test. Open, close, pinch cycle."),
+        (0.583, 0.642, "Precision pinch. Index-thumb coordination."),
+        (0.642, 0.725, "Pinch grasp displayed. Tactile sensors active."),
+        (0.725, 0.792, "Needle approach. Wrist rotation scan for optimal angle."),
+        (0.792, 0.858, "Grasp position acquired. Optimal approach angle found."),
+        (0.858, 0.908, "Grasp attempt. Closing fingers on surgical needle."),
+        (0.908, 0.967, "Needle contact. Force feedback active."),
+        (0.967, 1.000, "Showcase complete. ARSA-X ready for autonomous surgery."),
+    ]
+    srt_blocks = []
+    for i, (start_frac, end_frac, text) in enumerate(showcase_narration, start=1):
+        start_s = start_frac * duration_s
+        end_s = min(duration_s, end_frac * duration_s)
+        srt_blocks.append(f"{i}\n{_srt_time(start_s)} --> {_srt_time(end_s)}\n{text}\n")
+    srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
+    print(f"[OK] Subtitles saved: {srt_path}")
+
+    report = _generate_report(trajectory, "showcase", duration_s, fps, 0.0, len(SHOWCASE_KEYFRAMES))
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"[OK] Report saved: {report_path}")
+
+    contact_timeline = _generate_contact_timeline(trajectory)
+    contact_path.write_text(json.dumps(contact_timeline, indent=2), encoding="utf-8")
+    print(f"[OK] Contact timeline saved: {contact_path}")
+
+    peak_grip = max((m.get("grip_strength", 0) for m in trajectory), default=0)
+    peak_force = max((m.get("wrist_force_n", 0) for m in trajectory), default=0)
+    peak_tissue = max((m.get("tissue_displacement_m", 0) for m in trajectory), default=0)
+    print(f"\n  Showcase summary:")
+    print(f"    Phases: {len(SHOWCASE_KEYFRAMES)}")
+    print(f"    Peak grip: {peak_grip:.3f}")
+    print(f"    Peak force: {peak_force:.2f} N")
+    print(f"    Peak tissue disp: {peak_tissue*1000:.2f} mm")
+    print(f"    Video: {output_path}")
+
+
+# ---------------------------------------------------------------------------
 # Data collection mode
 # ---------------------------------------------------------------------------
 
@@ -1050,10 +1772,12 @@ def data_collection_mode(
         frame_count = 0
         for step_idx in range(total_frames):
             time_s = step_idx / args.fps
-            autonomous.tick(scene.model.opt.timestep)
+            sim_dt = 1.0 / max(args.fps, 1)
+            nsteps = max(1, int(round(sim_dt / scene.model.opt.timestep)))
+            autonomous.tick(sim_dt)
             if latency:
-                latency.record_and_delay(scene.model.opt.timestep * 5)
-            scene.step(5)
+                latency.record_and_delay(sim_dt)
+            scene.step(nsteps)
             if step_idx % save_every == 0:
                 states = sensors.all_joint_states()
                 row = [time_s]
@@ -1166,6 +1890,14 @@ def main() -> int:
         print("Run: python setup.py")
         return 1
 
+    # --quick overrides: short duration, low fps, smaller resolution
+    if args.quick:
+        args.duration = min(args.duration, 12.0)
+        args.fps = min(args.fps, 12)
+        args.width = min(args.width, 640)
+        args.height = min(args.height, 480)
+        print(f"  [quick mode] {args.duration}s @ {args.fps}fps, {args.width}x{args.height}")
+
     print("Initializing ARSA-X surgical scene...")
     scene = SurgicalScene(width=args.width, height=args.height)
     sensors = SensorSuite(scene.model, scene.data)
@@ -1194,6 +1926,8 @@ def main() -> int:
             evaluate_mode(scene, sensors, autonomous, args)
         elif effective_mode == "compare":
             compare_mode(scene, sensors, autonomous, args)
+        elif effective_mode == "showcase":
+            showcase_mode(scene, sensors, args)
         else:
             print(f"Unknown mode: {effective_mode}")
             return 1

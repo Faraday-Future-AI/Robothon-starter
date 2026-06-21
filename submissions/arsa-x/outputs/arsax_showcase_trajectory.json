@@ -1,0 +1,1025 @@
+{
+  "project": "ARSA-X - Agentic Robotic Surgery Assistant eXtended",
+  "task": "showcase",
+  "duration_s": 12.0,
+  "fps": 12,
+  "frames": 144,
+  "video": "C:\\Users\\Temitope\\Documents\\GitHub\\Robothon-starter\\submissions\\arsa-x\\outputs\\arsax_showcase.mp4",
+  "mode": "showcase",
+  "workflow_steps": 15,
+  "trajectory_samples": [
+    {
+      "time_s": 0.0,
+      "phase": 0.0,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0194,
+      "needle_error_m": 0.46731,
+      "wrist_force_n": 150.0807,
+      "wrist_force_xyz": [
+        -26.422,
+        -48.3993,
+        -139.5836
+      ],
+      "wrist_torque_nm": 3.703,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00185,
+      "tissue_contact_force": 0.00278,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4199631996438092,
+        -0.01997426789760907,
+        0.37880275513715567
+      ]
+    },
+    {
+      "time_s": 0.333,
+      "phase": 0.0278,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0394,
+      "needle_error_m": 0.46893,
+      "wrist_force_n": 212.9449,
+      "wrist_force_xyz": [
+        -19.5756,
+        37.578,
+        -208.6869
+      ],
+      "wrist_torque_nm": 4.3255,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00587,
+      "tissue_contact_force": 0.00031,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.419924017913796,
+        -0.019528277120089175,
+        0.3767226023862906
+      ]
+    },
+    {
+      "time_s": 0.667,
+      "phase": 0.0556,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0396,
+      "needle_error_m": 0.46912,
+      "wrist_force_n": 145.1402,
+      "wrist_force_xyz": [
+        -9.3183,
+        -58.1053,
+        -132.6748
+      ],
+      "wrist_torque_nm": 2.3212,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00786,
+      "tissue_contact_force": 0.0002,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.41942265569032516,
+        -0.0193532819898643,
+        0.3764498549634765
+      ]
+    },
+    {
+      "time_s": 1.0,
+      "phase": 0.0833,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0408,
+      "needle_error_m": 0.46926,
+      "wrist_force_n": 304.3804,
+      "wrist_force_xyz": [
+        -0.8285,
+        25.5645,
+        -303.3038
+      ],
+      "wrist_torque_nm": 6.3047,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0084,
+      "tissue_contact_force": 0.0002,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.41922293813598777,
+        -0.019213835459457124,
+        0.37623426956728406
+      ]
+    },
+    {
+      "time_s": 1.333,
+      "phase": 0.1111,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0397,
+      "needle_error_m": 0.46935,
+      "wrist_force_n": 135.6879,
+      "wrist_force_xyz": [
+        -10.2399,
+        -65.7256,
+        -118.2645
+      ],
+      "wrist_torque_nm": 2.1891,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00682,
+      "tissue_contact_force": 0.00021,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.41903964230963014,
+        -0.019039655348603322,
+        0.3760510166644404
+      ]
+    },
+    {
+      "time_s": 1.667,
+      "phase": 0.1389,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0421,
+      "needle_error_m": 0.4694,
+      "wrist_force_n": 202.9053,
+      "wrist_force_xyz": [
+        -2.2745,
+        12.0226,
+        -202.5361
+      ],
+      "wrist_torque_nm": 3.5161,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00451,
+      "tissue_contact_force": 0.00021,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4188764857164635,
+        -0.018813751633658962,
+        0.37588515311939025
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "phase": 0.1667,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0455,
+      "needle_error_m": 0.46942,
+      "wrist_force_n": 205.2436,
+      "wrist_force_xyz": [
+        -1.835,
+        14.702,
+        -204.7081
+      ],
+      "wrist_torque_nm": 3.5794,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00533,
+      "tissue_contact_force": 0.00021,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4187402486267125,
+        -0.01851772708599387,
+        0.3757224137469875
+      ]
+    },
+    {
+      "time_s": 2.333,
+      "phase": 0.1944,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0397,
+      "needle_error_m": 0.4694,
+      "wrist_force_n": 210.3257,
+      "wrist_force_xyz": [
+        3.444,
+        16.5808,
+        -209.6429
+      ],
+      "wrist_torque_nm": 3.5085,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00798,
+      "tissue_contact_force": 0.00021,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4186382585533269,
+        -0.018131411666465803,
+        0.37554422366510054
+      ]
+    },
+    {
+      "time_s": 2.667,
+      "phase": 0.2222,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0384,
+      "needle_error_m": 0.46937,
+      "wrist_force_n": 214.4711,
+      "wrist_force_xyz": [
+        -3.2886,
+        16.7008,
+        -213.7945
+      ],
+      "wrist_torque_nm": 3.6392,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01033,
+      "tissue_contact_force": 0.0002,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.41858047562108625,
+        -0.01762010340823279,
+        0.375318434396604
+      ]
+    },
+    {
+      "time_s": 3.0,
+      "phase": 0.25,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0435,
+      "needle_error_m": 0.46935,
+      "wrist_force_n": 145.3027,
+      "wrist_force_xyz": [
+        -13.7819,
+        -58.4102,
+        -132.3299
+      ],
+      "wrist_torque_nm": 2.4523,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01422,
+      "tissue_contact_force": 0.00019,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4185843289281817,
+        -0.016921322257549436,
+        0.3749684484678642
+      ]
+    },
+    {
+      "time_s": 3.333,
+      "phase": 0.2778,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0434,
+      "needle_error_m": 0.46946,
+      "wrist_force_n": 195.9975,
+      "wrist_force_xyz": [
+        -0.5923,
+        4.5332,
+        -195.9442
+      ],
+      "wrist_torque_nm": 3.4708,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01329,
+      "tissue_contact_force": 0.00015,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4186408739238621,
+        -0.015980459223514983,
+        0.3743592930473107
+      ]
+    },
+    {
+      "time_s": 3.667,
+      "phase": 0.3056,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0461,
+      "needle_error_m": 0.47396,
+      "wrist_force_n": 203.2053,
+      "wrist_force_xyz": [
+        -2.7463,
+        10.5893,
+        -202.9106
+      ],
+      "wrist_torque_nm": 3.4821,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00857,
+      "tissue_contact_force": 0.0007,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.42040816443850976,
+        -0.013029163631096359,
+        0.3676482025058366
+      ]
+    },
+    {
+      "time_s": 4.0,
+      "phase": 0.3333,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0401,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 139.0745,
+      "wrist_force_xyz": [
+        -7.9275,
+        -57.31,
+        -126.4691
+      ],
+      "wrist_torque_nm": 2.336,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00467,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4203623495253487,
+        -0.013025322755953085,
+        0.367913508654522
+      ]
+    },
+    {
+      "time_s": 4.333,
+      "phase": 0.3611,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0403,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 143.0195,
+      "wrist_force_xyz": [
+        -9.2424,
+        -58.786,
+        -130.0514
+      ],
+      "wrist_torque_nm": 2.3525,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00996,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4203623490025194,
+        -0.013025322761977485,
+        0.36791351138776807
+      ]
+    },
+    {
+      "time_s": 4.667,
+      "phase": 0.3889,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0397,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 142.228,
+      "wrist_force_xyz": [
+        -1.3793,
+        -58.6498,
+        -129.5651
+      ],
+      "wrist_torque_nm": 2.248,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00729,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4203623490025132,
+        -0.013025322761977844,
+        0.3679135113878014
+      ]
+    },
+    {
+      "time_s": 5.0,
+      "phase": 0.4167,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.037,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 138.3163,
+      "wrist_force_xyz": [
+        -4.6864,
+        -71.6306,
+        -118.2307
+      ],
+      "wrist_torque_nm": 2.0913,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01126,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4203623490025132,
+        -0.013025322761977844,
+        0.3679135113878014
+      ]
+    },
+    {
+      "time_s": 5.333,
+      "phase": 0.4444,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0477,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 135.2158,
+      "wrist_force_xyz": [
+        -1.6601,
+        -59.2531,
+        -121.5303
+      ],
+      "wrist_torque_nm": 2.0087,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00911,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4203623490025132,
+        -0.013025322761977844,
+        0.3679135113878014
+      ]
+    },
+    {
+      "time_s": 5.667,
+      "phase": 0.4722,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0438,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 211.951,
+      "wrist_force_xyz": [
+        -0.1031,
+        10.9427,
+        -211.6683
+      ],
+      "wrist_torque_nm": 3.4816,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00936,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.4203623490025132,
+        -0.013025322761977844,
+        0.3679135113878014
+      ]
+    },
+    {
+      "time_s": 6.0,
+      "phase": 0.5,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.056,
+      "needle_error_m": 0.47372,
+      "wrist_force_n": 195.7792,
+      "wrist_force_xyz": [
+        22.1196,
+        13.3534,
+        -194.0667
+      ],
+      "wrist_torque_nm": 3.1713,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00762,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.5,
+      "needle_pos": [
+        0.42036144763735284,
+        -0.013022651919779714,
+        0.36791337961391285
+      ]
+    },
+    {
+      "time_s": 6.333,
+      "phase": 0.5278,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0446,
+      "needle_error_m": 0.47371,
+      "wrist_force_n": 147.1345,
+      "wrist_force_xyz": [
+        1.7215,
+        -59.5626,
+        -134.5284
+      ],
+      "wrist_torque_nm": 2.0532,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00802,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42037539268261903,
+        -0.012986686446837302,
+        0.36791290813110256
+      ]
+    },
+    {
+      "time_s": 6.667,
+      "phase": 0.5556,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0422,
+      "needle_error_m": 0.47364,
+      "wrist_force_n": 136.3325,
+      "wrist_force_xyz": [
+        4.188,
+        -65.7407,
+        -119.3616
+      ],
+      "wrist_torque_nm": 1.829,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02339,
+      "tissue_contact_force": 0.0002,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42038321403060985,
+        -0.012834283680253144,
+        0.36791044452546773
+      ]
+    },
+    {
+      "time_s": 7.0,
+      "phase": 0.5833,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0373,
+      "needle_error_m": 0.47336,
+      "wrist_force_n": 216.8754,
+      "wrist_force_xyz": [
+        5.4759,
+        15.0594,
+        -216.2826
+      ],
+      "wrist_torque_nm": 3.3423,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.02593,
+      "tissue_contact_force": 0.00023,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.420335714035499,
+        -0.01219527005003801,
+        0.36790626222994616
+      ]
+    },
+    {
+      "time_s": 7.333,
+      "phase": 0.6111,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0406,
+      "needle_error_m": 0.4731,
+      "wrist_force_n": 221.505,
+      "wrist_force_xyz": [
+        6.2803,
+        13.8544,
+        -220.9821
+      ],
+      "wrist_torque_nm": 3.4176,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01078,
+      "tissue_contact_force": 0.00021,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42025423881280094,
+        -0.011613545518860194,
+        0.3679090407895268
+      ]
+    },
+    {
+      "time_s": 7.667,
+      "phase": 0.6389,
+      "stage": "system_initializatio",
+      "stage_title": "System Initialization \u2014 Rising from Home",
+      "current_skill": "System Initialization \u2014 Rising from Home",
+      "completed_steps": [
+        "System Initialization \u2014 Rising from Home"
+      ],
+      "grip_strength": 0.0445,
+      "needle_error_m": 0.47299,
+      "wrist_force_n": 308.2937,
+      "wrist_force_xyz": [
+        14.5107,
+        20.6433,
+        -307.2593
+      ],
+      "wrist_torque_nm": 6.2267,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00887,
+      "tissue_contact_force": 0.00019,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.4202134581409626,
+        -0.011372860068777026,
+        0.36791187508422646
+      ]
+    },
+    {
+      "time_s": 8.0,
+      "phase": 0.6667,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0443,
+      "needle_error_m": 0.47293,
+      "wrist_force_n": 129.7679,
+      "wrist_force_xyz": [
+        -6.429,
+        -55.7931,
+        -116.9851
+      ],
+      "wrist_torque_nm": 2.2424,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00901,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.4201952304112622,
+        -0.011234072758005809,
+        0.36791222074831387
+      ]
+    },
+    {
+      "time_s": 8.333,
+      "phase": 0.6944,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0414,
+      "needle_error_m": 0.47289,
+      "wrist_force_n": 57.8637,
+      "wrist_force_xyz": [
+        -1.2759,
+        -3.8464,
+        -57.7217
+      ],
+      "wrist_torque_nm": 0.4597,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00761,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.4201817366593754,
+        -0.011126628755136947,
+        0.3679125298249517
+      ]
+    },
+    {
+      "time_s": 8.667,
+      "phase": 0.7222,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0454,
+      "needle_error_m": 0.47285,
+      "wrist_force_n": 147.5985,
+      "wrist_force_xyz": [
+        6.1717,
+        -58.3113,
+        -135.4512
+      ],
+      "wrist_torque_nm": 1.9235,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00736,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42017125497231733,
+        -0.011045003368539403,
+        0.3679127297670031
+      ]
+    },
+    {
+      "time_s": 9.0,
+      "phase": 0.75,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0437,
+      "needle_error_m": 0.47279,
+      "wrist_force_n": 210.418,
+      "wrist_force_xyz": [
+        8.3624,
+        6.7391,
+        -210.1437
+      ],
+      "wrist_torque_nm": 3.1655,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.015,
+      "tissue_contact_force": 0.00019,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.420162658863591,
+        -0.010916930341471447,
+        0.3679115599270146
+      ]
+    },
+    {
+      "time_s": 9.333,
+      "phase": 0.7778,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0393,
+      "needle_error_m": 0.47276,
+      "wrist_force_n": 221.7203,
+      "wrist_force_xyz": [
+        5.9642,
+        11.3336,
+        -221.3501
+      ],
+      "wrist_torque_nm": 3.2167,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00862,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42014698888018803,
+        -0.010830008289769391,
+        0.3679131307022023
+      ]
+    },
+    {
+      "time_s": 9.667,
+      "phase": 0.8056,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0418,
+      "needle_error_m": 0.47274,
+      "wrist_force_n": 57.9963,
+      "wrist_force_xyz": [
+        0.4334,
+        -3.8295,
+        -57.8681
+      ],
+      "wrist_torque_nm": 0.4948,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00972,
+      "tissue_contact_force": 0.00018,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42014415821705847,
+        -0.010800069010225444,
+        0.36791323196186365
+      ]
+    },
+    {
+      "time_s": 10.0,
+      "phase": 0.8333,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0394,
+      "needle_error_m": 0.47274,
+      "wrist_force_n": 208.9375,
+      "wrist_force_xyz": [
+        13.4698,
+        4.8549,
+        -208.4463
+      ],
+      "wrist_torque_nm": 3.0292,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01277,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.4201425737927619,
+        -0.010784323227131631,
+        0.36791346914194417
+      ]
+    },
+    {
+      "time_s": 10.333,
+      "phase": 0.8611,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0398,
+      "needle_error_m": 0.47273,
+      "wrist_force_n": 217.9201,
+      "wrist_force_xyz": [
+        7.5948,
+        14.262,
+        -217.3203
+      ],
+      "wrist_torque_nm": 3.2866,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.00859,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.42015323306102176,
+        -0.010774113929600176,
+        0.36791333420504196
+      ]
+    },
+    {
+      "time_s": 10.667,
+      "phase": 0.8889,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0401,
+      "needle_error_m": 0.47273,
+      "wrist_force_n": 223.4483,
+      "wrist_force_xyz": [
+        15.5722,
+        10.6525,
+        -222.6503
+      ],
+      "wrist_torque_nm": 3.1846,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01014,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.25,
+      "needle_pos": [
+        0.4201664211177223,
+        -0.010765531456972836,
+        0.36791338548647323
+      ]
+    },
+    {
+      "time_s": 11.0,
+      "phase": 0.9167,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0376,
+      "needle_error_m": 0.47272,
+      "wrist_force_n": 207.0886,
+      "wrist_force_xyz": [
+        5.1993,
+        3.0144,
+        -207.0014
+      ],
+      "wrist_torque_nm": 3.0884,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.0122,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.0,
+      "needle_pos": [
+        0.42017503545644824,
+        -0.010764745755040786,
+        0.36791346693001015
+      ]
+    },
+    {
+      "time_s": 11.333,
+      "phase": 0.9444,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0455,
+      "needle_error_m": 0.47272,
+      "wrist_force_n": 137.5041,
+      "wrist_force_xyz": [
+        9.2529,
+        -57.2729,
+        -124.6658
+      ],
+      "wrist_torque_nm": 1.6788,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01526,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.0,
+      "needle_pos": [
+        0.42017908019196604,
+        -0.010764310797482747,
+        0.3679134806841515
+      ]
+    },
+    {
+      "time_s": 11.667,
+      "phase": 0.9722,
+      "stage": "system_online_\u2014_pand",
+      "stage_title": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "current_skill": "System Online \u2014 Panda Arm + Allegro Hand Ready",
+      "completed_steps": [
+        "System Online \u2014 Panda Arm + Allegro Hand Ready"
+      ],
+      "grip_strength": 0.0392,
+      "needle_error_m": 0.47272,
+      "wrist_force_n": 149.3255,
+      "wrist_force_xyz": [
+        5.2021,
+        -60.6258,
+        -136.3656
+      ],
+      "wrist_torque_nm": 1.8834,
+      "force_status": "critical",
+      "tissue_displacement_m": 0.01771,
+      "tissue_contact_force": 0.00017,
+      "task_completion": 0.0,
+      "needle_pos": [
+        0.4201856139773524,
+        -0.010762362530900637,
+        0.3679134187773827
+      ]
+    }
+  ],
+  "final_needle_pos": [
+    0.4202010830271373,
+    -0.01061166702388061,
+    0.36790943657423736
+  ]
+}

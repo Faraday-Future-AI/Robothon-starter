@@ -145,31 +145,48 @@ class ResidualSurgicalController:
 
         # --- Skill-specific residual logic ---
 
-        if skill_name in ("GraspNeedle",):
-            # Grasp: grip force residual + slip detection
+        if skill_name in ("grasp_needle", "finger_gait"):
+            # Grasp/Gait: grip force residual + slip detection
+            # Uses per-finger tactile feedback for differential grip analysis
             grip_correction = self._compute_grip_residual(wrist_force_mag)
             if grip_correction != 0.0:
                 # Apply grip correction via wrist rotation (joint7)
                 corrections["joint7"] = grip_correction * 0.3
+            # Tactile-guided grip balancing: if index/thumb force ratio is
+            # unbalanced, apply a small corrective torque via thumb joints
+            grip_dist = self.sensors.grasp_force_distribution()
+            if grip_dist.get("index", 0) > 0.6:
+                # Index applying too much force — ease off slightly
+                corrections["joint7"] = corrections.get("joint7", 0.0) + 0.01
+            elif grip_dist.get("thumb", 0) > 0.6:
+                # Thumb dominant — reinforce index
+                corrections["joint7"] = corrections.get("joint7", 0.0) - 0.01
 
-        elif skill_name in ("StabilizeTissue",):
+        elif skill_name in ("stabilize_tissue",):
             # Stabilize: force-limited positioning to maintain safe contact
             if wrist_force_mag > 4.0:
                 # Too much force — back off slightly via joint6 (wrist elevation)
                 corrections["joint6"] = -0.02 * (wrist_force_mag - 4.0)
 
-        elif skill_name in ("OrientNeedle", "InsertNeedle"):
+        elif skill_name in ("orient_needle", "insert_needle"):
             # Orient/Insert: visual-servo approximation via needle position error
             needle_correction = self._compute_needle_servo_residual()
             for jn, val in needle_correction.items():
                 corrections[jn] = val
+            # Tactile-guarded insertion: if thumb force exceeds threshold,
+            # slightly reduce insertion speed (back off via joint4)
+            thumb_force = self.sensors.finger_force("thumb")
+            if thumb_force is not None:
+                thumb_mag = float(np.linalg.norm(thumb_force))
+                if thumb_mag > 8.0:
+                    corrections["joint4"] = corrections.get("joint4", 0.0) - 0.008
 
-        elif skill_name in ("PullSuture",):
+        elif skill_name in ("pull_suture",):
             # Pull: maintain tension while avoiding excessive force
             if wrist_force_mag > 5.0:
                 corrections["joint2"] = -0.01 * (wrist_force_mag - 5.0)
 
-        elif skill_name in ("TieKnot",):
+        elif skill_name in ("tie_knot",):
             # Knot tying: small oscillations to tension the knot
             time_s = float(self.data.time)
             corrections["joint7"] = 0.005 * np.sin(time_s * 4.0)

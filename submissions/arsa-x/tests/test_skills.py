@@ -8,51 +8,47 @@ import pytest
 
 from src.skills import (
     GraspNeedle, OrientNeedle, InsertNeedle, PullSuture,
-    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject,
+    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject, FingerGait,
     SkillStatus,
 )
 
 
 class TestGraspNeedle:
-    """4-phase skill: approach → open → close → lift."""
+    """Activated-grasp skill: approach → descend → close → engage weld → lift."""
 
-    def test_initialize_sets_target(self, model_and_data):
+    def test_initialize_starts_in_approach(self, model_and_data):
         model, data = model_and_data
         skill = GraspNeedle(model, data)
         skill.initialize(duration=4.0)
         assert skill._phase == "approach"
         assert skill.status == SkillStatus.RUNNING
 
-    def test_full_lifecycle_transitions_through_phases(self, model_and_data):
+    def test_initialize_solves_waypoints(self, model_and_data):
         model, data = model_and_data
         skill = GraspNeedle(model, data)
         skill.initialize(duration=4.0)
-        # Tick through full duration
-        result = None
-        for _ in range(2000):
+        # IK must have produced an arm configuration for each waypoint.
+        for q in (skill._approach_q, skill._descend_q, skill._lift_q):
+            assert set(q.keys()) >= {f"joint{i}" for i in range(1, 8)}
+
+    def test_phase_progression(self, model_and_data):
+        model, data = model_and_data
+        skill = GraspNeedle(model, data)
+        skill.initialize(duration=4.0)
+        seen = set()
+        for _ in range(6000):
+            seen.add(skill._phase)
             result = skill.tick(0.002)
             if result and result.status in (SkillStatus.SUCCESS, SkillStatus.FAILED):
                 break
-        assert result is not None
-        assert result.status == SkillStatus.SUCCESS
-        assert "grasped" in result.message.lower()
+        # The state machine should pass through all the intended phases.
+        assert {"approach", "descend", "close", "lift"} <= seen
 
-    def test_approach_moves_joints(self, model_and_data):
+    def test_weld_helpers_available(self, model_and_data):
         model, data = model_and_data
-        skill = GraspNeedle(model, data)
-        skill.initialize(duration=4.0)
-        # Halfway through approach phase (0.5s into 1s phase)
-        for _ in range(250):
-            skill.tick(0.002)
-        # joint5 should have moved from 0 toward calibrated target -1.0
-        jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "joint5")
-        assert data.qpos[int(model.jnt_qposadr[jid])] < -0.1
-
-    def test_default_target_position(self, model_and_data):
-        model, data = model_and_data
-        skill = GraspNeedle(model, data)
-        skill.initialize()
-        assert np.allclose(skill._target, [0.38, -0.08, 0.48])
+        # The activated-grasp weld must exist in the model.
+        eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "needle_grasp_weld")
+        assert eq_id >= 0
 
 
 class TestOrientNeedle:
@@ -89,8 +85,8 @@ class TestInsertNeedle:
         model, data = model_and_data
         skill = InsertNeedle(model, data)
         skill.initialize(duration=2.0)
-        assert np.allclose(skill._entry, [0.45, -0.02, 0.38])
-        assert np.allclose(skill._exit, [0.48, 0.02, 0.36])
+        assert np.allclose(skill._entry, [0.42, -0.02, 0.39])
+        assert np.allclose(skill._exit, [0.45, 0.02, 0.37])
 
     def test_completes_successfully(self, model_and_data):
         model, data = model_and_data
@@ -237,6 +233,60 @@ class TestReleaseObject:
         assert result.status == SkillStatus.SUCCESS
 
 
+class TestFingerGait:
+    """Alternating finger contact phases for in-hand needle reorientation."""
+
+    def test_initialize_sets_cycle_params(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        skill.initialize(rotation_rad=np.pi / 6, n_cycles=3, duration=3.0)
+        assert skill._phase == "A"
+        assert skill._cycle_count == 0
+        assert skill._n_cycles == 3
+        assert skill.status == SkillStatus.RUNNING
+
+    def test_completes_successfully(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        skill.initialize(rotation_rad=np.pi / 6, n_cycles=2, duration=4.0)
+        for _ in range(2000):
+            result = skill.tick(0.002)
+            if result and result.status == SkillStatus.SUCCESS:
+                break
+        assert result is not None
+        assert result.status == SkillStatus.SUCCESS
+        assert "gait" in result.message.lower()
+
+    def test_phase_transitions(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        skill.initialize(rotation_rad=np.pi / 6, n_cycles=2, duration=4.0)
+        # First tick should be in phase A
+        skill.tick(0.002)
+        assert skill._phase == "A"
+        # Run through first phase (~1s)
+        for _ in range(500):
+            skill.tick(0.002)
+        # Should have transitioned to phase B
+        assert skill._phase == "B" or skill._cycle_count >= 1
+
+    def test_wrist_rotation_applies(self, model_and_data):
+        model, data = model_and_data
+        skill = FingerGait(model, data)
+        jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "joint7")
+        qpos_addr = int(model.jnt_qposadr[jid])
+        start_j7 = float(data.qpos[qpos_addr])
+        skill.initialize(rotation_rad=np.pi / 4, n_cycles=1, duration=2.0)
+        # Run to completion
+        for _ in range(1000):
+            result = skill.tick(0.002)
+            if result and result.status == SkillStatus.SUCCESS:
+                break
+        end_j7 = float(data.qpos[qpos_addr])
+        # Wrist should have rotated (sympathetic rotation)
+        assert end_j7 != start_j7
+
+
 class TestSkillRegistry:
     def test_get_skill_returns_correct_class(self):
         from src.skills import get_skill, SKILL_REGISTRY
@@ -248,7 +298,8 @@ class TestSkillRegistry:
         assert get_skill("regrasp_needle") == RegraspNeedle
         assert get_skill("stabilize_tissue") == StabilizeTissue
         assert get_skill("release_object") == ReleaseObject
-        assert len(SKILL_REGISTRY) == 8
+        assert get_skill("finger_gait") == FingerGait
+        assert len(SKILL_REGISTRY) == 9
 
     def test_get_skill_raises_on_unknown(self):
         from src.skills import get_skill

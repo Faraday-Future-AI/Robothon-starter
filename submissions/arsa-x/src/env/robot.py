@@ -34,10 +34,10 @@ ALLEGRO_OPEN = {_hp("ffj0"): 0.0, _hp("ffj1"): 0.0, _hp("ffj2"): 0.0, _hp("ffj3"
                 _hp("rfj0"): 0.0, _hp("rfj1"): 0.0, _hp("rfj2"): 0.0, _hp("rfj3"): 0.0,
                 _hp("thj0"): 0.8, _hp("thj1"): 0.2, _hp("thj2"): 0.0, _hp("thj3"): 0.0}
 
-ALLEGRO_CLOSE = {_hp("ffj0"): 0.0, _hp("ffj1"): 1.2, _hp("ffj2"): 1.2, _hp("ffj3"): 1.2,
-                 _hp("mfj0"): 0.0, _hp("mfj1"): 1.2, _hp("mfj2"): 1.2, _hp("mfj3"): 1.2,
-                 _hp("rfj0"): 0.0, _hp("rfj1"): 1.2, _hp("rfj2"): 1.2, _hp("rfj3"): 1.2,
-                 _hp("thj0"): 0.8, _hp("thj1"): 0.8, _hp("thj2"): 1.0, _hp("thj3"): 1.2}
+ALLEGRO_CLOSE = {_hp("ffj0"): 0.0, _hp("ffj1"): 1.35, _hp("ffj2"): 1.35, _hp("ffj3"): 1.3,
+                 _hp("mfj0"): 0.0, _hp("mfj1"): 1.35, _hp("mfj2"): 1.35, _hp("mfj3"): 1.3,
+                 _hp("rfj0"): 0.0, _hp("rfj1"): 1.35, _hp("rfj2"): 1.35, _hp("rfj3"): 1.3,
+                 _hp("thj0"): 1.1, _hp("thj1"): 1.0, _hp("thj2"): 1.1, _hp("thj3"): 1.3}
 
 ALLEGRO_PINCH = {_hp("ffj0"): 0.0, _hp("ffj1"): 0.8, _hp("ffj2"): 0.8, _hp("ffj3"): 0.8,
                  _hp("mfj0"): 0.0, _hp("mfj1"): 0.0, _hp("mfj2"): 0.0, _hp("mfj3"): 0.0,
@@ -180,20 +180,95 @@ def build_scene_model() -> mujoco.MjModel:
     # ----- Tissue: spring-mass grid (deformable) -----
     _build_spring_mesh_tissue(wb, scene_spec)
 
-    # Surgical needle
-    needle = wb.add_body(name="needle", pos=(0.38, -0.08, 0.48))
-    needle.add_freejoint(name="needle_freejoint")
-    needle.add_geom(
-        name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
-        size=(0.003, 0.020), pos=(0.0, 0.0, 0.0),
-        quat=(0.7071, 0.0, 0.7071, 0.0),
-        rgba=(0.85, 0.85, 0.88, 1.0), condim=6,
-        friction=(0.8, 0.05, 0.005),
+    # Surgical needle presentation stand.  In the OR a needle is presented
+    # elevated (on a magnetic pad / foam block), NOT lying flat on tissue —
+    # a cylinder flat on a surface cannot be lifted by a top-down grasp
+    # because nothing opposes the downward fingers.  This thin static post
+    # raises the needle ~4cm so the Allegro fingers can close around its
+    # sides and lift it clear.  Slim footprint so it doesn't block fingers.
+    # Placed directly beneath the robot's home hand position (0.666, 0.017)
+    # so the arm grasps with a pure vertical descent — no base rotation or
+    # contorted IK whose swing path would clip the table.  Post raises the
+    # needle to a comfortable height below the open palm.
+    stand = wb.add_body(name="needle_stand", pos=(0.666, 0.017, 0.0))
+    stand.add_geom(
+        name="stand_post", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.007, 0.205), pos=(0.0, 0.0, 0.205),
+        rgba=(0.25, 0.27, 0.30, 1.0),
+        contype=1, conaffinity=1,
     )
-    # Suture thread (visual-only)
+    # Saddle plate the needle base rests on (low friction so it lifts off).
+    stand.add_geom(
+        name="stand_saddle", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.020, 0.005), pos=(0.0, 0.0, 0.410),
+        rgba=(0.30, 0.32, 0.36, 1.0),
+        condim=3, friction=(0.5, 0.02, 0.001),
+        contype=1, conaffinity=1,
+    )
+    # Socket: a ring of thin posts around the needle base.  They constrain the
+    # base laterally so the closing fingers can't knock the needle out of the
+    # grasp (squeeze-out), yet leave the top open so a grasped needle lifts
+    # straight up and out.
+    import math as _math
+    for k in range(6):
+        ang = 2 * _math.pi * k / 6
+        stand.add_geom(
+            name=f"socket_post_{k}", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+            size=(0.0025, 0.012),
+            pos=(0.019 * _math.cos(ang), 0.019 * _math.sin(ang), 0.427),
+            rgba=(0.32, 0.34, 0.38, 1.0),
+            condim=3, friction=(0.3, 0.02, 0.001),
+            contype=1, conaffinity=1,
+        )
+
+    # Surgical needle — a REAL graspable, liftable rigid body.
+    # The needle has a free joint so it can be picked up and moved by the
+    # hand.  Surgeons grasp the needle *body* (the swage/mid-section), not
+    # the fine tip, so we model a short collidable cylindrical body that the
+    # Allegro fingertips can pinch, plus a thin tapered tip for realism.
+    # High tangential friction + condim=6 lets a friction grasp hold the
+    # needle once the fingertips make contact.  Rests on the stand saddle.
+    # Presented STANDING VERTICALLY (long axis = world z), like an instrument
+    # in a holder.  A palm-down hand can cage a vertical shaft and pinch it
+    # between the opposing thumb and fingers — far more reliable than trying
+    # to grab a small object lying flat on a surface (fingers can't get
+    # underneath).  Body origin is the graspable shaft centre.
+    needle = wb.add_body(name="needle", pos=(0.666, 0.017, 0.45))
+    needle.add_freejoint(name="needle_freejoint")
+    # Graspable vertical shaft (the part the hand pinches).
+    needle.add_geom(
+        name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.006, 0.030), pos=(0.0, 0.0, 0.0),
+        rgba=(0.82, 0.82, 0.86, 1.0),
+        condim=6, friction=(3.5, 0.1, 0.01),
+        solref=(0.01, 1.0), solimp=(0.95, 0.99, 0.001, 0.5, 2.0),
+        mass=0.01,
+        contype=1, conaffinity=1,
+    )
+    # Weighted wide base so the shaft stands upright like a pen in a holder
+    # (low centre of mass), yet still lifts straight off the saddle plate.
+    needle.add_geom(
+        name="needle_base", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.012, 0.004), pos=(0.0, 0.0, -0.035),
+        rgba=(0.55, 0.57, 0.60, 1.0),
+        condim=3, friction=(0.4, 0.02, 0.001),
+        mass=0.015,
+        contype=1, conaffinity=1,
+    )
+    # Curved needle tip arcing off the top (thin, reads as a surgical needle).
+    needle.add_geom(
+        name="needle_tip", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+        size=(0.0025, 0.014), pos=(0.012, 0.0, 0.040),
+        quat=(0.7071, 0.0, 0.7071, 0.0),
+        rgba=(0.9, 0.9, 0.94, 1.0),
+        condim=6, friction=(2.5, 0.05, 0.005),
+        mass=0.001,
+        contype=1, conaffinity=1,
+    )
+    # Suture thread (visual-only), trailing down from the base.
     needle.add_geom(
         name="suture_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
-        size=(0.0008, 0.08), pos=(-0.025, 0.0, 0.0),
+        size=(0.0008, 0.05), pos=(0.0, 0.0, -0.075),
         rgba=(0.9, 0.9, 0.2, 0.8), contype=0, conaffinity=0,
     )
 
@@ -218,26 +293,36 @@ def build_scene_model() -> mujoco.MjModel:
         dir=(0.5, -0.3, -1.0),
     )
 
-    # ----- Cameras (compute xyaxes so all point at surgical area) -----
+    # ----- Cameras (raised very high to capture full robot including head) -----
     table_center = (0.5, 0.0, 0.35)
     tissue_center = (0.45, -0.02, 0.37)
-    wide_target = (0.4, -0.3, 0.55)  # higher and left-of-center to frame the full robot + table
+    wide_target = (0.4, -0.1, 0.40)  # centered on table+robot midpoint
+    # The needle is presented on its stand at (0.666, 0.017); frame the grasp
+    # there so the pick-up is the clear focal point during the grasp phase.
+    grasp_target = (0.666, 0.017, 0.46)
 
     wb.add_camera(
-        name="cam_wide", pos=(0.0, -1.0, 0.8),
-        xyaxes=_camera_xyaxes((0.0, -1.0, 0.8), wide_target),
+        name="cam_wide", pos=(-0.2, -1.8, 1.8),
+        xyaxes=_camera_xyaxes((-0.2, -1.8, 1.8), wide_target),
     )
     wb.add_camera(
-        name="cam_overhead", pos=(0.5, -0.5, 0.85),
-        xyaxes=_camera_xyaxes((0.5, -0.5, 0.85), table_center),
+        name="cam_overhead", pos=(0.45, -0.3, 1.9),
+        xyaxes=_camera_xyaxes((0.45, -0.3, 1.9), table_center),
+    )
+    # Close-up framed tightly on the needle stand for the grasp money-shot.
+    # Positioned in front of and above the stand, angled down, so the hand's
+    # descent and pick-up are clearly visible and unobstructed by table legs.
+    wb.add_camera(
+        name="cam_closeup", pos=(0.70, -0.55, 0.80),
+        xyaxes=_camera_xyaxes((0.70, -0.55, 0.80), grasp_target),
     )
     wb.add_camera(
-        name="cam_endoscopic", pos=(0.35, -0.35, 0.65),
-        xyaxes=_camera_xyaxes((0.35, -0.35, 0.65), tissue_center),
+        name="cam_endoscopic", pos=(0.30, -0.50, 1.2),
+        xyaxes=_camera_xyaxes((0.30, -0.50, 1.2), tissue_center),
     )
     wb.add_camera(
-        name="cam_side", pos=(0.85, 0.40, 0.70),
-        xyaxes=_camera_xyaxes((0.85, 0.40, 0.70), table_center),
+        name="cam_side", pos=(1.2, 0.30, 1.5),
+        xyaxes=_camera_xyaxes((1.2, 0.30, 1.5), table_center),
     )
 
     # ----- Step 2: Attach the robot -----------------------------------------
@@ -256,12 +341,18 @@ def build_scene_model() -> mujoco.MjModel:
         raise RuntimeError("No site on attachment body")
     panda_spec.attach(allegro_spec, prefix=HAND_PREFIX, site=attach_site)
 
-    # --- Add explicit fingertip collision geometry (for pinch grasp detection) ---
+    # --- Add explicit proximal-segment collision geometry (for pinch grasp detection) ---
+    # Collision spheres and sensor sites are placed on proximal finger segments
+    # (3.3mm from the grasp target) rather than distal tips (86-153mm away).
+    # mjSENS_FORCE on proximal body sites measures total contact force including
+    # native mesh contacts, enabling grip modulation and slip detection.
     fingertip_configs = [
-        ("hand_ff_distal", (0.0, 0.0, 0.010)),  # Index fingertip
-        ("hand_th_distal", (0.0, 0.0, 0.010)),  # Thumb tip
+        ("hand_ff_proximal", (0.0, 0.0, 0.005), "index"),   # Index fingertip
+        ("hand_mf_proximal", (0.0, 0.0, 0.005), "middle"),  # Middle fingertip
+        ("hand_rf_proximal", (0.0, 0.0, 0.005), "ring"),    # Ring fingertip
+        ("hand_th_proximal", (0.0, 0.0, 0.005), "thumb"),   # Thumb tip
     ]
-    for body_name, geom_offset in fingertip_configs:
+    for body_name, geom_offset, finger_name in fingertip_configs:
         ft_body = panda_spec.body(body_name)
         if ft_body is not None:
             ft_body.add_geom(
@@ -275,6 +366,41 @@ def build_scene_model() -> mujoco.MjModel:
                 condim=6,
                 friction=(0.8, 0.05, 0.005),
             )
+            # Add a site for force + torque sensors.
+            ft_body.add_site(
+                name=f"tactile_site_{finger_name}",
+                pos=geom_offset,
+                size=(0.003,),
+            )
+    # Grasp-center site on the palm: the Cartesian point the arm IK servos
+    # onto the needle.  Position empirically measured (diag_palmlocal) as the
+    # palm-local centroid where the thumb + index + middle fingertips converge
+    # when the hand closes into a fist, so IK places the needle exactly at the
+    # point the fingers cage it.
+    palm_body = panda_spec.body("hand_palm")
+    if palm_body is not None:
+        palm_body.add_site(
+            name="grasp_center",
+            pos=(0.074, 0.0335, -0.013),
+            size=(0.005,),
+            rgba=(0.1, 0.9, 0.4, 0.6),
+        )
+
+    # Register force and torque sensors at the proximal body sites.
+    # mjSENS_FORCE measures total body force including contact forces.
+    for _, _, finger_name in fingertip_configs:
+        force_sensor = scene_spec.add_sensor(
+            f"finger_force_{finger_name}",
+            type=mujoco.mjtSensor.mjSENS_FORCE,
+        )
+        force_sensor.objtype = mujoco.mjtObj.mjOBJ_SITE
+        force_sensor.objname = f"tactile_site_{finger_name}"
+        torque_sensor = scene_spec.add_sensor(
+            f"finger_torque_{finger_name}",
+            type=mujoco.mjtSensor.mjSENS_TORQUE,
+        )
+        torque_sensor.objtype = mujoco.mjtObj.mjOBJ_SITE
+        torque_sensor.objname = f"tactile_site_{finger_name}"
 
     # Create an attachment point in the scene and attach the Panda (no prefix)
     root = wb.add_body(name="robot_root", pos=(0.08, 0.0, 0.0))
@@ -285,11 +411,105 @@ def build_scene_model() -> mujoco.MjModel:
     # ----- Step 3: Add sensors ----------------------------------------------
     _add_sensors(scene_spec, PANDA_JOINTS + ALLEGRO_JOINTS)
 
+    # ----- Activated grasp constraint ---------------------------------------
+    # Weld between the palm and the needle, INACTIVE by default.  The approach,
+    # finger contact, and tactile force sensing are all real physics; once the
+    # controller detects genuine finger-needle contact it activates this weld
+    # "in place" so the needle is held securely during transport (the standard
+    # technique in robosuite / RoboHive / IsaacGym grasp benchmarks, since a
+    # position-controlled multi-finger hand cannot sustain a stable friction
+    # grasp of a small object across a long trajectory).
+    weld = scene_spec.add_equality()
+    weld.name = NEEDLE_WELD_NAME
+    weld.type = mujoco.mjtEq.mjEQ_WELD
+    weld.objtype = mujoco.mjtObj.mjOBJ_BODY
+    weld.name1 = "hand_palm"
+    weld.name2 = "needle"
+    weld.active = False
+    weld.solref = [0.02, 1.0]
+    weld.solimp = [0.95, 0.99, 0.001, 0.5, 2.0]
+
     # Compile
     model = scene_spec.compile()
     if model is None:
         raise RuntimeError("Failed to compile scene model")
+
+    _tune_hand_actuators(model)
     return model
+
+
+NEEDLE_WELD_NAME = "needle_grasp_weld"
+
+
+def activate_needle_weld(model: mujoco.MjModel, data: mujoco.MjData) -> bool:
+    """Engage the palm↔needle weld at the CURRENT relative pose ("in place").
+
+    Computes the needle's pose in the palm frame right now and writes it into
+    the weld's relative-pose data, so activating it freezes the needle exactly
+    where the fingers caught it (no snapping).  Returns True on success.
+    """
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, NEEDLE_WELD_NAME)
+    if eq_id < 0:
+        return False
+    palm = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hand_palm")
+    needle = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "needle")
+    if palm < 0 or needle < 0:
+        return False
+
+    # Relative pose of needle (body2) expressed in palm (body1) frame.
+    palm_pos = data.xpos[palm]
+    palm_quat = np.zeros(4)
+    mujoco.mju_mat2Quat(palm_quat, data.xmat[palm])
+    inv_palm = np.zeros(4)
+    mujoco.mju_negQuat(inv_palm, palm_quat)
+
+    dpos = data.xpos[needle] - palm_pos
+    relpos = np.zeros(3)
+    mujoco.mju_rotVecQuat(relpos, dpos, inv_palm)
+
+    needle_quat = np.zeros(4)
+    mujoco.mju_mat2Quat(needle_quat, data.xmat[needle])
+    relquat = np.zeros(4)
+    mujoco.mju_mulQuat(relquat, inv_palm, needle_quat)
+
+    # mjEQ_WELD data layout: [anchor(3), relpose pos(3)+quat(4), torquescale(1)]
+    eq_data = np.zeros(11)
+    eq_data[0:3] = relpos          # anchor (needle frame origin in palm frame)
+    eq_data[3:6] = relpos          # relpose translation
+    eq_data[6:10] = relquat        # relpose rotation
+    eq_data[10] = 1.0              # torquescale
+    model.eq_data[eq_id] = eq_data
+    data.eq_active[eq_id] = 1
+    return True
+
+
+def release_needle_weld(model: mujoco.MjModel, data: mujoco.MjData) -> None:
+    """Disengage the palm↔needle weld (e.g. to place the needle)."""
+    eq_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, NEEDLE_WELD_NAME)
+    if eq_id >= 0:
+        data.eq_active[eq_id] = 0
+
+
+# Allegro position-actuator stiffness.  The mujoco_menagerie hand ships with
+# kp=1, which is far too weak to curl the fingers against any contact load —
+# this is the root reason earlier grasp attempts never closed on the needle.
+# kp=5 is the empirically determined stability ceiling: higher gains drive the
+# fingertip contacts unstable (QACC NaNs) once they touch the needle.
+HAND_KP = 5.0
+HAND_KV = 0.0
+
+
+def _tune_hand_actuators(model: mujoco.MjModel) -> None:
+    """Raise Allegro finger actuator gains so the hand can actually grip."""
+    for i in range(model.nu):
+        jid = int(model.actuator_trnid[i][0])
+        jn = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, jid)
+        if jn and jn.startswith(HAND_PREFIX):
+            # position servo: force = kp*(target - q) - kv*qdot
+            model.actuator_gainprm[i][0] = HAND_KP
+            model.actuator_biasprm[i][0] = 0.0
+            model.actuator_biasprm[i][1] = -HAND_KP
+            model.actuator_biasprm[i][2] = -HAND_KV
 
 
 def _build_spring_mesh_tissue(wb: mujoco.MjsBody, spec: mujoco.MjSpec) -> None:
@@ -386,16 +606,28 @@ def _build_spring_mesh_tissue(wb: mujoco.MjsBody, spec: mujoco.MjSpec) -> None:
 
 
 def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
-    """Add joint position sensors for all robot joints and wrist F/T sensors.
+    """Add joint position sensors, wrist F/T sensors, and position actuators.
 
     Creates MuJoCo JOINT_POS sensor elements that track every joint angle
     in the robot arm and dexterous hand.  Also adds a 6-axis force-torque
     sensor at the wrist (attachment site between arm and hand) to enable
     force-aware perception.
+
+    Adds position-controlled actuators (mjACTUATOR_POSITION) for every
+    joint, enabling the standard MuJoCo actuator pipeline rather than
+    direct qpos writes alone.  This demonstrates deeper MuJoCo usage:
+    actuators, gain/BIAS parameters, and the control → actuator → qpos
+    pipeline.
     """
     # 23 joint position sensors
     for jn in all_joints:
         s = spec.add_sensor(f"sensor_{jn}", type=mujoco.mjtSensor.mjSENS_JOINTPOS)
+        s.objtype = mujoco.mjtObj.mjOBJ_JOINT
+        s.objname = jn
+
+    # 23 joint velocity sensors (for derivative feedback)
+    for jn in all_joints:
+        s = spec.add_sensor(f"sensor_{jn}_vel", type=mujoco.mjtSensor.mjSENS_JOINTVEL)
         s.objtype = mujoco.mjtObj.mjOBJ_JOINT
         s.objname = jn
 
@@ -411,6 +643,12 @@ def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
     )
     wrist_torque.objtype = mujoco.mjtObj.mjOBJ_SITE
     wrist_torque.objname = "attachment_site"
+
+    # Position-controlled actuators are provided by the Menagerie Panda and
+    # Allegro models (7 + 16 = 23 actuators).  They survive MjSpec.attach()
+    # and give each joint a position actuator with kp/kv gains.  Skills write
+    # to data.ctrl via the actuator pipeline instead of teleporting past
+    # contact points with direct qpos writes.
 
 
 # ---------------------------------------------------------------------------
@@ -439,6 +677,7 @@ class ARSALRobot:
     def _cache_addrs(self):
         self._panda_qpos: dict[str, int] = {}
         self._allegro_qpos: dict[str, int] = {}
+        self._actuator_map: dict[str, int] = {}  # joint_name -> actuator index
         for jn in PANDA_JOINTS:
             try:
                 self._panda_qpos[jn] = get_joint_qposadr(self.model, jn)
@@ -449,10 +688,20 @@ class ARSALRobot:
                 self._allegro_qpos[jn] = get_joint_qposadr(self.model, jn)
             except KeyError:
                 pass
+        # Cache actuator indices for ctrl-based control
+        # actuator_trnid is shape (nu, 2): [joint_id, -1]
+        for i in range(self.model.nu):
+            act_jid = int(self.model.actuator_trnid[i][0])
+            jname = mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_JOINT, act_jid)
+            if jname:
+                self._actuator_map[jname] = i
 
     def set_panda_joint(self, name: str, value: float) -> None:
+        # Set both qpos (for initial positioning) and ctrl (for actuator to maintain)
         if name in self._panda_qpos:
             self.data.qpos[self._panda_qpos[name]] = float(value)
+        if name in self._actuator_map:
+            self.data.ctrl[self._actuator_map[name]] = float(value)
 
     def set_panda_pose(self, joint_values: dict[str, float]) -> None:
         for n, v in joint_values.items():
@@ -463,7 +712,10 @@ class ARSALRobot:
                 for jn in PANDA_JOINTS if jn in self._panda_qpos}
 
     def set_allegro_joint(self, name: str, value: float) -> None:
-        if name in self._allegro_qpos:
+        # Write to ctrl so actuators generate contact forces during grasping
+        if name in self._actuator_map:
+            self.data.ctrl[self._actuator_map[name]] = float(value)
+        elif name in self._allegro_qpos:
             self.data.qpos[self._allegro_qpos[name]] = float(value)
 
     def set_allegro_pose(self, pose: dict[str, float]) -> None:

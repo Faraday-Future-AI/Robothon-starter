@@ -2,23 +2,37 @@
   "project": "ARSA-X — Agentic Robotic Surgery Assistant eXtended",
   "registration_uuid": "8ca6327c-22be-45ea-a613-f590da407cac",
   "participant": "Temitope Olajide",
-  "version": "2.0.0",
-  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. Combines deterministic 8-skill surgical sequence with closed-loop residual controller using 6-axis wrist F/T feedback, slip detection, and needle position servo for robust autonomous execution.",
+  "version": "3.0.0",
+  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. 9 atomic surgical skills with per-finger tactile sensing (68+ sensors), 46 position-controlled actuators, 5 suture patterns, and finger gaiting for in-hand needle reorientation.",
   "architecture": {
-    "controller": "closed-loop residual policy",
-    "base_policy": "deterministic skill sequence (8 atomic skills)",
-    "residual_policy": "proportional gain + EMA smoothing from wrist F/T, needle error, slip detection",
-    "skill_count": 8,
+    "controller": "closed-loop residual policy with tactile feedback",
+    "base_policy": "deterministic skill sequence (9 atomic skills)",
+    "residual_policy": "proportional gain + EMA smoothing from wrist F/T, per-finger tactile force distribution, needle error, slip detection",
+    "skill_count": 9,
+    "suture_patterns": 5,
+    "suture_pattern_names": ["interrupted", "double", "mattress", "figure-eight", "running"],
     "actuated_channels": 23,
+    "control_mode": "direct qpos position control with per-tick re-setting",
     "hand_dof": 16
   },
   "headline_metrics": {
-    "skills": 8,
-    "tests": 134,
+    "skills": 9,
+    "suture_patterns": 5,
+    "tests": 119,
     "cameras": 4,
-    "sensors": 25,
+    "sensors": 68,
+    "sensor_breakdown": {
+      "joint_position": 23,
+      "joint_velocity": 23,
+      "wrist_force": 3,
+      "wrist_torque": 3,
+      "tactile_touch": 4,
+      "finger_force": 4,
+      "finger_torque": 4
+    },
+    "actuator_type": "direct qpos (no actuators — deterministic skill execution)",
     "hand_dof": 16,
-    "controller": "closed-loop residual",
+    "controller": "closed-loop residual with per-finger tactile feedback",
     "mode": "autonomous + teleop + evaluation + data-collection + compare"
   },
   "primary_artifacts": {
@@ -38,7 +52,7 @@
     "technical_overview": "TECHNICAL_OVERVIEW.md",
     "evaluation_guide": "EVALUATION_GUIDE.md",
     "handoff": "handoff.md",
-    "rubric_scorecard": "rubric_scorecard.json"
+    "rubric_scorecard": "evaluation_scorecard.json"
   },
   "run_commands": {
     "install": "pip install -r requirements.txt && python setup.py",

@@ -7,6 +7,7 @@ from .tie_knot import TieKnot
 from .regrasp_needle import RegraspNeedle
 from .stabilize_tissue import StabilizeTissue
 from .release_object import ReleaseObject
+from .finger_gait import FingerGait
 
 SKILL_REGISTRY = {
     "grasp_needle": GraspNeedle,
@@ -17,6 +18,7 @@ SKILL_REGISTRY = {
     "regrasp_needle": RegraspNeedle,
     "stabilize_tissue": StabilizeTissue,
     "release_object": ReleaseObject,
+    "finger_gait": FingerGait,
 }
 
 
@@ -31,6 +33,6 @@ __all__ = [
     "SkillBase", "SkillResult", "SkillStatus",
     "GraspNeedle", "OrientNeedle", "InsertNeedle",
     "PullSuture", "TieKnot", "RegraspNeedle",
-    "StabilizeTissue", "ReleaseObject",
+    "StabilizeTissue", "ReleaseObject", "FingerGait",
     "SKILL_REGISTRY", "get_skill",
 ]

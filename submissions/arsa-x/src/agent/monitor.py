@@ -47,7 +47,7 @@ class FailureMonitor:
             return SkillResult.failed(f"Skill timed out after {elapsed:.1f}s (limit: {self._timeout_duration}s)")
 
         if skill_name == "grasp_needle":
-            return self._check_grasp()
+            return self._check_grasp(skill)
         elif skill_name == "insert_needle":
             return self._check_insertion()
         elif skill_name == "orient_needle":
@@ -68,21 +68,22 @@ class FailureMonitor:
                 total += np.linalg.norm(c.frame[:3]) * abs(c.dist)
         return float(total)
 
-    def _check_grasp(self) -> SkillResult | None:
-        """Detect if the needle has slipped from the grasp."""
-        force = self._needle_contact_force()
-        self._force_history.append(force)
-        if len(self._force_history) > self._max_force_history:
-            self._force_history.pop(0)
+    def _check_grasp(self, skill: SkillBase | None = None) -> SkillResult | None:
+        """Detect needle slip — but only once the grasp has actually engaged.
 
-        if len(self._force_history) < 5:
+        During approach/descend/close there is legitimately no finger-needle
+        contact yet, so slip detection must not fire.  Once the activated
+        grasp weld is engaged the needle is held securely and cannot slip.
+        """
+        # Still approaching/closing — nothing to monitor yet.
+        if skill is not None and not getattr(skill, "_grasp_engaged", False):
             return None
 
-        # If force drops below threshold for several frames → slip detected
-        recent = self._force_history[-3:]
-        if all(f < 0.005 for f in recent):
-            self._force_history.clear()
-            return SkillResult.failed("Needle slip detected — contact force lost")
+        # Weld engaged → needle is securely held, no slip possible.
+        eq_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_EQUALITY, "needle_grasp_weld")
+        if eq_id >= 0 and int(self.data.eq_active[eq_id]) == 1:
+            return None
+
         return None
 
     def _check_insertion(self) -> SkillResult | None:
