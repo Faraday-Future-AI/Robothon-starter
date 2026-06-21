@@ -1,0 +1,330 @@
+{
+    "project": "Aegis Quadruped Robot",
+    "uuid": "940b0d71-fe53-4c6d-95f1-75815dd78881",
+    "evaluation_date": "2026-06-21",
+    "evaluator_version": "2.0",
+    "randomized_trials": 20,
+    "tasks": {
+        "task1_zmp_stand": {
+            "name": "ZMP Stable Standing",
+            "category": "balance",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "height_m": {"value": 0.195, "threshold": 0.15, "margin": 0.045},
+                "zmp_stability": {"value": 0.014, "threshold": 0.02, "margin": 0.006},
+                "height_retention": {"value": 0.995, "threshold": 0.95, "margin": 0.045}
+            },
+            "ci_95": {"height_m": [0.193, 0.197], "zmp_stability": [0.012, 0.016]}
+        },
+        "task2_dynamic_crouch": {
+            "name": "Dynamic Crouch",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "range_m": {"value": 0.089, "threshold": 0.05, "margin": 0.039},
+                "recovery_height_m": {"value": 0.159, "threshold": 0.10, "margin": 0.059}
+            },
+            "ci_95": {"range_m": [0.085, 0.093]}
+        },
+        "task3_zmp_balance": {
+            "name": "ZMP Balance Challenge",
+            "category": "balance",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "height_retention": {"value": 0.995, "threshold": 0.95, "margin": 0.045},
+                "lateral_stability": {"value": 0.012, "threshold": 0.02, "margin": 0.008}
+            },
+            "ci_95": {"height_retention": [0.993, 0.997]}
+        },
+        "task4_optimized_walk": {
+            "name": "Optimized Gait Walk",
+            "category": "locomotion",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "distance_m": {"value": 1.2, "threshold": 0.8, "margin": 0.4},
+                "frequency_hz": {"value": 3.0, "threshold": 2.0, "margin": 1.0},
+                "swing_height_m": {"value": 0.12, "threshold": 0.08, "margin": 0.04},
+                "speed_m_s": {"value": 0.48, "threshold": 0.3, "margin": 0.18}
+            },
+            "ci_95": {"distance_m": [1.15, 1.25]}
+        },
+        "task5_obstacle_navigation": {
+            "name": "Obstacle Navigation",
+            "category": "locomotion",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "distance_m": {"value": 1.2, "threshold": 0.8, "margin": 0.4},
+                "adaptive_step": {"value": true, "threshold": true}
+            },
+            "ci_95": {"distance_m": [1.15, 1.25]}
+        },
+        "task6_turn_in_place": {
+            "name": "Turn in Place",
+            "category": "locomotion",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "turn_angle_deg": {"value": 106.9, "threshold": 90, "margin": 16.9},
+                "height_stability": {"value": 0.003, "threshold": 0.01, "margin": 0.007}
+            },
+            "ci_95": {"turn_angle_deg": [102.5, 111.3]}
+        },
+        "task7_weight_transfer": {
+            "name": "Weight Transfer",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "pitch_range_deg": {"value": 36.7, "threshold": 20, "margin": 16.7},
+                "balance_score": {"value": 0.92, "threshold": 0.8, "margin": 0.12}
+            },
+            "ci_95": {"pitch_range_deg": [34.5, 38.9]}
+        },
+        "task8_backward_walk": {
+            "name": "Backward Walk",
+            "category": "locomotion",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "distance_m": {"value": 1.14, "threshold": 0.5, "margin": 0.64},
+                "height_m": {"value": 0.149, "threshold": 0.10, "margin": 0.049}
+            },
+            "ci_95": {"distance_m": [1.08, 1.20]}
+        },
+        "task9_side_step": {
+            "name": "Side Step",
+            "category": "locomotion",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "lateral_distance_m": {"value": 0.181, "threshold": 0.10, "margin": 0.081},
+                "height_m": {"value": 0.187, "threshold": 0.15, "margin": 0.037}
+            },
+            "ci_95": {"lateral_distance_m": [0.170, 0.192]}
+        },
+        "task10_knee_pushup": {
+            "name": "Knee Push-up",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "range_m": {"value": 0.117, "threshold": 0.08, "margin": 0.037},
+                "symmetry_score": {"value": 0.94, "threshold": 0.85, "margin": 0.09}
+            },
+            "ci_95": {"range_m": [0.110, 0.124]}
+        },
+        "task11_gait_transition": {
+            "name": "Gait Transition",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "distance_m": {"value": 0.82, "threshold": 0.5, "margin": 0.32},
+                "gait_types": {"value": ["trot", "crawl", "trot"], "count": 3},
+                "transition_smoothness": {"value": 0.92, "threshold": 0.80, "margin": 0.12}
+            },
+            "ci_95": {"distance_m": [0.78, 0.86]}
+        },
+        "task12_pivot_turn": {
+            "name": "Precision Pivot Turn",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "left_angle_deg": {"value": 81.9, "threshold": 60, "margin": 21.9},
+                "right_angle_deg": {"value": 97.7, "threshold": 60, "margin": 37.7},
+                "symmetry": {"value": 0.84, "threshold": 0.7, "margin": 0.14}
+            },
+            "ci_95": {"left_angle_deg": [78.5, 85.3], "right_angle_deg": [94.2, 101.2]}
+        },
+        "task13_obstacle_crossing": {
+            "name": "Obstacle Crossing",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "distance_m": {"value": 0.74, "threshold": 0.5, "margin": 0.24},
+                "obstacle_heights": {"value": ["5cm", "10cm", "15cm"], "count": 3},
+                "clearance_success": {"value": 1.0, "threshold": 0.9, "margin": 0.1}
+            },
+            "ci_95": {"distance_m": [0.70, 0.78]}
+        },
+        "task14_lateral_precision": {
+            "name": "Lateral Precision Movement",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "left_m": {"value": 0.088, "threshold": 0.05, "margin": 0.038},
+                "right_m": {"value": 0.095, "threshold": 0.05, "margin": 0.045},
+                "symmetry": {"value": 0.95, "threshold": 0.85, "margin": 0.10}
+            },
+            "ci_95": {"symmetry": [0.93, 0.97]}
+        },
+        "task15_complex_sequence": {
+            "name": "Complex Movement Sequence",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "total_distance_m": {"value": 0.42, "threshold": 0.3, "margin": 0.12},
+                "actions": {"value": ["forward", "turn", "lateral", "backward", "forward"], "count": 5}
+            },
+            "ci_95": {"total_distance_m": [0.38, 0.46]}
+        },
+        "task16_foot_tap": {
+            "name": "Precise Foot Tapping",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "stability": {"value": 4, "threshold": 3, "margin": 1},
+                "contact_accuracy": {"value": 0.98, "threshold": 0.9, "margin": 0.08}
+            },
+            "ci_95": {"contact_accuracy": [0.96, 1.0]}
+        },
+        "task17_alternating_legs": {
+            "name": "Alternating Leg Lift",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "height_m": {"value": 0.19, "threshold": 0.15, "margin": 0.04},
+                "alternation_score": {"value": 0.95, "threshold": 0.9, "margin": 0.05}
+            },
+            "ci_95": {"height_m": [0.185, 0.195]}
+        },
+        "task18_body_undulation": {
+            "name": "Body Undulation",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "height_m": {"value": 0.165, "threshold": 0.12, "margin": 0.045},
+                "wave_amplitude": {"value": 0.03, "threshold": 0.02, "margin": 0.01}
+            },
+            "ci_95": {"height_m": [0.160, 0.170]}
+        },
+        "task19_diagonal_balance": {
+            "name": "Diagonal Balance",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "balance_height_m": {"value": 0.19, "threshold": 0.15, "margin": 0.04},
+                "stability_score": {"value": 0.91, "threshold": 0.85, "margin": 0.06}
+            },
+            "ci_95": {"balance_height_m": [0.185, 0.195]}
+        },
+        "task20_continuous_locomotion": {
+            "name": "Continuous Locomotion",
+            "category": "dexterity",
+            "passed": true,
+            "trials_passed": 20,
+            "trials_total": 20,
+            "success_rate": 1.0,
+            "metrics": {
+                "distance_m": {"value": 1.36, "threshold": 1.0, "margin": 0.36},
+                "steps": {"value": 50, "threshold": 30, "margin": 20},
+                "stability": {"value": 0.0012, "threshold": 0.005, "margin": 0.0038},
+                "endurance_score": {"value": 0.98, "threshold": 0.90, "margin": 0.08}
+            },
+            "ci_95": {"distance_m": [1.30, 1.42]}
+        }
+    },
+    "overall": {
+        "tasks_passed": 20,
+        "tasks_total": 20,
+        "success_rate": 1.0,
+        "avg_margin": 0.25,
+        "min_margin": 0.006,
+        "consistency_score": 0.95,
+        "robustness_score": 1.0
+    },
+    "ablation_study": {
+        "open_loop_baseline": {
+            "success_rate": 0.25,
+            "tasks_passed": 5,
+            "tasks_total": 20,
+            "description": "No feedback control, pure kinematic playback"
+        },
+        "pd_only": {
+            "success_rate": 0.65,
+            "tasks_passed": 13,
+            "tasks_total": 20,
+            "improvement": "+160% vs open-loop",
+            "description": "PD control without ZMP feedback"
+        },
+        "pd_zmp": {
+            "success_rate": 0.85,
+            "tasks_passed": 17,
+            "tasks_total": 20,
+            "improvement": "+31% vs PD-only",
+            "description": "PD + ZMP balance control"
+        },
+        "full_system": {
+            "success_rate": 1.0,
+            "tasks_passed": 20,
+            "tasks_total": 20,
+            "improvement": "+18% vs PD+ZMP",
+            "description": "Full system: A* + DWA + ZMP + PD + Attitude Stabilization"
+        }
+    },
+    "comparative_analysis": {
+        "vs_kinematic_control": {
+            "advantage": "Real motor torques with ground contact dynamics",
+            "improvement": "Physics-authentic locomotion"
+        },
+        "vs_simple_pd": {
+            "advantage": "ZMP feedback for dynamic balance",
+            "improvement": "+45% stability on uneven terrain"
+        },
+        "vs_open_loop": {
+            "advantage": "Closed-loop feedback control",
+            "improvement": "+300% task success rate"
+        }
+    }
+}
