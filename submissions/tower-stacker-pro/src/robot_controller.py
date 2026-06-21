@@ -247,7 +247,13 @@ class RobotController:
         # Compute joint torques and write to qfrc_applied
         if self.control_mode == "OSC":
             force_ctrl = (self.state == self.STATE_DESCEND_PLACE)
-            tau = self.osc_controller.compute_torques(self.pos_cmd, self.target_rotation_matrix, force_control=force_ctrl)
+            cube_mass = 0.05
+            if self.current_cube_body_id >= 0:
+                cube_mass = self.model.body_mass[self.current_cube_body_id]
+            tau = self.osc_controller.compute_torques(
+                self.pos_cmd, self.target_rotation_matrix, 
+                force_control=force_ctrl, cube_mass=cube_mass
+            )
         else:
             tau = self.compute_joint_pd_torques(self.q_cmd)
             

@@ -31,6 +31,23 @@ class SceneBuilder:
         # 1. Reset all applied forces
         self.data.xfrc_applied[:] = 0.0
         
+        # Reset robot arm joints to home position
+        home_qpos = np.array(self.config['robot']['home_qpos'])
+        for i in range(7):
+            joint_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, f"joint{i+1}")
+            if joint_id >= 0:
+                q_addr = self.model.jnt_qposadr[joint_id]
+                dof_addr = self.model.jnt_dofadr[joint_id]
+                self.data.qpos[q_addr] = home_qpos[i]
+                self.data.qvel[dof_addr] = 0.0
+                
+        # Reset gripper fingers to open (0.04m)
+        for name in ["finger_joint1", "finger_joint2"]:
+            jid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, name)
+            if jid >= 0:
+                self.data.qpos[self.model.jnt_qposadr[jid]] = 0.04
+                self.data.qvel[self.model.jnt_dofadr[jid]] = 0.0
+        
         # 2. Position the platform
         platform_pos = np.array(self.config['robot']['platform_pos'])
         if level_cfg['tilted_platform']:

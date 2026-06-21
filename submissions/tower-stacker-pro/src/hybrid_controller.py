@@ -19,7 +19,12 @@ class HybridOSCController(ReactiveOSCController):
         self.Kp_force = 40.0
         self.target_force = 0.5  # Target downward force of 0.5N
 
-    def compute_torques(self, target_pos, target_mat, force_control=False):
+        # Force sensor noise
+        if self.sensor_noise:
+            rand_cfg = config.get('randomization', {})
+            self.noise_force = rand_cfg.get('sensor_noise_force_std', 0.05)
+
+    def compute_torques(self, target_pos, target_mat, force_control=False, cube_mass=0.05):
         """
         Computes OSC torques, optionally with Z-axis hybrid force control.
         """
@@ -33,6 +38,12 @@ class HybridOSCController(ReactiveOSCController):
         # 2. Get current joint positions and velocities
         q_curr = np.array([self.data.qpos[qadr] for qadr in self.joint_qposadr])
         qvel_curr = np.array([self.data.qvel[dofadr] for dofadr in self.joint_dofadr])
+
+        # Apply sensor noise if enabled
+        if self.sensor_noise:
+            pos_curr += np.random.normal(0.0, self.noise_site, 3)
+            q_curr += np.random.normal(0.0, self.noise_qpos, len(q_curr))
+            qvel_curr += np.random.normal(0.0, self.noise_qvel, len(qvel_curr))
         
         # 3. Compute Cartesian tracking error (only X, Y for position)
         err_pos = target_pos - pos_curr
@@ -63,11 +74,14 @@ class HybridOSCController(ReactiveOSCController):
         
         # Force control for Z
         # Read current vertical force from F/T sensor
-        force_data = self.data.sensordata[self.sensor_adr : self.sensor_adr + 3]
+        force_data = self.data.sensordata[self.sensor_adr : self.sensor_adr + 3].copy()
+        if self.sensor_noise:
+            force_data += np.random.normal(0.0, self.noise_force, 3)
         
-        # Compensate for gravity of the held cube (cube mass = 0.05kg -> gravity force = 0.49N)
-        # Pulling down is negative Z, so adding 0.49 offsets the weight
-        f_actual = force_data[2] + 0.49
+        # Compensate for gravity of the held cube
+        # Pulling down is negative Z, so adding gravity_force offsets the weight
+        gravity_force = cube_mass * 9.80665
+        f_actual = force_data[2] + gravity_force
         
         # Clip to positive range (we only care about compression contact force)
         f_actual = np.clip(f_actual, 0.0, 2.0)

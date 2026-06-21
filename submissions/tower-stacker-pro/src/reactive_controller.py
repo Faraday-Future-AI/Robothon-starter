@@ -34,6 +34,15 @@ class ReactiveOSCController:
         self.Kp_null = 10.0
         self.Kd_null = 2.0
 
+        # Sensor noise configuration
+        self.sensor_noise = False
+        if config and 'randomization' in config and config['randomization'].get('sensor_noise', False):
+            self.sensor_noise = True
+            rand_cfg = config['randomization']
+            self.noise_qpos = rand_cfg.get('sensor_noise_qpos_std', 0.001)
+            self.noise_qvel = rand_cfg.get('sensor_noise_qvel_std', 0.01)
+            self.noise_site = rand_cfg.get('sensor_noise_site_std', 0.002)
+
     def compute_torques(self, target_pos, target_mat):
         """
         Computes the joint torques for the 7-DOF arm using Operational Space Control.
@@ -45,6 +54,12 @@ class ReactiveOSCController:
         # 2. Get current joint positions and velocities
         q_curr = np.array([self.data.qpos[qadr] for qadr in self.joint_qposadr])
         qvel_curr = np.array([self.data.qvel[dofadr] for dofadr in self.joint_dofadr])
+
+        # Apply sensor noise if enabled
+        if self.sensor_noise:
+            pos_curr += np.random.normal(0.0, self.noise_site, 3)
+            q_curr += np.random.normal(0.0, self.noise_qpos, len(q_curr))
+            qvel_curr += np.random.normal(0.0, self.noise_qvel, len(qvel_curr))
         
         # 3. Compute Cartesian tracking error
         err_pos = target_pos - pos_curr

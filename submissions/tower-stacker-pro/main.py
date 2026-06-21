@@ -13,6 +13,7 @@ from src.scene_builder import SceneBuilder
 from src.data_logger import DataLogger
 from src.video_recorder import VideoRecorder
 from src.overlay import HUDOverlay
+from src.domain_randomizer import DomainRandomizer
 
 def run_episode(model, data, level_num, config, record=False, recorder=None, collect_data=False, max_duration=60.0):
     """
@@ -148,7 +149,8 @@ def main():
     parser.add_argument("--record", action="store_true", help="Record video of the run")
     parser.add_argument("--demo", action="store_true", help="Run showcase demo of all 3 levels back-to-back")
     parser.add_argument("--collect-data", action="store_true", help="Run in data collection mode")
-    parser.add_argument("--episodes", type=int, default=1, help="Number of episodes to run (for data collection)")
+    parser.add_argument("--episodes", type=int, default=1, help="Number of episodes to run (for data collection or benchmark)")
+    parser.add_argument("--benchmark", action="store_true", help="Run in auto-benchmarking mode with domain randomization")
     args = parser.parse_args()
 
     # Load configuration
@@ -211,6 +213,104 @@ def main():
                 successes += 1
                 
         print(f"\nData collection completed. Success rate: {successes}/{args.episodes} ({successes/args.episodes * 100:.1f}%)")
+        
+    elif args.benchmark:
+        # Benchmark mode: run N episodes with domain randomization
+        print(f"\n=== BENCHMARKING MODE: {args.episodes} episodes of Level {args.level} ===")
+        
+        # Enable sensor noise in the config for benchmark
+        if 'randomization' not in config:
+            config['randomization'] = {}
+        config['randomization']['sensor_noise'] = True
+        
+        randomizer = DomainRandomizer(model, data, config)
+        results = []
+        
+        for ep in range(args.episodes):
+            print(f"\n--- Episode {ep+1}/{args.episodes} ---")
+            mujoco.mj_resetData(model, data)
+            randomizer.reset_physics()
+            randomizer.randomize_physics(args.level)
+            
+            # Run episode
+            success, stacked, height = run_episode(
+                model, data, args.level, config,
+                record=False, collect_data=False, max_duration=45.0
+            )
+            
+            # Determine failure reason
+            failure_reason = "N/A"
+            if not success:
+                if data.time >= 45.0:
+                    failure_reason = "Timeout (Max duration exceeded)"
+                elif np.any(np.isnan(data.qpos)):
+                    failure_reason = "Simulation Instability (NaNs)"
+                else:
+                    failure_reason = f"Dropped/Incomplete (Only stacked {stacked}/{config['levels'][args.level]['cube_count']})"
+                    
+            results.append({
+                "episode": ep + 1,
+                "success": success,
+                "stacked": stacked,
+                "height_cm": height,
+                "failure_reason": failure_reason,
+                "tilt_deg": config['levels'][args.level].get('tilt_angle_deg', 0.0)
+            })
+            
+        # Restore nominal physics
+        randomizer.reset_physics()
+        
+        # Calculate statistics
+        total_episodes = len(results)
+        successes = sum(1 for r in results if r['success'])
+        success_rate = (successes / total_episodes) * 100.0
+        
+        heights = [r['height_cm'] for r in results]
+        mean_height = np.mean(heights)
+        std_height = np.std(heights)
+        max_height = np.max(heights)
+        min_height = np.min(heights)
+        
+        failures = {}
+        for r in results:
+            if not r['success']:
+                reason = r['failure_reason']
+                failures[reason] = failures.get(reason, 0) + 1
+                
+        # Generate benchmark_report.md
+        report_path = os.path.join(project_dir, "benchmark_report.md")
+        with open(report_path, "w") as f:
+            f.write(f"# Tower Stacker Pro - Benchmark Report\n\n")
+            f.write(f"Generated at: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f.write(f"Level: {args.level} ({config['levels'][args.level]['name']})\n")
+            f.write(f"Total Episodes: {total_episodes}\n\n")
+            
+            f.write(f"## Key Metrics\n")
+            f.write(f"- **Success Rate:** {success_rate:.1f}% ({successes}/{total_episodes})\n")
+            f.write(f"- **Average Tower Height:** {mean_height:.2f} cm\n")
+            f.write(f"- **Max Tower Height:** {max_height:.2f} cm\n")
+            f.write(f"- **Min Tower Height:** {min_height:.2f} cm\n")
+            f.write(f"- **Height Std Dev:** {std_height:.2f} cm\n\n")
+            
+            f.write(f"## Failure Category Breakdown\n")
+            if failures:
+                f.write(f"| Failure Reason | Count | Percentage |\n")
+                f.write(f"|---|---|---|\n")
+                for reason, count in failures.items():
+                    pct = (count / (total_episodes - successes)) * 100.0
+                    f.write(f"| {reason} | {count} | {pct:.1f}% |\n")
+            else:
+                f.write(f"No failures recorded! 100% success rate.\n")
+            f.write(f"\n")
+            
+            f.write(f"## Episode Logs\n")
+            f.write(f"| Ep | Success | Cubes Stacked | Tower Height (cm) | Platform Tilt (deg) | Failure Reason |\n")
+            f.write(f"|---|---|---|---|---|---|\n")
+            for r in results:
+                f.write(f"| {r['episode']} | {r['success']} | {r['stacked']} | {r['height_cm']:.2f} | {r['tilt_deg']:.2f} | {r['failure_reason']} |\n")
+                
+        print(f"\nBenchmark completed! Success rate: {successes}/{total_episodes} ({success_rate:.1f}%)")
+        print(f"Report generated: {report_path}")
         
     else:
         # Single episode execution
