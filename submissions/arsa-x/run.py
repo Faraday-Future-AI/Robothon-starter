@@ -428,6 +428,41 @@ def render_schematic(
             fill=(80, 220, 140, int(200 * grip)), width=2,
         )
 
+    # --- Residual correction arrow (yellow) ---
+    # Shows the direction and magnitude of the current residual controller output
+    correction_norm = metrics.get("residual_correction_norm", 0.0)
+    correction_angle_rad = metrics.get("residual_correction_angle_rad", 0.0)
+    if correction_norm > 0.002:
+        arrow_len = min(40, int(correction_norm * 800))
+        ax2 = hx + int(math.cos(correction_angle_rad) * arrow_len)
+        ay2 = hy + int(math.sin(correction_angle_rad) * arrow_len)
+        draw.line((hx, hy, ax2, ay2), fill=(255, 220, 40, 230), width=3)
+        for da in [-0.45, 0.45]:
+            hpx = ax2 + int(7 * math.cos(correction_angle_rad + math.pi + da))
+            hpy = ay2 + int(7 * math.sin(correction_angle_rad + math.pi + da))
+            draw.line((ax2, ay2, hpx, hpy), fill=(255, 220, 40, 230), width=2)
+        draw.text((ax2 + 4, ay2 - 10), f"Δ{correction_norm*1000:.1f}mm",
+                  fill=(255, 220, 40, 220), font=font)
+
+    # --- Surgical zones ---
+    # Needle holder target zone (where the grasp descends)
+    holder_x, holder_y = xy(0.42, -0.02)
+    draw.ellipse(
+        (holder_x - 10, holder_y - 10, holder_x + 10, holder_y + 10),
+        outline=(80, 220, 140, 180), width=2,
+    )
+    draw.text((holder_x + 12, holder_y - 6), "hold zone",
+              fill=(80, 220, 140, 180), font=font)
+
+    # Pod target zone (suture destination)
+    pod_sx, pod_sy = xy(0.45, 0.20)
+    draw.ellipse(
+        (pod_sx - 8, pod_sy - 8, pod_sx + 8, pod_sy + 8),
+        outline=(120, 180, 255, 160), width=2,
+    )
+    draw.text((pod_sx + 10, pod_sy - 6), "pod target",
+              fill=(120, 180, 255, 160), font=font)
+
     # --- Instruments tray ---
     tray_x, tray_y = xy(0.75, -0.18)
     draw.rounded_rectangle(
@@ -456,11 +491,17 @@ def render_schematic(
     draw.text((width - 260, 70), f"tissue: {metrics.get('tissue_displacement_m', 0)*1000:.1f} mm", fill=(255, 200, 70, 255), font=font)
 
     # --- Progress bars ---
+    _s_grip = metrics.get("grip_strength", 0.0)
+    _s_task = metrics.get("task_completion", 0.0)
+    _s_servo_norm = metrics.get("residual_correction_norm", 0.0)
+    _s_confidence = min(1.0, 0.5 * _s_grip + 0.5 * _s_task)
     bars = [
-        ("task", metrics.get("task_completion", 0), (0, 215, 110)),
-        ("grip", metrics.get("grip_strength", 0), (90, 185, 255)),
-        ("tissue", min(1.0, metrics.get("tissue_displacement_m", 0) / 0.020), (255, 200, 70)),
-        ("force", min(1.0, metrics.get("wrist_force_n", 0) / 10.0), (180, 130, 255)),
+        ("task",   metrics.get("task_completion", 0),                                (0, 215, 110)),
+        ("grip",   metrics.get("grip_strength", 0),                                  (90, 185, 255)),
+        ("servo",  min(1.0, _s_servo_norm / 0.05),                                   (255, 165, 50)),
+        ("conf",   _s_confidence,                                                     (180, 130, 255)),
+        ("tissue", min(1.0, metrics.get("tissue_displacement_m", 0) / 0.020),        (255, 200, 70)),
+        ("force",  min(1.0, metrics.get("wrist_force_n", 0) / 10.0),                 (255, 80, 80)),
     ]
     bx0 = width - 260
     for i, (label, value, color) in enumerate(bars):
@@ -586,11 +627,20 @@ def _overlay_frame(
         draw.text((fx0 + 4, tactile_y0 + 42), fname, fill=(200, 210, 220, 255), font=font)
 
     # -- Progress bars --
+    # servo: residual correction norm (normalised to 0.05 clip → 0..1)
+    # confidence: policy confidence proxy from grip + task alignment
+    servo_norm = metrics.get("residual_correction_norm", 0.0)
+    servo_bar = min(1.0, servo_norm / 0.05)
+    grip = metrics.get("grip_strength", 0.0)
+    task = metrics.get("task_completion", 0.0)
+    confidence = min(1.0, 0.5 * grip + 0.5 * task)
     bars = [
-        ("task", metrics["task_completion"], (0, 215, 110, 255)),
-        ("grip", metrics["grip_strength"], (90, 185, 255, 255)),
-        ("tissue", min(1.0, metrics["tissue_displacement_m"] / 0.020), (255, 200, 70, 255)),
-        ("force", min(1.0, metrics["wrist_force_n"] / 10.0), (180, 130, 255, 255)),
+        ("task",   metrics["task_completion"],                                (0, 215, 110, 255)),
+        ("grip",   metrics["grip_strength"],                                  (90, 185, 255, 255)),
+        ("servo",  servo_bar,                                                 (255, 165, 50, 255)),
+        ("conf",   confidence,                                                (180, 130, 255, 255)),
+        ("tissue", min(1.0, metrics["tissue_displacement_m"] / 0.020),       (255, 200, 70, 255)),
+        ("force",  min(1.0, metrics["wrist_force_n"] / 10.0),                (255, 80, 80, 255)),
     ]
     bx0 = w - 280
     for i, (label, value, color) in enumerate(bars):
@@ -615,11 +665,17 @@ def _overlay_frame(
 
     # -- Footer metrics bar --
     draw.rectangle((18, h - 68, w - 18, h - 18), fill=(4, 8, 14, 160))
+    raw_servo = metrics.get("residual_raw_servo_error_m", metrics.get("needle_error_m", 0.0))
+    corrected_servo = metrics.get("residual_corrected_servo_error_m", raw_servo)
+    servo_reduction = 0.0
+    if raw_servo > 1e-6:
+        servo_reduction = 100.0 * (raw_servo - corrected_servo) / raw_servo
     footer = (
         f"needle err {metrics['needle_error_m']:.3f}m | "
-        f"wrist {metrics['wrist_force_n']:.1f}N/{metrics['wrist_torque_nm']:.2f}Nm | "
-        f"tissue {metrics['tissue_displacement_m']:.1f}mm | "
+        f"servo raw {raw_servo*1000:.1f}mm → corr {corrected_servo*1000:.1f}mm ({servo_reduction:.0f}% red) | "
+        f"wrist {metrics['wrist_force_n']:.1f}N | "
         f"grip {metrics['grip_strength']:.2f} | "
+        f"conf {confidence:.2f} | "
         f"task {metrics['task_completion']:.0%}"
     )
     draw.text((28, h - 50), footer, fill=(225, 235, 245, 255), font=font)
