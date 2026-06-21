@@ -1,0 +1,109 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight diffuse="0.5 0.5 0.5"/>
+  </visual>
+
+  <worldbody>
+    <geom name="frame_base" size="0.16 0.13 0.012" pos="0.06 0 0.01" type="box" rgba="0.16 0.17 0.2 1"/>
+    <geom name="frame_panel" size="0.006 0.13 0.07" pos="-0.075 0 0.07" type="box" rgba="0.22 0.2 0.16 1"/>
+    <geom name="pad_g" size="0.02 0.03 0.006" pos="0.052 0 0.066" type="box" condim="4" friction="2 0.06 0.003" solref="0.012" rgba="0.4 0.46 0.55 1"/>
+    <light pos="0.18 -0.18 0.6" dir="-0.174437 0.174437 -0.969094" diffuse="0.85 0.85 0.85" specular="0.2 0.2 0.2"/>
+    <light pos="-0.2 0.2 0.5" dir="0.19245 -0.19245 -0.96225" diffuse="0.35 0.35 0.4"/>
+    <body name="palm" pos="0 0 0.12">
+      <geom name="palm_g" size="0.026 0.042 0.012" type="box" condim="4" friction="2.2 0.06 0.003" rgba="0.8 0.74 0.68 1"/>
+      <body name="index_prox" pos="0.026 0.03 0.006">
+        <joint name="index_prox_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0287979"/>
+        <geom size="0.008 0.02" pos="0.02 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+        <body name="index_mid" pos="0.04 0 0">
+          <joint name="index_mid_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+          <geom size="0.008 0.013" pos="0.013 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+          <body name="index_dist" pos="0.026 0 0">
+            <joint name="index_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+            <geom size="0.008 0.01" pos="0.01 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+            <site name="index_tip" pos="0.02 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+          </body>
+        </body>
+      </body>
+      <body name="middle_prox" pos="0.026 0.01 0.006">
+        <joint name="middle_prox_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0287979"/>
+        <geom size="0.008 0.022" pos="0.022 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+        <body name="middle_mid" pos="0.044 0 0">
+          <joint name="middle_mid_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+          <geom size="0.008 0.015" pos="0.015 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+          <body name="middle_dist" pos="0.03 0 0">
+            <joint name="middle_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+            <geom size="0.008 0.011" pos="0.011 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+            <site name="middle_tip" pos="0.022 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+          </body>
+        </body>
+      </body>
+      <body name="ring_prox" pos="0.026 -0.01 0.006">
+        <joint name="ring_prox_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0287979"/>
+        <geom size="0.008 0.02" pos="0.02 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+        <body name="ring_mid" pos="0.04 0 0">
+          <joint name="ring_mid_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+          <geom size="0.008 0.014" pos="0.014 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+          <body name="ring_dist" pos="0.028 0 0">
+            <joint name="ring_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+            <geom size="0.008 0.0105" pos="0.0105 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+            <site name="ring_tip" pos="0.021 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+          </body>
+        </body>
+      </body>
+      <body name="pinky_prox" pos="0.026 -0.03 0.006">
+        <joint name="pinky_prox_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0287979"/>
+        <geom size="0.008 0.016" pos="0.016 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+        <body name="pinky_mid" pos="0.032 0 0">
+          <joint name="pinky_mid_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+          <geom size="0.008 0.011" pos="0.011 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+          <body name="pinky_dist" pos="0.022 0 0">
+            <joint name="pinky_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
+            <geom size="0.008 0.009" pos="0.009 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+            <site name="pinky_tip" pos="0.018 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+          </body>
+        </body>
+      </body>
+      <body name="thumb_base" pos="0 0.044 -0.004" quat="0.707107 0 0 0.707107">
+        <joint name="thumb_opp_j" pos="0 0 0" axis="0 0 1" limited="true" range="-0.00698132 0.020944"/>
+        <geom size="0.01 0.015" pos="0.015 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+        <body name="thumb_prox" pos="0.03 0 0">
+          <joint name="thumb_prox_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0279253"/>
+          <geom size="0.0095 0.014" pos="0.014 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+          <body name="thumb_mid" pos="0.028 0 0">
+            <joint name="thumb_mid_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0279253"/>
+            <geom size="0.0095 0.011" pos="0.011 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
+            <site name="thumb_tip" pos="0.022 0 0" size="0.011" rgba="1 0.3 0.3 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="dial_body" pos="0.05 0 0.044">
+      <joint name="dial_j" pos="0 0 0" axis="0 1 0"/>
+      <geom name="dial_g" size="0.026 0.02" quat="0.707107 0.707107 0 0" type="cylinder" condim="4" friction="3.5 0.1 0.004" solref="0.01" mass="0.02" rgba="0.72 0.58 0.3 1"/>
+      <geom name="dial_spoke" size="0.004 0.021 0.02392" type="box" contype="0" conaffinity="0" rgba="0.95 0.45 0.18 1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="index_prox_j_a" joint="index_prox_j" ctrllimited="true" ctrlrange="-0.2 1.65" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="index_mid_j_a" joint="index_mid_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="index_dist_j_a" joint="index_dist_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="middle_prox_j_a" joint="middle_prox_j" ctrllimited="true" ctrlrange="-0.2 1.65" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="middle_mid_j_a" joint="middle_mid_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="middle_dist_j_a" joint="middle_dist_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="ring_prox_j_a" joint="ring_prox_j" ctrllimited="true" ctrlrange="-0.2 1.65" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="ring_mid_j_a" joint="ring_mid_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="ring_dist_j_a" joint="ring_dist_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="pinky_prox_j_a" joint="pinky_prox_j" ctrllimited="true" ctrlrange="-0.2 1.65" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="pinky_mid_j_a" joint="pinky_mid_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="pinky_dist_j_a" joint="pinky_dist_j" ctrllimited="true" ctrlrange="0 1.75" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="thumb_opp_j_a" joint="thumb_opp_j" ctrllimited="true" ctrlrange="-0.4 1.2" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="thumb_prox_j_a" joint="thumb_prox_j" ctrllimited="true" ctrlrange="-0.2 1.6" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+    <general name="thumb_mid_j_a" joint="thumb_mid_j" ctrllimited="true" ctrlrange="-0.2 1.6" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
+  </actuator>
+</mujoco>

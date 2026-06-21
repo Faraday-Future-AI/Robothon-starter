@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "check": "no_actuator_on_task_dof",
+      "task_dofs": [
+        "dial_j"
+      ],
+      "actuators_targeting_them": [],
+      "passed": true,
+      "note": "the dial can only be moved by fingertip contact force"
+    },
+    {
+      "check": "stall_when_force_removed",
+      "driven_with_contact_deg": 10.136,
+      "moved_without_contact_deg": 0.0047,
+      "passed": true,
+      "note": "an actuated hinge would keep moving; a friction-driven one stalls"
+    },
+    {
+      "check": "cut_the_sensor",
+      "rows": [
+        {
+          "target_N": 2.0,
+          "closed_loop_N": 2.003,
+          "sensor_cut_N": 9.39
+        },
+        {
+          "target_N": 4.0,
+          "closed_loop_N": 3.997,
+          "sensor_cut_N": 9.39
+        },
+        {
+          "target_N": 6.0,
+          "closed_loop_N": 6.005,
+          "sensor_cut_N": 9.39
+        }
+      ],
+      "closed_loop_tracks_target": true,
+      "sensor_cut_is_target_independent": true,
+      "passed": true,
+      "note": "tracking the target REQUIRES the measured force; cut it and control is lost"
+    },
+    {
+      "check": "sensor_noise_robustness",
+      "clean_rmse_N": 0.0126,
+      "noisy_rmse_N": 0.0305,
+      "noise_std_N": 1.0,
+      "noisy_mean_N": 4.0,
+      "sensor_cut_N": 9.39,
+      "still_converges": true,
+      "loop_is_noise_sensitive": true,
+      "sensor_cut_fails": true,
+      "passed": true,
+      "note": "RMSE rises with noise (the loop is real) yet still converges; a scripted output would not react to sensor noise"
+    },
+    {
+      "check": "no_time_driven_outputs",
+      "files_scanned": [
+        "__init__.py",
+        "bench.py",
+        "benchmark.py",
+        "collect.py",
+        "control.py",
+        "evaluate.py",
+        "hand.py",
+        "record_demo.py",
+        "sensors.py",
+        "tasks.py"
+      ],
+      "forbidden_patterns": [
+        "smoothstep",
+        "\\binterp\\s*\\(\\s*t\\b",
+        "\\b(?:d|data|self\\.d)\\.time\\b"
+      ],
+      "hits": [],
+      "passed": true,
+      "note": "no reported metric is computed from wall-clock time"
+    },
+    {
+      "check": "provenance",
+      "passed": true,
+      "metrics": {
+        "contact force (N)": "mujoco.mj_contactForce() summed over active contacts (sensors.contact_force_on)",
+        "dial angle (deg)": "data.qpos[dial_j qpos address] (sensors.dial_angle)",
+        "force RMSE (N)": "sqrt(mean((measured - target)^2)) over the steady hold window",
+        "hold drift (deg)": "max |qpos(t) - qpos(0)| over the hold window",
+        "stall motion (deg)": "dial qpos delta while the hand is commanded open"
+      },
+      "note": "no metric is a function of time; each is a direct MuJoCo state read"
+    }
+  ],
+  "all_passed": true
+}
