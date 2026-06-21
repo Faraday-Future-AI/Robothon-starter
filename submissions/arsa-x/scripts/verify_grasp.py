@@ -1,8 +1,17 @@
-"""End-to-end pipeline test: run ONLY the grasp_needle skill through the real
+"""End-to-end verification: run ONLY the grasp_needle skill through the real
 SkillExecutor + FailureMonitor with scene.step(5) substeps, exactly as the
-autonomous/video modes do.  Reports grip strength and needle lift."""
-import os, numpy as np, mujoco
+autonomous/video modes do.  Reports grip strength and needle lift.
+
+Run from the submission root:  python scripts/verify_grasp.py
+(headless rendering needs MUJOCO_GL=egl)."""
+import os, sys, numpy as np, mujoco
 import imageio.v2 as imageio
+
+# Allow running from anywhere by adding the submission root to sys.path.
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+os.chdir(_ROOT)
 from src.env.scene import SurgicalScene
 from src.agent.planner import SurgicalPlanner
 from src.agent.monitor import FailureMonitor

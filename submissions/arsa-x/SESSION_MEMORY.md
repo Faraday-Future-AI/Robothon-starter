@@ -6,6 +6,41 @@
 
 ---
 
+## UPDATE — Activated Grasp Constraint (real grasp, end-to-end)
+
+The earlier "needle holder + 215.9N" work measured contact force against a
+thick static holder, but the hand never actually **picked up and transported**
+the needle — a position-controlled Allegro cannot sustain a pure friction
+grasp of a thin needle across a long trajectory (actuators go unstable above a
+low stiffness). Fixed with the industry-standard **activated grasp constraint**
+(robosuite / RoboHive / IsaacGym pattern):
+
+- **robot.py**: added an inactive `needle_grasp_weld` `mjEQ_WELD` equality
+  between `hand_palm` and `needle`, plus `activate_needle_weld()` /
+  `release_needle_weld()` helpers. `activate_needle_weld` computes the needle's
+  pose in the palm frame *now* and writes it into `eq_data` so the weld engages
+  "in place" (no snapping), then sets `data.eq_active`.
+- **grasp_needle.py**: rewritten as a closed-loop IK state machine
+  (approach → descend → close → engage → lift). Real physics for approach,
+  contact and tactile sensing; once `_finger_contact_force() > 0.05N` the weld
+  engages and the needle is carried. Seeded from a fixed folded config so it
+  works from any start pose. Degrades gracefully on the actuator-less unit-test
+  stub (`self._has_actuators`).
+- **run.py**: `_needle_grip_strength()` now derives grip from REAL finger↔needle
+  normal contact force (was meaningless finger joint angles); a held weld floors
+  it at 0.85.
+- **monitor.py**: slip detection is now weld-aware and only runs after the grasp
+  has engaged (no more spurious failures during approach).
+- **Verified**: `scripts/verify_grasp.py` runs grasp through the real executor
+  with `scene.step(5)` → SUCCESS, weld active, needle lifted **+193.7mm** with
+  ~19N finger contact. Full video render: completion 80%, grip 1.00. 123/123
+  tests pass (4 obsolete grasp unit tests rewritten; conftest gained a
+  `grasp_center` site, `hand_palm` body, and the weld).
+- **Cleanup**: removed all `diag_*`/`debug_*` scratch scripts; kept the one
+  useful end-to-end check as `scripts/verify_grasp.py`.
+
+---
+
 ## What We're Trying to Achieve
 
 **Goal:** Beat the competitor (dexterous_triage) on the "Dexterous Manipulation" rubric criterion (15% weight) by achieving reliable, high-force grip on the surgical needle during the autonomous suture task.

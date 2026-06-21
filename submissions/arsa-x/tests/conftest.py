@@ -117,8 +117,10 @@ _MINIMAL_XML = dedent("""\
                           </body>
                         </body>
                       </body>
-                      <body name="hand_body_end" pos="0 0 0">
+                      <body name="hand_palm" pos="0 0 0">
                         <geom name="h_end" type="sphere" size="0.01" rgba="1 1 1 1"/>
+                        <!-- grasp-center site used by the IK-based grasp skill -->
+                        <site name="grasp_center" pos="0.05 0 0" size="0.005" rgba="0 1 0 0.5"/>
                       </body>
                     </body>
                   </body>
@@ -143,6 +145,11 @@ _MINIMAL_XML = dedent("""\
       <inertial pos="0 0 0" mass="0.1" diaginertia="0.0001 0.0001 0.0001"/>
     </body>
   </worldbody>
+
+  <!-- Activated grasp weld (inactive), matching the real scene -->
+  <equality>
+    <weld name="needle_grasp_weld" body1="hand_palm" body2="needle" active="false"/>
+  </equality>
 </mujoco>
 """)
 
