@@ -1,0 +1,40 @@
+{
+  "registration_uuid": "37a42d17-c108-4186-9199-bcd7ea26b3ef",
+  "version": "v16",
+  "narration_style": "concise_highlight_reel",
+  "visual_strategy": "four_visual_punch_moments",
+  "moments": [
+    {
+      "beat": "GRASP",
+      "start_s": 0.0,
+      "end_s": 3.5,
+      "caption": "GRASP: five fingers lock vial.",
+      "visual_cue": "spotlight ring on vial grasp",
+      "reviewer_signal": "less monotonous opening beat with immediate five-finger evidence"
+    },
+    {
+      "beat": "TWIST",
+      "start_s": 3.5,
+      "end_s": 7.4,
+      "caption": "TWIST: 224 deg cap turn.",
+      "visual_cue": "spotlight ring on cap rotation",
+      "reviewer_signal": "clear highlight moment for the 224 degree manipulation event"
+    },
+    {
+      "beat": "CATCH",
+      "start_s": 7.4,
+      "end_s": 11.8,
+      "caption": "CATCH: slip caught at 0.34 mm.",
+      "visual_cue": "spotlight ring on slip recovery and 9x hold",
+      "reviewer_signal": "flair without long subtitles; recovery is named as the hero moment"
+    },
+    {
+      "beat": "REPLAY",
+      "start_s": 11.8,
+      "end_s": 14.0,
+      "caption": "REPLAY: 50 Hz bridge, 0 stops.",
+      "visual_cue": "spotlight ring plus hardware bridge evidence banner",
+      "reviewer_signal": "short ending beat preserves hardware replay evidence"
+    }
+  ]
+}
