@@ -1,7 +1,7 @@
 import math
 import numpy as np
 import mujoco
-from src.reactive_controller import ReactiveOSCController
+from src.hybrid_controller import HybridOSCController
 
 class RobotController:
     def __init__(self, model, data, config):
@@ -18,8 +18,8 @@ class RobotController:
         # Site ID for end-effector pinch point
         self.pinch_site_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, "pinch")
         
-        # Instantiate reactive OSC controller
-        self.osc_controller = ReactiveOSCController(model, data, config)
+        # Instantiate hybrid OSC controller
+        self.osc_controller = HybridOSCController(model, data, config)
         
         # Deactivate position actuators for the first 7 arm joints (force them to zero gain/bias)
         for i in range(7):
@@ -242,12 +242,22 @@ class RobotController:
                 
         # Compute joint torques and write to qfrc_applied
         if self.control_mode == "OSC":
-            tau = self.osc_controller.compute_torques(self.pos_cmd, self.target_rotation_matrix)
+            force_ctrl = (self.state == self.STATE_DESCEND_PLACE)
+            tau = self.osc_controller.compute_torques(self.pos_cmd, self.target_rotation_matrix, force_control=force_ctrl)
         else:
             tau = self.compute_joint_pd_torques(self.q_cmd)
             
         self.data.qfrc_applied[:7] = tau
         
+        if not hasattr(self, 'step_count'):
+            self.step_count = 0
+        self.step_count += 1
+        if self.step_count % 100 == 0:
+            pos_curr = self.data.site_xpos[self.pinch_site_id]
+            print(f"[DEBUG step] state={self.state} mode={self.control_mode} cmd={self.pos_cmd.round(3)} curr={pos_curr.round(3)} err={np.linalg.norm(self.pos_cmd - pos_curr):.4f}")
+            print(f"             qfrc_applied: {self.data.qfrc_applied[:7].round(1)}")
+            print(f"             actuator_force: {self.data.actuator_force[:8].round(1)}")
+            
         # If still in trajectory, do not trigger state machine transitions yet
         if self.in_trajectory:
             return "Moving"
