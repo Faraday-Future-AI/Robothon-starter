@@ -1,0 +1,286 @@
+{
+  "summary": {
+    "n_seeds": 20,
+    "overall": {
+      "n": 20,
+      "completion_rate": 1.0,
+      "per_stage_fire_rate": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_dominoes_toppled": 5.0
+    },
+    "tune_seeds_0_to_4": {
+      "n": 5,
+      "completion_rate": 1.0,
+      "per_stage_fire_rate": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_dominoes_toppled": 5.0
+    },
+    "held_out_seeds_5_to_19": {
+      "n": 15,
+      "completion_rate": 1.0,
+      "per_stage_fire_rate": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_dominoes_toppled": 5.0
+    },
+    "ablation": {
+      "closed_loop_arm_completion": 1.0,
+      "open_loop_nudge_completion": 0.0,
+      "note": "closed-loop = contact-confirmed arm push; open-loop = blind +x nudge, no arm"
+    },
+    "mean_arm_push_mm": 101.2
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 1,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 2,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 3,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 4,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 5,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 6,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 7,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 8,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 9,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 10,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 11,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 12,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 13,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 14,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 15,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 16,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 17,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 18,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    },
+    {
+      "seed": 19,
+      "completed": true,
+      "failure_stage": 0,
+      "stage_fired": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "dominoes": "5/5"
+    }
+  ]
+}

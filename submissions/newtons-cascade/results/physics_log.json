@@ -1,0 +1,405 @@
+{
+  "description": "predicted-vs-measured physics per seed (analytic vs MuJoCo)",
+  "seeds": [
+    {
+      "seed": 0,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.982,
+          "energy_lost_to_friction_pct": 43.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.005,
+          "measured": 0.99,
+          "abs_err_mm": 15.2,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.976,
+          "energy_lost_to_friction_pct": 43.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.004,
+          "measured": 0.991,
+          "abs_err_mm": 13.1,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.868,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.992,
+          "abs_err_mm": 14.5,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 1.047,
+          "energy_lost_to_friction_pct": 35.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.992,
+          "abs_err_mm": 13.8,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.998,
+          "energy_lost_to_friction_pct": 41.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.99,
+          "abs_err_mm": 15.7,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.989,
+          "energy_lost_to_friction_pct": 42.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.992,
+          "abs_err_mm": 13.9,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.977,
+          "energy_lost_to_friction_pct": 43.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.988,
+          "measured": 0.976,
+          "abs_err_mm": 12.5,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.982,
+          "energy_lost_to_friction_pct": 43.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.983,
+          "measured": 0.975,
+          "abs_err_mm": 7.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.967,
+          "energy_lost_to_friction_pct": 44.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.992,
+          "abs_err_mm": 14.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.995,
+          "energy_lost_to_friction_pct": 41.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.958,
+          "measured": 0.983,
+          "abs_err_mm": 25.3,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.998,
+          "energy_lost_to_friction_pct": 41.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.991,
+          "abs_err_mm": 14.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.865,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.99,
+          "abs_err_mm": 16.7,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.867,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.005,
+          "measured": 0.991,
+          "abs_err_mm": 14.4,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.995,
+          "energy_lost_to_friction_pct": 41.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.96,
+          "measured": 0.959,
+          "abs_err_mm": 1.7,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.99,
+          "energy_lost_to_friction_pct": 42.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.005,
+          "measured": 0.99,
+          "abs_err_mm": 14.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.984,
+          "energy_lost_to_friction_pct": 42.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.991,
+          "abs_err_mm": 14.8,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.978,
+          "energy_lost_to_friction_pct": 43.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.005,
+          "measured": 0.991,
+          "abs_err_mm": 14.3,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.994,
+          "energy_lost_to_friction_pct": 41.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.991,
+          "abs_err_mm": 15.0,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.971,
+          "energy_lost_to_friction_pct": 44.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.007,
+          "measured": 0.992,
+          "abs_err_mm": 15.1,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.972,
+          "energy_lost_to_friction_pct": 44.0
+        },
+        {
+          "stage": 3,
+          "quantity": "projectile landing x (m)",
+          "predicted": 1.006,
+          "measured": 0.992,
+          "abs_err_mm": 14.2,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    }
+  ]
+}

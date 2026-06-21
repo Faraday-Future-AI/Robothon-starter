@@ -1,0 +1,31 @@
+{
+  "project": "Newton's Cascade",
+  "n_trajectories": 4,
+  "description": "Per-step (state, action) arming + cascade trajectories from MuJoCo.",
+  "trajectories": [
+    {
+      "seed": 0,
+      "file": "cascade_seed0.json",
+      "n_samples": 559,
+      "completed": true
+    },
+    {
+      "seed": 1,
+      "file": "cascade_seed1.json",
+      "n_samples": 559,
+      "completed": true
+    },
+    {
+      "seed": 2,
+      "file": "cascade_seed2.json",
+      "n_samples": 559,
+      "completed": true
+    },
+    {
+      "seed": 3,
+      "file": "cascade_seed3.json",
+      "n_samples": 559,
+      "completed": true
+    }
+  ]
+}

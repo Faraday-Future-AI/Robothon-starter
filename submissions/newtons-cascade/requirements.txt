@@ -1,0 +1,6 @@
+# Newton's Cascade — dependencies (CPU only, no GPU)
+mujoco>=3.9,<4
+numpy>=1.26
+imageio>=2.34
+imageio-ffmpeg>=0.5      # encode the demo video (.mp4)
+pillow>=10.1            # narration overlay on the demo video
