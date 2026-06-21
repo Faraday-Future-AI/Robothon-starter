@@ -1,6 +1,7 @@
 import math
 import numpy as np
 import mujoco
+from src.reactive_controller import ReactiveOSCController
 
 class RobotController:
     def __init__(self, model, data, config):
@@ -11,10 +12,21 @@ class RobotController:
         # Get IDs for arm joints and actuators
         self.joint_ids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, f"joint{i}") for i in range(1, 8)]
         self.actuator_ids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, f"actuator{i}") for i in range(1, 9)]
+        self.joint_qposadr = [model.jnt_qposadr[jid] for jid in self.joint_ids]
+        self.joint_dofadr = [model.jnt_dofadr[jid] for jid in self.joint_ids]
         
         # Site ID for end-effector pinch point
         self.pinch_site_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, "pinch")
         
+        # Instantiate reactive OSC controller
+        self.osc_controller = ReactiveOSCController(model, data, config)
+        
+        # Deactivate position actuators for the first 7 arm joints (force them to zero gain/bias)
+        for i in range(7):
+            act_id = self.actuator_ids[i]
+            model.actuator_gainprm[act_id, :] = 0.0
+            model.actuator_biasprm[act_id, :] = 0.0
+            
         # Get body IDs of cubes
         self.cube_body_ids = []
         for i in range(1, 9):
@@ -25,12 +37,17 @@ class RobotController:
         # Home joints configuration
         self.home_qpos = np.array(self.config['robot']['home_qpos'])
         
-        # Trajectory execution state
+        # Trajectory execution state (Cartesian and Joint Space variables)
         self.q_start = np.zeros(7)
         self.q_target = np.zeros(7)
+        self.q_cmd = np.zeros(7)
+        self.pos_start = np.zeros(3)
+        self.pos_target = np.zeros(3)
+        self.pos_cmd = np.zeros(3)
         self.traj_duration = 1.0
         self.traj_time = 0.0
         self.in_trajectory = False
+        self.control_mode = "JointPD"
         
         # State machine states
         self.STATE_IDLE = 0
@@ -60,6 +77,7 @@ class RobotController:
         self.target_rotation_matrix = None
         self.reset_to_home()
 
+
     def reset_to_home(self):
         # Set joints to home pose
         for i, jid in enumerate(self.joint_ids):
@@ -76,6 +94,9 @@ class RobotController:
         self.data.ctrl[0:7] = self.home_qpos
         self.data.ctrl[7] = 255 # Open
         
+        # Reset applied force vector
+        self.data.qfrc_applied[:] = 0.0
+        
         # Update simulation forward kinematics
         mujoco.mj_forward(self.model, self.data)
         
@@ -89,83 +110,67 @@ class RobotController:
         self.cube_index = 0
         self.cubes_stacked = 0
         self.retry_count = 0
+        
+        # Set initial commands
+        self.control_mode = "JointPD"
+        self.pos_cmd = self.data.site_xpos[self.pinch_site_id].copy()
+        self.pos_target = self.pos_cmd.copy()
+        self.q_cmd = self.home_qpos.copy()
+        self.q_target = self.home_qpos.copy()
 
     def solve_ik(self, target_pos):
-        # Damped Least-Squares numerical IK solver to target_pos with home orientation
+        # Kept for reference or backward compatibility
         q = np.zeros(7)
         for i, jid in enumerate(self.joint_ids):
             q[i] = self.data.qpos[self.model.jnt_qposadr[jid]]
-            
-        # Temporary model state for IK solving
         temp_data = mujoco.MjData(self.model)
         temp_data.qpos[:] = self.data.qpos[:]
-        
         step_size = self.config['control']['ik_step_size']
         max_iters = self.config['control']['ik_max_iters']
         tol = self.config['control']['ik_tol']
         damping = self.config['control']['damping']
-        
         target_mat = self.target_rotation_matrix
-        
-        # Debug prints
-        init_pos = temp_data.site_xpos[self.pinch_site_id].copy()
-        init_err = np.linalg.norm(target_pos - init_pos)
-        
         success = False
         for iter_idx in range(max_iters):
             mujoco.mj_forward(self.model, temp_data)
-            
             curr_pos = temp_data.site_xpos[self.pinch_site_id]
             err_pos = target_pos - curr_pos
-            
             curr_mat = temp_data.site_xmat[self.pinch_site_id].reshape(3, 3)
-            # Orientation error vector (axis-angle representation)
             err_rot = 0.5 * (
                 np.cross(curr_mat[:, 0], target_mat[:, 0]) +
                 np.cross(curr_mat[:, 1], target_mat[:, 1]) +
                 np.cross(curr_mat[:, 2], target_mat[:, 2])
             )
-            
             err = np.concatenate([err_pos, err_rot])
             if np.linalg.norm(err) < tol:
                 success = True
                 break
-                
-            # Get Jacobians
             jacp = np.zeros((3, self.model.nv))
             jacr = np.zeros((3, self.model.nv))
             mujoco.mj_jacSite(self.model, temp_data, jacp, jacr, self.pinch_site_id)
             J = np.vstack([jacp, jacr])
-            
-            # Extract first 7 columns for the arm joints
             J_arm = J[:, :7]
-            
-            # Solve DLS
             dq = np.linalg.solve(J_arm.T @ J_arm + damping**2 * np.eye(7), J_arm.T @ err)
             dq = np.clip(dq, -0.4, 0.4)
-            
-            # Update temp data qpos
             for i, jid in enumerate(self.joint_ids):
                 qaddr = self.model.jnt_qposadr[jid]
                 temp_data.qpos[qaddr] += dq[i] * step_size
                 if self.model.jnt_limited[jid]:
                     low, high = self.model.jnt_range[jid]
                     temp_data.qpos[qaddr] = np.clip(temp_data.qpos[qaddr], low, high)
-                    
         q_solved = np.zeros(7)
         for i, jid in enumerate(self.joint_ids):
             q_solved[i] = temp_data.qpos[self.model.jnt_qposadr[jid]]
-        print(f"DEBUG solve_ik: target={target_pos.round(4)} success={success} err_norm={np.linalg.norm(err):.4f} iters={iter_idx+1}")
         return q_solved, success
 
     def start_trajectory(self, target_pos, duration):
-        q_end, success = self.solve_ik(target_pos)
-        self.q_start = np.array([self.data.qpos[self.model.jnt_qposadr[jid]] for jid in self.joint_ids])
-        self.q_target = q_end
+        self.pos_start = self.data.site_xpos[self.pinch_site_id].copy()
+        self.pos_target = np.array(target_pos)
         self.traj_duration = duration
         self.traj_time = 0.0
         self.in_trajectory = True
-        return success
+        self.control_mode = "OSC"
+        return True
 
     def start_joint_trajectory(self, target_qpos, duration):
         self.q_start = np.array([self.data.qpos[self.model.jnt_qposadr[jid]] for jid in self.joint_ids])
@@ -173,6 +178,7 @@ class RobotController:
         self.traj_duration = duration
         self.traj_time = 0.0
         self.in_trajectory = True
+        self.control_mode = "JointPD"
         return True
 
     def update_trajectory(self, dt):
@@ -188,10 +194,20 @@ class RobotController:
         s = self.traj_time / self.traj_duration
         s_smooth = 0.5 * (1.0 - math.cos(math.pi * s))
         
-        q_curr = self.q_start + s_smooth * (self.q_target - self.q_start)
+        if self.control_mode == "OSC":
+            self.pos_cmd = self.pos_start + s_smooth * (self.pos_target - self.pos_start)
+        elif self.control_mode == "JointPD":
+            self.q_cmd = self.q_start + s_smooth * (self.q_target - self.q_start)
+
+    def compute_joint_pd_torques(self, q_target):
+        q_curr = np.array([self.data.qpos[qadr] for qadr in self.joint_qposadr])
+        qvel_curr = np.array([self.data.qvel[dofadr] for dofadr in self.joint_dofadr])
         
-        # Apply positions to actuators
-        self.data.ctrl[0:7] = q_curr
+        Kp_joint = 200.0
+        Kd_joint = 20.0
+        
+        tau = Kp_joint * (q_target - q_curr) - Kd_joint * qvel_curr + self.data.qfrc_bias[:7]
+        return tau
 
     def start_stacking(self, cube_count):
         self.max_cubes = cube_count
@@ -215,9 +231,25 @@ class RobotController:
     def step(self, dt):
         self.state_time += dt
         
-        # Update joint trajectory interpolation
+        # Update interpolation commands
         if self.in_trajectory:
             self.update_trajectory(dt)
+        else:
+            if self.control_mode == "OSC":
+                self.pos_cmd = self.pos_target.copy()
+            elif self.control_mode == "JointPD":
+                self.q_cmd = self.q_target.copy()
+                
+        # Compute joint torques and write to qfrc_applied
+        if self.control_mode == "OSC":
+            tau = self.osc_controller.compute_torques(self.pos_cmd, self.target_rotation_matrix)
+        else:
+            tau = self.compute_joint_pd_torques(self.q_cmd)
+            
+        self.data.qfrc_applied[:7] = tau
+        
+        # If still in trajectory, do not trigger state machine transitions yet
+        if self.in_trajectory:
             return "Moving"
             
         # State Machine logic when trajectory finishes
