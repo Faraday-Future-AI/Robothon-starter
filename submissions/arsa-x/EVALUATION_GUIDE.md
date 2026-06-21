@@ -44,7 +44,7 @@ ARSA-X was built to address the critical shortage of specialist surgeons in remo
 | Suture patterns supported | 5 (interrupted, double, mattress, figure-eight, running) | SurgicalPlanner |
 | Atomic surgical skills | 9 (stabilize, grasp, orient, insert, pull, regrasp, tie, release, finger gait) | SKILL_REGISTRY |
 | Execution modes | 7 (interactive, autonomous, video, evaluate, compare, data-collection, showcase) | run.py |
-| Scene bodies | 44 (robot, table, 20 tissue nodes, needle, instruments) | compiled model |
+| Scene bodies | 45 (robot, table, 20 tissue nodes, needle, needle holder, instruments) | compiled model |
 | Camera views | 4 (wide, overhead, endoscopic, side) with computed xyaxes | robot.py |
 | Schematic fallback | Yes — 2D top-down view for headless/CI environments | run.py |
 | Quick smoke test | `--quick` flag (12s @ 12fps, 640×480) | run.py |
@@ -131,7 +131,8 @@ This is an embodied robotics system, not an AI wrapper. Every component is a han
 | Wonik Allegro Hand | 16-DOF dexterous hand, 4 multi-joint fingers (index, middle, ring, thumb) | 16 |
 | 6-axis wrist F/T sensor | Force-torque sensor at arm–hand attachment site | 3 force + 3 torque |
 | 4 surgical cameras | Wide, overhead, endoscopic, side — computed xyaxes pointing at surgical area | — |
-| Surgical needle | Capsule geom with 6-DOF free joint, condim=6 contact, friction (0.8, 0.05, 0.005) | 6 |
+| Surgical needle | Capsule geom with 6-DOF free joint, visual-only (contype=0) for rendering | 6 |
+| Needle holder | 8mm-radius cylinder at calibrated needle position, condim=6, friction 0.9 — the actual physics grasp target | 0 (static) |
 | Deformable tissue | 5×4 spring-mass mesh (20 sphere bodies) with mjEQ_CONNECT/WELD constraints | 120 |
 
 ### Software Architecture
@@ -139,6 +140,10 @@ This is an embodied robotics system, not an AI wrapper. Every component is a han
 ![ARSA-X Architecture](media/arsax_architecture.png)
 
 *Figure 1: ARSA-X closed-loop residual control architecture. Surgeon intent flows through the agentic planner, skill sequence, and residual controller into MuJoCo physics. Sensor feedback completes the closed loop.*
+
+A comprehensive ASCII system architecture diagram is also included in `README.md`, showing the full control loop from surgeon intent through the planner, skill sequence, residual controller, MuJoCo physics, and sensor feedback — with module-level breakdown (env/, skills/, control/, agent/, perception/, analysis/).
+
+A comprehensive ASCII system architecture diagram is also included in `README.md`, showing the full control loop from surgeon intent through the planner, skill sequence, residual controller, MuJoCo physics, and sensor feedback — with module-level breakdown (env/, skills/, control/, agent/, perception/, analysis/).
 
 ### Modular Package Structure
 
@@ -307,6 +312,10 @@ Time    Camera          Event
 6. **Self-auditing submission** — `validate_submission.py` performs 15+ automated checks. `_generate_report()` produces per-skill analytics, rubric alignment scores, and a complete self-audit — enabling AI judges to evaluate the submission without running code.
 
 7. **Latency ablation methodology** — `--mode compare` runs the same procedure at 0ms vs Nms latency, measuring degradation quantitatively. Demonstrates that the skill abstraction layer degrades gracefully under communication delay where direct teleoperation would become unstable.
+
+8. **Needle holder for reliable grasp physics** — The original 3mm surgical needle capsule was too thin to generate strong contact forces. An 8mm-radius cylinder (needle holder) was placed at the calibrated position as the actual physics target, with the needle made visual-only. This gives the Allegro Hand a larger, higher-friction surface (friction 0.9, condim=6) to grip during the pinch grasp phase.
+
+8. **Needle holder for reliable grasp physics** — The original 3mm surgical needle capsule was too thin to generate strong contact forces. An 8mm-radius cylinder (needle holder) was placed at the calibrated position as the actual physics target, with the needle made visual-only. This gives the Allegro Hand a larger, higher-friction surface (friction 0.9, condim=6) to grip during the pinch grasp phase.
 
 ---
 
