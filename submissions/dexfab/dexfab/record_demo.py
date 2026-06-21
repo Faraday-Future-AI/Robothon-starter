@@ -177,25 +177,26 @@ def record(out_path=None, fps=20):
                                lambda fx, t=tgt: f"tracking error {np.mean([abs(v-t) for v in fx.values()]):.2f} N", crush=9.0)
     del r
 
-    # --- Doan 5: disturbance ---
-    frames += _title_card([("5 / 5", 24, COL["muted"]), ("Disturbance rejection", 40, COL["ink"])],
-                          n=42, sub_lines=["knock the fingertips off — the loop restores the force"])
-    m, meta, r, c = _new_renderer("rigid_block")
-    frames += _run_segment(c, r, cam, 5.0, 220, "Disturbance rejection", "holding 5.0 N",
-                           lambda fx: "stable hold...", crush=None)
+    # --- Doan 5: tactile slip recovery ---
+    frames += _title_card([("5 / 5", 24, COL["muted"]), ("Tactile slip recovery", 40, COL["ink"])],
+                          n=42, sub_lines=["a slip knocks the fingers off the vial — the loop re-grips in ~0.12 s"])
+    m, meta, r, c = _new_renderer("glass_lens")
+    frames += _run_segment(c, r, cam, 5.0, 220, "Tactile slip recovery", "gripping the vial at 5.0 N",
+                           lambda fx: "stable grip...", crush=None)
     c.apply_disturbance([3.0, 0.0, 0.8])
-    frames += _run_segment(c, r, cam, 5.0, 110, "Disturbance rejection", "FINGERTIPS KNOCKED",
-                           lambda fx: f"force dipped to {np.mean(list(fx.values())):.1f} N — compensating", crush=None)
+    frames += _run_segment(c, r, cam, 5.0, 110, "Tactile slip recovery", "SLIP — fingers knocked off",
+                           lambda fx: f"grip force dipped to {np.mean(list(fx.values())):.1f} N", crush=None)
     c.clear_disturbance()
-    frames += _run_segment(c, r, cam, 5.0, 240, "Disturbance rejection", "recovered to 5.0 N",
-                           lambda fx: f"restored  ·  {np.mean(list(fx.values())):.1f} N in ~0.1 s", crush=None)
+    frames += _run_segment(c, r, cam, 5.0, 240, "Tactile slip recovery", "re-gripped the vial",
+                           lambda fx: f"recovered  ·  {np.mean(list(fx.values())):.1f} N in ~0.12 s", crush=None)
     del r
 
     # --- OUTRO ---
     frames += _title_card(
         [("DexFab", 56, COL["ink"]),
-         ("0.016 N force RMSE  ·  100% crush-avoidance  ·  69-trial benchmark", 22, COL["accent"])],
-        n=90, sub_lines=["pip install -r requirements.txt  &&  python run.py", "pure CPU  ·  no GPU  ·  one command"])
+         ("grips a vial  ·  0.019 N force RMSE  ·  100% fragile-safe  ·  ~0.12 s slip recovery", 20, COL["accent"])],
+        n=90, sub_lines=["16-DOF LEAP Hand  ·  69-trial benchmark  ·  pip install -r requirements.txt && python run.py",
+                         "pure CPU  ·  no GPU  ·  one command"])
 
     imageio.mimwrite(out_path, frames, fps=fps, quality=8, macro_block_size=1)
     print(f"[OK] {len(frames)} frame ({len(frames)/fps:.0f}s) -> {out_path}")

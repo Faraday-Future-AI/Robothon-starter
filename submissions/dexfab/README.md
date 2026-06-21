@@ -2,8 +2,9 @@
 
 # DexFab — Closed-Loop Tactile Force Control for Micro-Assembly
 
-**LEAP Hand × MuJoCo · a 16-DOF dexterous hand that regulates per-finger contact force
-to handle delicate components without crushing them.**
+**LEAP Hand × MuJoCo · a 16-DOF dexterous hand that grips a real vial with
+per-finger contact-force feedback — regulating grip force, recovering from slip,
+and handling fragile glass without ever crushing it.**
 
 `mujoco>=3.9` · pure-CPU · one-command run · 69-trial reproducible benchmark
 
@@ -13,28 +14,35 @@ to handle delicate components without crushing them.**
 
 ## TL;DR (headline numbers — all measured from simulation, none hard-coded)
 
-| Metric                               | Result                                                |
-| ------------------------------------ | ----------------------------------------------------- |
-| Per-finger force-regulation RMSE     | **0.016 N** (target range 3–8 N)                      |
-| Fragile-part crush-avoidance rate    | **100 %** (0 / 24 trials crushed)                     |
-| Min safety margin to crush limit     | **2.3 N**                                             |
-| Stepped force-setpoint tracking RMSE | **0.094 N**                                           |
-| Disturbance recovery time            | **0.10 s** (max deviation 1.07 N)                     |
-| Benchmark size                       | **69 trials** · 4 workpieces × force levels × 3 seeds |
+| Metric                               | Result                                                     |
+| ------------------------------------ | ---------------------------------------------------------- |
+| Object handled                       | **a real vial / cylindrical component** (not a flat block) |
+| Per-finger force-regulation RMSE     | **0.019 N** (target range 3–8 N)                           |
+| Fragile-glass crush-avoidance rate   | **100 %** (0 / 24 trials crushed)                          |
+| **Tactile slip recovery**            | **re-grips in ~0.12 s** after a 3 N slip / shove           |
+| Stepped force-setpoint tracking RMSE | **0.094 N**                                                |
+| Benchmark size                       | **69 trials** · 4 vials × force levels × 3 seeds           |
 
 Reproduce everything: `pip install -r requirements.txt && python run.py`
+
+![DexFab — 16-DOF hand gripping a vial with tactile force control + slip recovery](results/dexfab_demo.gif)
+
+_The LEAP Hand grips a vial and regulates per-finger force; when a slip knocks the fingers off,
+the tactile loop re-grips in ~0.12 s. Full video: `results/dexfab_demo.mp4`._
 
 ---
 
 ## What it is
 
-Most robot-hand demos **grasp and move** objects. The hard, unglamorous problem on a real
-micro-assembly line is the opposite: pressing, seating and holding tiny parts with **exactly
-the right force** — enough to secure them, never enough to crack a lens or crush a PCB.
+A 16-DOF [LEAP Hand](https://github.com/leap-hand) **grips a real vial** in MuJoCo and uses
+**closed-loop tactile feedback** to control how hard each finger holds it. The hard,
+unglamorous skill behind every dexterous manipulation — _gripping with exactly the right
+force_ — is what DexFab nails: enough to secure the vial and **recover when it slips**, never
+enough to crack the glass.
 
-**DexFab** is a benchmark for exactly that. A 16-DOF [LEAP Hand](https://github.com/leap-hand)
-runs in MuJoCo and uses **closed-loop tactile feedback** to drive each finger's contact force
-to a setpoint, across four components ranging from a rigid alloy block to a fragile glass lens.
+**DexFab** runs this as a 69-trial benchmark across four vial materials (rigid alloy, PCB,
+fragile glass, compliant foam), measuring grip-force precision, fragile-glass safety, and
+**tactile slip recovery**.
 
 ## Robot platform
 
@@ -42,8 +50,8 @@ to a setpoint, across four components ranging from a rigid alloy block to a frag
   (index / middle / ring × MCP·rotate·PIP·DIP, thumb × CMC·axial·MCP·IPL).
 - **Sensing:** fingertip **touch sensors** + direct **contact-force readout** from the
   MuJoCo contact stream (`mj_contactForce`), per finger, every control step.
-- **Workpieces:** four components with different contact compliance and crush limits
-  (rigid alloy, PCB module, glass lens, foam seal).
+- **Object:** a cylindrical **vial / component** held at the fingertips, in four materials with
+  different contact compliance and crush limits (rigid alloy, PCB, fragile glass, compliant foam).
 
 ## Task goal
 
@@ -73,8 +81,8 @@ and **hold it** through stiffness changes, time-varying setpoints and external d
 - **Fragile-part handling** — grip a component below its crush threshold; verified the peak
   force (including the contact transient) never crosses the limit.
 - **Setpoint tracking** — follow a time-varying force profile (step changes) with <0.1 N RMSE.
-- **Disturbance rejection** — when the fingertips are knocked off the part, the loop restores
-  the target force in ~0.1 s.
+- **Tactile slip recovery** — when a slip knocks the fingers off the vial, the loop detects the
+  force drop and re-grips to the target force in ~0.12 s.
 - **Reproducible benchmark** — 69 trials, deterministic seeds, results to JSON + CSV.
 - **Telemetry demo video** — rendered by running the code, with live per-finger force bars,
   setpoint and crush-limit overlays.

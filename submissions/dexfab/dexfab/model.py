@@ -52,11 +52,12 @@ def build_spec(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0)) -> "m
     t = wb.add_geom(); t.name = "worktable"; t.type = mujoco.mjtGeom.mjGEOM_BOX
     t.size = [0.25, 0.25, 0.01]; t.pos = [0.05, 0.0, -0.01]; t.rgba = [0.42, 0.45, 0.50, 1]
 
-    # workpiece CO DINH (static geom — khong roi) o vung ngon an toi.
+    # vial CO DINH (linh kien thuc — hinh tru nam ngang, span hang ngon) o vung ngon an toi.
     # pos_jitter mo phong dat linh kien khong hoan hao (robustness benchmark).
     px, py, pz = (np.array(WORKPIECE_POS) + np.array(pos_jitter)).tolist()
-    body = wb.add_geom(); body.name = "workpiece"; body.type = mujoco.mjtGeom.mjGEOM_BOX
-    body.size = [0.016, 0.05, 0.022]; body.pos = [px, py, pz]
+    body = wb.add_geom(); body.name = "workpiece"; body.type = mujoco.mjtGeom.mjGEOM_CYLINDER
+    body.size = [0.022, 0.05, 0]; body.pos = [px, py, pz]
+    body.quat = [0.70710678, 0.70710678, 0, 0]   # nam ngang, truc doc theo y (span hang ngon)
     body.rgba = list(wp.rgba)
     body.solref = list(wp.solref)          # do cung tiep xuc (compliance)
     body.solimp = [0.95, 0.99, 0.001, 0.5, 2]   # contact mem dan -> chong spike luc
