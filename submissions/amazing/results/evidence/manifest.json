@@ -1,0 +1,15 @@
+{
+  "project": "AMAZING \u2014 Teleoperable Console-Operations Mission",
+  "version": "1.0.0",
+  "registration_uuid": "c4f16f96-15ed-4b3e-a5d4-c221686cc8b8",
+  "tasks": 17,
+  "all_tasks_pass": true,
+  "reach_mean_mm": 3.3637,
+  "reach_max_mm": 3.5996,
+  "ablation_minjerk_vs_naive_mm": [
+    4.05,
+    6.54
+  ],
+  "disturbance_recovered_N": 3.0,
+  "robustness_success_rate": 1.0
+}
