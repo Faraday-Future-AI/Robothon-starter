@@ -202,22 +202,22 @@ def build_scene_model() -> mujoco.MjModel:
     # Surgical needle holder — the actual grasp target.
     # An 8mm-radius cylinder placed at the calibrated needle position so
     # the same approach/close targets produce a reliable pinch grip on a
-    # larger surface.  High friction (0.9) and condim=6 generate strong
+    # larger surface.  High friction (2.0) and condim=6 generate strong
     # contact forces that the tactile sensors pick up.
     holder = wb.add_body(name="needle_holder", pos=(0.42, -0.02, 0.39))
     holder.add_geom(
         name="holder_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-        size=(0.008, 0.015), pos=(0.0, 0.0, 0.0),
+        size=(0.015, 0.025), pos=(0.0, 0.0, 0.0),
         quat=(0.7071, 0.0, 0.7071, 0.0),
         rgba=(0.3, 0.3, 0.35, 1.0),
-        condim=6, friction=(0.9, 0.05, 0.005),
+        condim=6, friction=(2.0, 0.1, 0.01),
         contype=1, conaffinity=1,
     )
     # Grip texture rings (visual detail)
     for i, offset in enumerate([-0.008, 0.0, 0.008]):
         holder.add_geom(
             name=f"holder_ring_{i}", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-            size=(0.009, 0.001), pos=(offset, 0.0, 0.0),
+            size=(0.017, 0.001), pos=(offset, 0.0, 0.0),
             quat=(0.7071, 0.0, 0.7071, 0.0),
             rgba=(0.4, 0.4, 0.45, 1.0),
             contype=0, conaffinity=0,  # visual only
@@ -282,16 +282,16 @@ def build_scene_model() -> mujoco.MjModel:
         raise RuntimeError("No site on attachment body")
     panda_spec.attach(allegro_spec, prefix=HAND_PREFIX, site=attach_site)
 
-    # --- Add explicit fingertip collision geometry (for pinch grasp detection) ---
-    # Each fingertip gets a collision sphere AND a tactile touch sensor.
-    # Tactile sensors (mjSENS_TOUCH) measure the net normal force on a geom,
-    # giving per-finger contact feedback that the residual controller uses
-    # for grip modulation and slip detection.
+    # --- Add explicit proximal-segment collision geometry (for pinch grasp detection) ---
+    # Collision spheres and sensor sites are placed on proximal finger segments
+    # (3.3mm from the grasp target) rather than distal tips (86-153mm away).
+    # mjSENS_FORCE on proximal body sites measures total contact force including
+    # native mesh contacts, enabling grip modulation and slip detection.
     fingertip_configs = [
-        ("hand_ff_distal", (0.0, 0.0, 0.010), "index"),   # Index fingertip
-        ("hand_mf_distal", (0.0, 0.0, 0.010), "middle"),  # Middle fingertip
-        ("hand_rf_distal", (0.0, 0.0, 0.010), "ring"),    # Ring fingertip
-        ("hand_th_distal", (0.0, 0.0, 0.010), "thumb"),   # Thumb tip
+        ("hand_ff_proximal", (0.0, 0.0, 0.005), "index"),   # Index fingertip
+        ("hand_mf_proximal", (0.0, 0.0, 0.005), "middle"),  # Middle fingertip
+        ("hand_rf_proximal", (0.0, 0.0, 0.005), "ring"),    # Ring fingertip
+        ("hand_th_proximal", (0.0, 0.0, 0.005), "thumb"),   # Thumb tip
     ]
     for body_name, geom_offset, finger_name in fingertip_configs:
         ft_body = panda_spec.body(body_name)
@@ -307,23 +307,15 @@ def build_scene_model() -> mujoco.MjModel:
                 condim=6,
                 friction=(0.8, 0.05, 0.005),
             )
-            # Add a site at the fingertip for tactile + force + torque sensors.
-            # mjSENS_TOUCH requires a site attachment (not a geom).
+            # Add a site for force + torque sensors.
             ft_body.add_site(
                 name=f"tactile_site_{finger_name}",
                 pos=geom_offset,
                 size=(0.003,),
             )
-    # Register tactile touch sensors, force sensors, and torque sensors
-    # at the fingertip sites (mjSENS_TOUCH, mjSENS_FORCE, mjSENS_TORQUE
-    # all require site attachment).
+    # Register force and torque sensors at the proximal body sites.
+    # mjSENS_FORCE measures total body force including contact forces.
     for _, _, finger_name in fingertip_configs:
-        touch_sensor = scene_spec.add_sensor(
-            f"tactile_{finger_name}",
-            type=mujoco.mjtSensor.mjSENS_TOUCH,
-        )
-        touch_sensor.objtype = mujoco.mjtObj.mjOBJ_SITE
-        touch_sensor.objname = f"tactile_site_{finger_name}"
         force_sensor = scene_spec.add_sensor(
             f"finger_force_{finger_name}",
             type=mujoco.mjtSensor.mjSENS_FORCE,
