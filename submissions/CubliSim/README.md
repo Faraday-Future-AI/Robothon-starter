@@ -2,6 +2,12 @@
 
 Self-balancing cube project for the FFAI Robothon Summer 2026.
 
+## Demo Video
+
+[Watch the 24-second judged demo](outputs/cubli_story.mp4)
+
+![CubliSim demo thumbnail](outputs/cubli_thumbnail.png)
+
 The goal is to build a MuJoCo simulation of a Cubli-like cube that uses
 internal reaction wheels to stand up, balance on an edge or corner, and recover
 from external disturbances.
