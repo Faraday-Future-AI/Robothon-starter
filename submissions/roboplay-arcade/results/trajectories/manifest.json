@@ -1,0 +1,105 @@
+{
+  "project": "RoboPlay Arcade",
+  "description": "Per-step (state, action) trajectories logged from real MuJoCo physics.",
+  "n_trajectories": 12,
+  "total_samples": 3983,
+  "sample_every_ticks": 2,
+  "trajectories": [
+    {
+      "game": "dominoes",
+      "seed": 0,
+      "file": "dominoes_seed0.json",
+      "n_samples": 232,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "dominoes",
+      "seed": 1,
+      "file": "dominoes_seed1.json",
+      "n_samples": 232,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "dominoes",
+      "seed": 2,
+      "file": "dominoes_seed2.json",
+      "n_samples": 232,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "bowling",
+      "seed": 0,
+      "file": "bowling_seed0.json",
+      "n_samples": 236,
+      "success": true,
+      "points": 80
+    },
+    {
+      "game": "bowling",
+      "seed": 1,
+      "file": "bowling_seed1.json",
+      "n_samples": 236,
+      "success": true,
+      "points": 70
+    },
+    {
+      "game": "bowling",
+      "seed": 2,
+      "file": "bowling_seed2.json",
+      "n_samples": 236,
+      "success": true,
+      "points": 80
+    },
+    {
+      "game": "minigolf",
+      "seed": 0,
+      "file": "minigolf_seed0.json",
+      "n_samples": 237,
+      "success": false,
+      "points": 72
+    },
+    {
+      "game": "minigolf",
+      "seed": 1,
+      "file": "minigolf_seed1.json",
+      "n_samples": 237,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "minigolf",
+      "seed": 2,
+      "file": "minigolf_seed2.json",
+      "n_samples": 237,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "stacking",
+      "seed": 0,
+      "file": "stacking_seed0.json",
+      "n_samples": 623,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "stacking",
+      "seed": 1,
+      "file": "stacking_seed1.json",
+      "n_samples": 643,
+      "success": true,
+      "points": 100
+    },
+    {
+      "game": "stacking",
+      "seed": 2,
+      "file": "stacking_seed2.json",
+      "n_samples": 602,
+      "success": true,
+      "points": 100
+    }
+  ]
+}

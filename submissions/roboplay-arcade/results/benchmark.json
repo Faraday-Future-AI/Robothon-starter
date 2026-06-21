@@ -1,0 +1,721 @@
+{
+  "summary": {
+    "n_games": 4,
+    "n_trials": 40,
+    "overall_mean_points": 93.5,
+    "overall_success_rate": 0.925,
+    "per_game": {
+      "dominoes": {
+        "title": "Domino Topple",
+        "n_trials": 10,
+        "success_rate": 1.0,
+        "mean_points": 100.0,
+        "mean_score01": 1.0,
+        "headline": "mean 100% of the row toppled by one tap"
+      },
+      "bowling": {
+        "title": "Ten-Pin Bowling",
+        "n_trials": 10,
+        "success_rate": 1.0,
+        "mean_points": 82.0,
+        "mean_score01": 0.82,
+        "headline": "mean 8.2/10 pins, 2/10 strikes"
+      },
+      "minigolf": {
+        "title": "Mini-Golf Putt",
+        "n_trials": 10,
+        "success_rate": 0.7,
+        "mean_points": 91.8,
+        "mean_score01": 0.918,
+        "headline": "7/10 sunk, mean 22 mm from the cup"
+      },
+      "stacking": {
+        "title": "Block Stacking",
+        "n_trials": 10,
+        "success_rate": 1.0,
+        "mean_points": 100.0,
+        "mean_score01": 1.0,
+        "headline": "mean tower 4.0 tiles high"
+      }
+    }
+  },
+  "trials": [
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 0,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          77.4,
+          77.1,
+          76.7,
+          76.3,
+          75.7,
+          74.8,
+          73.4,
+          71.3,
+          68.3
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 1,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "8/8 dominoes toppled (100%)",
+      "raw": {
+        "n": 8,
+        "n_fell": 8,
+        "fraction": 1.0,
+        "tilts_deg": [
+          78.7,
+          78.4,
+          78.1,
+          77.5,
+          76.9,
+          75.6,
+          73.7,
+          69.3
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 2,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          77.4,
+          77.1,
+          76.7,
+          76.3,
+          75.6,
+          74.8,
+          73.3,
+          71.4,
+          67.6
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 3,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          77.3,
+          77.0,
+          76.7,
+          76.3,
+          75.6,
+          75.1,
+          73.5,
+          71.7,
+          68.2
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 4,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          77.8,
+          77.4,
+          77.0,
+          76.4,
+          75.6,
+          74.3,
+          72.7,
+          69.3,
+          66.4
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 5,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          78.3,
+          77.9,
+          77.2,
+          76.5,
+          75.3,
+          73.7,
+          71.1,
+          67.6,
+          67.6
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 6,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "8/8 dominoes toppled (100%)",
+      "raw": {
+        "n": 8,
+        "n_fell": 8,
+        "fraction": 1.0,
+        "tilts_deg": [
+          77.7,
+          77.5,
+          77.5,
+          77.5,
+          77.5,
+          77.5,
+          77.5,
+          89.9
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 7,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          78.3,
+          78.0,
+          77.4,
+          76.5,
+          75.3,
+          73.5,
+          70.3,
+          67.2,
+          67.2
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 8,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "9/9 dominoes toppled (100%)",
+      "raw": {
+        "n": 9,
+        "n_fell": 9,
+        "fraction": 1.0,
+        "tilts_deg": [
+          78.5,
+          78.1,
+          77.3,
+          76.6,
+          75.1,
+          73.2,
+          70.0,
+          67.0,
+          66.9
+        ]
+      }
+    },
+    {
+      "game": "dominoes",
+      "title": "Domino Topple",
+      "seed": 9,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "8/8 dominoes toppled (100%)",
+      "raw": {
+        "n": 8,
+        "n_fell": 8,
+        "fraction": 1.0,
+        "tilts_deg": [
+          77.7,
+          77.6,
+          77.6,
+          77.6,
+          77.6,
+          77.6,
+          77.6,
+          89.9
+        ]
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 0,
+      "score01": 0.8,
+      "points": 80,
+      "success": true,
+      "detail": "8/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 8,
+        "strike": false,
+        "ball_travel_mm": 144.2
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 1,
+      "score01": 0.7,
+      "points": 70,
+      "success": true,
+      "detail": "7/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 7,
+        "strike": false,
+        "ball_travel_mm": -1068.1
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 2,
+      "score01": 0.8,
+      "points": 80,
+      "success": true,
+      "detail": "8/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 8,
+        "strike": false,
+        "ball_travel_mm": 196.4
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 3,
+      "score01": 0.8,
+      "points": 80,
+      "success": true,
+      "detail": "8/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 8,
+        "strike": false,
+        "ball_travel_mm": 195.4
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 4,
+      "score01": 0.7,
+      "points": 70,
+      "success": true,
+      "detail": "7/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 7,
+        "strike": false,
+        "ball_travel_mm": 176.8
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 5,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "STRIKE! down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 10,
+        "strike": true,
+        "ball_travel_mm": 186.5
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 6,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "STRIKE! down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 10,
+        "strike": true,
+        "ball_travel_mm": 230.5
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 7,
+      "score01": 0.8,
+      "points": 80,
+      "success": true,
+      "detail": "8/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 8,
+        "strike": false,
+        "ball_travel_mm": 235.3
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 8,
+      "score01": 0.8,
+      "points": 80,
+      "success": true,
+      "detail": "8/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 8,
+        "strike": false,
+        "ball_travel_mm": -1266.5
+      }
+    },
+    {
+      "game": "bowling",
+      "title": "Ten-Pin Bowling",
+      "seed": 9,
+      "score01": 0.8,
+      "points": 80,
+      "success": true,
+      "detail": "8/10 pins down",
+      "raw": {
+        "n_pins": 10,
+        "pins_down": 8,
+        "strike": false,
+        "ball_travel_mm": 250.3
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 0,
+      "score01": 0.718,
+      "points": 72,
+      "success": false,
+      "detail": "stopped 34 mm from the cup",
+      "raw": {
+        "dist_to_cup_mm": 33.9,
+        "sank": false,
+        "roll_mm": 135.4
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 1,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (22 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 21.7,
+        "sank": true,
+        "roll_mm": 153.6
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 2,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (23 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 22.9,
+        "sank": true,
+        "roll_mm": 134.2
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 3,
+      "score01": 0.744,
+      "points": 74,
+      "success": false,
+      "detail": "stopped 31 mm from the cup",
+      "raw": {
+        "dist_to_cup_mm": 30.7,
+        "sank": false,
+        "roll_mm": 136.2
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 4,
+      "score01": 0.716,
+      "points": 72,
+      "success": false,
+      "detail": "stopped 34 mm from the cup",
+      "raw": {
+        "dist_to_cup_mm": 34.1,
+        "sank": false,
+        "roll_mm": 132.2
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 5,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (12 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 12.3,
+        "sank": true,
+        "roll_mm": 168.8
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 6,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (11 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 11.0,
+        "sank": true,
+        "roll_mm": 148.7
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 7,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (21 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 21.3,
+        "sank": true,
+        "roll_mm": 149.1
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 8,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (16 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 16.4,
+        "sank": true,
+        "roll_mm": 153.1
+      }
+    },
+    {
+      "game": "minigolf",
+      "title": "Mini-Golf Putt",
+      "seed": 9,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "SANK IT!  (18 mm from cup)",
+      "raw": {
+        "dist_to_cup_mm": 18.5,
+        "sank": true,
+        "roll_mm": 150.6
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 0,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 1,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 2,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 3,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 4,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 5,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 6,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 7,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 8,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    },
+    {
+      "game": "stacking",
+      "title": "Block Stacking",
+      "seed": 9,
+      "score01": 1.0,
+      "points": 100,
+      "success": true,
+      "detail": "tower 4/4 tiles high (88 mm)",
+      "raw": {
+        "n_blocks": 4,
+        "tower_tiers": 4,
+        "tower_height_mm": 88.0
+      }
+    }
+  ]
+}

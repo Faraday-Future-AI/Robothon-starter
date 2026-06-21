@@ -1,0 +1,145 @@
+"""Game: Block Stacking.
+
+Flat tiles scattered on the table; the arm picks each one and stacks it into a
+tower. Score = how many tiles end up stacked (measured from final positions after
+the tower is left to settle). Showcases pick-and-place, grasping and placement
+precision under accumulating stability constraints.
+
+Design notes (learned the hard way):
+- Tiles are wide and flat: the wide footprint forgives the ~1 cm placement error,
+  and the short tower stays inside the arm's reach (a tall cube tower climbs out
+  of reach and the held block is dropped on the way up).
+- The grasp sits a little off the gripper centreline, so before each placement we
+  MEASURE the held tile's offset from the tool point and compensate the target.
+- Each tile is released a couple of cm above the stack so the fingers retract
+  without colliding with (and launching) the tile below.
+- Closed loop: the next tile is aimed at where the current top tile ACTUALLY
+  landed, so small errors do not compound.
+"""
+from __future__ import annotations
+import numpy as np
+
+from .. import scene
+from ..robot import Robot
+from .. import measure as M
+
+TITLE = "Block Stacking"
+MAX_POINTS = 100
+
+HX, HZ = 0.036, 0.011                    # wide flat tile: 72 x 72 x 22 mm
+N = 4                                    # tiles to stack
+COLORS = [(0.86, 0.30, 0.28, 1), (0.30, 0.55, 0.85, 1), (0.95, 0.78, 0.25, 1),
+          (0.40, 0.75, 0.45, 1), (0.70, 0.45, 0.80, 1), (0.90, 0.55, 0.25, 1)]
+RELEASE_GAP = 0.020                      # drop the tile from this height onto the stack
+DRIFT = (0.014, 0.0)                     # the tool tilts slightly, so a released tile drifts
+                                         # ~14 mm in -x; aim this far the other way so it lands
+                                         # straight above the tile below (a leaning tower topples)
+
+
+def build(seed: int):
+    rng = np.random.default_rng(seed)
+    spec = scene.base_spec()
+    xs = np.linspace(0.42, 0.54, N)
+    spots = []
+    for i in range(N):
+        x = float(xs[i] + rng.uniform(-0.008, 0.008))
+        y = float(rng.uniform(-0.15, -0.08) if i % 2 == 0 else rng.uniform(0.08, 0.15))
+        spots.append((x, y))
+    names = []
+    for i, (x, y) in enumerate(spots):
+        nm = f"blk{i}"
+        scene.add_box_body(spec, nm, (x, y, scene.TABLE_H + HZ), (HX, HX, HZ),
+                           rgba=COLORS[i % len(COLORS)], mass=0.015,
+                           friction=(1.5, 0.05, 0.002))
+        names.append(nm)
+    base = (float(0.47 + rng.uniform(-0.02, 0.02)), float(rng.uniform(-0.03, 0.03)))
+    model = spec.compile()
+    robot = Robot(model)
+    robot.reset()
+    M.settle(model, robot.d)
+    ctx = {"names": names, "spots": spots, "base": base}
+    return model, robot, ctx
+
+
+def play(robot: Robot, ctx) -> dict:
+    m, d = robot.m, robot.d
+    names = ctx["names"]
+    cx, cy = ctx["base"]
+    surface = scene.TABLE_H                       # top surface to stack onto
+    placed = 0
+    for nm in names:
+        p = M.body_pos(m, d, nm)
+        robot.pick([float(p[0]), float(p[1]), scene.TABLE_H + HZ], approach=0.11, lift_h=0.13)
+        robot.move_to([cx, cy, surface + 0.14], settle=120)   # above the column, holding tile
+        if (M.body_pos(m, d, nm) - robot.tcp_pos())[2] < -0.08:   # slipped out in transit
+            robot.gripper(True)
+            continue
+        # Visual-servo the HELD tile to (column + drift compensation): nudge the tool in
+        # xy until the tile sits there. Robust to any grasp offset; the drift term makes
+        # the tile land straight above the one below after it is released.
+        aim = np.array([cx + DRIFT[0], cy + DRIFT[1]])
+        for _ in range(4):
+            tile = M.body_pos(m, d, nm)
+            err = aim - tile[:2]
+            if float(np.linalg.norm(err)) < 0.004:
+                break
+            cur = robot.tcp_pos()
+            robot.move_to([cur[0] + err[0], cur[1] + err[1], cur[2]], settle=45)
+        # Descend so the tile lands RELEASE_GAP above the stack, settle to kill any
+        # horizontal velocity, THEN release straight down (drift-free) and lift.
+        tile = M.body_pos(m, d, nm)
+        cur = robot.tcp_pos()
+        drop_to = cur[2] - (tile[2] - (surface + HZ + RELEASE_GAP))
+        robot.move_to([cur[0], cur[1], drop_to], settle=100, reach_tol=5e-3)
+        robot.hold(35)                            # let the arm/tile come to rest
+        robot.gripper(True)
+        robot.hold(40)                            # let the tile drop and settle on the stack
+        robot.move_to([robot.tcp_pos()[0], robot.tcp_pos()[1], drop_to + 0.16], settle=120)
+        robot.hold(25)                            # let it come fully to rest before measuring
+        landed = M.body_pos(m, d, nm)
+        cx, cy = float(landed[0]), float(landed[1])
+        surface = float(landed[2] + HZ)
+        placed += 1
+    # Retract the arm AWAY from the tower (back over empty table) rather than hovering
+    # straight up over it, so the final move can't clip the finished stack.
+    robot.move_to([cx, cy, scene.TABLE_H + 0.30], settle=70)
+    robot.move_to([0.30, 0.0, scene.TABLE_H + 0.32], settle=80)
+    robot.hold(180)                              # let the tower settle / topple on its own
+
+    # Count the contiguous tower from the table up.
+    by_tier = {}
+    for nm in names:
+        pp = M.body_pos(m, d, nm)
+        k = int(round((pp[2] - (scene.TABLE_H + HZ)) / (2 * HZ)))
+        by_tier.setdefault(k, []).append(pp)
+    tiers = 0
+    prev = None
+    for k in range(len(names)):
+        if k not in by_tier:
+            break
+        pp = by_tier[k][0]
+        if prev is not None and float(np.hypot(pp[0] - prev[0], pp[1] - prev[1])) > 0.045:
+            break
+        tiers += 1
+        prev = pp
+    return {
+        "n_blocks": len(names),
+        "tower_tiers": int(tiers),
+        "tower_height_mm": round(tiers * 2 * HZ * 1000, 1),
+    }
+
+
+def score(raw):
+    n = raw["n_blocks"]
+    tiers = min(raw["tower_tiers"], n)
+    s = tiers / n
+    success = tiers >= n - 1                       # a tower of >= n-1 tiles is a win
+    detail = f"tower {tiers}/{n} tiles high ({raw['tower_height_mm']:.0f} mm)"
+    return s, success, detail
+
+
+def live(model, data, ctx):
+    names = ctx["names"]
+    top = max((M.body_pos(model, data, nm)[2] - scene.TABLE_H for nm in names), default=0.0)
+    tiers = int(round(top / (2 * HZ))) if top > 0 else 0
+    return f"{tiers} / {N} tiles stacked", min(tiers, N) / N

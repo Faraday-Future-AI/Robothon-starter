@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+scripts/_*
+.venv/
+.DS_Store
+# NOTE: results/ is intentionally committed (benchmark.json/csv, demo.mp4,
+# scoreboard.png, trajectories/) so judges can inspect outputs without running.
