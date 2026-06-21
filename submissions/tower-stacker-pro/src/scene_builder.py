@@ -24,6 +24,12 @@ class SceneBuilder:
             if joint_id >= 0:
                 self.cube_qpos_addrs.append(model.jnt_qposadr[joint_id])
 
+        # Perturbation state variables
+        self.pert_active = False
+        self.pert_force = None
+        self.pert_target_body = -1
+        self.pert_target_idx = -1
+
     def setup_level(self, level_num):
         level_cfg = self.config['levels'][level_num]
         cube_count = level_cfg['cube_count']
@@ -150,24 +156,37 @@ class SceneBuilder:
             
         # Check if it's time to apply a perturbation
         interval = level_cfg.get('perturbation_interval_s', 2.0)
-        # Apply a pulse lasting 0.1 seconds every interval
         cycle_time = sim_time % interval
         
+        # Apply a pulse lasting 0.1 seconds every interval
         if cycle_time < 0.1:
-            # Generate a random force vector on xy-plane
-            force_mag = level_cfg.get('perturbation_force', 0.15)
-            theta = random.uniform(0, 2 * math.pi)
-            force_vector = np.array([force_mag * math.cos(theta), force_mag * math.sin(theta), 0.0])
-            
-            # Select an active cube to apply the force to
-            cube_count = level_cfg['cube_count']
-            target_cube_idx = random.randint(0, cube_count - 1)
-            target_body_id = self.cube_body_ids[target_cube_idx]
-            
-            # Set force in xfrc_applied [body_id, fx, fy, fz, tx, ty, tz]
-            self.data.xfrc_applied[target_body_id, :3] = force_vector
-            return f"Perturbation: force {force_mag:.2f}N applied to cube {target_cube_idx+1}"
+            if not self.pert_active:
+                # Start a new perturbation pulse
+                self.pert_active = True
+                
+                # Generate a random force vector on xy-plane
+                force_mag = level_cfg.get('perturbation_force', 0.15)
+                theta = random.uniform(0, 2 * math.pi)
+                self.pert_force = np.array([force_mag * math.cos(theta), force_mag * math.sin(theta), 0.0])
+                
+                # Select an active cube to apply the force to
+                cube_count = level_cfg['cube_count']
+                self.pert_target_idx = random.randint(0, cube_count - 1)
+                self.pert_target_body = self.cube_body_ids[self.pert_target_idx]
+                
+                # Set force in xfrc_applied [body_id, fx, fy, fz, tx, ty, tz]
+                self.data.xfrc_applied[self.pert_target_body, :3] = self.pert_force
+                return f"Perturbation Pulse: force {force_mag:.2f}N applied to cube {self.pert_target_idx+1}"
+            else:
+                # Maintain the same force on the target cube during the pulse
+                if self.pert_target_body >= 0:
+                    self.data.xfrc_applied[self.pert_target_body, :3] = self.pert_force
+                return None
         else:
-            # Clear forces outside the active window
-            self.data.xfrc_applied[:] = 0.0
+            if self.pert_active:
+                # Clear forces outside the active window
+                self.data.xfrc_applied[:] = 0.0
+                self.pert_active = False
+                self.pert_target_body = -1
+                self.pert_force = None
             return None

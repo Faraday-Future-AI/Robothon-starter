@@ -1,14 +1,27 @@
 import os
 import numpy as np
-import imageio.v3 as iio
+import imageio
 import mujoco
+import cv2
 
 class VideoRecorder:
-    def __init__(self, model, renderer, fps=30):
+    def __init__(self, model, renderer, fps=30, output_path=None):
         self.model = model
         self.renderer = renderer
         self.fps = fps
+        self.output_path = output_path
         self.frames = []
+        self.writer = None
+        
+        # If output_path is provided, initialize stream writer to save memory
+        if output_path:
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            try:
+                self.writer = imageio.get_writer(output_path, fps=fps, codec="libx264")
+                print(f"[Streaming VideoRecorder] Initialized writer to: {output_path}")
+            except Exception as e:
+                print(f"[Streaming VideoRecorder] Failed to initialize ffmpeg writer: {e}. Falling back to in-memory frames.")
+                self.writer = None
         
         # Look up camera IDs
         self.camera_ids = {
@@ -42,24 +55,72 @@ class VideoRecorder:
         self.renderer.update_scene(data, camera=cam_id)
         frame = self.renderer.render()
         
-        # Append a copy of the frame
-        self.frames.append(frame.copy())
-        return frame
+        # Return a copy of the frame for processing (do not save to self.frames here)
+        return frame.copy()
 
-    def save_video(self, output_path):
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    def save_frame(self, frame):
+        """
+        Saves a frame (writes to disk if streaming, or stores in memory if fallback).
+        """
+        if self.writer:
+            self.writer.append_data(frame)
+        else:
+            self.frames.append(frame.copy())
+
+    def add_chapter_card(self, title_text, duration_seconds=1.5):
+        """
+        Creates and appends a premium chapter title card to the video.
+        """
+        num_frames = int(duration_seconds * self.fps)
+        width, height = 1280, 720
+        
+        # Create solid dark charcoal/blue background
+        card = np.zeros((height, width, 3), dtype=np.uint8)
+        card[:, :] = [18, 12, 10]  # Dark charcoal (BGR)
+        
+        # Add subtle decorative elements
+        cv2.line(card, (200, 360), (1080, 360), (60, 60, 65), 1)
+        
+        f_dup = cv2.FONT_HERSHEY_DUPLEX
+        f_simp = cv2.FONT_HERSHEY_SIMPLEX
+        
+        cv2.putText(card, "TOWER STACKER PRO", (width // 2 - 90, 330), f_simp, 0.45, (120, 120, 125), 1, cv2.LINE_AA)
+        
+        # Calculate text width to center it
+        text_size = cv2.getTextSize(title_text.upper(), f_dup, 0.9, 1)[0]
+        text_x = (width - text_size[0]) // 2
+        
+        cv2.putText(card, title_text.upper(), (text_x, 420), f_dup, 0.9, (255, 180, 50), 2, cv2.LINE_AA)
+        
+        # Append frames
+        for _ in range(num_frames):
+            self.save_frame(card)
+
+    def save_video(self, output_path=None):
+        if self.writer:
+            self.writer.close()
+            print(f"[Streaming VideoRecorder] Saved video successfully to: {self.output_path}")
+            return self.output_path
+            
+        # Fallback to in-memory frames saving
         if not self.frames:
             print("Warning: No frames recorded, cannot save video.")
             return
             
-        print(f"Saving video of {len(self.frames)} frames to {output_path}...")
+        path = output_path or self.output_path
+        if not path:
+            print("Warning: No output path specified for video saving.")
+            return
+            
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        print(f"Saving video of {len(self.frames)} frames in-memory to {path}...")
         try:
-            iio.imwrite(output_path, np.asarray(self.frames), fps=self.fps, codec="libx264")
+            imageio.imwrite(path, np.asarray(self.frames), fps=self.fps, codec="libx264")
             print("Video saved successfully.")
         except Exception as e:
-            fallback = output_path.replace(".mp4", ".gif")
+            fallback = path.replace(".mp4", ".gif")
             print(f"Error saving H264 MP4: {e}. Falling back to GIF: {fallback}")
-            iio.imwrite(fallback, np.asarray(self.frames), fps=self.fps)
-            output_path = fallback
+            imageio.imwrite(fallback, np.asarray(self.frames), fps=self.fps)
+            path = fallback
             
-        return output_path
+        return path

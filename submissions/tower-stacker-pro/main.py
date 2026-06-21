@@ -102,6 +102,10 @@ def run_episode(model, data, level_num, config, record=False, recorder=None, col
             # Render visual frame
             frame = recorder.record_frame(data, controller.state)
             
+            # Retrieve tactile forces and EE position for HUD visualization
+            tactile_forces, _, _ = controller.adaptive_grip.get_tactile_readings()
+            ee_pos = data.site_xpos[controller.osc_controller.pinch_site_id].copy()
+
             # Draw HUD overlay onto the frame
             hud_info = {
                 "level_name": level_cfg['name'],
@@ -112,10 +116,13 @@ def run_episode(model, data, level_num, config, record=False, recorder=None, col
                 "status": status_str,
                 "force_n": force_val,
                 "sim_time": sim_time,
-                "perturbation_alert": pert_alert
+                "perturbation_alert": pert_alert,
+                "tactile_readings": list(tactile_forces),
+                "ee_pos": list(ee_pos)
             }
-            # Replace the last recorded frame with the annotated one
-            recorder.frames[-1] = hud.draw(frame, hud_info)
+            # Save annotated frame
+            annotated_frame = hud.draw(frame, hud_info)
+            recorder.save_frame(annotated_frame)
             
             next_render_time += render_interval
 
@@ -178,27 +185,29 @@ def main():
         
         # We need a renderer to record video
         renderer = mujoco.Renderer(model, width=1280, height=720)
-        recorder = VideoRecorder(model, renderer, fps=30)
+        output_video_path = os.path.join(project_dir, "demo.mp4")
+        recorder = VideoRecorder(model, renderer, fps=30, output_path=output_video_path)
         
-        # Level 1 (Easy) - max 20 seconds
-        run_episode(model, data, 1, config, record=True, recorder=recorder, collect_data=False, max_duration=20.0)
+        # Level 1 (Easy) - max 35 seconds
+        recorder.add_chapter_card("Level 1: Easy Stacking", duration_seconds=1.5)
+        run_episode(model, data, 1, config, record=True, recorder=recorder, collect_data=False, max_duration=35.0)
         
         # Reset simulation state fully before next level
         mujoco.mj_resetData(model, data)
         
-        # Level 2 (Medium) - max 30 seconds
-        run_episode(model, data, 2, config, record=True, recorder=recorder, collect_data=False, max_duration=30.0)
+        # Level 2 (Medium) - max 60 seconds
+        recorder.add_chapter_card("Level 2: Medium Randomized", duration_seconds=1.5)
+        run_episode(model, data, 2, config, record=True, recorder=recorder, collect_data=False, max_duration=60.0)
         
         # Reset simulation state
         mujoco.mj_resetData(model, data)
         
-        # Level 3 (Hard) - max 45 seconds
-        run_episode(model, data, 3, config, record=True, recorder=recorder, collect_data=False, max_duration=45.0)
+        # Level 3 (Hard) - max 100 seconds
+        recorder.add_chapter_card("Level 3: Hard Stacking under Perturbations", duration_seconds=1.5)
+        run_episode(model, data, 3, config, record=True, recorder=recorder, collect_data=False, max_duration=100.0)
         
         # Save completed video
-        output_video_path = os.path.join(project_dir, "demo.mp4")
-        recorder.save_video(output_video_path)
-        print(f"Demo video generated successfully: {output_video_path}")
+        recorder.save_video()
         
     elif args.collect_data:
         # Data collection mode: run N episodes of the selected level
@@ -318,14 +327,13 @@ def main():
         recorder = None
         if args.record:
             renderer = mujoco.Renderer(model, width=1280, height=720)
-            recorder = VideoRecorder(model, renderer, fps=30)
+            output_video_path = os.path.join(project_dir, f"level_{args.level}_run.mp4")
+            recorder = VideoRecorder(model, renderer, fps=30, output_path=output_video_path)
             
         run_episode(model, data, args.level, config, record=args.record, recorder=recorder, collect_data=False, max_duration=50.0)
         
         if args.record:
-            output_video_path = os.path.join(project_dir, f"level_{args.level}_run.mp4")
-            recorder.save_video(output_video_path)
-            print(f"Video saved to: {output_video_path}")
+            recorder.save_video()
 
 if __name__ == "__main__":
     main()
