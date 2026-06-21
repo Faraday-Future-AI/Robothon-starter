@@ -20,7 +20,8 @@ for i in range(m.nu):
     if jn: amap[jn] = i
 
 # Boost hand actuator stiffness (menagerie ships kp=1 which cannot curl).
-KP, KV = 20.0, 2.0
+# KP=5 is the stability ceiling: higher values cause contact NaNs.
+KP, KV = 5.0, 0.0
 for jn, i in amap.items():
     if jn.startswith("hand_"):
         m.actuator_gainprm[i][0] = KP

@@ -180,14 +180,36 @@ def build_scene_model() -> mujoco.MjModel:
     # ----- Tissue: spring-mass grid (deformable) -----
     _build_spring_mesh_tissue(wb, scene_spec)
 
+    # Surgical needle presentation stand.  In the OR a needle is presented
+    # elevated (on a magnetic pad / foam block), NOT lying flat on tissue —
+    # a cylinder flat on a surface cannot be lifted by a top-down grasp
+    # because nothing opposes the downward fingers.  This thin static post
+    # raises the needle ~4cm so the Allegro fingers can close around its
+    # sides and lift it clear.  Slim footprint so it doesn't block fingers.
+    stand = wb.add_body(name="needle_stand", pos=(0.42, 0.12, 0.0))
+    stand.add_geom(
+        name="stand_post", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.006, 0.185), pos=(0.0, 0.0, 0.185),
+        rgba=(0.25, 0.27, 0.30, 1.0),
+        contype=1, conaffinity=1,
+    )
+    # Small saddle the needle rests in (low friction so it lifts off easily).
+    stand.add_geom(
+        name="stand_saddle", type=mujoco.mjtGeom.mjGEOM_BOX,
+        size=(0.010, 0.012, 0.004), pos=(0.0, 0.0, 0.374),
+        rgba=(0.30, 0.32, 0.36, 1.0),
+        condim=3, friction=(0.4, 0.02, 0.001),
+        contype=1, conaffinity=1,
+    )
+
     # Surgical needle — a REAL graspable, liftable rigid body.
     # The needle has a free joint so it can be picked up and moved by the
     # hand.  Surgeons grasp the needle *body* (the swage/mid-section), not
     # the fine tip, so we model a short collidable cylindrical body that the
     # Allegro fingertips can pinch, plus a thin tapered tip for realism.
     # High tangential friction + condim=6 lets a friction grasp hold the
-    # needle once the fingertips make contact.
-    needle = wb.add_body(name="needle", pos=(0.42, -0.02, 0.395))
+    # needle once the fingertips make contact.  Rests on the stand saddle.
+    needle = wb.add_body(name="needle", pos=(0.42, 0.12, 0.384))
     needle.add_freejoint(name="needle_freejoint")
     # Graspable mid-body (the part the hand pinches).
     needle.add_geom(
@@ -308,14 +330,15 @@ def build_scene_model() -> mujoco.MjModel:
                 size=(0.003,),
             )
     # Grasp-center site on the palm: the Cartesian point the arm IK servos
-    # onto the needle.  Placed forward of the palm origin, between the
-    # opposing thumb and finger pads, so when the site reaches the needle the
-    # fingertips straddle it and a closing motion captures it.
+    # onto the needle.  Position empirically measured (diag_pinch) as the
+    # palm-local location where the thumb + index/middle fingertips converge
+    # when the hand closes into a pinch, so IK places the needle exactly at
+    # the point the fingers clamp.
     palm_body = panda_spec.body("hand_palm")
     if palm_body is not None:
         palm_body.add_site(
             name="grasp_center",
-            pos=(0.04, -0.05, 0.0),
+            pos=(0.067, 0.049, 0.0),
             size=(0.005,),
             rgba=(0.1, 0.9, 0.4, 0.6),
         )
@@ -349,7 +372,31 @@ def build_scene_model() -> mujoco.MjModel:
     model = scene_spec.compile()
     if model is None:
         raise RuntimeError("Failed to compile scene model")
+
+    _tune_hand_actuators(model)
     return model
+
+
+# Allegro position-actuator stiffness.  The mujoco_menagerie hand ships with
+# kp=1, which is far too weak to curl the fingers against any contact load —
+# this is the root reason earlier grasp attempts never closed on the needle.
+# kp=5 is the empirically determined stability ceiling: higher gains drive the
+# fingertip contacts unstable (QACC NaNs) once they touch the needle.
+HAND_KP = 5.0
+HAND_KV = 0.0
+
+
+def _tune_hand_actuators(model: mujoco.MjModel) -> None:
+    """Raise Allegro finger actuator gains so the hand can actually grip."""
+    for i in range(model.nu):
+        jid = int(model.actuator_trnid[i][0])
+        jn = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, jid)
+        if jn and jn.startswith(HAND_PREFIX):
+            # position servo: force = kp*(target - q) - kv*qdot
+            model.actuator_gainprm[i][0] = HAND_KP
+            model.actuator_biasprm[i][0] = 0.0
+            model.actuator_biasprm[i][1] = -HAND_KP
+            model.actuator_biasprm[i][2] = -HAND_KV
 
 
 def _build_spring_mesh_tissue(wb: mujoco.MjsBody, spec: mujoco.MjSpec) -> None:
