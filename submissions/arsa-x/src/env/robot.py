@@ -180,48 +180,42 @@ def build_scene_model() -> mujoco.MjModel:
     # ----- Tissue: spring-mass grid (deformable) -----
     _build_spring_mesh_tissue(wb, scene_spec)
 
-    # Surgical needle — visual-only (contype=0) so fingers don't collide
-    # with the thin 3mm capsule.  The actual physics target is the needle
-    # holder placed at the same position below.
-    needle = wb.add_body(name="needle", pos=(0.42, -0.02, 0.39))
+    # Surgical needle — a REAL graspable, liftable rigid body.
+    # The needle has a free joint so it can be picked up and moved by the
+    # hand.  Surgeons grasp the needle *body* (the swage/mid-section), not
+    # the fine tip, so we model a short collidable cylindrical body that the
+    # Allegro fingertips can pinch, plus a thin tapered tip for realism.
+    # High tangential friction + condim=6 lets a friction grasp hold the
+    # needle once the fingertips make contact.
+    needle = wb.add_body(name="needle", pos=(0.42, -0.02, 0.395))
     needle.add_freejoint(name="needle_freejoint")
+    # Graspable mid-body (the part the hand pinches).
     needle.add_geom(
-        name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
-        size=(0.003, 0.020), pos=(0.0, 0.0, 0.0),
+        name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.006, 0.018), pos=(0.0, 0.0, 0.0),
         quat=(0.7071, 0.0, 0.7071, 0.0),
-        rgba=(0.85, 0.85, 0.88, 1.0),
-        contype=0, conaffinity=0,  # visual only — no contact
+        rgba=(0.82, 0.82, 0.86, 1.0),
+        condim=6, friction=(2.5, 0.05, 0.005),
+        solref=(0.01, 1.0), solimp=(0.95, 0.99, 0.001, 0.5, 2.0),
+        mass=0.01,
+        contype=1, conaffinity=1,
+    )
+    # Fine needle tip (thin, collidable so it reads as a needle but slender).
+    needle.add_geom(
+        name="needle_tip", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+        size=(0.0025, 0.014), pos=(0.030, 0.0, 0.0),
+        quat=(0.7071, 0.0, 0.7071, 0.0),
+        rgba=(0.9, 0.9, 0.94, 1.0),
+        condim=6, friction=(2.5, 0.05, 0.005),
+        mass=0.001,
+        contype=1, conaffinity=1,
     )
     # Suture thread (visual-only)
     needle.add_geom(
         name="suture_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
-        size=(0.0008, 0.08), pos=(-0.025, 0.0, 0.0),
+        size=(0.0008, 0.08), pos=(-0.045, 0.0, 0.0),
         rgba=(0.9, 0.9, 0.2, 0.8), contype=0, conaffinity=0,
     )
-
-    # Surgical needle holder — the actual grasp target.
-    # An 8mm-radius cylinder placed at the calibrated needle position so
-    # the same approach/close targets produce a reliable pinch grip on a
-    # larger surface.  High friction (2.0) and condim=6 generate strong
-    # contact forces that the tactile sensors pick up.
-    holder = wb.add_body(name="needle_holder", pos=(0.42, -0.02, 0.39))
-    holder.add_geom(
-        name="holder_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-        size=(0.015, 0.025), pos=(0.0, 0.0, 0.0),
-        quat=(0.7071, 0.0, 0.7071, 0.0),
-        rgba=(0.3, 0.3, 0.35, 1.0),
-        condim=6, friction=(2.0, 0.1, 0.01),
-        contype=1, conaffinity=1,
-    )
-    # Grip texture rings (visual detail)
-    for i, offset in enumerate([-0.008, 0.0, 0.008]):
-        holder.add_geom(
-            name=f"holder_ring_{i}", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-            size=(0.017, 0.001), pos=(offset, 0.0, 0.0),
-            quat=(0.7071, 0.0, 0.7071, 0.0),
-            rgba=(0.4, 0.4, 0.45, 1.0),
-            contype=0, conaffinity=0,  # visual only
-        )
 
     # Instruments tray
     tray = wb.add_body(name="tray", pos=(0.75, -0.18, 0.36))
@@ -313,6 +307,19 @@ def build_scene_model() -> mujoco.MjModel:
                 pos=geom_offset,
                 size=(0.003,),
             )
+    # Grasp-center site on the palm: the Cartesian point the arm IK servos
+    # onto the needle.  Placed forward of the palm origin, between the
+    # opposing thumb and finger pads, so when the site reaches the needle the
+    # fingertips straddle it and a closing motion captures it.
+    palm_body = panda_spec.body("hand_palm")
+    if palm_body is not None:
+        palm_body.add_site(
+            name="grasp_center",
+            pos=(0.04, -0.05, 0.0),
+            size=(0.005,),
+            rgba=(0.1, 0.9, 0.4, 0.6),
+        )
+
     # Register force and torque sensors at the proximal body sites.
     # mjSENS_FORCE measures total body force including contact forces.
     for _, _, finger_name in fingertip_configs:
