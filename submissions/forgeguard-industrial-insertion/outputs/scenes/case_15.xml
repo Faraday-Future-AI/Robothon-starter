@@ -1,0 +1,68 @@
+<mujoco model="ForgeGuard industrial insertion arena">
+  <compiler angle="radian" coordinate="local"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <size nconmax="200" njmax="200"/>
+  <visual><global offwidth="800" offheight="480"/></visual>
+  <default>
+    <joint damping="1.2" armature="0.03" limited="true"/>
+    <geom density="50" friction="1.0 0.02 0.002" condim="4" rgba="0.68 0.72 0.78 1"/>
+    <position kp="260" forcerange="-120 120"/>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.06 0.09 0.14" rgb2="0.01 0.01 0.02" width="512" height="3072"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.10 0.13 0.17" rgb2="0.15 0.18 0.23" width="300" height="300"/>
+    <material name="floor" texture="floor_tex" texrepeat="5 5" reflectance="0.25"/>
+    <material name="safety_yellow" rgba="0.95 0.66 0.08 1"/>
+    <material name="danger_red" rgba="0.85 0.12 0.10 1"/>
+    <material name="connector" rgba="0.10 0.72 0.92 1"/>
+    <material name="guide" rgba="0.38 0.43 0.50 1"/>
+  </asset>
+  <worldbody>
+    <light name="key" pos="0 -2 2.4" dir="0 1 -0.7" diffuse="1 0.95 0.85" castshadow="true"/>
+    <light name="fill" pos="2 2 1.8" dir="-1 -1 -0.4" diffuse="0.35 0.50 0.85"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor"/>
+    <geom name="workbench" type="box" pos="1.22 0 0.12" size="0.46 0.38 0.12" rgba="0.18 0.22 0.27 1" contype="0" conaffinity="0"/>
+    <geom name="safety_stripe" type="box" pos="1.22 -0.30 0.255" size="0.42 0.025 0.012" material="safety_yellow" contype="0" conaffinity="0"/>
+
+    <body name="arm_base" pos="0 0 0.26" gravcomp="1">
+      <geom type="cylinder" size="0.12 0.22" rgba="0.14 0.18 0.24 1"/>
+      <joint name="shoulder" type="hinge" axis="0 1 0" range="-2.5 2.5"/>
+      <geom name="link_1" type="capsule" fromto="0 0 0 0.45 0 0" size="0.045" rgba="0.22 0.48 0.78 1"/>
+      <body name="elbow" pos="0.45 0 0" gravcomp="1">
+        <joint name="elbow_joint" type="hinge" axis="0 1 0" range="-2.65 2.65"/>
+        <geom name="link_2" type="capsule" fromto="0 0 0 0.38 0 0" size="0.040" rgba="0.19 0.57 0.82 1"/>
+        <body name="wrist" pos="0.38 0 0" gravcomp="1">
+          <joint name="wrist_joint" type="hinge" axis="0 1 0" range="-2.75 2.75"/>
+          <geom name="link_3" type="capsule" fromto="0 0 0 0.28 0 0" size="0.034" rgba="0.16 0.67 0.84 1"/>
+          <body name="tool_mount" pos="0.28 0 0" gravcomp="1">
+            <site name="wrist_ft" type="sphere" size="0.010" rgba="1 0.5 0 0.8"/>
+            <geom name="tool_housing" type="box" pos="0.025 0 0" size="0.025 0.025 0.025" rgba="0.12 0.18 0.25 1"/>
+            <geom name="connector_probe" type="capsule" fromto="0.08 0 0 0.27 0 0" size="0.024" material="connector"/>
+            <site name="peg_tip" type="sphere" pos="0.27 0 0" size="0.015" rgba="0.1 0.9 1 0.65"/>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- The guide is deliberately tight.  The probe must align before advancing. -->
+    <geom name="guide_top" type="box" pos="1.25 0 0.7881732388139754" size="0.20 0.14 0.040" material="guide"/>
+    <geom name="guide_bottom" type="box" pos="1.25 0 0.6318295633898926" size="0.20 0.14 0.040" material="guide"/>
+    <geom name="socket_backstop" type="box" pos="1.48 0 0.710001401101934" size="0.025 0.14 0.0781718377120414" rgba="0.22 0.26 0.34 1"/>
+    <geom name="socket_indicator" type="cylinder" pos="1.50 -0.145 0.710001401101934" euler="1.5708 0 0" size="0.035 0.012" material="danger_red"/>
+    <site name="socket_target" type="sphere" pos="1.20 0 0.710001401101934" size="0.014" rgba="0.2 1 0.35 0.7"/>
+    <camera name="overview" pos="2.55 -3.0 1.65" xyaxes="0.76 0.65 0 -0.24 0.28 0.93"/>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_position" joint="shoulder"/>
+    <position name="elbow_position" joint="elbow_joint"/>
+    <position name="wrist_position" joint="wrist_joint"/>
+  </actuator>
+  <sensor>
+    <jointpos name="shoulder_angle" joint="shoulder"/>
+    <jointpos name="elbow_angle" joint="elbow_joint"/>
+    <jointpos name="wrist_angle" joint="wrist_joint"/>
+    <framepos name="probe_tip_position" objtype="site" objname="peg_tip"/>
+    <touch name="probe_contact" site="peg_tip"/>
+    <force name="wrist_force" site="wrist_ft"/>
+  </sensor>
+</mujoco>
