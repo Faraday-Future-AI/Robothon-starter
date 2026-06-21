@@ -112,6 +112,15 @@ class SkillBase:
         jid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, name)
         if jid < 0:
             return
+        # Prefer actuator control — generates proper contact forces via the
+        # physics pipeline instead of teleporting past contact points.
+        # actuator_trnid is shape (nu, 2): [joint_id, -1]
+        for i in range(self.model.nu):
+            act_jid = int(self.model.actuator_trnid[i][0])
+            if act_jid == jid:
+                self.data.ctrl[i] = float(value)
+                return
+        # Fallback: direct qpos write (no contact force generation)
         qpos_addr = int(self.model.jnt_qposadr[jid])
         if self.model.jnt_limited[jid]:
             low, high = self.model.jnt_range[jid]
@@ -150,24 +159,6 @@ class SkillBase:
         if jid < 0:
             return 0.0
         return float(self.data.qpos[int(self.model.jnt_qposadr[jid])])
-
-    def _ctrl_joint(self, name: str, value: float) -> None:
-        """Set a joint's control signal (actuator). Falls back to qpos."""
-        jid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, name)
-        if jid < 0:
-            return
-        # Try actuator control first
-        for i in range(self.model.nu):
-            act_jid = int(self.model.actuator_trnid[i])
-            if act_jid == jid:
-                self.data.ctrl[i] = float(value)
-                return
-        # Fallback to qpos
-        qpos_addr = int(self.model.jnt_qposadr[jid])
-        if self.model.jnt_limited[jid]:
-            low, high = self.model.jnt_range[jid]
-            value = float(np.clip(value, low, high))
-        self.data.qpos[qpos_addr] = value
 
     def body_pos(self, name: str) -> np.ndarray:
         bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, name)

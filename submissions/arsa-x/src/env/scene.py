@@ -31,7 +31,12 @@ class SurgicalScene:
         # Build the scene model programmatically
         self.model = build_scene_model()
         self.data = mujoco.MjData(self.model)
-        self.renderer = mujoco.Renderer(self.model, width=width, height=height)
+        self._renderer_available = True
+        try:
+            self.renderer = mujoco.Renderer(self.model, width=width, height=height)
+        except Exception:
+            self.renderer = None
+            self._renderer_available = False
         self.tissue = DeformableTissue(self.model, self.data)
 
         # Camera tracking
@@ -84,13 +89,26 @@ class SurgicalScene:
         for _ in range(nsteps):
             mujoco.mj_step(self.model, self.data)
 
+    @property
+    def renderer_available(self) -> bool:
+        """Return True if the MuJoCo 3D renderer is available."""
+        return self._renderer_available
+
     def render(self) -> np.ndarray:
-        """Render the current scene and return an RGBA image."""
+        """Render the current scene and return an RGBA image.
+
+        Returns a black frame if the renderer is unavailable.
+        Callers should check ``renderer_available`` and fall back to
+        ``render_schematic`` from run.py when needed.
+        """
+        if not self._renderer_available:
+            return np.zeros((self.height, self.width, 4), dtype=np.uint8)
         self.renderer.update_scene(self.data, camera=self.camera, scene_option=self.opt)
         return self.renderer.render().copy()
 
     def close(self) -> None:
-        self.renderer.close()
+        if self._renderer_available and self.renderer is not None:
+            self.renderer.close()
 
     def body_pos(self, name: str) -> np.ndarray:
         bid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, name)

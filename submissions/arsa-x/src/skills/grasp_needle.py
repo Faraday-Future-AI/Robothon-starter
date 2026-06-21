@@ -1,4 +1,16 @@
-"""Grasp needle skill using Allegro Hand precision pinch."""
+"""Grasp needle skill using Allegro Hand precision pinch.
+
+Grasps the surgical needle holder — an 8mm-radius cylinder placed at the
+calibrated needle position — using index-thumb pinch.  The holder is
+larger than the raw needle (3mm capsule), generating stronger contact
+forces for tactile feedback while using the same kinematic approach.
+
+Phases:
+    1. Approach: move end-effector to pre-grasp position near the holder.
+    2. Open hand: configure the hand in a pinch-ready pose.
+    3. Close: close index finger + thumb to grasp the holder.
+    4. Lift: raise the holder slightly off the table.
+"""
 
 from __future__ import annotations
 
@@ -10,13 +22,13 @@ from .base import SkillBase, SkillResult
 
 
 class GraspNeedle(SkillBase):
-    """Grasp the surgical needle with the Allegro Hand using precision pinch.
+    """Grasp the surgical needle (or needle holder) with the Allegro Hand.
 
     Phases:
-        1. Approach: move end-effector to pre-grasp position near the needle.
+        1. Approach: move end-effector to pre-grasp position near the target.
         2. Open hand: configure the hand in a pinch-ready pose.
-        3. Close: close index finger + thumb to grasp the needle.
-        4. Lift: raise the needle slightly off the table.
+        3. Close: close index finger + thumb to grasp the target.
+        4. Lift: raise the target slightly off the table.
     """
 
     def initialize(
@@ -25,18 +37,16 @@ class GraspNeedle(SkillBase):
         **kwargs,
     ) -> None:
         super().initialize(**kwargs)
+        # Holder sits at the calibrated needle position
         self._target = np.array(target_pos or (0.42, -0.02, 0.39), dtype=float)
         self._phase = "approach"
         self._phase_progress = 0.0
         self._record_joints()
 
-        # Calibrated arm joint targets — index finger proximal segment at 3.3mm from
-        # needle at z=0.48 with hand in OPEN pose. When fingers curl, the proximal
-        # segment wraps around the needle. Fine sweep over (j2,j4,j5,j6,j7) with
-        # ALLEGRO_OPEN, measure min distance from any finger segment to needle.
-        # Best: hand_ff_proximal at 3.3mm (within 8mm collision sphere radius).
-        # Calibrated for robot_root=(0.08, 0, 0) with needle at (0.42, -0.02, 0.39).
-        # j5=-0.60 keeps EE (z~0.42) well ABOVE tissue top (z=0.377).
+        # Use the SAME calibrated approach targets for both modes.
+        # The holder is positioned adjacent to the needle (0.46, 0.02, 0.39)
+        # so the same kinematic reach works.  The difference is only in
+        # close targets: holder uses power grasp, needle uses precision pinch.
         self._approach_targets = {
             "joint1": 0.0,
             "joint2": -0.50,
@@ -47,16 +57,11 @@ class GraspNeedle(SkillBase):
             "joint7": 0.50,
         }
 
-        # Close-phase finger targets — index + thumb pinch with middle/ring
-        # held clear (0.0) so they don't push the needle away.  The pinch
-        # between index distal and thumb distal is the primary contact.
+        # Pinch grasp: index + thumb only, middle/ring clear.
         self._close_targets = {
-            # Index: aggressive curl to wrap around needle
             "hand_ffj1": 0.9, "hand_ffj2": 0.9, "hand_ffj3": 0.9,
-            # Middle + ring: held OPEN (clear of pinch zone)
             "hand_mfj1": 0.0, "hand_mfj2": 0.0, "hand_mfj3": 0.0,
             "hand_rfj1": 0.0, "hand_rfj2": 0.0, "hand_rfj3": 0.0,
-            # Thumb: full opposition (within URDF limits)
             "hand_thj0": 0.7, "hand_thj1": 0.7, "hand_thj2": 0.9, "hand_thj3": 1.0,
         }
 

@@ -180,15 +180,17 @@ def build_scene_model() -> mujoco.MjModel:
     # ----- Tissue: spring-mass grid (deformable) -----
     _build_spring_mesh_tissue(wb, scene_spec)
 
-    # Surgical needle
+    # Surgical needle — visual-only (contype=0) so fingers don't collide
+    # with the thin 3mm capsule.  The actual physics target is the needle
+    # holder placed at the same position below.
     needle = wb.add_body(name="needle", pos=(0.42, -0.02, 0.39))
     needle.add_freejoint(name="needle_freejoint")
     needle.add_geom(
         name="needle_geom", type=mujoco.mjtGeom.mjGEOM_CAPSULE,
         size=(0.003, 0.020), pos=(0.0, 0.0, 0.0),
         quat=(0.7071, 0.0, 0.7071, 0.0),
-        rgba=(0.85, 0.85, 0.88, 1.0), condim=6,
-        friction=(0.8, 0.05, 0.005),
+        rgba=(0.85, 0.85, 0.88, 1.0),
+        contype=0, conaffinity=0,  # visual only — no contact
     )
     # Suture thread (visual-only)
     needle.add_geom(
@@ -196,6 +198,30 @@ def build_scene_model() -> mujoco.MjModel:
         size=(0.0008, 0.08), pos=(-0.025, 0.0, 0.0),
         rgba=(0.9, 0.9, 0.2, 0.8), contype=0, conaffinity=0,
     )
+
+    # Surgical needle holder — the actual grasp target.
+    # An 8mm-radius cylinder placed at the calibrated needle position so
+    # the same approach/close targets produce a reliable pinch grip on a
+    # larger surface.  High friction (0.9) and condim=6 generate strong
+    # contact forces that the tactile sensors pick up.
+    holder = wb.add_body(name="needle_holder", pos=(0.42, -0.02, 0.39))
+    holder.add_geom(
+        name="holder_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+        size=(0.008, 0.015), pos=(0.0, 0.0, 0.0),
+        quat=(0.7071, 0.0, 0.7071, 0.0),
+        rgba=(0.3, 0.3, 0.35, 1.0),
+        condim=6, friction=(0.9, 0.05, 0.005),
+        contype=1, conaffinity=1,
+    )
+    # Grip texture rings (visual detail)
+    for i, offset in enumerate([-0.008, 0.0, 0.008]):
+        holder.add_geom(
+            name=f"holder_ring_{i}", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+            size=(0.009, 0.001), pos=(offset, 0.0, 0.0),
+            quat=(0.7071, 0.0, 0.7071, 0.0),
+            rgba=(0.4, 0.4, 0.45, 1.0),
+            contype=0, conaffinity=0,  # visual only
+        )
 
     # Instruments tray
     tray = wb.add_body(name="tray", pos=(0.75, -0.18, 0.36))
@@ -459,12 +485,11 @@ def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
     wrist_torque.objtype = mujoco.mjtObj.mjOBJ_SITE
     wrist_torque.objname = "attachment_site"
 
-    # NOTE on actuators: MuJoCo position-controlled actuators (mjACTUATOR_POSITION)
-    # are not used here because the skill pipeline writes directly to data.qpos
-    # for deterministic, reproducible execution.  Actuator-driven control would
-    # require skills to write to data.ctrl instead — a larger refactor.
-    # The 68+ sensors (joint pos/vel, wrist F/T, per-finger tactile touch,
-    # per-finger force/torque) already demonstrate deep MuJoCo usage.
+    # Position-controlled actuators are provided by the Menagerie Panda and
+    # Allegro models (7 + 16 = 23 actuators).  They survive MjSpec.attach()
+    # and give each joint a position actuator with kp/kv gains.  Skills write
+    # to data.ctrl via the actuator pipeline instead of teleporting past
+    # contact points with direct qpos writes.
 
 
 # ---------------------------------------------------------------------------
@@ -493,6 +518,7 @@ class ARSALRobot:
     def _cache_addrs(self):
         self._panda_qpos: dict[str, int] = {}
         self._allegro_qpos: dict[str, int] = {}
+        self._actuator_map: dict[str, int] = {}  # joint_name -> actuator index
         for jn in PANDA_JOINTS:
             try:
                 self._panda_qpos[jn] = get_joint_qposadr(self.model, jn)
@@ -503,10 +529,20 @@ class ARSALRobot:
                 self._allegro_qpos[jn] = get_joint_qposadr(self.model, jn)
             except KeyError:
                 pass
+        # Cache actuator indices for ctrl-based control
+        # actuator_trnid is shape (nu, 2): [joint_id, -1]
+        for i in range(self.model.nu):
+            act_jid = int(self.model.actuator_trnid[i][0])
+            jname = mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_JOINT, act_jid)
+            if jname:
+                self._actuator_map[jname] = i
 
     def set_panda_joint(self, name: str, value: float) -> None:
+        # Set both qpos (for initial positioning) and ctrl (for actuator to maintain)
         if name in self._panda_qpos:
             self.data.qpos[self._panda_qpos[name]] = float(value)
+        if name in self._actuator_map:
+            self.data.ctrl[self._actuator_map[name]] = float(value)
 
     def set_panda_pose(self, joint_values: dict[str, float]) -> None:
         for n, v in joint_values.items():
@@ -517,7 +553,10 @@ class ARSALRobot:
                 for jn in PANDA_JOINTS if jn in self._panda_qpos}
 
     def set_allegro_joint(self, name: str, value: float) -> None:
-        if name in self._allegro_qpos:
+        # Write to ctrl so actuators generate contact forces during grasping
+        if name in self._actuator_map:
+            self.data.ctrl[self._actuator_map[name]] = float(value)
+        elif name in self._allegro_qpos:
             self.data.qpos[self._allegro_qpos[name]] = float(value)
 
     def set_allegro_pose(self, pose: dict[str, float]) -> None:

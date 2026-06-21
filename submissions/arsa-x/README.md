@@ -205,6 +205,88 @@ Remote robotic surgery is limited by a cognitive bottleneck: surgeons must conti
 
 ---
 
+## 🏗️ System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        ARSA-X System Architecture                       │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌──────────────┐     ┌──────────────┐     ┌──────────────────────┐    │
+│  │   Surgeon    │────▶│   Planner    │────▶│  Skill Sequence      │    │
+│  │   (intent)   │     │  (agent/)    │     │  (skills/)           │    │
+│  └──────────────┘     └──────────────┘     │                      │    │
+│                                             │  1. stabilize_tissue │    │
+│                                             │  2. grasp_needle     │    │
+│                                             │  3. orient_needle    │    │
+│                                             │  4. insert_needle    │    │
+│                                             │  5. pull_suture      │    │
+│                                             │  6. regrasp_needle   │    │
+│                                             │  7. tie_knot         │    │
+│                                             └──────────┬───────────┘    │
+│                                                        │                │
+│                                              nominal   │  joint targets │
+│                                                        ▼                │
+│                                             ┌──────────────────────┐    │
+│                                             │ Residual Controller  │    │
+│                                             │   (control/)         │    │
+│                                             │  + sensor feedback   │    │
+│                                             │  + slip detection    │    │
+│                                             │  + force limiting    │    │
+│                                             └──────────┬───────────┘    │
+│                                                        │                │
+│                                            additive    │  corrections   │
+│                                                        ▼                │
+│                                             ┌──────────────────────┐    │
+│                                             │  Joint Position Cmd  │    │
+│                                             │  (23 DOF via ctrl)   │    │
+│                                             └──────────┬───────────┘    │
+│                                                        │                │
+│                                                        ▼                │
+│                                             ┌──────────────────────┐    │
+│                                             │   MuJoCo Physics     │    │
+│                                             │   (env/scene.py)     │    │
+│                                             │                      │    │
+│                                             │  ┌────────────────┐  │    │
+│                                             │  │ Panda Arm (7)  │  │    │
+│                                             │  │ Allegro (16)   │  │    │
+│                                             │  │ Tissue (20)    │  │    │
+│                                             │  │ Needle (1)     │  │    │
+│                                             │  └────────────────┘  │    │
+│                                             └──────────┬───────────┘    │
+│                                                        │                │
+│                                              sensor    │  readings      │
+│                                                        ▼                │
+│                                             ┌──────────────────────┐    │
+│                                             │   Sensor Suite       │    │
+│                                             │   (perception/)      │    │
+│                                             │  68+ channels        │    │
+│                                             │  - 23 joint pos      │    │
+│                                             │  - 23 joint vel      │    │
+│                                             │  - 6-axis wrist F/T  │    │
+│                                             │  - 4x tactile touch  │    │
+│                                             │  - 4x finger force   │    │
+│                                             └──────────┬───────────┘    │
+│                                                        │                │
+│                                                        ▼                │
+│                                             ┌──────────────────────┐    │
+│                                             │  Feedback to         │    │
+│                                             │  Residual Controller │◀───┘
+│                                             └──────────────────────┘
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│  Modules:                                                               │
+│  env/         Scene construction, robot interface (MjSpec.attach)       │
+│  skills/      9 surgical skill primitives (physics-aware, reusable)     │
+│  control/     Residual controller, teleop, latency ablation             │
+│  agent/       Planner, executor, failure monitor                        │
+│  perception/  SensorSuite (68+ channels), tactile pipeline              │
+│  analysis/    Policy card, generalization tests, stress evaluation      │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
 ## 🏗️ Surgical Scene Anatomy
 
 The environment is constructed programmatically via the MuJoCo 3.x `MjSpec` API — no XML editing required.
