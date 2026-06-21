@@ -1,0 +1,999 @@
+{
+  "project": "VoltGuard EV Safety Lab",
+  "version": "v1_new_submission",
+  "model": {
+    "nq": 22,
+    "nv": 20,
+    "nu": 8,
+    "nsensor": 12,
+    "nbody": 20,
+    "ngeom": 48
+  },
+  "tasks_total": 9,
+  "tasks_passed": 9,
+  "mission_seconds": 64.0,
+  "video": {
+    "path": "outputs/demo.mp4",
+    "frames": 768,
+    "fps": 12,
+    "duration_s": 64.0
+  },
+  "rubric_targets": [
+    "reproducibility",
+    "mujoco_depth",
+    "task_design",
+    "control",
+    "data_collection",
+    "presentation",
+    "innovation"
+  ],
+  "safety_events": {
+    "thermal_cell_detected": true,
+    "estop_pressed": true,
+    "disconnect_pulled": true,
+    "blanket_deployed": true,
+    "safe_standoff_return": true
+  },
+  "contact_samples": [
+    {
+      "t": 0.0,
+      "phase": "Boot and map lab",
+      "ncon": 9,
+      "ctrl": [
+        0.0,
+        -0.02,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 1.0,
+      "phase": "Boot and map lab",
+      "ncon": 9,
+      "ctrl": [
+        0.0,
+        -0.02,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 2.0,
+      "phase": "Boot and map lab",
+      "ncon": 8,
+      "ctrl": [
+        0.0,
+        -0.02,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 3.0,
+      "phase": "Boot and map lab",
+      "ncon": 9,
+      "ctrl": [
+        0.0,
+        -0.02,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 4.0,
+      "phase": "Boot and map lab",
+      "ncon": 8,
+      "ctrl": [
+        0.0,
+        -0.02,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 5.0,
+      "phase": "Thermal scan flags hot cell",
+      "ncon": 8,
+      "ctrl": [
+        0.0,
+        -0.02,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 6.0,
+      "phase": "Thermal scan flags hot cell",
+      "ncon": 9,
+      "ctrl": [
+        0.003,
+        -0.0195,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 7.0,
+      "phase": "Thermal scan flags hot cell",
+      "ncon": 9,
+      "ctrl": [
+        0.0206,
+        -0.0165,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 8.0,
+      "phase": "Thermal scan flags hot cell",
+      "ncon": 9,
+      "ctrl": [
+        0.06,
+        -0.0096,
+        0.0,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 9.0,
+      "phase": "Thermal scan flags hot cell",
+      "ncon": 8,
+      "ctrl": [
+        0.1217,
+        0.001,
+        0.1541,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 10.0,
+      "phase": "Thermal scan flags hot cell",
+      "ncon": 9,
+      "ctrl": [
+        0.201,
+        0.0147,
+        1.0426,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 11.0,
+      "phase": "Approach emergency stop",
+      "ncon": 11,
+      "ctrl": [
+        0.29,
+        0.03,
+        2.9354,
+        0.02,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 12.0,
+      "phase": "Approach emergency stop",
+      "ncon": 10,
+      "ctrl": [
+        0.379,
+        0.0453,
+        5.7139,
+        0.0242,
+        0.05,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 13.0,
+      "phase": "Approach emergency stop",
+      "ncon": 15,
+      "ctrl": [
+        0.4583,
+        0.059,
+        9.0,
+        0.046,
+        0.0527,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 14.0,
+      "phase": "Approach emergency stop",
+      "ncon": 15,
+      "ctrl": [
+        0.52,
+        0.0696,
+        12.2861,
+        0.0862,
+        0.0676,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 15.0,
+      "phase": "Approach emergency stop",
+      "ncon": 13,
+      "ctrl": [
+        0.5594,
+        0.0765,
+        15.0646,
+        0.1338,
+        0.0983,
+        0.0,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 16.0,
+      "phase": "Approach emergency stop",
+      "ncon": 13,
+      "ctrl": [
+        0.577,
+        0.0795,
+        16.9574,
+        0.174,
+        0.1412,
+        -0.5583,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 17.0,
+      "phase": "Approach emergency stop",
+      "ncon": 13,
+      "ctrl": [
+        0.58,
+        0.08,
+        17.8459,
+        0.1958,
+        0.1888,
+        -3.4728,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 18.0,
+      "phase": "Press E-stop with tool tip",
+      "ncon": 11,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.2317,
+        -8.8292,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 19.0,
+      "phase": "Press E-stop with tool tip",
+      "ncon": 11,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.2624,
+        -15.1708,
+        0.06,
+        0.0
+      ]
+    },
+    {
+      "t": 20.0,
+      "phase": "Press E-stop with tool tip",
+      "ncon": 14,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.2773,
+        -20.5272,
+        0.06,
+        0.0041
+      ]
+    },
+    {
+      "t": 21.0,
+      "phase": "Press E-stop with tool tip",
+      "ncon": 14,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.28,
+        -23.4417,
+        0.06,
+        0.02
+      ]
+    },
+    {
+      "t": 22.0,
+      "phase": "Press E-stop with tool tip",
+      "ncon": 12,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.28,
+        -24.0,
+        0.06,
+        0.0359
+      ]
+    },
+    {
+      "t": 23.0,
+      "phase": "Press E-stop with tool tip",
+      "ncon": 13,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.28,
+        -24.0,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 24.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 13,
+      "ctrl": [
+        0.58,
+        0.08,
+        18.0,
+        0.2,
+        0.28,
+        -24.0,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 25.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 13,
+      "ctrl": [
+        0.5909,
+        0.0898,
+        18.4188,
+        0.1993,
+        0.2812,
+        -23.6918,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 26.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 11,
+      "ctrl": [
+        0.648,
+        0.1408,
+        20.6046,
+        0.1957,
+        0.2881,
+        -21.9149,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 27.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 10,
+      "ctrl": [
+        0.7529,
+        0.2345,
+        24.6219,
+        0.189,
+        0.3028,
+        -18.1291,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 28.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 11,
+      "ctrl": [
+        0.8771,
+        0.3455,
+        29.3781,
+        0.181,
+        0.3244,
+        -12.5722,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 29.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 11,
+      "ctrl": [
+        0.982,
+        0.4392,
+        33.3954,
+        0.1743,
+        0.35,
+        -6.0,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 30.0,
+      "phase": "Navigate to service disconnect",
+      "ncon": 13,
+      "ctrl": [
+        1.0391,
+        0.4902,
+        35.5812,
+        0.1707,
+        0.3756,
+        0.5722,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 31.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 12,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.3972,
+        6.1291,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 32.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 10,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.4119,
+        9.9149,
+        0.0506,
+        0.04
+      ]
+    },
+    {
+      "t": 33.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 14,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.4188,
+        11.6918,
+        0.0244,
+        0.04
+      ]
+    },
+    {
+      "t": 34.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 14,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.42,
+        12.0,
+        0.015,
+        0.04
+      ]
+    },
+    {
+      "t": 35.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 12,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.42,
+        12.0,
+        0.015,
+        0.04
+      ]
+    },
+    {
+      "t": 36.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 9,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.42,
+        12.0,
+        0.015,
+        0.04
+      ]
+    },
+    {
+      "t": 37.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 9,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.42,
+        12.0,
+        0.015,
+        0.04
+      ]
+    },
+    {
+      "t": 38.0,
+      "phase": "Pull high-voltage service plug",
+      "ncon": 9,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.42,
+        12.0,
+        0.015,
+        0.04
+      ]
+    },
+    {
+      "t": 39.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 10,
+      "ctrl": [
+        1.05,
+        0.5,
+        36.0,
+        0.17,
+        0.42,
+        12.0,
+        0.015,
+        0.04
+      ]
+    },
+    {
+      "t": 40.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 10,
+      "ctrl": [
+        1.0326,
+        0.5009,
+        34.7437,
+        0.1684,
+        0.4172,
+        11.4417,
+        0.0244,
+        0.04
+      ]
+    },
+    {
+      "t": 41.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 10,
+      "ctrl": [
+        0.9415,
+        0.5058,
+        28.1861,
+        0.1599,
+        0.4026,
+        8.5272,
+        0.0506,
+        0.04
+      ]
+    },
+    {
+      "t": 42.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 5,
+      "ctrl": [
+        0.7741,
+        0.5147,
+        16.1343,
+        0.1442,
+        0.3759,
+        3.1708,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 43.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 7,
+      "ctrl": [
+        0.5759,
+        0.5253,
+        1.8657,
+        0.1258,
+        0.3441,
+        -3.1708,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 44.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 7,
+      "ctrl": [
+        0.4085,
+        0.5342,
+        -10.1861,
+        0.1101,
+        0.3174,
+        -8.5272,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 45.0,
+      "phase": "Acquire fire blanket roll",
+      "ncon": 8,
+      "ctrl": [
+        0.3174,
+        0.5391,
+        -16.7437,
+        0.1016,
+        0.3028,
+        -11.4417,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 46.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 11,
+      "ctrl": [
+        0.3,
+        0.54,
+        -18.0,
+        0.1,
+        0.3,
+        -12.0,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 47.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 10,
+      "ctrl": [
+        0.3067,
+        0.5349,
+        -17.5387,
+        0.1016,
+        0.3016,
+        -12.0692,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 48.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 12,
+      "ctrl": [
+        0.3443,
+        0.5064,
+        -14.9436,
+        0.1107,
+        0.3107,
+        -12.4585,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 49.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 9,
+      "ctrl": [
+        0.4217,
+        0.4477,
+        -9.6049,
+        0.1294,
+        0.3294,
+        -13.2593,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "t": 50.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 20,
+      "ctrl": [
+        0.5301,
+        0.3655,
+        -2.1325,
+        0.1555,
+        0.3555,
+        -14.3801,
+        0.0589,
+        0.04
+      ]
+    },
+    {
+      "t": 51.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 14,
+      "ctrl": [
+        0.6499,
+        0.2745,
+        6.1325,
+        0.1845,
+        0.3845,
+        -15.6199,
+        0.0537,
+        0.04
+      ]
+    },
+    {
+      "t": 52.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 12,
+      "ctrl": [
+        0.7583,
+        0.1923,
+        13.6049,
+        0.2106,
+        0.4106,
+        -16.7407,
+        0.045,
+        0.04
+      ]
+    },
+    {
+      "t": 53.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 14,
+      "ctrl": [
+        0.8357,
+        0.1336,
+        18.9436,
+        0.2293,
+        0.4293,
+        -17.5415,
+        0.0363,
+        0.04
+      ]
+    },
+    {
+      "t": 54.0,
+      "phase": "Deploy blanket over hot cell",
+      "ncon": 12,
+      "ctrl": [
+        0.8733,
+        0.1051,
+        21.5387,
+        0.2384,
+        0.4384,
+        -17.9308,
+        0.0311,
+        0.04
+      ]
+    },
+    {
+      "t": 55.0,
+      "phase": "Final audit and safe state",
+      "ncon": 14,
+      "ctrl": [
+        0.88,
+        0.1,
+        22.0,
+        0.24,
+        0.44,
+        -18.0,
+        0.03,
+        0.04
+      ]
+    },
+    {
+      "t": 56.0,
+      "phase": "Final audit and safe state",
+      "ncon": 15,
+      "ctrl": [
+        0.8747,
+        0.0979,
+        21.7463,
+        0.2378,
+        0.4356,
+        -17.7924,
+        0.0304,
+        0.04
+      ]
+    },
+    {
+      "t": 57.0,
+      "phase": "Final audit and safe state",
+      "ncon": 14,
+      "ctrl": [
+        0.8449,
+        0.0862,
+        20.319,
+        0.2255,
+        0.411,
+        -16.6246,
+        0.0327,
+        0.04
+      ]
+    },
+    {
+      "t": 58.0,
+      "phase": "Final audit and safe state",
+      "ncon": 15,
+      "ctrl": [
+        0.7835,
+        0.0622,
+        17.3827,
+        0.2001,
+        0.3602,
+        -14.2222,
+        0.0373,
+        0.04
+      ]
+    },
+    {
+      "t": 59.0,
+      "phase": "Final audit and safe state",
+      "ncon": 15,
+      "ctrl": [
+        0.6975,
+        0.0286,
+        13.2729,
+        0.1646,
+        0.2893,
+        -10.8596,
+        0.0439,
+        0.04
+      ]
+    },
+    {
+      "t": 60.0,
+      "phase": "Final audit and safe state",
+      "ncon": 10,
+      "ctrl": [
+        0.6025,
+        -0.0086,
+        8.7271,
+        0.1254,
+        0.2107,
+        -7.1404,
+        0.0511,
+        0.04
+      ]
+    },
+    {
+      "t": 61.0,
+      "phase": "Final audit and safe state",
+      "ncon": 14,
+      "ctrl": [
+        0.5165,
+        -0.0422,
+        4.6173,
+        0.0899,
+        0.1398,
+        -3.7778,
+        0.0577,
+        0.04
+      ]
+    },
+    {
+      "t": 62.0,
+      "phase": "Final audit and safe state",
+      "ncon": 14,
+      "ctrl": [
+        0.4551,
+        -0.0662,
+        1.681,
+        0.0645,
+        0.089,
+        -1.3754,
+        0.0623,
+        0.04
+      ]
+    },
+    {
+      "t": 63.0,
+      "phase": "Final audit and safe state",
+      "ncon": 10,
+      "ctrl": [
+        0.4253,
+        -0.0779,
+        0.2537,
+        0.0522,
+        0.0644,
+        -0.2076,
+        0.0646,
+        0.04
+      ]
+    }
+  ]
+}

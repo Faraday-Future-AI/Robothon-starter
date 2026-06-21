@@ -1,0 +1,156 @@
+<mujoco model="voltguard_ev_safety_lab">
+  <compiler angle="degree"/>
+  <option timestep="0.002" integrator="RK4" gravity="0 0 -9.81" iterations="80"/>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <default>
+    <joint damping="1.1" armature="0.02"/>
+    <geom friction="1.4 0.6 0.08" solref="0.006 1" solimp="0.98 0.98 0.001"/>
+    <position kp="90" kv="8"/>
+  </default>
+
+  <asset>
+    <material name="floor_mat" rgba="0.08 0.09 0.10 1"/>
+    <material name="hazard_yellow" rgba="1.0 0.78 0.10 1"/>
+    <material name="hot_red" rgba="1.0 0.12 0.06 1"/>
+    <material name="cool_blue" rgba="0.08 0.38 0.95 1"/>
+    <material name="robot_orange" rgba="0.95 0.42 0.12 1"/>
+    <material name="robot_dark" rgba="0.08 0.10 0.12 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0 -4 5" dir="0 1 -1"/>
+    <light name="fill" pos="-3 2 4" dir="1 -1 -1" diffuse="0.4 0.4 0.45"/>
+    <camera name="wide" pos="1.45 -2.60 1.25" xyaxes="0.86 0.50 0 -0.22 0.38 0.90"/>
+    <camera name="overhead" pos="0.95 -0.05 3.2" xyaxes="1 0 0 0 1 0"/>
+    <camera name="close" mode="targetbody" target="tool_tip" pos="0.10 -0.72 0.36"/>
+
+    <geom name="floor" type="plane" size="3.0 2.0 0.05" material="floor_mat"/>
+    <geom name="safety_lane" type="box" pos="0.82 -0.36 0.006" size="1.20 0.045 0.006" material="hazard_yellow"/>
+    <body name="thermal_gantry_left" pos="0.60 -0.33 0.43">
+      <geom type="box" size="0.018 0.018 0.36" rgba="0.22 0.24 0.26 1"/>
+      <geom name="thermal_cam_left" type="box" pos="0.05 0.02 0.28" size="0.045 0.018 0.030" rgba="0.02 0.02 0.02 1"/>
+    </body>
+    <body name="thermal_gantry_right" pos="1.48 -0.33 0.43">
+      <geom type="box" size="0.018 0.018 0.36" rgba="0.22 0.24 0.26 1"/>
+      <geom name="thermal_cam_right" type="box" pos="-0.05 0.02 0.28" size="0.045 0.018 0.030" rgba="0.02 0.02 0.02 1"/>
+    </body>
+    <body name="gantry_crossbar" pos="1.04 -0.33 0.77">
+      <geom type="box" size="0.48 0.014 0.018" rgba="0.22 0.24 0.26 1"/>
+    </body>
+    <body name="coolant_cart" pos="0.32 0.66 0.09">
+      <geom type="box" size="0.12 0.08 0.06" rgba="0.05 0.35 0.78 1"/>
+      <geom type="cylinder" pos="-0.07 0.065 -0.045" size="0.022 0.010" euler="90 0 0" rgba="0.02 0.02 0.02 1"/>
+      <geom type="cylinder" pos="0.07 0.065 -0.045" size="0.022 0.010" euler="90 0 0" rgba="0.02 0.02 0.02 1"/>
+      <geom name="coolant_nozzle" type="capsule" fromto="0.09 -0.02 0.04 0.19 -0.10 0.08" size="0.012" rgba="0.70 0.80 0.90 1"/>
+    </body>
+    <body name="cone_1" pos="0.18 -0.36 0.05"><geom type="cylinder" size="0.040 0.090" material="hazard_yellow"/></body>
+    <body name="cone_2" pos="0.52 -0.36 0.05"><geom type="cylinder" size="0.040 0.090" material="hazard_yellow"/></body>
+    <body name="cone_3" pos="0.86 -0.36 0.05"><geom type="cylinder" size="0.040 0.090" material="hazard_yellow"/></body>
+    <body name="cone_4" pos="1.20 -0.36 0.05"><geom type="cylinder" size="0.040 0.090" material="hazard_yellow"/></body>
+    <body name="cone_5" pos="1.54 -0.36 0.05"><geom type="cylinder" size="0.040 0.090" material="hazard_yellow"/></body>
+    <body name="inspection_post" pos="1.78 0.68 0.20">
+      <geom type="box" size="0.035 0.035 0.20" rgba="0.18 0.20 0.22 1"/>
+      <geom name="status_panel" type="box" pos="-0.030 0 0.22" size="0.012 0.070 0.050" rgba="0.05 0.60 0.25 1"/>
+    </body>
+    <geom name="workbench" type="box" pos="1.18 0.18 0.06" size="0.66 0.45 0.055" rgba="0.16 0.17 0.18 1"/>
+    <geom name="bench_guard_left" type="box" pos="1.18 -0.28 0.18" size="0.66 0.015 0.12" rgba="0.12 0.13 0.14 1"/>
+    <geom name="bench_guard_back" type="box" pos="1.82 0.18 0.18" size="0.015 0.45 0.12" rgba="0.12 0.13 0.14 1"/>
+
+    <body name="battery_pack" pos="1.16 0.16 0.145">
+      <geom name="pack_case" type="box" size="0.48 0.28 0.045" rgba="0.10 0.17 0.20 1"/>
+      <geom name="cell_1" type="box" pos="-0.30 -0.12 0.055" size="0.055 0.075 0.025" material="cool_blue"/>
+      <geom name="cell_2" type="box" pos="-0.18 -0.12 0.055" size="0.055 0.075 0.025" material="cool_blue"/>
+      <geom name="cell_3_hot" type="box" pos="-0.06 -0.12 0.058" size="0.055 0.075 0.028" material="hot_red"/>
+      <geom name="cell_4" type="box" pos="0.06 -0.12 0.055" size="0.055 0.075 0.025" material="cool_blue"/>
+      <geom name="cell_5" type="box" pos="0.18 -0.12 0.055" size="0.055 0.075 0.025" material="cool_blue"/>
+      <geom name="cell_6" type="box" pos="0.30 -0.12 0.055" size="0.055 0.075 0.025" material="cool_blue"/>
+      <site name="hot_cell_site" pos="-0.06 -0.12 0.105" size="0.018" type="sphere" rgba="1 0.1 0.05 0.45"/>
+      <site name="blanket_target_site" pos="-0.06 -0.12 0.14" size="0.030" type="sphere" rgba="1 1 0 0.25"/>
+    </body>
+
+    <body name="e_stop_button" pos="0.72 -0.34 0.18">
+      <joint name="estop_press" type="slide" axis="0 0 -1" range="0 0.045" damping="1.5"/>
+      <geom name="estop_base" type="cylinder" size="0.060 0.018" rgba="0.03 0.03 0.03 1"/>
+      <geom name="estop_red" type="cylinder" pos="0 0 0.030" size="0.043 0.018" material="hot_red"/>
+      <site name="estop_touch_site" pos="0 0 0.055" size="0.012" type="sphere" rgba="1 0 0 0.30"/>
+    </body>
+
+    <body name="service_disconnect" pos="1.67 0.42 0.17">
+      <joint name="disconnect_free" type="free" damping="0.25"/>
+      <geom name="disconnect_handle" type="box" size="0.060 0.030 0.020" material="hazard_yellow" mass="0.04"/>
+      <geom name="disconnect_tab" type="box" pos="0.075 0 0" size="0.018 0.022 0.016" rgba="0.05 0.05 0.05 1" mass="0.01"/>
+      <site name="disconnect_site" pos="0 0 0.035" size="0.012" type="sphere" rgba="1 1 0 0.30"/>
+    </body>
+
+    <body name="fire_blanket" pos="0.28 0.42 0.11">
+      <joint name="blanket_free" type="free" damping="0.30"/>
+      <geom name="blanket_roll" type="capsule" fromto="-0.10 0 0 0.10 0 0" size="0.025" rgba="0.84 0.84 0.78 1" mass="0.06"/>
+      <geom name="blanket_sheet" type="box" pos="0 0 0.018" size="0.16 0.10 0.006" rgba="0.95 0.92 0.82 0.78" mass="0.03"/>
+      <site name="blanket_site" pos="0 0 0.040" size="0.014" type="sphere" rgba="1 1 1 0.30"/>
+    </body>
+
+    <body name="thermal_camera_target" pos="0.86 -0.02 0.19">
+      <geom name="thermal_marker" type="box" size="0.035 0.008 0.035" rgba="0 0 0 1"/>
+      <geom type="box" pos="0 0.010 0" size="0.024 0.003 0.024" rgba="1 1 1 1"/>
+    </body>
+
+    <body name="voltguard_robot" pos="0.06 -0.52 0.115">
+      <joint name="base_x" type="slide" axis="1 0 0" range="0 1.65"/>
+      <joint name="base_y" type="slide" axis="0 1 0" range="-0.20 0.82"/>
+      <joint name="base_yaw" type="hinge" axis="0 0 1" range="-45 70"/>
+      <geom name="base_chassis" type="box" size="0.15 0.105 0.055" material="robot_dark"/>
+      <geom name="status_light" type="sphere" pos="0.11 0 0.070" size="0.018" rgba="0.1 1 0.25 1"/>
+      <geom name="lidar_dome" type="sphere" pos="0 0 0.082" size="0.038" rgba="0.08 0.30 0.90 0.75"/>
+      <geom name="wheel_fl" type="cylinder" pos="0.095 0.105 -0.035" size="0.035 0.018" euler="90 0 0" rgba="0.02 0.02 0.02 1"/>
+      <geom name="wheel_fr" type="cylinder" pos="0.095 -0.105 -0.035" size="0.035 0.018" euler="90 0 0" rgba="0.02 0.02 0.02 1"/>
+      <geom name="wheel_rl" type="cylinder" pos="-0.095 0.105 -0.035" size="0.035 0.018" euler="90 0 0" rgba="0.02 0.02 0.02 1"/>
+      <geom name="wheel_rr" type="cylinder" pos="-0.095 -0.105 -0.035" size="0.035 0.018" euler="90 0 0" rgba="0.02 0.02 0.02 1"/>
+
+      <body name="arm_column" pos="0.07 0 0.075">
+        <joint name="arm_lift" type="slide" axis="0 0 1" range="0 0.34"/>
+        <geom name="arm_lift_geom" type="box" size="0.030 0.030 0.110" material="robot_orange"/>
+        <body name="arm_link" pos="0.060 0 0.115">
+          <joint name="arm_extend" type="slide" axis="1 0 0" range="0 0.48"/>
+          <joint name="wrist_pitch" type="hinge" axis="0 1 0" range="-55 55"/>
+          <geom name="arm_beam" type="capsule" fromto="0 0 0 0.28 0 0" size="0.018" material="robot_orange"/>
+          <body name="tool_tip" pos="0.31 0 0">
+            <joint name="gripper_open" type="slide" axis="0 1 0" range="0 0.075"/>
+            <geom name="tool_palm" type="box" size="0.030 0.020 0.025" rgba="0.90 0.90 0.86 1"/>
+            <geom name="finger_left" type="box" pos="0.025 0.045 0" size="0.030 0.010 0.030" rgba="0.90 0.90 0.86 1"/>
+            <geom name="finger_right" type="box" pos="0.025 -0.045 0" size="0.030 0.010 0.030" rgba="0.90 0.90 0.86 1"/>
+            <site name="tool_touch_site" pos="0.060 0 0" size="0.014" type="sphere" rgba="0 1 0 0.35"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="base_x_act" joint="base_x" ctrlrange="0 1.65" kp="190"/>
+    <position name="base_y_act" joint="base_y" ctrlrange="-0.20 0.82" kp="190"/>
+    <position name="base_yaw_act" joint="base_yaw" ctrlrange="-45 70" kp="45"/>
+    <position name="lift_act" joint="arm_lift" ctrlrange="0 0.34" kp="160"/>
+    <position name="extend_act" joint="arm_extend" ctrlrange="0 0.48" kp="160"/>
+    <position name="wrist_act" joint="wrist_pitch" ctrlrange="-55 55" kp="65"/>
+    <position name="gripper_act" joint="gripper_open" ctrlrange="0 0.075" kp="70"/>
+    <position name="estop_act" joint="estop_press" ctrlrange="0 0.045" kp="250"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="base_x_pos" joint="base_x"/>
+    <jointpos name="base_y_pos" joint="base_y"/>
+    <jointpos name="base_yaw_pos" joint="base_yaw"/>
+    <jointpos name="lift_pos" joint="arm_lift"/>
+    <jointpos name="extend_pos" joint="arm_extend"/>
+    <jointpos name="wrist_pos" joint="wrist_pitch"/>
+    <jointpos name="gripper_pos" joint="gripper_open"/>
+    <jointpos name="estop_pos" joint="estop_press"/>
+    <touch name="tool_contact" site="tool_touch_site"/>
+    <touch name="estop_contact" site="estop_touch_site"/>
+    <touch name="hot_cell_contact" site="hot_cell_site"/>
+    <touch name="blanket_contact" site="blanket_site"/>
+  </sensor>
+</mujoco>
