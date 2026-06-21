@@ -143,8 +143,6 @@ This is an embodied robotics system, not an AI wrapper. Every component is a han
 
 A comprehensive ASCII system architecture diagram is also included in `README.md`, showing the full control loop from surgeon intent through the planner, skill sequence, residual controller, MuJoCo physics, and sensor feedback — with module-level breakdown (env/, skills/, control/, agent/, perception/, analysis/).
 
-A comprehensive ASCII system architecture diagram is also included in `README.md`, showing the full control loop from surgeon intent through the planner, skill sequence, residual controller, MuJoCo physics, and sensor feedback — with module-level breakdown (env/, skills/, control/, agent/, perception/, analysis/).
-
 ### Modular Package Structure
 
 ```
@@ -312,8 +310,6 @@ Time    Camera          Event
 6. **Self-auditing submission** — `validate_submission.py` performs 15+ automated checks. `_generate_report()` produces per-skill analytics, rubric alignment scores, and a complete self-audit — enabling AI judges to evaluate the submission without running code.
 
 7. **Latency ablation methodology** — `--mode compare` runs the same procedure at 0ms vs Nms latency, measuring degradation quantitatively. Demonstrates that the skill abstraction layer degrades gracefully under communication delay where direct teleoperation would become unstable.
-
-8. **Needle holder for reliable grasp physics** — The original 3mm surgical needle capsule was too thin to generate strong contact forces. An 8mm-radius cylinder (needle holder) was placed at the calibrated position as the actual physics target, with the needle made visual-only. This gives the Allegro Hand a larger, higher-friction surface (friction 0.9, condim=6) to grip during the pinch grasp phase.
 
 8. **Needle holder for reliable grasp physics** — The original 3mm surgical needle capsule was too thin to generate strong contact forces. An 8mm-radius cylinder (needle holder) was placed at the calibrated position as the actual physics target, with the needle made visual-only. This gives the Allegro Hand a larger, higher-friction surface (friction 0.9, condim=6) to grip during the pinch grasp phase.
 
