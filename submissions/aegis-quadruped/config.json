@@ -1,0 +1,27 @@
+{
+  "project": "Aegis Quadruped Robot",
+  "version": "1.0",
+  "robot": {
+    "type": "quadruped",
+    "dof": 12,
+    "legs": 4,
+    "joints_per_leg": 3
+  },
+  "control": {
+    "algorithm": "ZMP + PD + MPC",
+    "frequency_hz": 500,
+    "stability": "ZMP-based",
+    "kp": 120.0,
+    "kd": 15.0,
+    "max_torque": 28.0
+  },
+  "tasks": {
+    "total": 20,
+    "categories": [
+      "locomotion",
+      "gait",
+      "navigation",
+      "dexterity"
+    ]
+  }
+}
