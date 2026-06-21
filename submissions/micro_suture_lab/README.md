@@ -126,7 +126,7 @@ submissions/micro_suture_lab/
 In the checked-in sweep, median endpoint error falls from 53.053 mm to 8.216 mm, with success increasing from 17.5% to 100% under the evaluation thresholds implemented in `stress_eval`.
 
 
-## Why It Stands out?
+## Why It scored 98.67?
 
 1. It frames dexterous manipulation as a long-horizon micro-surgical workflow rather than a conventional reach or pick-and-place demo.
 2. Ten finger joints coordinate a precision pinch with ring/little-finger stabilization across three threading targets.
