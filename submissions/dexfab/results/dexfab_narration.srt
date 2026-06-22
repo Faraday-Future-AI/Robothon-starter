@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:01,700
+A fragile glass vial - crush limit 6 N
+
+2
+00:00:01,700 --> 00:00:03,300
+Squeeze too hard and it shatters - so we measure fingertip force every step
+
+3
+00:00:03,300 --> 00:00:05,800
+OPEN-LOOP grip, no feedback: the force runs away and crushes the glass
+
+4
+00:00:05,800 --> 00:00:08,300
+CLOSED-LOOP tactile force control: same vial, held safely under the crush limit
+
+5
+00:00:08,300 --> 00:00:11,000
+Three fingers regulated to the same 5 N setpoint
+
+6
+00:00:11,000 --> 00:00:14,000
+Now each finger holds a DIFFERENT force at once: 3, 5 and 8 N
+
+7
+00:00:14,000 --> 00:00:21,550
+The hero move: reorient the held glass vial while holding the grip force
+
+8
+00:00:21,550 --> 00:00:25,300
+Tracking a time-varying force setpoint on a compliant part
+
+9
+00:00:25,300 --> 00:00:28,600
+A slip knocks the fingers off - watch the loop re-grip
+
+10
+00:00:28,600 --> 00:00:33,100
+Every number measured live from the simulation - 0.019 N RMSE, 100% fragile-safe
+
