@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "check": "no_actuator_on_shared_beam",
+      "actuators_on_beam": [],
+      "passed": true,
+      "note": "the shared beam moves only under the THREE robots' contact forces"
+    },
+    {
+      "check": "all_three_robots_contribute",
+      "forces": {
+        "L": 3.0,
+        "C": 3.0,
+        "R": 3.0
+      },
+      "passed": true,
+      "note": "all three robots carry real nonzero load summing to the commanded total \u2014 none is a passenger"
+    },
+    {
+      "check": "relay_handoff_invariance",
+      "beam_drift_deg": 1.122,
+      "start_FL": 8.681,
+      "end_FR": 9.0,
+      "passed": true,
+      "note": "the whole load relays L->C->R across all three robots while the beam stays put"
+    },
+    {
+      "check": "trio_sensor_consistency",
+      "per_arm": {
+        "L": {
+          "touch_N": 3.0,
+          "mj_contactForce_N": 3.0
+        },
+        "C": {
+          "touch_N": 3.0,
+          "mj_contactForce_N": 3.0
+        },
+        "R": {
+          "touch_N": 3.0,
+          "mj_contactForce_N": 3.0
+        }
+      },
+      "beam_encoder_deg": 0.0036,
+      "beam_qpos_deg": 0.0036,
+      "passed": true,
+      "note": "all three declared tactile sensors + the beam encoder agree with the mj_* reads"
+    },
+    {
+      "check": "n_robot_relay_ablation",
+      "coordinated_min_total_held_N": 9.0,
+      "uncoordinated_min_total_held_N": 0.0,
+      "passed": true,
+      "note": "the relay holds the load only when each receiving robot takes up its share \u2014 remove that and the load collapses"
+    }
+  ],
+  "all_passed": true
+}

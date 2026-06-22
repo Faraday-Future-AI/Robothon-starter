@@ -1,0 +1,15 @@
+{
+  "project": "DUET \u2014 N-Robot Cooperative Force Platform (2 and 3 robots)",
+  "version": "1.2.0",
+  "registration_uuid": "272fcf73-5023-4f68-a3b8-3d16f8e24fa5",
+  "two_robot_tasks": 15,
+  "three_robot_tasks": 6,
+  "total_cooperative_tasks": 21,
+  "two_robot_audit_checks": 6,
+  "three_robot_audit_checks": 5,
+  "declared_sensors_2arm": 8,
+  "declared_sensors_trio": 11,
+  "all_tasks_pass": true,
+  "audit_all_pass": true,
+  "robustness_success_rate": 1.0
+}

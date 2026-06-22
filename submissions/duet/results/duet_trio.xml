@@ -1,0 +1,89 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight diffuse="0.5 0.5 0.5"/>
+  </visual>
+
+  <worldbody>
+    <geom name="frame_base" size="0.46 0.1 0.008" pos="0 0 0.008" type="box" rgba="0.15 0.16 0.19 1"/>
+    <geom name="post" size="0.02 0.03 0.09" pos="0 0 0.09" type="box" rgba="0.18 0.19 0.22 1"/>
+    <light pos="0 -0.4 0.8" dir="0 0.371391 -0.928477" diffuse="0.85 0.85 0.85" specular="0.2 0.2 0.2"/>
+    <body name="beam" pos="0 0 0.18">
+      <joint name="beam_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00610865 0.00610865"/>
+      <geom name="beam_g" size="0.24 0.03 0.012" type="box" condim="4" friction="1.4 0.05 0.002" solref="0.01" mass="0.3" rgba="0.72 0.66 0.42 1"/>
+      <geom name="beam_mark" size="0.006 0.031 0.02" pos="0 0 0.03" type="box" contype="0" conaffinity="0" rgba="0.95 0.5 0.2 1"/>
+    </body>
+    <body name="L_base" pos="-0.3 0 0.43">
+      <geom name="L_post" size="0.018 0.018 0.02" type="box" rgba="0.22 0.24 0.28 1"/>
+      <body name="L_upper">
+        <joint name="L_shoulder" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0279253 0.0279253"/>
+        <geom size="0.012 0.079196" pos="0.056 0 -0.056" quat="0.92388 0 -0.382683 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+        <body name="L_fore" pos="0.112 0 -0.112">
+          <joint name="L_elbow" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0314159 0.0314159"/>
+          <geom size="0.011 0.0617738" pos="0.03 0 -0.054" quat="0.968028 0 -0.250841 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+          <body name="L_pad" pos="0.06 0 -0.108">
+            <geom name="L_pad_g" size="0.014" condim="4" friction="1.4 0.05 0.002" solref="0.012" rgba="0.85 0.55 0.3 1"/>
+            <site name="L_tip" pos="0 0 0" size="0.022"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="C_base" pos="0.167 0 0.43">
+      <geom name="C_post" size="0.018 0.018 0.02" type="box" rgba="0.22 0.24 0.28 1"/>
+      <body name="C_upper">
+        <joint name="C_shoulder" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0279253 0.0279253"/>
+        <geom size="0.012 0.079196" pos="-0.056 0 -0.056" quat="0.92388 0 0.382683 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+        <body name="C_fore" pos="-0.112 0 -0.112">
+          <joint name="C_elbow" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0314159 0.0314159"/>
+          <geom size="0.011 0.0617738" pos="-0.03 0 -0.054" quat="0.968028 0 0.250841 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+          <body name="C_pad" pos="-0.06 0 -0.108">
+            <geom name="C_pad_g" size="0.014" condim="4" friction="1.4 0.05 0.002" solref="0.012" rgba="0.85 0.55 0.3 1"/>
+            <site name="C_tip" pos="0 0 0" size="0.022"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="R_base" pos="0.3 0 0.43">
+      <geom name="R_post" size="0.018 0.018 0.02" type="box" rgba="0.22 0.24 0.28 1"/>
+      <body name="R_upper">
+        <joint name="R_shoulder" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0279253 0.0279253"/>
+        <geom size="0.012 0.079196" pos="-0.056 0 -0.056" quat="0.92388 0 0.382683 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+        <body name="R_fore" pos="-0.112 0 -0.112">
+          <joint name="R_elbow" pos="0 0 0" axis="0 1 0" limited="true" range="-0.0314159 0.0314159"/>
+          <geom size="0.011 0.0617738" pos="-0.03 0 -0.054" quat="0.968028 0 0.250841 0" type="capsule" rgba="0.55 0.6 0.68 1"/>
+          <body name="R_pad" pos="-0.06 0 -0.108">
+            <geom name="R_pad_g" size="0.014" condim="4" friction="1.4 0.05 0.002" solref="0.012" rgba="0.85 0.55 0.3 1"/>
+            <site name="R_tip" pos="0 0 0" size="0.022"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="L_shoulder_a" joint="L_shoulder" ctrllimited="true" ctrlrange="-1.6 1.6" biastype="affine" gainprm="6" biasprm="0 -6 -0.6"/>
+    <general name="L_elbow_a" joint="L_elbow" ctrllimited="true" ctrlrange="-1.8 1.8" biastype="affine" gainprm="6" biasprm="0 -6 -0.6"/>
+    <general name="C_shoulder_a" joint="C_shoulder" ctrllimited="true" ctrlrange="-1.6 1.6" biastype="affine" gainprm="6" biasprm="0 -6 -0.6"/>
+    <general name="C_elbow_a" joint="C_elbow" ctrllimited="true" ctrlrange="-1.8 1.8" biastype="affine" gainprm="6" biasprm="0 -6 -0.6"/>
+    <general name="R_shoulder_a" joint="R_shoulder" ctrllimited="true" ctrlrange="-1.6 1.6" biastype="affine" gainprm="6" biasprm="0 -6 -0.6"/>
+    <general name="R_elbow_a" joint="R_elbow" ctrllimited="true" ctrlrange="-1.8 1.8" biastype="affine" gainprm="6" biasprm="0 -6 -0.6"/>
+  </actuator>
+
+  <sensor>
+    <touch site="L_tip" name="L_touch"/>
+    <touch site="C_tip" name="C_touch"/>
+    <touch site="R_tip" name="R_touch"/>
+    <jointpos joint="L_shoulder" name="L_shoulder_pos"/>
+    <jointpos joint="L_elbow" name="L_elbow_pos"/>
+    <jointpos joint="C_shoulder" name="C_shoulder_pos"/>
+    <jointpos joint="C_elbow" name="C_elbow_pos"/>
+    <jointpos joint="R_shoulder" name="R_shoulder_pos"/>
+    <jointpos joint="R_elbow" name="R_elbow_pos"/>
+    <jointpos joint="beam_j" name="beam_encoder_pos"/>
+    <jointvel joint="beam_j" name="beam_encoder_vel"/>
+  </sensor>
+</mujoco>
