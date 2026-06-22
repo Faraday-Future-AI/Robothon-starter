@@ -15,6 +15,7 @@ import numpy as np
 import mujoco
 from . import bench, sensors as S
 from .control import Controller
+from .grasp import GraspController
 
 
 def _f(x):
@@ -24,6 +25,11 @@ def _f(x):
 def _ctrl(**scene):
     m, d, info = bench.make_scene(**scene)
     return Controller(m, d, info), m, d, info
+
+
+def _grasp(shape="knob", **obj):
+    m, d, info = bench.make_grasp_scene(shape=shape, obj_kwargs=(obj or None))
+    return GraspController(m, d, info), m, d, info
 
 
 # ====================== FORCE-CONTROL FAMILY (micrometer platen) ========================
@@ -175,6 +181,105 @@ def t12_disturbance(setpoint_deg=15.0, kick=12.0):
             "gate": "bump > 2 deg, recovered within 2 deg", "passed": bool(passed)}
 
 
+# ====================== FREE-OBJECT DEXTERITY FAMILY (socket part pick) ==================
+# A wrist-mounted five-finger hand extracts a FREE part (no actuator) from a socket fixture by
+# form-closure grasp, lifts it clear against gravity, holds it, recovers from slip, and places
+# it. The part moves only under real fingertip contact — never a written qpos or applied force.
+def t14_socket_extraction(mass=0.040, fric=1.3):
+    g, *_ = _grasp(mass=mass, fric=fric)
+    g.settle_open(160)
+    gr = g.approach_and_grasp()
+    lf = g.extract_lift(adaptive=True)
+    hd = g.hold(250)
+    passed = lf["held"] and hd["hold_drift_m"] < 0.012 and gr["seated"]
+    return {"task": "T14", "name": "Socket part extraction + lift + hold (HERO)", "family": "dexterity",
+            "grasp_force_N": _f(round(gr["grip_force_N"], 3)),
+            "lift_rise_mm": _f(round(lf["rise_m"] * 1000, 2)),
+            "hold_drift_mm": _f(round(hd["hold_drift_m"] * 1000, 3)),
+            "min_grip_N": _f(round(lf["min_grip_N"], 3)),
+            "gate": "part lifted >50 mm clear of the socket and held (drift < 12 mm)",
+            "passed": bool(passed)}
+
+
+def t15_slip_recovery(mass=0.095, fric=0.9):
+    """A part too heavy for the initial grip: the closed-loop slip-recovery ratchet (triggered
+    by the measured part-lag / grip-sag) tightens the fingers under the cap until it holds."""
+    g, *_ = _grasp(mass=mass, fric=fric)
+    g.settle_open(150)
+    g.approach_and_grasp()
+    lf = g.extract_lift(adaptive=True)
+    passed = lf["held"] and lf["tightenings"] > 0
+    return {"task": "T15", "name": "Heavy-part slip recovery", "family": "dexterity",
+            "part_mass_kg": mass, "lift_rise_mm": _f(round(lf["rise_m"] * 1000, 2)),
+            "recovery_tightenings": lf["tightenings"], "min_grip_N": _f(round(lf["min_grip_N"], 3)),
+            "gate": "heavy part held only after closed-loop grip recovery fires (>0 tightenings)",
+            "passed": bool(passed)}
+
+
+def t16_grasp_robustness(n=4, seed=5):
+    rng = np.random.default_rng(seed)
+    rows, ok = [], True
+    for _ in range(n):
+        mass = float(rng.uniform(0.032, 0.058))
+        fric = float(rng.uniform(0.7, 1.9))
+        g, *_ = _grasp(mass=mass, fric=fric)
+        g.settle_open(140)
+        g.approach_and_grasp()
+        lf = g.extract_lift(adaptive=True)
+        hd = g.hold(160)
+        held = lf["held"] and hd["hold_drift_m"] < 0.012
+        rows.append({"mass_kg": round(mass, 4), "fric": round(fric, 2),
+                     "rise_mm": round(lf["rise_m"] * 1000, 1), "held": bool(held)})
+        ok = ok and held
+    return {"task": "T16", "name": "Grasp under domain randomization", "family": "dexterity",
+            "trials": rows, "gate": "every randomized (mass, friction) part lifted + held",
+            "passed": bool(ok)}
+
+
+def t17_release_drop():
+    """Honesty: lift the part, then OPEN the hand. An un-actuated part held only by contact
+    MUST fall — a teleported/scripted 'grasp' would not."""
+    g, *_ = _grasp(mass=0.045, fric=1.3)
+    g.settle_open(150)
+    g.approach_and_grasp()
+    lf = g.extract_lift(adaptive=True)
+    dr = g.release_drop_test()
+    passed = lf["held"] and dr["fell"]
+    return {"task": "T17", "name": "Release-drop honesty (un-actuated part falls)", "family": "dexterity/honesty",
+            "lifted_mm": _f(round(lf["rise_m"] * 1000, 2)),
+            "dropped_on_release_mm": _f(round(dr["dropped_m"] * 1000, 2)),
+            "interpretation": "the held part is un-actuated; releasing the grip drops it",
+            "gate": "part lifted, then falls > 40 mm when the hand opens", "passed": bool(passed)}
+
+
+def t18_place_down():
+    g, *_ = _grasp(mass=0.045, fric=1.3)
+    g.settle_open(150)
+    g.approach_and_grasp()
+    g.extract_lift(adaptive=True)
+    g.hold(120)
+    pb = g.place_back()
+    placed = pb["placed_z"] < 0.075 and g.grip_force() < 0.5
+    return {"task": "T18", "name": "Controlled place-down + release", "family": "dexterity",
+            "placed_z_mm": _f(round(pb["placed_z"] * 1000, 2)),
+            "gate": "part lowered and released to rest (grip released)", "passed": bool(placed)}
+
+
+def t19_dexterity_sequence():
+    g, *_ = _grasp(mass=0.050, fric=1.2)
+    g.settle_open(150)
+    gr = g.approach_and_grasp()
+    lf = g.extract_lift(adaptive=True)
+    hd = g.hold(180)
+    pb = g.place_back()
+    subs = [("grasp", gr["seated"]), ("lift", lf["held"]),
+            ("hold", hd["hold_drift_m"] < 0.015), ("place", pb["placed_z"] < 0.075)]
+    passed = all(ok for _, ok in subs)
+    return {"task": "T19", "name": "Full pick-lift-hold-place sequence", "family": "dexterity/composition",
+            "subtasks": [{"step": k, "passed": bool(v)} for k, v in subs],
+            "gate": "grasp + lift + steady hold + place all pass", "passed": bool(passed)}
+
+
 # ====================== COMPOSITION =====================================================
 def t13_sequence():
     subs = [t1_force_regulation(4.0), t7_coarse_slew(18.0), t8_fine_index(9.0),
@@ -187,4 +292,6 @@ def t13_sequence():
 
 ALL_TASKS = [t1_force_regulation, t2_delicate_touch, t3_firm_seat, t4_force_staircase,
              t5_coordinated_pinch, t6_seat_threshold, t7_coarse_slew, t8_fine_index,
-             t9_slot_index, t10_large_range, t11_stall_proof, t12_disturbance, t13_sequence]
+             t9_slot_index, t10_large_range, t11_stall_proof, t12_disturbance, t13_sequence,
+             t14_socket_extraction, t15_slip_recovery, t16_grasp_robustness, t17_release_drop,
+             t18_place_down, t19_dexterity_sequence]

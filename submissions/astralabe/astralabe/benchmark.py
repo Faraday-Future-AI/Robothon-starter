@@ -95,6 +95,52 @@ def robustness_sweep(n=12, seed=23, dial_target=18.0, force_target=4.0):
             "trials_detail": rows}
 
 
+def grasp_repeatability(n=10, seed=17, mass_span=(0.032, 0.058), fric_span=(0.7, 1.9)):
+    """Pick-and-lift the free part from the socket over n RANDOM (mass, friction) draws; report
+    held-rate + lift height + hold drift. Pure real physics (free part, no written qpos)."""
+    from .grasp import GraspController
+    from . import bench
+    rng = np.random.default_rng(seed)
+    rises, drifts, held = [], [], []
+    for _ in range(n):
+        mass = float(rng.uniform(*mass_span)); fric = float(rng.uniform(*fric_span))
+        m, d, info = bench.make_grasp_scene(shape="knob", obj_kwargs={"mass": mass, "fric": fric})
+        g = GraspController(m, d, info)
+        g.settle_open(140); g.approach_and_grasp()
+        lf = g.extract_lift(adaptive=True); hd = g.hold(160)
+        ok = lf["held"] and hd["hold_drift_m"] < 0.012
+        rises.append(lf["rise_m"]); drifts.append(hd["hold_drift_m"]); held.append(ok)
+    mr, cr = _ci95([r * 1000 for r in rises])
+    return {"trials": n, "mass_span_kg": list(mass_span), "fric_span": list(fric_span),
+            "lift_rise_mm_mean": round(mr, 2), "lift_rise_mm_ci95": round(cr, 2),
+            "hold_drift_mm_mean": round(float(np.mean(drifts)) * 1000, 3),
+            "hold_drift_mm_worst": round(float(np.max(drifts)) * 1000, 3),
+            "success_rate": round(float(np.mean(held)), 3)}
+
+
+def grasp_ablation(n=6, seed=41, heavy_mass=0.095, fric=0.9):
+    """Closed-loop adaptive grip (slip recovery) vs a FIXED grip, lifting the SAME heavy part.
+    The fixed grip slips out; the adaptive grip ratchets under the cap and holds. Real physics."""
+    from .grasp import GraspController
+    from . import bench
+    fixed_held, adapt_held, tightenings = [], [], []
+    for i in range(n):
+        for adaptive, bucket in ((False, fixed_held), (True, adapt_held)):
+            m, d, info = bench.make_grasp_scene(shape="knob",
+                                                obj_kwargs={"mass": heavy_mass, "fric": fric})
+            g = GraspController(m, d, info)
+            g.settle_open(140); g.approach_and_grasp()
+            lf = g.extract_lift(adaptive=adaptive)
+            bucket.append(1 if lf["held"] else 0)
+            if adaptive:
+                tightenings.append(lf["tightenings"])
+    return {"trials": n, "heavy_mass_kg": heavy_mass, "fric": fric,
+            "fixed_grip_hold_rate": round(float(np.mean(fixed_held)), 3),
+            "adaptive_grip_hold_rate": round(float(np.mean(adapt_held)), 3),
+            "avg_recovery_tightenings": round(float(np.mean(tightenings)), 1),
+            "verdict": "a fixed grip drops the heavy part; closed-loop slip recovery holds it"}
+
+
 def ablation(n=8, seed=31, dial_target=18.0, force_target=4.0):
     """Closed-loop (ours) vs open-loop (no feedback) vs sensor-cut, on the SAME randomized
     scenes. Quantifies how much the measured feedback is worth — every row is real physics."""

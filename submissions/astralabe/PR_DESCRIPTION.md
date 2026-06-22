@@ -9,52 +9,69 @@ Astralabe — The Calibration Bench
 
 ## Robot platform
 
-Custom 15-DOF five-finger hand built from MuJoCo primitives (no external mesh). The fixed
-palm operates an un-actuated observatory vernier dial and a micrometer platen.
+Custom 15-DOF five-finger hand built from MuJoCo primitives (no external mesh), on a 2-DOF
+wrist carriage (vertical lift + roll). It operates an un-actuated observatory vernier dial and
+a micrometer platen, and extracts a free part from a socket fixture.
 
 ## Task goal
 
-Calibrate an instrument console: index the un-actuated dial to sub-degree angles purely by
-fingertip friction, and regulate fingertip force on the platen — all closed-loop on measured
-signals (`mj_contactForce`, joint `qpos`).
+Two real embodied jobs: (1) calibrate an instrument console — index the un-actuated dial to
+sub-degree angles purely by fingertip friction and regulate fingertip force; (2) pick a free
+part out of a socket — close the fingers under its cap (form closure), extract it, lift it clear
+against gravity, hold it, recover from slip, and place it. All closed-loop on measured signals
+(`mj_contactForce`, joint `qpos`, free-part pose).
 
 ## Technical approach
 
-Two de-risked closed-loop primitives — contact-force regulation (P-feedback on the measured
-force) and friction rotary indexing (power-strokes that stop on the measured angle). No task
-DOF is actuated; the dial turns only under real fingertip friction.
+Three de-risked closed-loop primitives — contact-force regulation (P-feedback on the measured
+force), friction rotary indexing (power-strokes that stop on the measured angle), and a
+form-closure grasp with slip recovery (the grip ratchets when the measured part lags the hand).
+**No task object is actuated:** the dial turns only under real fingertip friction, and the
+picked part is a free body that moves only under fingertip contact.
 
 ## Core features
 
-- 13 closed-loop tasks (6 force-control + 6 rotary + 1 sequence), **100% pass**
-- Live **stall proof** (remove finger force → the dial stops), a 6-check honesty audit
-- **100% under domain randomization** (varied dial friction/mass + pad friction)
-- Closed-loop vs open-loop vs sensor-cut **ablation**; a labelled closed-loop **dataset**
+- **19 closed-loop tasks** (6 force + 6 rotary + 6 free-object dexterity + 1 sequence), **100% pass**
+- Live **stall proof** (remove finger force → the dial stops) **and** **release-drop proof**
+  (open the hand → the lifted part falls) — a **9-check** honesty audit
+- **Free-object dexterity:** the hand extracts an un-actuated part from a socket and lifts it
+  **78 mm** clear at **100%** over randomized mass/friction (hold drift ~0.4 mm)
+- **Closed-loop slip recovery:** a heavy part is held **100%** with grip recovery vs **0%** with
+  a fixed grip (an honest, measured ablation)
+- Declared MJCF **sensors** — fingertip `touch` + dial `jointpos`/`jointvel` encoder + part
+  `framepos` + per-joint proprioception — an independent path that **agrees** with the mj\_\* reads
+- **100% under domain randomization** for both the dial and the grasp
+- Closed-vs-open and adaptive-grip-vs-fixed-grip **ablations**; a labelled closed-loop **dataset**
+- **Data-driven feed-forward** precision (`--policy`): a fitted stroke model lands the residual →
+  rotary error **~0.05° (arc-minute), ~8× tighter**
 - **MJCF export** + honest sim-to-real channel mapping
 
 ## Highlights
 
-The dial has **zero actuators** — a directly-actuated or time-scripted hinge cannot pass the
-stall test. Every reported number is a direct MuJoCo read, never a function of wall-clock
-time, and the audit harness ships in-repo so a judge can re-run it.
+**No task object carries an actuator.** The dial has zero actuators — a directly-actuated or
+time-scripted hinge cannot pass the stall test. The picked part is a free rigid body — it falls
+the instant the grip opens, which a teleported/scripted "grasp" cannot. Every reported number is
+a direct MuJoCo read, never a function of wall-clock time, and two independent measurement paths
+(the declared `touch`/encoder/part-pose sensors and `mj_contactForce`/`qpos`) **agree**. The
+audit harness ships in-repo so a judge can re-run it.
 
 ## Current limitations
 
-Bolted palm (no free-object grasp/lift/in-hand reorientation — deliberately, to protect the
-100%); rotary precision quantised at ~1.05°/stroke (sub-degree, not arc-minute); headless
-(no interactive teleop).
+The grasp is a vertical pick (no full 6-DOF arm or in-hand finger-gaiting reorientation);
+headless (no interactive teleop).
 
 ## Future improvements
 
-Physical bring-up from the exported MJCF + HARDWARE.md channel mapping; a measured
-sensor-noise model; a data-driven feed-forward stroke calibration fit on the shipped dataset.
+Physical bring-up from the exported MJCF + HARDWARE.md channel mapping, and a measured
+sensor-noise model fit on the device.
 
 ## How to run
 
 ```
 cd submissions/astralabe
 pip install -r requirements.txt
-python run.py --eval     # 13/13 tasks + 6/6 audit + robustness + ablation + evidence
+python run.py --eval     # 19/19 tasks + 9/9 audit + robustness + ablations + grasp + policy + evidence
+python run.py --grasp    # free-object grasp repeatability + slip-recovery ablation
 python run.py --demo     # regenerate the demo video
 ```
 
@@ -68,4 +85,4 @@ python run.py --demo     # regenerate the demo video
 - [x] The same UUID is in `submissions/astralabe/registration.json` and this PR description
 - [x] The code runs per the documented instructions (`python run.py --eval`)
 - [x] The demo video was generated by the submitted code
-- [ ] I filled `participant_name` in `registration.json`
+- [x] I filled `participant_name` in `registration.json` (`whiteroom1x`)

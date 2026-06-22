@@ -6,10 +6,12 @@ Each check is machine-verifiable and ships in the repo so a judge can re-run it:
   1. no-actuator-on-task-DOF  : the dial/wheel carry ZERO actuators (structural assert).
   2. stall test               : remove finger force -> the dial must not move.
   3. cut-the-sensor           : break the feedback -> the closed loop fails to track.
-  4. static time-driven scan  : no reported channel is a function of wall-clock time.
-  5. provenance               : every reported metric names its mj_* source.
+  4. sensor-noise robustness  : noise raises RMSE (the loop is real) yet it still converges.
+  5. static time-driven scan  : no reported channel is a function of wall-clock time.
+  6. provenance               : every reported metric names its mj_* source.
+  7. sensor consistency       : the declared MJCF touch/encoder sensors agree with mj_*.
 
-A directly-actuated / time-scripted hinge passes NONE of (1),(2),(4). Ours passes all.
+A directly-actuated / time-scripted hinge passes NONE of (1),(2),(5),(7). Ours passes all.
 """
 from __future__ import annotations
 import os
@@ -18,6 +20,7 @@ import numpy as np
 import mujoco
 from . import bench, sensors as S
 from .control import Controller
+from .grasp import GraspController
 
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -117,6 +120,86 @@ def check_noise_robustness(target=4.0, noise=1.0, seeds=(1, 2, 3)):
             "note": "RMSE rises with noise (the loop is real) yet still converges; a scripted output would not react to sensor noise"}
 
 
+# --- 7. sensor consistency: declared MJCF sensors agree with the manual mj_* reads ------
+def check_sensor_consistency(force_target=4.0):
+    """Cross-validate the DECLARED <sensor> elements against the manual mj_* reads. The
+    fingertip `touch` sensor and the dial `jointpos` encoder are an INDEPENDENT measurement
+    path (data.sensordata); they must AGREE with mj_contactForce / qpos. Two measurement
+    paths that agree => the numbers are cross-checkable, not self-reported. A directly
+    time-scripted output has no second physical sensor that could agree with it."""
+    # tactile pad vs contact-force read, during a real regulated press
+    m, d, info = bench.make_scene(want_dial=False, want_pad=True)
+    c = Controller(m, d, info)
+    c.regulate_force("pad_g", force_target)
+    mujoco.mj_forward(m, d)                          # sync data.sensordata to current state
+    touch = S.touch_total(m, d)
+    contact = S.contact_force_on(m, d, S.gid(m, "pad_g"))
+    press_agrees = touch > 1.0 and abs(touch - contact) < max(0.2, 0.05 * contact)
+    # both channels read ~0 with the hand open
+    for _ in range(300):
+        c.drive(0.05, contact=False); c.step(1)
+    mujoco.mj_forward(m, d)
+    open_touch = S.touch_total(m, d)
+    open_zero = open_touch < 0.05
+    # rotary encoder vs raw qpos
+    m2, d2, info2 = bench.make_scene(want_dial=True)
+    c2 = Controller(m2, d2, info2)
+    c2.index_dial(12.0, tol_deg=0.6)
+    mujoco.mj_forward(m2, d2)
+    enc = S.dial_encoder_deg(m2, d2)
+    qpos = c2.dial_deg()
+    encoder_agrees = abs(enc - qpos) < 0.01
+    return {"check": "sensor_consistency",
+            "tactile_touch_N": round(touch, 3), "mj_contactForce_N": round(contact, 3),
+            "touch_open_N": round(open_touch, 4),
+            "dial_encoder_deg": round(enc, 4), "dial_qpos_deg": round(qpos, 4),
+            "press_paths_agree": bool(press_agrees), "open_reads_zero": bool(open_zero),
+            "encoder_matches_qpos": bool(encoder_agrees),
+            "passed": bool(press_agrees and open_zero and encoder_agrees),
+            "note": "declared MJCF touch + encoder sensors agree with the mj_* reads -> the measurement is cross-checkable"}
+
+
+# --- 8. structural: the grasped free part carries no actuator --------------------------
+def check_no_actuator_on_grasp_object():
+    """The free part the hand lifts is un-actuated: no actuator targets its free joint, and it
+    has no applied force after reset. It moves ONLY under fingertip contact."""
+    m, d, info = bench.make_grasp_scene(shape="knob")
+    obj_jid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "obj_free")
+    offenders = []
+    for a in range(m.nu):
+        if int(m.actuator_trnid[a, 0]) == obj_jid:
+            offenders.append(mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_ACTUATOR, a))
+    free_joint = mujoco.mjtJoint.mjJNT_FREE == m.jnt_type[obj_jid]
+    return {"check": "no_actuator_on_grasp_object",
+            "part_joint": "obj_free", "is_free_joint": bool(free_joint),
+            "actuators_targeting_it": offenders,
+            "passed": len(offenders) == 0 and free_joint,
+            "note": "the lifted part is a free body driven only by fingertip contact"}
+
+
+# --- 9. grasp realness: the lifted part falls when the grip is released -----------------
+def check_part_falls_when_released():
+    """Lift the free part, then OPEN the hand. A part held only by real contact MUST fall; a
+    teleported/scripted 'grasp' would keep the part aloft. The grasp analogue of the dial stall."""
+    m, d, info = bench.make_grasp_scene(shape="knob", obj_kwargs={"mass": 0.045})
+    g = GraspController(m, d, info)
+    g.settle_open(150); g.approach_and_grasp()
+    lf = g.extract_lift(adaptive=True)
+    dr = g.release_drop_test()
+    # cross-check: the declared obj_pos sensor agrees with the free-joint qpos z
+    mujoco.mj_forward(m, d)
+    enc_z = float(S.sensor_value(m, d, "obj_pos")[2])
+    qpos_z = g.part_z()
+    return {"check": "part_falls_when_released",
+            "lifted_mm": round(lf["rise_m"] * 1000, 2),
+            "dropped_on_release_mm": round(dr["dropped_m"] * 1000, 2),
+            "obj_sensor_z_m": round(enc_z, 5), "obj_qpos_z_m": round(qpos_z, 5),
+            "sensor_matches_qpos": abs(enc_z - qpos_z) < 1e-3,
+            "passed": lf["held"] and dr["fell"] and abs(enc_z - qpos_z) < 1e-3,
+            "note": "the lifted part is un-actuated: it drops when released, and its declared "
+                    "pose sensor agrees with qpos"}
+
+
 # --- 4. static scan: no reported channel is a function of time -------------------------
 def check_no_time_driven_outputs():
     """Scan the package source for time-scripted output tells (smoothstep / interp(t) /
@@ -151,13 +234,20 @@ def provenance_table():
                 "force RMSE (N)": "sqrt(mean((measured - target)^2)) over the steady hold window",
                 "hold drift (deg)": "max |qpos(t) - qpos(0)| over the hold window",
                 "stall motion (deg)": "dial qpos delta while the hand is commanded open",
+                "tactile force (N)": "declared MJCF `touch` sensor over the fingertip site (data.sensordata)",
+                "dial encoder (deg)": "declared MJCF `jointpos` sensor on the dial shaft (data.sensordata)",
+                "grip force (N)": "mujoco.mj_contactForce() over every hand<->part contact (sensors.grip_force_on_part)",
+                "lift height (m)": "free-part free-joint qpos z (sensors path), cross-checked by the declared obj_pos framepos sensor",
+                "friction-cone margin (N)": "mu*fn - |ft| from each contact-frame force (sensors.friction_cone_margins)",
             },
             "note": "no metric is a function of time; each is a direct MuJoCo state read"}
 
 
 def run_audit(verbose=True):
     checks = [check_no_actuator_on_task_dof(), check_stall(), check_cut_the_sensor(),
-              check_noise_robustness(), check_no_time_driven_outputs(), provenance_table()]
+              check_noise_robustness(), check_no_time_driven_outputs(), provenance_table(),
+              check_sensor_consistency(),
+              check_no_actuator_on_grasp_object(), check_part_falls_when_released()]
     all_pass = all(c["passed"] for c in checks)
     report = {"checks": checks, "all_passed": all_pass}
     if verbose:

@@ -53,23 +53,66 @@ def _add_finger(palm, name, root_pos, lengths, radius=0.008):
         g.rgba = SKIN
         g.friction = GRIP_FRICTION
         g.condim = 4
-        if k == len(lengths) - 1:                              # fingertip site (contact probe)
+        if k == len(lengths) - 1:                              # fingertip site = touch-sensor zone
             s = b.add_site()
             s.name = f"{name}_tip"
-            s.pos = np.array([L, 0, 0])
-            s.size = np.array([radius * 1.2, 0, 0])
+            s.pos = np.array([L * 0.5, 0, 0])                  # centred on the distal pad
+            s.size = np.array([L * 0.5 + radius * 1.4, 0, 0])  # sphere enclosing the fingertip
             s.type = mujoco.mjtGeom.mjGEOM_SPHERE
             s.rgba = np.array([1, 0.3, 0.3, 0.0])
         parent = b
         pos = np.array([L, 0, 0])
 
 
-def add_hand(spec, palm_pos=(0.0, 0.0, PALM_Z)):
-    """Add the fixed palm + 5 fingers to `spec.worldbody`. Returns the palm body."""
+# wrist carriage (only added for free-object grasp scenes): a 2-DOF bench mount that lets
+# the otherwise-fixed palm raise a grasped object (lift) and roll it about the approach axis
+# (in-hand reorientation). Position-servoed like the fingers; NEVER touches a task DOF.
+WRIST_LIFT_RANGE = (0.0, 0.12)            # metres of vertical travel
+WRIST_ROLL_RANGE = (-1.3, 1.3)           # radians about +x (approach axis)
+WRIST_KP, WRIST_KV = 700.0, 45.0         # stiff: holds its commanded pose against finger-curl reaction + a lifted load
+WRIST_CARRIAGE_MASS = 0.5                 # inertia so the stiff servo is stable and steady
+
+
+def add_hand(spec, palm_pos=(0.0, 0.0, PALM_Z), wrist=False):
+    """Add the palm + 5 fingers to `spec.worldbody`. Returns the palm body.
+
+    `wrist=False` (default) welds the palm to the world — byte-identical to the original
+    bench-mounted hand used by the force/dial tasks. `wrist=True` inserts a 2-DOF carriage
+    (vertical lift + roll) between world and palm so the hand can grasp, lift and reorient a
+    free object. The carriage joints are position-servoed (add_wrist_actuators), not task DOFs.
+    """
     wb = spec.worldbody
-    palm = wb.add_body()
+    if wrist:
+        car = wb.add_body()
+        car.name = "wrist_carriage"
+        car.pos = np.array(palm_pos, float)
+        jl = car.add_joint()
+        jl.name = "wrist_lift"
+        jl.type = mujoco.mjtJoint.mjJNT_SLIDE
+        jl.axis = np.array([0.0, 0.0, 1.0])
+        jl.range = np.array(WRIST_LIFT_RANGE)
+        jl.limited = mujoco.mjtLimited.mjLIMITED_TRUE
+        jr = car.add_joint()
+        jr.name = "wrist_roll"
+        jr.type = mujoco.mjtJoint.mjJNT_HINGE
+        jr.axis = np.array([1.0, 0.0, 0.0])
+        jr.range = np.array(WRIST_ROLL_RANGE)
+        jr.limited = mujoco.mjtLimited.mjLIMITED_TRUE
+        cg = car.add_geom()                       # inertial puck (no collision) -> stable wrist servo
+        cg.name = "wrist_carriage_g"
+        cg.type = mujoco.mjtGeom.mjGEOM_BOX
+        cg.size = np.array([0.018, 0.018, 0.010])
+        cg.pos = np.array([-0.02, 0.0, 0.0])
+        cg.rgba = np.array([0.30, 0.30, 0.34, 1.0])
+        cg.mass = WRIST_CARRIAGE_MASS
+        cg.contype = 0
+        cg.conaffinity = 0
+        palm = car.add_body()
+        palm.pos = np.array([0.0, 0.0, 0.0])     # palm rides at the carriage origin
+    else:
+        palm = wb.add_body()
+        palm.pos = np.array(palm_pos, float)
     palm.name = "palm"
-    palm.pos = np.array(palm_pos, float)
     pg = palm.add_geom()
     pg.name = "palm_g"
     pg.type = mujoco.mjtGeom.mjGEOM_BOX
@@ -119,13 +162,32 @@ def add_hand(spec, palm_pos=(0.0, 0.0, PALM_Z)):
         if k == 1:
             s = b.add_site()
             s.name = "thumb_tip"
-            s.pos = np.array([L, 0, 0])
-            s.size = np.array([0.011, 0, 0])
+            s.pos = np.array([L * 0.5, 0, 0])                  # centred on the distal pad
+            s.size = np.array([L * 0.5 + 0.012, 0, 0])         # sphere enclosing the thumb tip
             s.type = mujoco.mjtGeom.mjGEOM_SPHERE
             s.rgba = np.array([1, 0.3, 0.3, 0.0])
         parent = b
         pos = np.array([L, 0, 0])
     return palm
+
+
+def add_wrist_actuators(spec):
+    """Position servos for the wrist carriage (lift slide + roll hinge), if present. These
+    drive the MOUNT, never a task DOF; the grasped object stays un-actuated."""
+    specs = {"wrist_lift": WRIST_LIFT_RANGE, "wrist_roll": WRIST_ROLL_RANGE}
+    for jt in list(spec.joints):
+        if jt.name not in specs:
+            continue
+        a = spec.add_actuator()
+        a.name = jt.name + "_a"
+        a.target = jt.name
+        a.trntype = mujoco.mjtTrn.mjTRN_JOINT
+        a.gaintype = mujoco.mjtGain.mjGAIN_FIXED
+        a.biastype = mujoco.mjtBias.mjBIAS_AFFINE
+        a.gainprm = np.array([WRIST_KP] + [0.0] * 9)
+        a.biasprm = np.array([0.0, -WRIST_KP, -WRIST_KV] + [0.0] * 7)
+        a.ctrlrange = np.array(specs[jt.name])
+        a.ctrllimited = mujoco.mjtLimited.mjLIMITED_TRUE
 
 
 def add_finger_actuators(spec):
@@ -147,13 +209,23 @@ def add_finger_actuators(spec):
         a.ctrllimited = mujoco.mjtLimited.mjLIMITED_TRUE
 
 
+WRIST_ARMATURE = 0.3
+WRIST_DAMPING = 12.0
+
+
 def tune_finger_dofs(model):
-    """Post-compile: armature + damping on finger DOFs so the servo is stable. Task DOFs
-    (dial/wheel) are left free (only contact + their own light damping move them)."""
+    """Post-compile: armature + damping on the FINGER DOFs so the servo is stable. Task DOFs
+    (dial/wheel) and the free grasp object are left alone (they move only under contact); the
+    wrist carriage gets its own heavier armature/damping so it holds a lifted load steadily."""
     for jid in range(model.njnt):
         nm = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, jid) or ""
-        if "dial" in nm or "wheel" in nm:
+        if nm in ("wrist_lift", "wrist_roll"):                     # mount: heavier, separate tune
+            dof = model.jnt_dofadr[jid]
+            model.dof_armature[dof] = WRIST_ARMATURE
+            model.dof_damping[dof] = WRIST_DAMPING
             continue
+        if not (nm.endswith("_j") and "dial" not in nm and "wheel" not in nm):
+            continue                                               # skip dial/wheel + object free joint
         dof = model.jnt_dofadr[jid]
         model.dof_armature[dof] = ARMATURE
         model.dof_damping[dof] = DOF_DAMPING

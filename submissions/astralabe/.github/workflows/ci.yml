@@ -19,5 +19,5 @@ jobs:
           pip install -r requirements.txt pytest
       - name: Run tests (suite + honesty audit + robustness)
         run: pytest -q
-      - name: One-command smoke (suite 13/13 + audit 6/6)
+      - name: One-command smoke (suite 13/13 + audit 7/7)
         run: python run.py --quick

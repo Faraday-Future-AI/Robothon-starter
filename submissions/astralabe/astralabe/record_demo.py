@@ -11,6 +11,7 @@ import imageio.v2 as imageio
 from PIL import Image, ImageDraw, ImageFont
 from . import bench, sensors as S
 from .control import Controller, STROKE_LO, STROKE_HI
+from .grasp import GraspController, GRASP_CLOSE_FLEX, RATCHET_CAP, LIFT_H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 960, 720, 30
@@ -246,6 +247,99 @@ class Demo:
                 "Closed-loop on qpos: lands inside ~0.3 deg and stays there under load",
                 hud=hud, badge=("PRECISION", ACCENT)))
 
+    def data_precision(self, model, target=14.0, seconds=6.0):
+        """The data-driven upgrade: a stroke-calibration model fit on collected data places a
+        final PARTIAL stroke that lands the residual -> arc-minute precision, still un-actuated."""
+        m, d, info = bench.make_scene(want_dial=True)
+        c = Controller(m, d, info)
+        R = mujoco.Renderer(m, H, W)
+        r = c.index_dial_precise(target, model)
+        err = r["error_deg"]
+        start_hold = c.dial_deg()
+        nf = int(seconds * FPS)
+        for fi in range(nf):
+            c.drive(STROKE_LO); c.step(4)
+            drift = abs(c.dial_deg() - start_hold)
+            cam = self._cam(150, -16, 0.215, [0.05, 0, 0.082])
+            R.update_scene(d, cam)
+            hud = [("target", f"{abs(target):.1f} deg", DIM),
+                   ("error", f"{err:+.3f} deg", GOLD),
+                   ("vs closed-loop", "~0.34 deg", DIM),
+                   ("hold drift", f"{drift:.3f} deg", GOOD)]
+            self.frames.append(_overlay(R.render(),
+                "Data-driven feed-forward: arc-minute precision",
+                "A model fit on collected stroke data lands the residual - ~8x tighter, still zero-actuator",
+                hud=hud, badge=("ARC-MINUTE", GOLD)))
+
+    def grasp_pick(self, mass=0.05, fric=1.2, seconds=12.0):
+        """Free-object dexterity: extract an un-actuated part from a socket, lift it clear,
+        hold it, then release -> it falls. The part has NO actuator; only fingertip contact
+        moves it, and nothing writes its qpos (the 'NO qpos TELEPORT' badge is literal)."""
+        m, d, info = bench.make_grasp_scene(shape="knob", obj_kwargs={"mass": mass, "fric": fric})
+        g = GraspController(m, d, info)
+        R = mujoco.Renderer(m, H, W)
+        hist = []
+        state = {"z0": None, "flex": 0.05}
+
+        def cap(title, sub, badge, p):
+            gf = g.grip_force()
+            rise = (g.part_z() - state["z0"]) * 1000 if state["z0"] is not None else 0.0
+            hist.append(gf)
+            if len(hist) > 90:
+                del hist[0]
+            cam = self._cam(116 + 22 * p, -9, 0.30 - 0.03 * p, [0.05, 0, 0.075])
+            R.update_scene(d, cam)
+            hud = [("grip force", f"{gf:4.1f} N", ACCENT),
+                   ("lift height", f"{rise:4.0f} mm", GOLD),
+                   ("part", "FREE BODY", GOOD)]
+            self.frames.append(_overlay(R.render(), title, sub, hud=hud, badge=badge,
+                plot=(list(hist), 5.0, 0, 12, "grip force (N)", "N", ACCENT)))
+
+        # 1) settle open over the socket
+        for i in range(120):
+            g.drive(0.05, contact=False); g.wrist(0.0); g.step(1)
+            if i % 12 == 0:
+                cap("Free-object dexterity: a part to extract from its socket",
+                    "A wrist-mounted five-finger hand. The blue part is a FREE rigid body.",
+                    ("NO qpos TELEPORT", GOOD), 0.05)
+        state["z0"] = g.part_z()
+        # 2) close the fingers under the cap (form-closure grasp)
+        for i in range(360):
+            f = 0.45 + (GRASP_CLOSE_FLEX - 0.45) * min(1.0, i / 240)
+            state["flex"] = f
+            g._drive_grip(f, lift=0.0); g.step(1)
+            if i % 14 == 0:
+                cap("Form-closure grasp: fingers close under the cap",
+                    "Multi-finger coordination - grip force read live from mj_contactForce",
+                    ("REAL PHYSICS", GOOD), 0.15 + 0.2 * i / 360)
+        # 3) extract + lift clear of the socket (with slip recovery)
+        flex = state["flex"]
+        for i in range(560):
+            lift = LIFT_H * min(1.0, i / 360)
+            slip = g.wrist_lift_q() - (g.part_z() - state["z0"])
+            if (slip > 0.007 or g.grip_force() < 4.5) and flex < RATCHET_CAP:
+                flex = min(flex + 0.0035, RATCHET_CAP)
+            g._drive_grip(flex, lift=lift); g.step(1)
+            if i % 9 == 0:
+                cap("Extract + lift the part clear of the socket",
+                    "The fingers carry it against gravity - friction-cone margin held by closed-loop grip",
+                    ("LIFTED", GOLD), 0.4 + 0.45 * i / 560)
+        state["flex"] = flex
+        # 4) hold steady
+        for i in range(110):
+            g._drive_grip(flex, lift=LIFT_H); g.step(1)
+            if i % 10 == 0:
+                cap("Holding the part aloft - steady",
+                    "Hold drift well under a millimetre - a real grasp, not a teleport",
+                    ("HELD", GOOD), 0.9)
+        # 5) release -> the un-actuated part falls (honesty money-shot)
+        for i in range(150):
+            g.drive(0.05, contact=False); g.wrist(LIFT_H); g.step(1)
+            if i % 7 == 0:
+                cap("Release the grip -> the part falls",
+                    "An un-actuated part held only by contact MUST drop. A scripted grasp could not.",
+                    ("UN-ACTUATED", WARN), 1.0)
+
     def force_press(self, target, label, sub, badge, active=None, seconds=4.2):
         m, d, info = bench.make_scene(want_dial=False, want_pad=True)
         c = Controller(m, d, info)
@@ -319,23 +413,28 @@ def make_video(path=None, verbose=True):
     log = (lambda *a: print(*a)) if verbose else (lambda *a: None)
 
     demo.card(["The Calibration Bench", "A five-finger hand that proves its physics is real"],
-              seconds=3.6, sub="Custom 15-DOF hand   -   un-actuated observatory dial   -   13 closed-loop tasks")
-    log("  [1/9] hand intro...");      demo.intro_hand(6.0)
-    log("  [2/9] rotary hero...");     c, m, d, R, start = demo.rotary_big(56.0, 15.0)
-    log("  [3/9] stall proof...");     demo.stall(c, m, d, R, start, 11.0)
-    log("  [4/9] precision...");       demo.precision(8.0, 5.5)
-    log("  [5/9] force: delicate..."); demo.force_press(0.5, "Delicate touch - fine force",
+              seconds=3.6, sub="Custom 15-DOF hand   -   un-actuated dial + free-object pick   -   19 closed-loop tasks")
+    log("  [.] calibrating data-driven stroke model...")
+    from . import policy
+    model = policy.calibrate()
+    log("  [1/11] hand intro...");      demo.intro_hand(6.0)
+    log("  [2/11] rotary hero...");     c, m, d, R, start = demo.rotary_big(56.0, 15.0)
+    log("  [3/11] stall proof...");     demo.stall(c, m, d, R, start, 11.0)
+    log("  [4/11] precision...");       demo.precision(8.0, 5.0)
+    log("  [5/11] arc-minute (data-driven)..."); demo.data_precision(model, 14.0, 5.5)
+    log("  [6/11] grasp pick (dexterity)..."); demo.grasp_pick(0.05, 1.2, 12.0)
+    log("  [7/11] force: delicate..."); demo.force_press(0.5, "Delicate touch - fine force",
         "Closed-loop on mj_contactForce at a 0.5 N setpoint", ("0.5 N", ACCENT), seconds=4.5)
-    log("  [6/9] force: firm...");     demo.force_press(8.0, "Firm seat - high force",
+    log("  [8/11] force: firm...");     demo.force_press(8.0, "Firm seat - high force",
         "Same loop, 16x the force - tracks 8.0 N", ("8.0 N", ACCENT), seconds=4.5)
-    log("  [7/9] force: pinch...");    demo.force_press(3.0, "Three-finger coordinated pinch",
+    log("  [9/11] force: pinch...");    demo.force_press(3.0, "Three-finger coordinated pinch",
         "Finger-subset control - thumb + index + middle to 3.0 N", ("3 FINGERS", ACCENT),
         active={"thumb", "index", "middle"}, seconds=4.5)
-    log("  [8/9] disturbance...");     demo.disturbance(14.0, 7.0)
-    demo.card(["100% under domain randomization", "13 / 13 tasks   -   6 / 6 honesty checks"], seconds=3.8,
-              sub="0.29 deg rotary   -   0.011 N force RMSE   -   success holds across randomized friction & mass")
+    log("  [10/11] disturbance...");    demo.disturbance(14.0, 7.0)
+    demo.card(["100% across the board", "19 / 19 tasks   -   9 / 9 honesty checks"], seconds=3.8,
+              sub="0.29 deg rotary   -   0.011 N force RMSE   -   78 mm grasp lift at 100% over randomized mass & friction")
     demo.card(["Auditable by construction", "We measure. You can re-run the proof."],
-              seconds=3.8, sub="python run.py --audit   -   the dial has zero actuators; cut the sensor and control is lost",
+              seconds=3.8, sub="python run.py --audit   -   zero actuators on the dial OR the picked part; declared sensors agree with mj_contactForce",
               accent=GOOD)
 
     log(f"  writing {len(demo.frames)} frames -> {path}")

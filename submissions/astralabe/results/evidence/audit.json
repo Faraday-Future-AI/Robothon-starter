@@ -62,7 +62,9 @@
         "collect.py",
         "control.py",
         "evaluate.py",
+        "grasp.py",
         "hand.py",
+        "policy.py",
         "record_demo.py",
         "sensors.py",
         "tasks.py"
@@ -84,9 +86,45 @@
         "dial angle (deg)": "data.qpos[dial_j qpos address] (sensors.dial_angle)",
         "force RMSE (N)": "sqrt(mean((measured - target)^2)) over the steady hold window",
         "hold drift (deg)": "max |qpos(t) - qpos(0)| over the hold window",
-        "stall motion (deg)": "dial qpos delta while the hand is commanded open"
+        "stall motion (deg)": "dial qpos delta while the hand is commanded open",
+        "tactile force (N)": "declared MJCF `touch` sensor over the fingertip site (data.sensordata)",
+        "dial encoder (deg)": "declared MJCF `jointpos` sensor on the dial shaft (data.sensordata)",
+        "grip force (N)": "mujoco.mj_contactForce() over every hand<->part contact (sensors.grip_force_on_part)",
+        "lift height (m)": "free-part free-joint qpos z (sensors path), cross-checked by the declared obj_pos framepos sensor",
+        "friction-cone margin (N)": "mu*fn - |ft| from each contact-frame force (sensors.friction_cone_margins)"
       },
       "note": "no metric is a function of time; each is a direct MuJoCo state read"
+    },
+    {
+      "check": "sensor_consistency",
+      "tactile_touch_N": 4.0,
+      "mj_contactForce_N": 4.0,
+      "touch_open_N": 0.0,
+      "dial_encoder_deg": -12.3007,
+      "dial_qpos_deg": -12.3007,
+      "press_paths_agree": true,
+      "open_reads_zero": true,
+      "encoder_matches_qpos": true,
+      "passed": true,
+      "note": "declared MJCF touch + encoder sensors agree with the mj_* reads -> the measurement is cross-checkable"
+    },
+    {
+      "check": "no_actuator_on_grasp_object",
+      "part_joint": "obj_free",
+      "is_free_joint": true,
+      "actuators_targeting_it": [],
+      "passed": true,
+      "note": "the lifted part is a free body driven only by fingertip contact"
+    },
+    {
+      "check": "part_falls_when_released",
+      "lifted_mm": 79.14,
+      "dropped_on_release_mm": 96.16,
+      "obj_sensor_z_m": 0.04447,
+      "obj_qpos_z_m": 0.04447,
+      "sensor_matches_qpos": true,
+      "passed": true,
+      "note": "the lifted part is un-actuated: it drops when released, and its declared pose sensor agrees with qpos"
     }
   ],
   "all_passed": true

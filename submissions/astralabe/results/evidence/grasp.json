@@ -1,0 +1,16 @@
+{
+  "trials": 10,
+  "mass_span_kg": [
+    0.032,
+    0.058
+  ],
+  "fric_span": [
+    0.7,
+    1.9
+  ],
+  "lift_rise_mm_mean": 78.37,
+  "lift_rise_mm_ci95": 0.74,
+  "hold_drift_mm_mean": 0.38,
+  "hold_drift_mm_worst": 1.265,
+  "success_rate": 1.0
+}
