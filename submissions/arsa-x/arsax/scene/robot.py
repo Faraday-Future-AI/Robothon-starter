@@ -68,13 +68,13 @@ ASSISTANT_PANDA_JOINTS = [f"{ASSISTANT_PREFIX}{j}" for j in PANDA_JOINTS]
 
 # Preset poses for the assistant arm
 ASSISTANT_HOME_POSE = {
-    "joint1": 0.0, "joint2": -0.60, "joint3": 0.0,
-    "joint4": -2.20, "joint5": -0.50, "joint6": 1.80, "joint7": 0.0,
+    "joint1": 0.0, "joint2": -0.40, "joint3": 0.0,
+    "joint4": -2.00, "joint5": -0.40, "joint6": 1.50, "joint7": 0.0,
 }
 
 ASSISTANT_TISSUE_PRESS_POSE = {
-    "joint1": 0.0, "joint2": -0.45, "joint3": 0.0,
-    "joint4": -2.50, "joint5": -0.55, "joint6": 2.00, "joint7": 0.0,
+    "joint1": 0.0, "joint2": -0.35, "joint3": 0.0,
+    "joint4": -2.20, "joint5": -0.45, "joint6": 1.80, "joint7": 0.0,
 }
 
 
@@ -347,7 +347,7 @@ def attach_assistant_arm(spec: mujoco.MjSpec, wb: mujoco.MjsBody) -> None:
         )
 
     # Create root body on the opposite side of the tissue
-    assistant_root = wb.add_body(name="assistant_robot_root", pos=(0.82, 0.0, 0.0))
+    assistant_root = wb.add_body(name="assistant_robot_root", pos=(0.82, 0.0, 0.10))
     assistant_root.add_site(name="assistant_attach_site")
     spec.attach(assistant_spec, prefix=ASSISTANT_PREFIX, site=assistant_root.first_site())
 

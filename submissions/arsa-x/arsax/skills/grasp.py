@@ -12,8 +12,8 @@ import numpy as np
 from ..scene.robot import PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, activate_needle_weld
 from .base import SkillBase, SkillResult
 
-_SEED = {"joint1": 0.0, "joint2": 0.55, "joint3": 0.0,
-         "joint4": -1.9, "joint5": 0.0, "joint6": 2.4, "joint7": 0.8}
+_SEED = {"joint1": 0.0, "joint2": -0.35, "joint3": 0.0,
+         "joint4": -2.30, "joint5": -0.50, "joint6": 2.10, "joint7": 0.6}
 
 _APPROACH_S = 1.2
 _DESCEND_S = 0.9
@@ -64,11 +64,11 @@ class GraspNeedle(SkillBase):
         approach_offset = self._compute_approach_offset()
 
         self._approach_q = self._ik.solve_qpos(
-            needle + approach_offset, self._down_quat, seed=_SEED, iters=400, rot_gain=0.35)
+            needle + approach_offset, self._down_quat, seed=_SEED, iters=600, rot_gain=0.35)
         self._descend_q = self._ik.solve_qpos(
-            needle, self._down_quat, seed=self._approach_q, iters=400, rot_gain=0.35)
+            needle, self._down_quat, seed=self._approach_q, iters=600, rot_gain=0.35)
         self._lift_q = self._ik.solve_qpos(
-            needle + [0.0, 0.0, 0.18], self._down_quat, seed=self._descend_q, iters=400, rot_gain=0.35)
+            needle + [0.0, 0.0, 0.12], self._down_quat, seed=self._descend_q, iters=600, rot_gain=0.35)
 
         self._phase = "approach"
         self._phase_t = 0.0
@@ -84,14 +84,14 @@ class GraspNeedle(SkillBase):
         """Compute a 3D offset for the approach position, offsetting slightly
         behind the needle's long axis so the hand approaches from behind."""
         if self._needle_bid < 0:
-            return np.array([0.0, 0.0, 0.12])
+            return np.array([0.0, 0.0, 0.08])
 
         needle_mat = self.data.xmat[self._needle_bid].reshape(3, 3)
         needle_long_axis = needle_mat[:, 0]
 
-        # Approach from 12cm above, offset 2cm behind the needle's long axis
+        # Approach from 8cm above, offset 2cm behind the needle's long axis
         # (negative long axis direction = "behind")
-        offset = np.array([0.0, 0.0, 0.12]) - 0.02 * needle_long_axis
+        offset = np.array([0.0, 0.0, 0.08]) - 0.02 * needle_long_axis
         return offset
 
     def _seed_site_quat(self) -> np.ndarray:
