@@ -1,232 +1,122 @@
-<div align="center">
+Dual-Arm Workspace Cleaning and Material Removal System
 
-# 🤖 Robothon 2026
+Competition: Robothon 2026
+Participant UUID: f4a13041-42cb-4665-9b37-3edfc86b65e8
 
-### Faraday Future · MuJoCo Robotics Simulation Hackathon
+Project Overview
 
-**English** · [中文](README.zh-CN.md)
+This project implements a dual-arm robotic workspace cleaning and material removal system within the MuJoCo physics simulation environment. The objective is to demonstrate cooperative robotic manipulation where two robotic arms continuously monitor a worktable, identify unwanted materials, retrieve them, and transport them to a designated collection area.
 
-Team up with an AI coding agent, build a runnable robot simulation in
-[MuJoCo](https://github.com/google-deepmind/mujoco), and submit it as a Pull Request.
-Every entry is scored by an AI judge panel.
+The system simulates an industrial production environment in which misplaced objects must be removed from the active workspace to maintain an organized and obstruction-free operating area. The robotic arms operate cooperatively to maximize workspace coverage and improve object handling efficiency.
 
-</div>
+System Description
 
----
+The workspace consists of a central industrial table containing one or more removable objects. Two robotic manipulators are positioned on opposite sides of the table and are capable of rotating around their operating zones to inspect the workspace.
 
-## 📌 Key Links
+Each robot is equipped with:
 
-| | |
-|---|---|
-| 📝 Register / get your contest UUID | [robothon.ff.com](https://robothon.ff.com) |
-| 📜 Official rules | [robothon.ff.com/official-rules](https://robothon.ff.com/official-rules) |
-| 💬 Questions & support | [Discord](https://discord.gg/gSStjCWA) |
+* Base rotation joint
+* Shoulder lifting joint
+* Parallel-jaw gripper
+* Position-controlled actuators
 
----
+The robots continuously rotate within their assigned coverage areas to monitor the table surface. When an unwanted object is detected, the nearest robotic arm approaches the object, secures it using its gripper, lifts it from the workspace, and transports it to a designated disposal or collection zone.
 
-## 🚀 What is Robothon 2026?
+Task Objectives
 
-Robothon 2026 is Faraday Future's open robotics-simulation hackathon. You partner
-with an AI coding tool to design and build a **runnable MuJoCo robot simulation** —
-a task, an interactive system, or a data-collection environment — and submit it as a
-**Pull Request** to this repository. Submissions are reviewed and scored entirely by
-an AI judge panel against one public rubric.
+The system performs the following operations:
 
-You don't need to be a robotics expert. Bring an idea; let the AI help you build it.
+1. Workspace scanning through controlled arm rotation.
+2. Detection and localization of unwanted material.
+3. Robotic approach and positioning.
+4. Object grasping using a parallel-jaw gripper.
+5. Object transportation away from the workspace.
+6. Placement within a designated collection area.
+7. Return to monitoring position for the next cleaning cycle.
 
----
+Workspace Components
 
-## 🗺️ How to Participate
+The simulation environment contains:
 
-1. **Register and get your contest UUID.** Sign up on the official Robothon platform and copy the **registration UUID** issued to you.
-2. **Pick an AI coding tool** — Cursor, Claude Code, Kimi, Trae, or any agent you like.
-3. **Fork this repository** ([`Faraday-Future-AI/Robothon-starter`](https://github.com/Faraday-Future-AI/Robothon-starter/fork)), clone your fork locally (`git clone https://github.com/<your-github-username>/Robothon-starter.git && cd Robothon-starter`), and let your AI set up the run environment.
-4. **Propose an idea**, and have the AI build a runnable robot simulation in MuJoCo.
-5. **Open a Pull Request**, putting the **same UUID** in both [`registration.json`](submissions/SUBMISSION_TEMPLATE/registration.json) and the PR description.
-6. **Three AI judges (GPT · Claude · Gemini)** score every entry independently; winners are announced and prizes awarded.
+* Ground plane
+* Industrial worktable
+* Unwanted material objects
+* Collection zone
+* Robotic Arm A
+* Robotic Arm B
+* Directional lighting system
 
-```mermaid
-flowchart TD
-    S1["1 · Register and get your contest UUID"] --> S2["2 · Pick an AI coding tool<br/>Cursor · Claude Code · Kimi · Trae …"]
-    S2 --> S3["3 · Fork this repository<br/>clone locally + let AI set up"]
-    S3 --> S4["4 · Propose an idea<br/>AI builds a runnable MuJoCo robot sim"]
-    S4 --> S5["5 · Open a Pull Request<br/>same UUID in registration.json + PR description"]
-    S5 --> S6["6 · 3 AI judges score independently<br/>GPT · Claude · Gemini"]
-    S6 --> S7["🏆 Winners announced · prizes awarded"]
-```
+Control Strategy
 
-> 💡 **Tip:** When you hit an error, paste the message (or a screenshot) back to your AI tool and ask it to fix it — most issues resolve in a round or two.
+The controller operates using a Finite State Machine (FSM) that manages the following states:
 
----
+Scanning
 
-## 🔑 Registration UUID (Required)
+Both robotic arms rotate through predefined observation angles to monitor the table surface and identify removable objects.
 
-You must include the **same UUID** in **both** places:
+Target Acquisition
 
-**1. In your submission folder — `registration.json`:**
+The nearest available robot selects the target object and computes an approach path.
 
-```json
-{
-  "uuid": "00000000-0000-0000-0000-000000000000",
-  "participant_name": "Your Name or Team Name",
-  "project_name": "Your Project Name"
-}
-```
+Grasping
 
-**2. In your Pull Request description** (the PR template will prompt you). If the template isn't shown, add this line at the top:
+The robot positions its gripper around the object and closes its fingers to establish a secure grasp.
 
-```markdown
-Registration UUID: 00000000-0000-0000-0000-000000000000
-```
+Transport
 
-> ⚠️ The UUID in `registration.json` and your PR description **must match exactly.**
-> Do not share or reuse another participant's UUID. Submissions without a valid UUID in both places may be rejected.
+The object is lifted from the table and transported toward the collection area.
 
-Use [`submissions/SUBMISSION_TEMPLATE/`](submissions/SUBMISSION_TEMPLATE) as your starting point.
+Placement
 
----
+The gripper opens to release the object into the designated collection zone.
 
-## ✅ Eligibility
+Recovery
 
-To enter, participants must meet all of the following requirements:
+The robotic arm returns to its monitoring position and resumes scanning operations.
 
-- Must be **18 or older** (or the age of majority in your country/region, whichever is greater).
-- Must not be a resident of Cuba, Iran, North Korea, Syria, or Ukraine.
-- Must not be an employee, officer, director, contractor, or agent of Faraday Future and its affiliates, or an immediate family / household member of any such person.
+Repository Structure
 
-The contest is open to eligible participants worldwide; void where prohibited or restricted by law.
+submissions/dual_arm_workspace_cleaning/
 
-See the **official rules** for the complete and binding terms.
+├── scene.xml
+Workspace geometry, robotic arms, and physical environment
 
----
+├── simulation.py
+Finite State Machine controller and simulation loop
 
-## 🏆 Prizes & Judging
+├── registration.json
+Participant information and submission metadata
 
-- **AI judge panel.** Every submission is scored entirely by an AI panel — **GPT · Claude · Gemini** — with no human scoring, against one public rubric.
-- **Winner determination.** The winner is determined purely by the highest rubric score.
-- **Prizes.** Prizes will be awarded to the top entries. See the **official rules** for prize details.
+├── demo_video.mp4
+Demonstration video showing successful operation
 
-**Scoring rubric:**
+├── README.md
+Project documentation
 
-| Criterion | What we look for |
-|---|---|
-| Reproducibility | Does the code run cleanly and is it easy to reproduce? |
-| MuJoCo depth | Use of MJCF, physics, collisions, joints, sensors, actuators |
-| Task design | Clarity, challenge, and real-world relevance |
-| Control | Teleoperation, autonomy, policy control, planning, or data collection |
-| Dexterity | Multi-finger coordination and fine manipulation (if applicable) |
-| Engineering quality | Code structure, docs, configuration, asset management |
-| Presentation | Demo-video clarity and persuasiveness |
-| Innovation | Novelty in scene, robot, task, or application |
+Software Requirements
 
----
+Python 3.x
 
-## ⚙️ Quick Start
+MuJoCo
 
-```bash
-git clone https://github.com/Faraday-Future-AI/Robothon-starter.git
-cd $(basename Faraday-Future-AI/Robothon-starter)
-python3 -m pip install -r requirements.txt
-```
+NumPy
 
-Run the example demos:
+Installation
 
-```bash
-python examples/run_ff_master_demo.py
-python examples/run_aegis_demo.py
-python examples/run_futurist_demo.py --check-assets
-```
+Install the required dependencies:
 
-`run_futurist_demo.py` generates a MuJoCo showcase video when the Futurist mesh files
-are present. Use `--check-assets` first to verify that every mesh referenced by
-`assets/Futurist/futurist.urdf` is included.
+pip install mujoco numpy
 
-Open the MuJoCo viewer:
+Running the Simulation
 
-```bash
-python -m mujoco.viewer
-```
+Execute the controller using:
 
----
+python simulation.py
 
-## 📦 What's in This Repo
+Expected Results
 
-| Path | Description |
-|------|-------------|
-| `assets/Master/` | FF Master humanoid MuJoCo assets (ultra / hand / fist variants) |
-| `assets/Aegis/` | Aegis quadruped URDF / MuJoCo model |
-| `assets/Futurist/` | FF Futurist humanoid URDF asset package |
-| `examples/` | Example run scripts |
-| `model_catalog.json` | Reference list of recommended open-source robot models |
-| `submissions/SUBMISSION_TEMPLATE/` | Submission folder template with UUID placeholder |
+Upon execution, the MuJoCo viewer displays a worktable surrounded by two robotic arms. The arms rotate around their observation zones while monitoring the workspace. When unwanted material is present on the table, one of the robotic arms approaches the object, grasps it securely, lifts it from the workspace, and deposits it into the collection area. The robot then returns to its monitoring position and continues the cleaning cycle.
 
-**Example scripts**
+Project Goal
 
-| Script | Asset | Output |
-|--------|-------|--------|
-| `examples/run_ff_master_demo.py` | `assets/Master/scene.xml` | FF Master showcase video + trajectory JSON |
-| `examples/run_aegis_demo.py` | `assets/Aegis/urdf/Aegis_mujoco.urdf` | Aegis patrol video + trajectory JSON |
-| `examples/run_futurist_demo.py` | `assets/Futurist/futurist.urdf` | Futurist showcase video + trajectory JSON |
-
----
-
-## 📝 Submission Checklist
-
-Each Pull Request should include:
-
-- [ ] Your project under `submissions/<your-project-name>/`
-- [ ] Project source code
-- [ ] MuJoCo scene files / robot models / related assets
-- [ ] Run instructions: dependencies, install steps, launch commands, controls
-- [ ] A demo video (or video link)
-- [ ] `registration.json` with your platform-issued UUID
-- [ ] The same UUID in your PR description
-- [ ] A short project summary: name, robot platform, task goal, technical approach, core features, highlights, current limitations, future improvements
-
----
-
-## 🎥 Demo Video Requirements
-
-The video must be produced by running your submitted code, and should show:
-
-- Simulation startup
-- Robot platform and task scene
-- Task execution
-- Teleoperation, autonomous control, or data-collection logic
-- Final result or task state
-
-Recommended length: **1–3 minutes.**
-
----
-
-## 💡 Recommended Directions
-
-- **Advanced teleoperation** — keyboard, gamepad, VR, Web UI, motion capture
-- **Long-horizon tasks** — navigation, grasping, carrying, assembly, door opening, tidying, cleaning
-- **Data collection** — auto-generated trajectories, states, actions, images, depth, sensor streams, labels
-- **Dexterous manipulation** — multi-finger grasping, in-hand rotation, tool use, button presses, bottle opening
-- **Real-world scenarios** — K12 education, campus security, home service, warehouse logistics, industrial inspection
-- **Open exploration** — any creative MuJoCo robotics simulation project
-
-**Encouraged robot platforms** (open-source models welcome): Unitree Go1 / Go2 / G1, Boston Dynamics Spot, Franka Emika Panda, Shadow Hand, LEAP Hand, Robotiq Gripper, or any MuJoCo / MJCF open model. See [`model_catalog.json`](model_catalog.json), the [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), and the [MuJoCo Model Gallery](https://mujoco.readthedocs.io/en/latest/models.html).
-
----
-
-## 📜 Official Rules & Legal
-
-This page is a friendly summary. The **official rules** are the complete and binding
-terms — please read them before entering.
-
-- **Intellectual property.** You keep ownership of your submission. By entering, you grant Faraday Future a non-exclusive, royalty-free, worldwide license to use, reproduce, display, and distribute your entry for promotional and business purposes.
-- **Eligibility & taxes.** See the official rules for full eligibility, prize, and tax terms.
-- **Sponsor.** Faraday Future Intelligent Electric, Inc. (d/b/a Faraday Future), 1990 E. Grand Ave., El Segundo, CA 90245.
-
-> _Nothing in this repository constitutes investment advice or a recommendation regarding any security._
-
----
-
-<div align="center">
-
-**Ready?** Register, fork, build, and open your Pull Request. Good luck! 🚀
-
-</div>
+The goal of this project is to demonstrate stable robotic manipulation, object retrieval, workspace organization, and coordinated dual-arm operation in a realistic industrial simulation environment.
