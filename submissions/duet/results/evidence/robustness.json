@@ -1,0 +1,104 @@
+{
+  "trials": 10,
+  "randomized": {
+    "spring": [
+      8.0,
+      18.0
+    ],
+    "beam_mass": [
+      0.18,
+      0.34
+    ],
+    "pad_fric": [
+      1.0,
+      1.8
+    ]
+  },
+  "share_abs_err_mean": 0.0001,
+  "share_abs_err_ci95": 0.0001,
+  "handoff_drift_deg_mean": 0.637,
+  "handoff_drift_deg_worst": 0.737,
+  "success_rate": 1.0,
+  "trials_detail": [
+    {
+      "spring": 14.9,
+      "beam_mass": 0.283,
+      "pad_fric": 1.1,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.617,
+      "ok": true
+    },
+    {
+      "spring": 14.5,
+      "beam_mass": 0.317,
+      "pad_fric": 1.16,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.592,
+      "ok": true
+    },
+    {
+      "spring": 15.2,
+      "beam_mass": 0.255,
+      "pad_fric": 1.33,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.642,
+      "ok": true
+    },
+    {
+      "spring": 8.6,
+      "beam_mass": 0.253,
+      "pad_fric": 1.24,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.668,
+      "ok": true
+    },
+    {
+      "spring": 13.4,
+      "beam_mass": 0.289,
+      "pad_fric": 1.5,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.617,
+      "ok": true
+    },
+    {
+      "spring": 8.2,
+      "beam_mass": 0.285,
+      "pad_fric": 1.43,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.636,
+      "ok": true
+    },
+    {
+      "spring": 17.4,
+      "beam_mass": 0.182,
+      "pad_fric": 1.66,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.737,
+      "ok": true
+    },
+    {
+      "spring": 14.2,
+      "beam_mass": 0.302,
+      "pad_fric": 1.68,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.606,
+      "ok": true
+    },
+    {
+      "spring": 14.3,
+      "beam_mass": 0.317,
+      "pad_fric": 1.4,
+      "share_err": 0.0,
+      "handoff_drift_deg": 0.591,
+      "ok": true
+    },
+    {
+      "spring": 9.6,
+      "beam_mass": 0.26,
+      "pad_fric": 1.6,
+      "share_err": 0.0005,
+      "handoff_drift_deg": 0.659,
+      "ok": true
+    }
+  ]
+}

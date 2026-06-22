@@ -1,0 +1,197 @@
+[
+  {
+    "task": "T1",
+    "name": "Independent co-regulation",
+    "family": "force",
+    "target": [
+      6.0,
+      3.0
+    ],
+    "FL": 6.0,
+    "FR": 2.9999,
+    "err_L_N": 0.0,
+    "err_R_N": 0.0001,
+    "gate": "both arms within 0.25 N of their own target",
+    "passed": true
+  },
+  {
+    "task": "T2",
+    "name": "Equal load-share, hold level",
+    "family": "share",
+    "total_N": 8.0,
+    "share_L": 0.5,
+    "beam_deg": 0.0,
+    "gate": "share ~50% and beam within 1 deg",
+    "passed": true
+  },
+  {
+    "task": "T3",
+    "name": "Asymmetric load-share (75/25)",
+    "family": "share",
+    "target_ratio": 0.75,
+    "share_L": 0.75,
+    "total_N": 8.0,
+    "gate": "share within 6% of target at held total",
+    "passed": true
+  },
+  {
+    "task": "T4",
+    "name": "Load-share sweep",
+    "family": "share",
+    "rows": [
+      {
+        "target": 0.3,
+        "share_L": 0.3
+      },
+      {
+        "target": 0.5,
+        "share_L": 0.5
+      },
+      {
+        "target": 0.7,
+        "share_L": 0.7
+      }
+    ],
+    "gate": "every ratio within 7%",
+    "passed": true
+  },
+  {
+    "task": "T5",
+    "name": "Force handoff L->R (beam held)",
+    "family": "handoff",
+    "beam_drift_deg": 0.659,
+    "final_FR_N": 8.0,
+    "gate": "load passes to R, beam drift < 1.5 deg",
+    "interpretation": "the load is handed between robots without disturbing the shared object",
+    "passed": true
+  },
+  {
+    "task": "T6",
+    "name": "Force handoff R->L (beam held)",
+    "family": "handoff",
+    "beam_drift_deg": 1.285,
+    "final_FL_N": 8.0,
+    "gate": "load passes to L, beam drift < 1.5 deg",
+    "passed": true
+  },
+  {
+    "task": "T7",
+    "name": "Precision load-share (60/40)",
+    "family": "share",
+    "target_ratio": 0.6,
+    "share_L": 0.6,
+    "total_N": 10.0,
+    "gate": "share within 3% of target",
+    "passed": true
+  },
+  {
+    "task": "T8",
+    "name": "Fine 8-step handoff (beam held)",
+    "family": "handoff",
+    "beam_drift_deg": 0.66,
+    "n_steps": 8,
+    "gate": "8-stage gradual handoff, beam drift < 1.5 deg",
+    "passed": true
+  },
+  {
+    "task": "T9",
+    "name": "Cooperative disturbance rejection",
+    "family": "robust",
+    "torque_Nm": 0.5,
+    "max_excursion_deg": 0.5441,
+    "final_deg": 0.4765,
+    "gate": "recovers to <1.5 deg after an external torque",
+    "passed": true
+  },
+  {
+    "task": "T10",
+    "name": "Co-contraction at high shared load",
+    "family": "cooperation",
+    "total_N": 14.0,
+    "share_L": 0.5,
+    "pair_beam_deg": -0.0,
+    "solo_same_load_beam_deg": -0.9164,
+    "interpretation": "the pair holds a high shared load with zero net tilt; a lone robot at the same load produces net torque",
+    "gate": "balanced 50/50 at >13 N, beam level <1 deg",
+    "passed": true
+  },
+  {
+    "task": "T11",
+    "name": "Synchronized total ramp (hold level)",
+    "family": "share",
+    "rows": [
+      {
+        "total_N": 4.0,
+        "share_L": 0.5,
+        "beam_deg": 0.0
+      },
+      {
+        "total_N": 8.0,
+        "share_L": 0.5,
+        "beam_deg": 0.0
+      },
+      {
+        "total_N": 12.0,
+        "share_L": 0.5,
+        "beam_deg": 0.0
+      }
+    ],
+    "gate": "level + balanced at every total",
+    "passed": true
+  },
+  {
+    "task": "T12",
+    "name": "Minimum-jerk smooth handoff",
+    "family": "handoff",
+    "beam_drift_deg": 0.661,
+    "min_total_held_N": 7.993,
+    "gate": "min-jerk transfer, beam drift <1.5 deg and total held >85%",
+    "passed": true
+  },
+  {
+    "task": "T13",
+    "name": "Cooperative slip recovery (L slips)",
+    "family": "robust",
+    "partner_force_during_slip_N": 8.0,
+    "max_beam_excursion_deg": 0.6621,
+    "recovered_share_err": 0.0021,
+    "interpretation": "when one robot loses grip, the partner holds the load; then the share is restored",
+    "gate": "partner takes >80% load, beam <2.5 deg, share restored",
+    "passed": true
+  },
+  {
+    "task": "T14",
+    "name": "Cooperative slip recovery (R slips)",
+    "family": "robust",
+    "partner_force_during_slip_N": 8.0,
+    "max_beam_excursion_deg": 0.6621,
+    "recovered_share_err": 0.0021,
+    "gate": "partner takes >80% load, beam <2.5 deg, share restored",
+    "passed": true
+  },
+  {
+    "task": "T15",
+    "name": "Full cooperative sequence",
+    "family": "composition",
+    "subtasks": [
+      {
+        "task": "T1",
+        "passed": true
+      },
+      {
+        "task": "T3",
+        "passed": true
+      },
+      {
+        "task": "T12",
+        "passed": true
+      },
+      {
+        "task": "T13",
+        "passed": true
+      }
+    ],
+    "gate": "every sub-gate passes",
+    "passed": true
+  }
+]

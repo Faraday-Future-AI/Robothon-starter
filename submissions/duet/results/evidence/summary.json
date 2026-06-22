@@ -1,0 +1,20 @@
+{
+  "total": 15,
+  "passed": 15,
+  "success_rate": 1.0,
+  "repeatability_share": {
+    "trials": 10,
+    "share_abs_err_mean": 0.0,
+    "share_abs_err_ci95": 0.0001,
+    "share_abs_err_max": 0.0004,
+    "success_rate": 1.0
+  },
+  "repeatability_handoff": {
+    "trials": 8,
+    "beam_drift_deg_mean": 0.659,
+    "beam_drift_deg_ci95": 0.0,
+    "beam_drift_deg_max": 0.659,
+    "success_rate": 1.0
+  },
+  "wall_seconds": 8.1
+}
