@@ -1,0 +1,68 @@
+{
+  "project": "ARSA-X — Agentic Robotic Surgery Assistant eXtended",
+  "registration_uuid": "8ca6327c-22be-45ea-a613-f590da407cac",
+  "participant": "Temitope Olajide",
+  "version": "3.0.0",
+  "summary": "Residual-augmented autonomous surgical suturing on Franka Panda (7-DOF) + Allegro Hand (16-DOF) in MuJoCo. 9 atomic surgical skills with per-finger tactile sensing (56 sensors), 23 position-controlled actuators, 5 suture patterns, and finger gaiting for in-hand needle reorientation.",
+  "architecture": {
+    "controller": "closed-loop residual policy with tactile feedback",
+    "base_policy": "deterministic skill sequence (9 atomic skills)",
+    "residual_policy": "proportional gain + EMA smoothing from wrist F/T, per-finger tactile force distribution, needle error, slip detection",
+    "skill_count": 9,
+    "suture_patterns": 5,
+    "suture_pattern_names": ["interrupted", "double", "mattress", "figure-eight", "running"],
+    "actuated_channels": 23,
+    "control_mode": "direct qpos position control with per-tick re-setting",
+    "hand_dof": 16
+  },
+  "headline_metrics": {
+    "skills": 9,
+    "suture_patterns": 5,
+    "tests": 139,
+    "cameras": 5,
+    "sensors": 56,
+    "video_spec": "1280x720 @ 30fps (80s, 2400 frames)",
+    "sensor_breakdown": {
+      "joint_position": 23,
+      "joint_velocity": 23,
+      "wrist_force": 1,
+      "wrist_torque": 1,
+      "finger_force": 4,
+      "finger_torque": 4
+    },
+    "actuator_type": "position-controlled actuators (23: 7 Panda + 16 Allegro)",
+    "hand_dof": 16,
+    "controller": "closed-loop residual with per-finger tactile feedback",
+    "mode": "autonomous + teleop + evaluation + data-collection + compare + audit"
+  },
+  "primary_artifacts": {
+    "scene": "arsax/scene/ (programmatic MjSpec subpackage with scene, robot, tissue, sensors modules) + arsax_scene.xml (standalone MJCF)",
+    "runner": "run.py",
+    "trajectory": "outputs/arsax_trajectory.json",
+    "report": "outputs/arsax_report.json",
+    "policy_card": "outputs/arsax_surgical_policy_card.json",
+    "evaluation": "outputs/arsax_evaluation.json",
+    "video": "outputs/arsax_demo.mp4",
+    "narration": "outputs/arsax_narration.srt",
+    "contact_timeline": "outputs/arsax_contact_timeline.json",
+    "latency_comparison": "outputs/arsax_latency_comparison.json"
+  },
+  "documentation": {
+    "readme": "README.md",
+    "technical_overview": "TECHNICAL_OVERVIEW.md",
+    "evaluation_guide": "EVALUATION_GUIDE.md",
+    "handoff": "handoff.md",
+    "rubric_scorecard": "evaluation_scorecard.json"
+  },
+  "run_commands": {
+    "install": "pip install -r requirements.txt && python setup.py",
+    "demo": "python run.py --mode video --duration 80 --fps 30 --width 1280 --height 720",
+    "smoke_test": "python run.py --mode video --duration 10 --fps 10",
+    "evaluate": "python run.py --mode evaluate",
+    "compare": "python run.py --mode compare --latency-ms 200",
+    "interactive": "python run.py",
+    "validate": "python validate_submission.py",
+    "tests": "python -m pytest tests/ -v"
+  },
+  "pr_url": "https://github.com/Faraday-Future-AI/Robothon-starter/pull/NUMBER"
+}
