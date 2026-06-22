@@ -1,0 +1,9 @@
+seed,open_loop_success,tactile_success,tactile_only_win,baseline_only_win,open_loop_reason,tactile_reason,tactile_depth_mm,tactile_lateral_error_mm,tactile_roll_error_deg,tactile_pitch_error_deg,tactile_yaw_error_deg,tactile_force_n,tactile_seated_hold_s,tactile_terminal_state,tactile_claimed_seat
+301,False,True,True,False,lateral_error_exceeds_threshold,success,40.18658,1.87277,-2.24997875,-0.48552246,-1.22819758,2.44403194,0.322,SEAT_CONFIRMED,True
+302,True,True,False,False,success,success,32.84828,1.59252,0.01810209,-0.48799976,-0.60239453,2.58650435,0.282,SEAT_CONFIRMED,True
+303,True,True,False,False,success,success,32.41942,1.51728,-1.44073417,0.50397004,-1.44811011,2.87191398,0.282,SEAT_CONFIRMED,True
+304,False,True,True,False,lateral_error_exceeds_threshold,success,32.77819,1.21795,0.01547133,-1.81803296,-1.34463289,2.59405502,0.302,SEAT_CONFIRMED,True
+305,False,True,True,False,lateral_error_exceeds_threshold,success,32.57954,1.29331,-0.11950242,-1.65962953,-1.51547128,5.51003091,0.302,SEAT_CONFIRMED,True
+306,False,True,True,False,lateral_error_exceeds_threshold,success,39.59245,1.73871,-1.2138989,-1.14565415,-0.81296132,7.8784746,0.282,SEAT_CONFIRMED,True
+307,False,False,False,False,lateral_error_exceeds_threshold,controller_did_not_reach_terminal_state,32.02192,1.63038,-0.30144575,-4.50451947,-0.9044002,2.71578791,0.0,INSERT,False
+308,True,True,False,False,success,success,32.44776,2.2575,-0.33109694,-0.33227472,0.77594081,4.3255751,0.282,SEAT_CONFIRMED,True

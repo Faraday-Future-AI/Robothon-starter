@@ -1,0 +1,16 @@
+{
+  "anti_rotation_rib_present": true,
+  "complete_keyed_socket_parity": "PASS",
+  "correct_key_nominal": "3/3",
+  "four_connector_nose_touch_sensors": true,
+  "same_geometry_between_normal_and_wrong_key": true,
+  "seating_stops_present": true,
+  "status": "PASS",
+  "wrong_key_blocking_contact_pairs": [
+    "connector_key_rail :: socket_anti_rotation_rib"
+  ],
+  "wrong_key_insertion_depth_m": 0.03038232,
+  "wrong_key_nominal_successes": "0/3",
+  "wrong_key_physical_rejection": "PASS",
+  "wrong_key_task_success": false
+}

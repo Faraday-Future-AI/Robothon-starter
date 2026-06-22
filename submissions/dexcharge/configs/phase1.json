@@ -1,0 +1,42 @@
+{
+  "quick_seeds": [101, 102, 103, 104],
+  "full_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116],
+  "perturbation": {
+    "socket_y_m": [-0.008, 0.008],
+    "socket_z_m": [-0.008, 0.008],
+    "socket_yaw_deg": [-6.0, 6.0],
+    "socket_pitch_deg": [-3.0, 3.0]
+  },
+  "simulation": {
+    "timestep_s": 0.002,
+    "max_time_s": 21.0,
+    "control_dt_s": 0.01,
+    "settle_time_s": 0.25
+  },
+  "success": {
+    "min_insertion_depth_m": 0.032,
+    "max_lateral_error_m": 0.0025,
+    "max_roll_error_deg": 2.5,
+    "max_pitch_yaw_error_deg": 2.5,
+    "max_contact_force_n": 120.0
+  },
+  "controller": {
+    "approach_x_m": -0.018,
+    "contact_x_m": 0.006,
+    "seat_x_m": 0.074,
+    "safe_axial_force_n": 60.0,
+    "soft_wrist_force_n": 42.0,
+    "soft_wrist_torque_nm": 0.30,
+    "search_radius_m": 0.009,
+    "search_step_m": 0.004,
+    "touch_gain": 0.00055,
+    "deflection_gain": 0.25,
+    "max_retries": 64,
+    "max_delta_x_m": 0.00045,
+    "max_delta_y_m": 0.00075,
+    "max_delta_z_m": 0.00075,
+    "max_delta_roll_rad": 0.010,
+    "max_delta_pitch_rad": 0.010,
+    "max_delta_yaw_rad": 0.012
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "free_body_grasp": {
+    "adaptive_drops": 0,
+    "adaptive_tactile": "16/16",
+    "baseline": "13/16",
+    "continuous_4n_tug": "16/16",
+    "cross_file_audit": "PASS",
+    "deterministic_replay": "PASS",
+    "hard_force_violations": 0,
+    "holdout": "31/32",
+    "holdout_drops": 0,
+    "no_tactile_adaptation_ablation": "11/16"
+  },
+  "hand_held_insertion": {
+    "baseline_only_wins": 0,
+    "drops": 0,
+    "failed_tactile_seeds": [
+      307
+    ],
+    "false_controller_seat_claims": 0,
+    "grip_force_violations": 0,
+    "insertion_force_violations": 0,
+    "minimum_successful_seated_hold_s": 0.282,
+    "nominal_deterministic_replay": "PASS",
+    "nominal_open_loop": "3/3",
+    "nominal_tactile": "3/3",
+    "pilot_cross_file_audit": "PASS",
+    "pilot_deterministic_replay": "PASS",
+    "pilot_open_loop": "3/8",
+    "pilot_tactile": "7/8",
+    "tactile_only_wins": 4,
+    "worst_successful_insertion_force_n": 7.8784746,
+    "worst_successful_lateral_error_mm": 2.2575,
+    "worst_successful_pitch_error_deg": 1.81803296,
+    "worst_successful_roll_error_deg": 2.24997875,
+    "worst_successful_yaw_error_deg": 1.51547128
+  },
+  "limitations": {
+    "axis_stress_result": "9/17",
+    "controller_type": "deterministic non-learned bounded sensor-conditioned hypothesis library; not learned control and not a general coordinate optimizer",
+    "failed_axis_cases": [
+      {
+        "case": "y_neg_3mm",
+        "depth_mm": 39.88368,
+        "lateral_error_mm": 0.66041,
+        "pitch_error_deg": -0.08415194,
+        "reason": "yaw_error_exceeds_threshold",
+        "roll_error_deg": 0.35629624,
+        "seed": 4301,
+        "yaw_error_deg": -3.66653126
+      },
+      {
+        "case": "z_neg_3mm",
+        "depth_mm": 32.12937,
+        "lateral_error_mm": 2.14642,
+        "pitch_error_deg": 0.4659796,
+        "reason": "controller_did_not_reach_terminal_state",
+        "roll_error_deg": -0.33553099,
+        "seed": 4303,
+        "yaw_error_deg": -2.4672092
+      },
+      {
+        "case": "z_pos_3mm",
+        "depth_mm": 31.80148,
+        "lateral_error_mm": 1.47991,
+        "pitch_error_deg": -1.55583803,
+        "reason": "insufficient_insertion_depth",
+        "roll_error_deg": -1.00916057,
+        "seed": 4304,
+        "yaw_error_deg": -2.52044516
+      },
+      {
+        "case": "yaw_neg_3",
+        "depth_mm": 32.98918,
+        "lateral_error_mm": 2.72078,
+        "pitch_error_deg": -1.45580339,
+        "reason": "lateral_error_exceeds_threshold",
+        "roll_error_deg": -1.06168849,
+        "seed": 4309,
+        "yaw_error_deg": 1.15061649
+      },
+      {
+        "case": "yaw_pos_3",
+        "depth_mm": 34.76651,
+        "lateral_error_mm": 2.37762,
+        "pitch_error_deg": -1.2112474,
+        "reason": "yaw_error_exceeds_threshold",
+        "roll_error_deg": -0.9268929,
+        "seed": 4310,
+        "yaw_error_deg": -7.32751675
+      },
+      {
+        "case": "corner_yneg_zneg",
+        "depth_mm": 31.11646,
+        "lateral_error_mm": 2.52272,
+        "pitch_error_deg": 0.2151214,
+        "reason": "controller_did_not_reach_terminal_state",
+        "roll_error_deg": 0.17349544,
+        "seed": 4311,
+        "yaw_error_deg": -4.27360759
+      },
+      {
+        "case": "corner_yneg_zpos",
+        "depth_mm": 31.79693,
+        "lateral_error_mm": 2.33198,
+        "pitch_error_deg": -0.75251613,
+        "reason": "insufficient_insertion_depth",
+        "roll_error_deg": -0.46626702,
+        "seed": 4312,
+        "yaw_error_deg": -1.43630048
+      },
+      {
+        "case": "corner_ypos_zneg",
+        "depth_mm": 30.23699,
+        "lateral_error_mm": 3.70246,
+        "pitch_error_deg": -0.94134344,
+        "reason": "controller_did_not_reach_terminal_state",
+        "roll_error_deg": -1.89908656,
+        "seed": 4313,
+        "yaw_error_deg": -2.93082544
+      }
+    ],
+    "failed_pilot_tactile_seed": [
+      307
+    ],
+    "hand_semantics": "20-DOF five-digit prismatic tactile prototype, not an anatomical hinge hand",
+    "insertion_pilot_scope": "eight paired randomized seeds, 301-308; no insertion holdout seeds are claimed",
+    "nominal_depth_note": "nominal common physical depth is approximately 33.2 mm, above the 32 mm success threshold and below the abandoned 35-36.5 mm engineering target",
+    "pilot_result_is_separate_from_stress_diagnostic": true,
+    "post_insertion": "no latch, unplug test, or post-insertion proof load in this release",
+    "seat_confidence_limitation": "controller-side seat confidence is not calibrated across every failed extreme-axis diagnostic"
+  },
+  "phase1_fixture_keyed_insertion_regression": {
+    "baseline": "4/16",
+    "deterministic_replay": "PASS",
+    "paired_improvement": 9,
+    "tactile": "13/16"
+  },
+  "physics_integrity": {
+    "complete_keyed_socket_parity": "PASS",
+    "connector_free_body": true,
+    "connector_hand_equality_count": 0,
+    "observation_firewall": "PASS",
+    "runtime_teleport": false,
+    "wrong_key_physical_rejection": "PASS"
+  },
+  "project": "DexCharge",
+  "reproducibility": {
+    "grasp_deterministic_replay": "PASS",
+    "insertion_pilot_cross_file_audit": "PASS",
+    "insertion_pilot_deterministic_replay": "PASS"
+  },
+  "robot": {
+    "actuated_finger_joints": 20,
+    "connector_nose_touch_sensors": 4,
+    "description": "20-DOF five-digit prismatic tactile prototype",
+    "fingertip_touch_sensors": 5
+  },
+  "successful_run_bounds": {
+    "minimum_successful_seated_hold_s": 0.282,
+    "worst_successful_insertion_force_n": 7.8784746,
+    "worst_successful_lateral_error_mm": 2.2575,
+    "worst_successful_pitch_error_deg": 1.81803296,
+    "worst_successful_roll_error_deg": 2.24997875,
+    "worst_successful_yaw_error_deg": 1.51547128
+  },
+  "task": "Blind tactile EV connector handling and mating"
+}

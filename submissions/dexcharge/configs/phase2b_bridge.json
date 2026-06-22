@@ -1,0 +1,69 @@
+{
+  "nominal_seeds": [3001, 3002, 3003],
+  "pilot_seeds": [301, 302, 303, 304, 305, 306, 307, 308],
+  "simulation": {
+    "timestep_s": 0.002,
+    "control_dt_s": 0.02,
+    "max_time_s": 20.0,
+    "passive_settle_s": 0.50
+  },
+  "socket_perturbation": {
+    "y_m": [-0.003, 0.003],
+    "z_m": [-0.003, 0.003],
+    "yaw_deg": [-3.0, 3.0],
+    "pitch_deg": [-1.5, 1.5],
+    "roll_deg": [-1.5, 1.5]
+  },
+  "pickup_randomization": {
+    "connector_x_m": [-0.001, 0.001],
+    "connector_y_m": [-0.0015, 0.0015],
+    "connector_yaw_deg": [-2.0, 2.0]
+  },
+  "success": {
+    "min_insertion_depth_m": 0.032,
+    "max_lateral_error_m": 0.0025,
+    "max_roll_error_deg": 2.5,
+    "max_pitch_error_deg": 2.5,
+    "max_yaw_error_deg": 2.5,
+    "min_seated_hold_s": 0.25,
+    "max_connector_socket_force_n": 120.0,
+    "target_successful_connector_socket_force_n": 40.0,
+    "max_fingertip_force_n": 25.0,
+    "max_total_pad_force_n": 80.0
+  },
+  "controller": {
+    "bridge_preinsert_stage": [0.062, 0.0000, 0.0550, 0.0, 0.0, 0.090],
+    "bridge_contact_stage": [0.080, -0.0030, 0.0580, 0.0, 0.040, 0.210],
+    "bridge_nominal_seat_stage": [0.117, -0.0030, 0.0580, 0.0, 0.040, 0.210],
+    "evaluator_touch_activation_n": {
+      "thumb": 0.05,
+      "index": 0.018,
+      "middle": 0.02,
+      "ring": 0.022,
+      "little": 0.024
+    },
+    "touch_bands_n": {
+      "thumb": [0.123112, 1.50],
+      "index": [0.076121, 0.80],
+      "middle": [0.084503, 0.85],
+      "ring": [0.094537, 0.90],
+      "little": [0.101818, 0.95]
+    },
+    "palm_touch_activation_n": 0.05,
+    "grip_supervisor_increment_m": 0.00006,
+    "grip_supervisor_max_correction_m": 0.0025,
+    "grip_supervisor_rate_m": 0.00008,
+    "max_grip_recovery_attempts": 2,
+    "max_insertion_retries": 2,
+    "soft_wrist_force_n": 35.0,
+    "soft_connector_socket_force_n": 40.0,
+    "stage_rate_limits": {
+      "x_m": 0.0006,
+      "y_m": 0.00035,
+      "z_m": 0.00035,
+      "roll_rad": 0.006,
+      "pitch_rad": 0.006,
+      "yaw_rad": 0.006
+    }
+  }
+}

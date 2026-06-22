@@ -1,0 +1,22 @@
+{
+  "adaptive": "31/32",
+  "deterministic_replay": "PASS",
+  "drops": 0,
+  "failed_seeds": [
+    1222
+  ],
+  "hard_force_violations": 0,
+  "scope": "unseen Phase 2A free-body grasp seeds 1201-1232",
+  "stress_seed_215_4p25n": {
+    "continuous_tug_sample_count": 150,
+    "diagnostic_tug_force_n": 4.25,
+    "drop": false,
+    "failure_reason": "success",
+    "max_tug_induced_translation_drift_m": 0.00033763,
+    "max_tug_induced_translation_drift_mm": 0.33763,
+    "official_gate_unchanged": true,
+    "seed": 215,
+    "success": true,
+    "tug_state": "COMPLETE"
+  }
+}
