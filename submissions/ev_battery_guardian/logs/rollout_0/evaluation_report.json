@@ -6,16 +6,16 @@
   "rollout_index": 0,
   "hot_cell_idx": 0,
   "detected_cell_idx": 0,
-  "task_success": false,
+  "task_success": true,
   "success_gates": {
     "thermal_scan_correct": true,
     "approach_hot_cell": true,
     "contact_gated_grasp": true,
     "force_limited_lift": true,
-    "quarantine_placement": false,
-    "service_latch_opened": false,
-    "replacement_connector_inserted": false,
-    "self_test_pressed": false
+    "quarantine_placement": true,
+    "service_latch_opened": true,
+    "replacement_connector_inserted": true,
+    "self_test_pressed": true
   },
   "gate_evidence": {
     "thermal_scan_correct": {
@@ -34,50 +34,70 @@
       "measured": true
     },
     "approach_hot_cell": {
-      "xy_error_m": 0.001410600069797881,
-      "z_error_m": 0.0008961286295013637,
+      "xy_error_m": 3.5880575267539376e-05,
+      "z_error_m": 0.002015641638913962,
       "tip_xyz": [
-        -0.1611588589886652,
-        -0.18404465566203082,
-        0.07089612862950137
+        -0.16113213869865406,
+        -0.1854191196928077,
+        0.07201564163891397
       ],
       "measured": true
     },
     "contact_gated_grasp": {
-      "left_touch_n": 2.876270108786593,
-      "right_touch_n": 2.8943143530949422,
+      "left_touch_n": 3.08888628717264,
+      "right_touch_n": 3.0886878305434817,
       "weld_active": true,
       "assist": "live-relative-pose weld",
       "measured": true
     },
     "force_limited_lift": {
-      "cell_height_m": 0.2219979181254089,
-      "max_grip_force_n": 2.8943143530949422,
+      "cell_height_m": 0.22157679145381226,
+      "max_grip_force_n": 3.08888628717264,
       "force_limit_n": 8.0,
       "measured": true
     },
     "quarantine_placement": {
-      "measured": false
+      "inside": true,
+      "speed_m_s": 0.00020017518354516203,
+      "cell_xyz": [
+        0.3999999441700857,
+        -0.320015128093998,
+        0.05688680205299039
+      ],
+      "measured": true
     },
     "service_latch_opened": {
-      "measured": false
+      "latch_angle_rad": 0.705066124397423,
+      "interaction": "gantry-engaged; powered hinge assist",
+      "measured": true
     },
     "replacement_connector_inserted": {
-      "measured": false
+      "seat_xy_error_m": 1.3343606164366174e-05,
+      "seat_z_error_m": 0.0018901372801625321,
+      "speed_m_s": 7.720152827761403e-05,
+      "connector_xyz": [
+        0.4599895187749265,
+        -0.020008258071592563,
+        0.05689013728016253
+      ],
+      "measured": true
     },
     "self_test_pressed": {
-      "measured": false
+      "button_depth_m": 0.0025278390939968494,
+      "button_touch_n": 1.01707776895748,
+      "interaction": "physical nub press",
+      "measured": true
     }
   },
   "metrics": {
-    "max_force_n": 38.886618,
-    "latch_angle_rad": 0.0,
-    "button_depth_m": 0.0,
-    "connector_seat_error_m": 0.0,
-    "duration_s": 21.732,
-    "sim_steps": 17215,
-    "final_state": "ABORT",
-    "fail_reason": "PLACE_IN_QUARANTINE predicate timeout"
+    "max_force_n": 3.088886,
+    "latch_angle_rad": 0.705066,
+    "button_depth_m": 0.002528,
+    "connector_seat_error_m": 1.3e-05,
+    "duration_s": 27.634,
+    "sim_steps": 13817,
+    "final_state": "REPORT_SUCCESS",
+    "fail_reason": ""
   },
   "physics": {
     "engine": "MuJoCo",

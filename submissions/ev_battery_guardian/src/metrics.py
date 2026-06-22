@@ -26,6 +26,19 @@ SENSOR_FIELDS = (
     "probe_x", "probe_y", "probe_z", "over_cell_idx", "read_temp_norm", "weld_active",
 )
 
+# States in which the gripper is actually holding a payload. "Grip force" is only
+# physically meaningful here; finger touch sensors can register brief single-step
+# artifacts during the no-payload pusher interactions (latch/button), which are not
+# grip forces and must not pollute the force-limit metric.
+PAYLOAD_STATES = frozenset(
+    {"CONTACT_GATED_GRASP", "FORCE_LIMITED_LIFT", "PLACE_IN_QUARANTINE", "PICK_CONNECTOR", "INSERT_CONNECTOR"}
+)
+
+# Physics runs at 500 Hz; logging every step produces multi-MB CSVs per rollout. Write
+# one row per LOG_DECIMATION steps (=> 50 Hz) for compact, still-dense trajectory logs.
+# Force/duration metrics are still accumulated on EVERY step (see MetricsLogger.log).
+LOG_DECIMATION = 10
+
 
 def _finite(value, default=0.0):
     value = float(value)
@@ -98,9 +111,11 @@ class MetricsLogger:
         self.last_time = 0.0
 
     def log(self, snapshot):
-        self.trajectory_writer.writerow({key: snapshot[key] for key in TRAJECTORY_FIELDS})
-        self.sensor_writer.writerow({key: snapshot[key] for key in SENSOR_FIELDS})
-        self.max_force_n = max(self.max_force_n, _finite(snapshot["grip_force_n"]))
+        if self.steps % LOG_DECIMATION == 0:
+            self.trajectory_writer.writerow({key: snapshot[key] for key in TRAJECTORY_FIELDS})
+            self.sensor_writer.writerow({key: snapshot[key] for key in SENSOR_FIELDS})
+        if snapshot.get("state") in PAYLOAD_STATES:
+            self.max_force_n = max(self.max_force_n, _finite(snapshot["grip_force_n"]))
         self.last_time = _finite(snapshot["time"])
         self.steps += 1
 

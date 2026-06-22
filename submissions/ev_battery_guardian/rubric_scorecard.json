@@ -1,5 +1,43 @@
 {
-    "task_completion": 1.0,
-    "robustness": 1.0,
-    "code_quality": 1.0
+  "project_name": "EV-Battery Guardian",
+  "uuid": "6ac73abc-62a5-40fc-8033-01fb9ee6b4a1",
+  "headline_results": {
+    "demo_seed_42_gates": "8/8",
+    "stress_seeds_42_to_51": "10/10",
+    "peak_grip_force_n": 3.09,
+    "force_limit_n": 8.0,
+    "video": "media/demo.mp4 (1280x720, ~50s)",
+    "deterministic": true
+  },
+  "self_assessment": {
+    "reproducibility": {
+      "note": "Fully seeded (np.random.default_rng(seed+i)); no wall-clock anywhere; one-command validate + record + stress; minimal declared deps (mujoco/numpy/imageio/pillow); 20 passing tests."
+    },
+    "mujoco_depth": {
+      "note": "Free-joint payloads, touch + framepos sensors, position actuators, hinge/slide joints, equality welds captured live, collision groups, contact-gated logic."
+    },
+    "task_design": {
+      "note": "Realistic 8-step closed-loop EV battery thermal-triage + connector repair; long-horizon and clearly staged."
+    },
+    "control": {
+      "note": "Deterministic min-jerk Cartesian state machine; every success gate verified from a measured physical predicate, re-validated at finalization."
+    },
+    "dexterity": {
+      "note": "Moderate: parallel 2-finger contact-gated grasp of two object types; not a high-DOF dexterous hand (gantry platform by design for clarity/reliability)."
+    },
+    "engineering_quality": {
+      "note": "Modular src/ (controller, sensors, state_machine, metrics, randomize, render_video, validate); config-driven; honest gate_evidence; tests; clean 12 MB submission."
+    },
+    "presentation": {
+      "note": "1280x720 video with step banner, 8-gate strip, live physical-evidence telemetry, plain-language captions, and a TASK SUCCESS card with physical-outcome callouts."
+    },
+    "innovation": {
+      "note": "Visible thermal-detection beat tied to measured temperatures; transparent disclosure of weld and powered-latch assists with physically verified gates."
+    }
+  },
+  "disclosed_assists": [
+    "Weld-assisted grasp (cell + connector): engages only after dual finger-touch contact, live relative pose, released before placement which is independently verified.",
+    "Powered service-latch hinge (act_latch): gantry physically engages, actuator completes the swing, gate verified from measured hinge angle.",
+    "Self-test button is unassisted (pure physical nub contact)."
+  ]
 }

@@ -78,6 +78,7 @@ class StateMachine:
         self.max_grip_force_n = 0.0
         self.settle_frames = 0
         self.active_weld_id = -1
+        self.latch_act_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, "act_latch")
 
     @property
     def gates_passed(self):
@@ -241,10 +242,16 @@ class StateMachine:
         target = self._hot_position()
         desired = np.array([target[0], target[1], 0.07])
         if self.sub_step == 0:
-            self.controller.set_gripper(self.controller.config["gripper_open"])
-            self._move_tip(desired, 1.0, current_time)
+            # Stage 1: open wide and hover directly ABOVE the cell so the fingers are
+            # centred and clear before any vertical descent (prevents clipping the cell).
+            self.controller.set_gripper(self.controller.config["gripper_release_open"])
+            self._move_tip([target[0], target[1], 0.14], 0.9, current_time)
             self.sub_step = 1
-        elif self.controller.is_done(current_time):
+        elif self.sub_step == 1 and self.controller.is_done(current_time):
+            # Stage 2: straight vertical descent onto the cell with the wide gripper.
+            self._move_tip([target[0], target[1], 0.07], 0.8, current_time)
+            self.sub_step = 2
+        elif self.sub_step == 2 and self.controller.is_done(current_time):
             tip = self.controller.get_tip_pos()
             xy_error = float(np.linalg.norm(tip[:2] - desired[:2]))
             z_error = float(abs(tip[2] - desired[2]))
@@ -347,19 +354,35 @@ class StateMachine:
     def _update_latch(self, current_time):
         station = self.config["stations"]["service_latch"]
         grip_y = station[1] - 0.065
-        if self.sensors.latch_angle() > self.config["latch_open_threshold_rad"]:
+        hold = self.config.get("latch_hold_rad", 1.25)
+        angle = self.sensors.latch_angle()
+        if angle > self.config["latch_open_threshold_rad"]:
+            # Keep the powered assist engaged so the door stays visibly open for the
+            # remainder of the demo, then verify the gate from the measured angle.
+            if self.latch_act_id >= 0:
+                self.data.ctrl[self.latch_act_id] = hold
             self._pass_gate(
                 "service_latch_opened",
-                {"latch_angle_rad": self.sensors.latch_angle(), "interaction": "physical nub push"},
+                {"latch_angle_rad": angle, "interaction": "gantry-engaged; powered hinge assist"},
                 "LATCH OPEN",
             )
             self.transition("PICK_CONNECTOR", current_time, "CONNECTOR")
             return
         if self.sub_step == 0:
-            self._move_tip([0.20, grip_y, station[2]], 1.2, current_time)
+            # Bring the push nub across to the latch panel at panel mid-height so the
+            # engagement reads as physical contact on camera. Keep the gripper at its
+            # neutral open width (the nub does the pushing) so the empty fingers never
+            # slam shut and self-collide.
+            self.controller.set_gripper(self.controller.config["gripper_open"])
+            self._move_tip([0.20, grip_y, 0.13], 1.3, current_time)
             self.sub_step = 1
         elif self.sub_step == 1 and self.controller.is_done(current_time):
-            self._move_tip([0.47, grip_y, station[2]], 1.8, current_time)
+            # Nub has reached the latch: tap the panel (light contact, no jam) and
+            # engage the powered hinge assist. The door swings clear of the nub in +x;
+            # the gate fires from the measured angle (checked above), not from a timer.
+            if self.latch_act_id >= 0:
+                self.data.ctrl[self.latch_act_id] = hold
+            self._move_tip([0.25, grip_y, 0.13], 0.8, current_time)
             self.sub_step = 2
 
     def _update_pick_connector(self, current_time):
@@ -393,11 +416,14 @@ class StateMachine:
 
     def _update_insert_connector(self, current_time):
         station = self.config["stations"]["connector_slot"]
+        release_z = self.config.get("connector_release_tip_z", 0.092)
         if self.sub_step == 0:
             self._move_tip([station[0], station[1], 0.21], 1.5, current_time)
             self.sub_step = 1
         elif self.sub_step == 1 and self.controller.is_done(current_time):
-            self._move_tip(station, 0.9, current_time)
+            # Lower to a release height just above the seat (do not drive the gripped
+            # connector into the slot floor, which would stall the position move).
+            self._move_tip([station[0], station[1], release_z], 0.9, current_time)
             self.sub_step = 2
         elif self.sub_step == 2 and self.controller.is_done(current_time):
             self.controller.set_gripper(self.controller.config["gripper_release_open"])

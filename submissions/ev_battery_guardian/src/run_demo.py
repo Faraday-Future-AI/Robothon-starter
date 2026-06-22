@@ -1,14 +1,10 @@
 import argparse
 import json
 import shutil
-import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL_DEPS = ROOT / ".runtime_deps"
-if LOCAL_DEPS.exists():
-    sys.path.insert(0, str(LOCAL_DEPS))
 
 import mujoco
 import numpy as np
