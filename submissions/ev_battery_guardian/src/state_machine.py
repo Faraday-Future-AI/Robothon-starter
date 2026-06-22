@@ -33,12 +33,12 @@ def capture_live_weld(model, data, equality_name):
     body1 = model.eq_obj1id[equality_id]
     body2 = model.eq_obj2id[equality_id]
     rotation1 = data.xmat[body1].reshape(3, 3)
-    model.eq_data[equality_id, :3] = rotation1.T @ (data.xpos[body2] - data.xpos[body1])
+    model.eq_data[equality_id, 3:6] = rotation1.T @ (data.xpos[body2] - data.xpos[body1])
     inverse_quaternion = np.empty(4, dtype=float)
     relative_quaternion = np.empty(4, dtype=float)
     mujoco.mju_negQuat(inverse_quaternion, data.xquat[body1])
     mujoco.mju_mulQuat(relative_quaternion, inverse_quaternion, data.xquat[body2])
-    model.eq_data[equality_id, 3:7] = relative_quaternion
+    model.eq_data[equality_id, 6:10] = relative_quaternion
     data.eq_active[equality_id] = 1
     mujoco.mj_forward(model, data)
     return equality_id
@@ -112,6 +112,20 @@ class StateMachine:
     def abort(self, current_time, reason):
         self.failed = True
         self.fail_reason = reason
+        contacts = set()
+        for index in range(self.data.ncon):
+            contact = self.data.contact[index]
+            geom1 = mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom1)
+            geom2 = mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_GEOM, contact.geom2)
+            contacts.add(f"{geom1 or contact.geom1}<->{geom2 or contact.geom2}")
+        if contacts:
+            print("Active contacts at abort: " + ", ".join(sorted(contacts)))
+        print(
+            "Controller at abort: "
+            f"qpos={self.controller.get_pos().round(5).tolist()} "
+            f"target={self.controller.target_pos.round(5).tolist()} "
+            f"qvel={self.controller.get_velocity().round(5).tolist()}"
+        )
         self.transition("ABORT", current_time, "ABORT")
 
     def _move_tip(self, xyz, duration, current_time):
@@ -129,6 +143,10 @@ class StateMachine:
 
     def _release_weld(self):
         if self.active_weld_id >= 0:
+            payload_body = self.model.eq_obj2id[self.active_weld_id]
+            payload_joint = self.model.body_jntadr[payload_body]
+            dof_address = self.model.jnt_dofadr[payload_joint]
+            qpos_address = self.model.jnt_qposadr[payload_joint]
             self.data.eq_active[self.active_weld_id] = 0
             mujoco.mj_forward(self.model, self.data)
             self.active_weld_id = -1
@@ -289,14 +307,19 @@ class StateMachine:
 
     def _update_quarantine(self, current_time):
         station = self.config["stations"]["quarantine"]
+        grip_y = station[1]
         if self.sub_step == 0:
-            self._move_tip([station[0], station[1], self.config["transit_height"]], 1.5, current_time)
+            self._move_tip([station[0], grip_y, self.config["transit_height"]], 1.5, current_time)
             self.sub_step = 1
         elif self.sub_step == 1 and self.controller.is_done(current_time):
-            self._move_tip([station[0], station[1], 0.075], 1.0, current_time)
+            self._move_tip(
+                [station[0], grip_y, self.config["quarantine_release_tip_z"]],
+                1.0,
+                current_time,
+            )
             self.sub_step = 2
         elif self.sub_step == 2 and self.controller.is_done(current_time):
-            self.controller.set_gripper(self.controller.config["gripper_open"])
+            self.controller.set_gripper(self.controller.config["gripper_release_open"])
             self.hold_until = current_time + 0.25
             self.sub_step = 3
         elif self.sub_step == 3 and current_time >= self.hold_until:
@@ -377,7 +400,7 @@ class StateMachine:
             self._move_tip(station, 0.9, current_time)
             self.sub_step = 2
         elif self.sub_step == 2 and self.controller.is_done(current_time):
-            self.controller.set_gripper(self.controller.config["gripper_open"])
+            self.controller.set_gripper(self.controller.config["gripper_release_open"])
             self.hold_until = current_time + 0.2
             self.sub_step = 3
         elif self.sub_step == 3 and current_time >= self.hold_until:
@@ -427,4 +450,3 @@ class StateMachine:
                     "SELF-TEST PASS",
                 )
                 self.transition("REPORT_SUCCESS", current_time, "TASK SUCCESS")
-

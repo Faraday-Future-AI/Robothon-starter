@@ -1,0 +1,55 @@
+{
+  "base_seed": 42,
+  "num_rollouts": 1,
+  "seeds_used": [
+    42
+  ],
+  "success_count": 0,
+  "success_rate": 0.0,
+  "per_gate_pass_rate": {
+    "thermal_scan_correct": 1.0,
+    "approach_hot_cell": 1.0,
+    "contact_gated_grasp": 1.0,
+    "force_limited_lift": 1.0,
+    "quarantine_placement": 0.0,
+    "service_latch_opened": 0.0,
+    "replacement_connector_inserted": 0.0,
+    "self_test_pressed": 0.0
+  },
+  "force": {
+    "mean_max_force_n": 38.886618,
+    "max_max_force_n": 38.886618,
+    "force_limit_n": 8.0,
+    "any_exceeded_limit": true
+  },
+  "duration": {
+    "mean_s": 21.732,
+    "min_s": 21.732,
+    "max_s": 21.732
+  },
+  "connector_seat_error": {
+    "mean_m": 0.0,
+    "max_m": 0.0
+  },
+  "latch_angle": {
+    "mean_rad": 0.0,
+    "min_rad": 0.0
+  },
+  "button_depth": {
+    "mean_m": 0.0,
+    "min_m": 0.0
+  },
+  "per_rollout": [
+    {
+      "rollout_index": 0,
+      "seed": 42,
+      "hot_cell_idx": 0,
+      "task_success": false,
+      "gates_passed": 4,
+      "max_force_n": 38.886618,
+      "duration_s": 21.732,
+      "fail_reason": "PLACE_IN_QUARANTINE predicate timeout"
+    }
+  ],
+  "notes": "Deterministic seeds; rates are computed from physically revalidated gate evidence."
+}

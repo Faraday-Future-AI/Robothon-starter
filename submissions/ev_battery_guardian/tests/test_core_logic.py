@@ -94,7 +94,94 @@ class CoreLogicTests(unittest.TestCase):
         expected = data.xmat[gripper].reshape(3, 3).T @ (data.xpos[cell] - data.xpos[gripper])
         equality_id = capture_live_weld(model, data, "weld_cell_0")
         self.assertEqual(data.eq_active[equality_id], 1)
-        np.testing.assert_allclose(model.eq_data[equality_id, :3], expected, atol=1e-9)
+        np.testing.assert_allclose(model.eq_data[equality_id, :3], [0.0, 0.0, 0.0], atol=1e-12)
+        np.testing.assert_allclose(model.eq_data[equality_id, 3:6], expected, atol=1e-9)
+        for _ in range(100):
+            mujoco.mj_step(model, data)
+        self.assertTrue(np.all(np.isfinite(data.qacc)))
+
+    def test_controller_settles_at_home_under_gravity(self):
+        import mujoco
+        from controller import Controller
+
+        model = mujoco.MjModel.from_xml_path(str(ROOT / "models" / "scene.xml"))
+        data = mujoco.MjData(model)
+        mujoco.mj_forward(model, data)
+        controller = Controller(model, data, ROOT / "configs" / "controller_config.json")
+        controller.move_tip_to([0.0, -0.40, 0.24], 1.0, data.time, z_offset=0.22)
+        for _ in range(2000):
+            controller.step(data.time)
+            mujoco.mj_step(model, data)
+        self.assertTrue(controller.is_done(data.time))
+        self.assertAlmostEqual(controller.get_tip_pos()[2], 0.24, delta=0.006)
+
+    def test_dual_touch_sensors_detect_centered_cell(self):
+        import mujoco
+
+        model = mujoco.MjModel.from_xml_path(str(ROOT / "models" / "scene.xml"))
+        data = mujoco.MjData(model)
+        for joint_name, value in (("x_joint", -0.16), ("y_joint", -0.18), ("z_joint", -0.15)):
+            joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, joint_name)
+            data.qpos[model.jnt_qposadr[joint]] = value
+        for actuator_name, value in (
+            ("act_x", -0.16), ("act_y", -0.18), ("act_z", -0.15),
+            ("act_grip_left", 0.018), ("act_grip_right", 0.018),
+        ):
+            actuator = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, actuator_name)
+            data.ctrl[actuator] = value
+        for _ in range(1500):
+            mujoco.mj_step(model, data)
+        forces = []
+        for sensor_name in ("touch_left", "touch_right"):
+            sensor = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SENSOR, sensor_name)
+            forces.append(float(data.sensordata[model.sensor_adr[sensor]]))
+        self.assertGreater(forces[0], 0.3)
+        self.assertGreater(forces[1], 0.3)
+
+    def test_push_nub_clears_quarantine_front_at_release_pose(self):
+        import mujoco
+
+        model = mujoco.MjModel.from_xml_path(str(ROOT / "models" / "scene.xml"))
+        data = mujoco.MjData(model)
+        for joint_name, value in (("x_joint", 0.40), ("y_joint", -0.32), ("z_joint", -0.12)):
+            joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, joint_name)
+            data.qpos[model.jnt_qposadr[joint]] = value
+        mujoco.mj_forward(model, data)
+        push_nub = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "push_nub")
+        front_wall = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "quarantine_front_wall")
+        pairs = {
+            frozenset((data.contact[index].geom1, data.contact[index].geom2))
+            for index in range(data.ncon)
+        }
+        self.assertNotIn(frozenset((push_nub, front_wall)), pairs)
+
+    def test_release_gripper_command_has_extra_payload_clearance(self):
+        import mujoco
+
+        config = json.loads((ROOT / "configs" / "controller_config.json").read_text())
+        self.assertGreaterEqual(config["gripper_release_open"], 0.060)
+        model = mujoco.MjModel.from_xml_path(str(ROOT / "models" / "scene.xml"))
+        left_joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "gripper_joint_left")
+        self.assertGreaterEqual(model.jnt_range[left_joint, 1], config["gripper_release_open"])
+
+    def test_released_cell_free_joint_settles_without_divergence(self):
+        import mujoco
+        import numpy as np
+
+        model = mujoco.MjModel.from_xml_path(str(ROOT / "models" / "scene.xml"))
+        data = mujoco.MjData(model)
+        joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "cell_0_joint")
+        address = model.jnt_qposadr[joint]
+        dof_address = model.jnt_dofadr[joint]
+        data.qpos[address : address + 7] = [0.40, -0.32, 0.084, 1.0, 0.0, 0.0, 0.0]
+        data.qvel[dof_address + 4] = 1e-4
+        mujoco.mj_forward(model, data)
+        for _ in range(1000):
+            mujoco.mj_step(model, data)
+        position = data.qpos[address : address + 3]
+        self.assertTrue(np.all(np.isfinite(data.qpos)))
+        self.assertLess(np.linalg.norm(position[:2] - [0.40, -0.32]), 0.03)
+        self.assertGreater(position[2], 0.02)
 
 
 if __name__ == "__main__":
