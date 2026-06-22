@@ -14,6 +14,8 @@ import numpy as np
 from ..scene import SurgicalScene
 from ..scene.robot import PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE
 from ..scene.robot import activate_needle_weld, NEEDLE_WELD_NAME
+from ..scene.sensors import SensorSuite
+from ..control import ResidualSurgicalController
 
 
 class SurgicalStressEvaluator:
@@ -44,24 +46,30 @@ class SurgicalStressEvaluator:
         residual_results: list[dict] = []
 
         for rollout in range(self.n_rollouts):
+            print(f"  [{rollout+1}/{self.n_rollouts}] Initializing...", end="\r")
             jitter_xy = (rng.random() * 0.040 - 0.020)
             jitter_z = (rng.random() * 0.020 - 0.010)
             slip_impulse = rng.random() * 0.024 + 0.003
             clutter_offset = rng.random() * 0.018
 
             # Baseline rollout
+            print(f"  [{rollout+1}/{self.n_rollouts}] Baseline...    ", end="\r")
             baseline = self._run_single_rollout(
                 jitter_xy, jitter_z, slip_impulse, clutter_offset,
                 use_residual=False,
             )
-            baseline_results.append(baseline)
 
             # Residual rollout
+            print(f"  [{rollout+1}/{self.n_rollouts}] Residual...    ", end="\r")
             residual = self._run_single_rollout(
                 jitter_xy, jitter_z, slip_impulse, clutter_offset,
                 use_residual=True,
             )
             residual_results.append(residual)
+            baseline_results.append(baseline)
+            b_err = baseline["final_needle_error_m"] * 1000
+            r_err = residual["final_needle_error_m"] * 1000
+            print(f"  [{rollout+1}/{self.n_rollouts}] Bl: {b_err:.1f}mm Rs: {r_err:.1f}mm")
 
         # Aggregate
         baseline_errors = [r["final_needle_error_m"] for r in baseline_results]
@@ -111,7 +119,7 @@ class SurgicalStressEvaluator:
 
         mujoco.mj_forward(model, data)
 
-        # Run the suture procedure
+        # Create planner and executor
         from ..planning import SurgicalPlanner, SkillExecutor
         planner = SurgicalPlanner()
         planner.plan_interrupted_suture()
@@ -119,11 +127,28 @@ class SurgicalStressEvaluator:
         executor = SkillExecutor(model, data, planner)
         executor.start()
 
-        for _ in range(500):
+        # Create sensors and residual controller if requested
+        sensors = SensorSuite(model, data)
+        residual = ResidualSurgicalController(model, data, sensors) if use_residual else None
+
+        # Run the procedure for 80s of simulation time
+        sim_dt = 0.01
+        nsteps = max(1, int(round(sim_dt / model.opt.timestep)))
+        max_steps = int(80.0 / sim_dt)  # 8000 ticks = 80s
+        for step in range(max_steps):
             if not executor.is_running:
                 break
-            executor.tick(0.01)
-            mujoco.mj_step(model, data)
+            executor.tick(sim_dt)
+
+            # Apply residual corrections before physics step
+            if residual:
+                skill_name = executor.current_skill_name
+                correction = residual.compute_correction(skill_name)
+                residual.apply_corrections(correction)
+
+            # Run enough physics steps to match sim_dt
+            for _ in range(nsteps):
+                mujoco.mj_step(model, data)
 
         # Compute final error
         needle_pos = data.xpos[needle_bid] if needle_bid >= 0 else np.zeros(3)

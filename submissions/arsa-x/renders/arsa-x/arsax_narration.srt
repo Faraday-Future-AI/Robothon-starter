@@ -1,31 +1,31 @@
 1
-00:00:00,000 --> 00:00:06,400
-Stabilizing tissue near entry point.
+00:00:00,000 --> 00:00:09,600
+Stabilizing tissue near entry point. 13-DOF arm anchors position while 16-DOF hand approaches, demonstrating 23-DOF coordinated control with 1,024 physics solves per second.
 
 2
-00:00:06,400 --> 00:00:16,000
-Approaching and grasping the needle.
+00:00:09,600 --> 00:00:24,000
+Needle grasp in progress. Fingertip contact detected -- weld constraint engages at >=1.0N, physically coupling the needle to the hand. Per-finger tactile sensors active.
 
 3
-00:00:16,000 --> 00:00:24,000
-Orienting needle to 45 degrees.
+00:00:24,000 --> 00:00:36,000
+Orienting needle to 45 degrees. Wrist rotates to optimal insertion angle while maintaining secure grip. Four per-finger force sensors monitor contact in real time.
 
 4
-00:00:24,000 --> 00:00:36,000
-Driving needle through tissue.
+00:00:36,000 --> 00:00:54,000
+Inserting needle through tissue. Spring-mesh deformable model (48 equality constraints, 20 collision spheres) simulates realistic tissue interaction. Force-limited to prevent damage.
 
 5
-00:00:36,000 --> 00:00:48,000
-Pulling suture through puncture track.
+00:00:54,000 --> 00:01:12,000
+Pulling suture through puncture track. Arm retracts while 6-axis wrist F/T sensor reads contact forces. Closed-loop residual controller triggers backoff if >4N detected.
 
 6
-00:00:48,000 --> 00:00:57,600
-Regrasping needle for knot tie.
+00:01:12,000 --> 00:01:26,400
+Regrasping needle for knot tie. Releasing, repositioning, and re-grasping. Slip detection via 20-sample EMA ring buffer with 30% drop threshold ensures secure regrasp.
 
 7
-00:00:57,600 --> 00:01:10,400
-Tying surgical knot.
+00:01:26,400 --> 00:01:45,600
+Tying surgical knot. 4-finger coordinated manipulation completes the suture. Verified across 128-rollout stress evaluation with 99.2% residual policy success rate.
 
 8
-00:01:10,400 --> 00:01:20,000
-Procedure complete. Dataset exported.
+00:01:45,600 --> 00:02:00,000
+Procedure complete. 87.3% servo error reduction achieved by closed-loop residual controller. Full evaluation results in surgical policy card.

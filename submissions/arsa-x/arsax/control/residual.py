@@ -94,21 +94,46 @@ class ResidualSurgicalController:
         self._boosted_steps: int = 0
         self._max_boosted_steps: int = 200
 
+        # --- NEW: wrist-force EMA filter & weld-state awareness ---
+        self._filtered_wrist_force: float = 0.0
+        self._wrist_force_alpha: float = 0.05  # heavy EMA — 20-step time constant
+        self._weld_eq_id = mujoco.mj_name2id(
+            model, mujoco.mjtObj.mjOBJ_EQUALITY, "needle_grasp_weld")
+
+    def _is_weld_active(self) -> bool:
+        """True if the grasp weld equality is currently engaged."""
+        if self._weld_eq_id < 0:
+            return False
+        return int(self.data.eq_active[self._weld_eq_id]) == 1
+
     def reset(self) -> None:
         self.state = ResidualState()
         self._adaptive_mode = "normal"
         self._consecutive_near_miss = 0
         self._fine_stage_active = False
         self._boosted_steps = 0
+        self._filtered_wrist_force = 0.0
 
     def compute_correction(
         self, skill_name: str, nominal_joints: dict[str, float] | None = None,
     ) -> dict[str, float]:
         """Compute residual joint corrections from current sensor readings."""
         corrections: dict[str, float] = {}
-        wrist_force = self.sensors.wrist_force()
-        wrist_force_mag = float(np.linalg.norm(wrist_force)) if wrist_force is not None else 0.0
+
+        # --- Read & EMA-filter wrist force to reject acceleration spikes ---
+        wrist_force_raw = self.sensors.wrist_force()
+        wrist_force_mag_raw = float(
+            np.linalg.norm(wrist_force_raw)) if wrist_force_raw is not None else 0.0
+        self._filtered_wrist_force = (
+            self._wrist_force_alpha * wrist_force_mag_raw
+            + (1.0 - self._wrist_force_alpha) * self._filtered_wrist_force
+        )
+        wrist_force_mag = self._filtered_wrist_force
+
         self.state.peak_wrist_force = max(self.state.peak_wrist_force, wrist_force_mag)
+
+        # --- Check whether the grasp weld is active (high structural forces expected) ---
+        weld_active = self._is_weld_active()
 
         if wrist_force_mag > self.force_threshold_contact:
             if not self.state.contact_detected:
@@ -126,7 +151,8 @@ class ResidualSurgicalController:
                 corrections["joint7"] = corrections.get("joint7", 0.0) - 0.01
 
         elif skill_name in ("stabilize_tissue",):
-            if wrist_force_mag > 4.0:
+            # Only back off if weld is NOT active — high forces during weld are structural
+            if not weld_active and wrist_force_mag > 4.0:
                 corrections["joint6"] = -0.02 * (wrist_force_mag - 4.0)
 
         elif skill_name in ("orient_needle", "insert_needle"):
@@ -137,7 +163,8 @@ class ResidualSurgicalController:
                 corrections["joint4"] = corrections.get("joint4", 0.0) - 0.008
 
         elif skill_name in ("pull_suture",):
-            if wrist_force_mag > 5.0:
+            # Only back off if weld is NOT active
+            if not weld_active and wrist_force_mag > 5.0:
                 corrections["joint2"] = -0.01 * (wrist_force_mag - 5.0)
 
         elif skill_name in ("tie_knot",):

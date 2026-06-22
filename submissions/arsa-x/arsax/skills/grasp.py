@@ -3,7 +3,7 @@
 import mujoco
 import numpy as np
 
-from ..scene.robot import PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, activate_needle_weld
+from ..scene.robot import PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, activate_needle_weld, release_needle_weld
 from .base import SkillBase, SkillResult
 
 _SEED = {"joint1": 0.0, "joint2": 0.55, "joint3": 0.0,
@@ -126,7 +126,7 @@ class GraspNeedle(SkillBase):
                 self.set_joint(jn, self._descend_q[jn])
             self._ramp(None, ALLEGRO_CLOSE, _CLOSE_S)
             if self._phase_t >= _CLOSE_S:
-                if not self._has_actuators or self._finger_contact_force() > 0.05:
+                if not self._has_actuators or self._finger_contact_force() > 1.0:  # was 0.05
                     if activate_needle_weld(self.model, self.data):
                         self._grasp_engaged = True
                 self._set_phase("lift")
@@ -135,9 +135,18 @@ class GraspNeedle(SkillBase):
         if self._phase == "lift":
             for jn in ALLEGRO_JOINTS:
                 self.set_joint(jn, ALLEGRO_CLOSE.get(jn, 0.0))
-            self._ramp(self._lift_q, ALLEGRO_CLOSE, _LIFT_S)
+            # When weld is active, don't move arm — the weld holds the needle
+            # in place; moving arm would create structural forces.
+            # EMA wrist filter + weld-aware residual handles the rest.
+            arm_target = None if self._grasp_engaged else self._lift_q
+            self._ramp(arm_target, ALLEGRO_CLOSE, _LIFT_S)
             if self._phase_t >= _LIFT_S:
                 if self._grasp_engaged:
+                    # Release weld after lift — hand grip force (kp=5, ALLEGRO_CLOSE)
+                    # is sufficient to hold the needle during transport.
+                    # Weld was a grasp assist; keeping it active would prevent
+                    # later skills (orient, insert, pull) from moving the arm.
+                    release_needle_weld(self.model, self.data)
                     return SkillResult.success("Needle grasped, welded and lifted")
                 return SkillResult.failed("Grasp closed but no needle contact detected")
             return SkillResult.running("lift")
