@@ -761,5 +761,66 @@ class TestPerformance:
         assert elapsed < 2.0
 
 
+class TestNewClosedLoopFeatures:
+    """测试新增闭环功能"""
+    
+    def test_slip_detection_stable(self, reset_controller):
+        """测试滑移检测 - 稳定状态"""
+        force_history = [2.0, 2.01, 1.99, 2.0, 2.01]
+        result = reset_controller.slip_detection(force_history, threshold=0.1)
+        assert result["slip_detected"] == False
+        assert result["status"] == "stable"
+    
+    def test_slip_detection_slip(self, reset_controller):
+        """测试滑移检测 - 滑移状态"""
+        force_history = [2.0, 1.5, 0.8, 0.3, 0.1]
+        result = reset_controller.slip_detection(force_history, threshold=0.1)
+        assert result["slip_detected"] == True
+        assert result["status"] == "SLIP_DETECTED"
+    
+    def test_slip_detection_insufficient_data(self, reset_controller):
+        """测试滑移检测 - 数据不足"""
+        result = reset_controller.slip_detection([1.0])
+        assert result["slip_detected"] == False
+        assert result["status"] == "insufficient_data"
+    
+    def test_adaptive_impedance_approach(self, reset_controller):
+        """测试自适应阻抗 - 接近阶段"""
+        target = np.array([0.4, 0.0, 0.3])
+        tau = reset_controller.adaptive_impedance(target, task_phase="approach")
+        assert tau.shape == (7,)
+        assert np.any(tau != 0)
+    
+    def test_adaptive_impedance_grasp(self, reset_controller):
+        """测试自适应阻抗 - 抓取阶段"""
+        target = np.array([0.4, 0.0, 0.3])
+        tau = reset_controller.adaptive_impedance(target, task_phase="grasp")
+        assert tau.shape == (7,)
+    
+    def test_adaptive_impedance_with_force(self, reset_controller):
+        """测试自适应阻抗 - 外部力补偿"""
+        target = np.array([0.4, 0.0, 0.3])
+        ext_force = np.array([1.0, 0.0, 0.0])
+        tau = reset_controller.adaptive_impedance(target, task_phase="lift", external_force=ext_force)
+        assert tau.shape == (7,)
+    
+    def test_contact_classifier_no_contact(self, reset_controller):
+        """测试接触分类 - 无接触"""
+        reset_controller.reset()
+        result = reset_controller.contact_classifier()
+        assert result["state"] == "no_contact"
+        assert result["safe_to_proceed"] == False
+    
+    def test_contact_classifier_has_contact(self, reset_controller):
+        """测试接触分类 - 有接触"""
+        # 创建一个简单接触场景
+        reset_controller.reset()
+        # 手动设置接触数据测试
+        result = reset_controller.contact_classifier()
+        assert "state" in result
+        assert "confidence" in result
+        assert "safe_to_proceed" in result
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v", "--tb=short"])

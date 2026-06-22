@@ -771,6 +771,115 @@ class FrankaController:
         
         return tau
 
+    # ==================== 新增: 滑移检测 ====================
+
+    def slip_detection(self, force_history: list, threshold: float = 0.1) -> dict:
+        """
+        基于力变化率的滑移检测
+        
+        参数:
+            force_history: 历史力数据列表 [N,]
+            threshold: 滑移判定阈值 (N/s)
+            
+        返回:
+            滑移检测结果
+        """
+        if len(force_history) < 2:
+            return {"slip_detected": False, "force_rate": 0.0, "status": "insufficient_data"}
+        
+        # 计算力变化率
+        force_array = np.array(force_history)
+        force_rate = np.abs(np.diff(force_array)).mean()
+        
+        # 判定滑移
+        slip_detected = force_rate > threshold
+        
+        return {
+            "slip_detected": slip_detected,
+            "force_rate": float(force_rate),
+            "threshold": threshold,
+            "status": "SLIP_DETECTED" if slip_detected else "stable",
+            "current_force": float(force_array[-1]),
+            "mean_force": float(force_array.mean()),
+        }
+
+    # ==================== 新增: 自适应阻抗控制 ====================
+
+    def adaptive_impedance(self, target_pos: np.ndarray,
+                           task_phase: str = "approach",
+                           external_force: np.ndarray = None) -> np.ndarray:
+        """
+        自适应阻抗控制 - 根据任务阶段自动调整K/B
+        
+        参数:
+            target_pos: 目标笛卡尔位置
+            task_phase: 任务阶段 ("approach", "grasp", "lift", "place")
+            external_force: 外部力估计 (可选)
+            
+        返回:
+            关节力矩
+        """
+        # 根据任务阶段调整阻抗参数
+        impedance_params = {
+            "approach": {"K": 100, "B": 15},   # 柔顺接近
+            "grasp": {"K": 300, "B": 30},      # 刚性抓取
+            "lift": {"K": 250, "B": 25},       # 稳定提起
+            "place": {"K": 150, "B": 20},      # 柔顺放置
+        }
+        
+        params = impedance_params.get(task_phase, {"K": 200, "B": 20})
+        stiffness = np.diag([params["K"]] * 3)
+        damping = np.diag([params["B"]] * 3)
+        
+        # 如果有外部力，进行补偿
+        if external_force is not None:
+            pose = self.forward_kinematics(self.data.qpos[:7])
+            jac_pos, _ = self.get_jacobian(self.data.qpos[:7])
+            pos_error = target_pos - pose.position
+            f_impedance = stiffness @ pos_error - damping @ (self.data.qvel[:3]) + external_force
+            jac_7 = jac_pos[:, :7]
+            return jac_7.T @ f_impedance
+        
+        return self.impedance_control(target_pos, stiffness, damping)
+
+    # ==================== 新增: 力基接触分类 ====================
+
+    def contact_classifier(self) -> dict:
+        """
+        基于力信号的接触状态分类
+        
+        返回:
+            接触分类结果
+        """
+        force_data = self.force_estimation()
+        total_force = force_data["force_magnitude"]
+        num_contacts = force_data["num_contacts"]
+        
+        # 分类逻辑
+        if num_contacts == 0:
+            state = "no_contact"
+            confidence = 1.0
+        elif total_force < 0.5:
+            state = "light_touch"
+            confidence = 0.8
+        elif total_force < 5.0:
+            state = "stable_grasp"
+            confidence = 0.9
+        elif total_force < 15.0:
+            state = "firm_grasp"
+            confidence = 0.85
+        else:
+            state = "excessive_force"
+            confidence = 0.7
+        
+        return {
+            "state": state,
+            "confidence": confidence,
+            "force_magnitude": total_force,
+            "num_contacts": num_contacts,
+            "safe_to_proceed": state in ["stable_grasp", "firm_grasp"],
+        }
+
     # ==================== 任务23: 视觉伺服 ====================
 
     def visual_servoing(self, target_pixel: np.ndarray,
