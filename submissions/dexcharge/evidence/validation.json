@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "actual_mujoco_video": true,
+    "actuators_and_sensors": true,
+    "connector_free_joint": true,
+    "connector_hand_equality_count_zero": true,
+    "core_behavior_hashes": true,
+    "deterministic_and_cross_file": true,
+    "docs_consistent": true,
+    "false_controller_seat_claims_zero": true,
+    "grasp_results": true,
+    "insertion_results": true,
+    "key_integrity": true,
+    "limitations_disclosed": true,
+    "model_compiles": true,
+    "no_git_history_dependency": true,
+    "public_noise_scan": true,
+    "registration_valid": true,
+    "video_decodes": true,
+    "video_source_linkage": true,
+    "zero_drops_and_force_violations": true
+  },
+  "core_behavior_hashes": "PASS",
+  "failure": null,
+  "limitations_disclosed": true,
+  "metrics_document_consistency": {
+    "checks": {
+      "11/16": true,
+      "13/16": true,
+      "16/16": true,
+      "20-DOF five-digit prismatic tactile prototype": true,
+      "3/8": true,
+      "307": true,
+      "4": true,
+      "7/8": true,
+      "9/17": true,
+      "actual MuJoCo": true,
+      "no latch": true
+    },
+    "status": "PASS"
+  },
+  "public_noise_scan": {
+    "issue_count": 0,
+    "issues": [],
+    "registration_mode": "registered",
+    "status": "PASS"
+  },
+  "registration_mode": "registered",
+  "release_state": "FIRST_SCORE_READY_REGISTERED",
+  "uuid_match": "PASS",
+  "video": {
+    "actual_mujoco_fraction_ok": true,
+    "actual_mujoco_frame_fraction": 0.823529,
+    "duration_in_range": true,
+    "duration_s": 68.0,
+    "exists": true,
+    "grasp_source_match": true,
+    "keyframes_exists": true,
+    "meaningful_pixel_change": true,
+    "nonblank_frames": true,
+    "not_schematic_only": true,
+    "open_loop_source_match": true,
+    "required_camera_names_exist": true,
+    "same_seed_hidden_physics": true,
+    "schematic_only_video": false,
+    "seed_201_tug_pass": true,
+    "seed_301_open_loop_fail": true,
+    "seed_301_tactile_pass": true,
+    "size_mb": 1.633,
+    "tactile_seated_hold_expected": true,
+    "tactile_source_match": true
+  }
+}

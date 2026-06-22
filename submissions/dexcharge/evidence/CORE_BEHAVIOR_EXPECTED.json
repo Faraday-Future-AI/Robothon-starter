@@ -1,0 +1,107 @@
+{
+  "files": {
+    "configs/phase1.json": {
+      "bytes": 1144,
+      "sha256": "160d1c7a0e3e21cffb418e3da43ee281a799a66cd23da810d58cc7f52fd476de"
+    },
+    "configs/phase2a_grasp.json": {
+      "bytes": 3708,
+      "sha256": "e0fedca932b8955084b767cec297d1e707d0297cc30c090768a573746e541461"
+    },
+    "configs/phase2b_bridge.json": {
+      "bytes": 2011,
+      "sha256": "ae608c9d8d35856f05180cedfdbdfa09c1293e7ecf38f5267bd2388b24b80623"
+    },
+    "models/dexcharge_phase1.xml": {
+      "bytes": 14386,
+      "sha256": "3874870f4956ed9191d4453481dbcf56f31a867cf4dc9d6bf2ce3a3ea1e84d67"
+    },
+    "models/dexcharge_phase2a_hand.xml": {
+      "bytes": 32544,
+      "sha256": "573725a710c26da744678098a974cc0fbe82587649fe1cf1f6604ac8613ee11f"
+    },
+    "models/dexcharge_phase2b_bridge.xml": {
+      "bytes": 37334,
+      "sha256": "e69781d09c35ce2ad06b0049986eb6c4ba47be9f0154cbaa4b8cbe3854d9817b"
+    },
+    "src/dexcharge/bridge_controller.py": {
+      "bytes": 24515,
+      "sha256": "8c2fd5c469acd738f155ede32491f7b8cfa3edfce981b068bb4ec9223d2d24d7"
+    },
+    "src/dexcharge/bridge_episode.py": {
+      "bytes": 23014,
+      "sha256": "5fdc7a5dd619180b7d9554a83279ffd3179d9e7243b316438afcbecb03e54e16"
+    },
+    "src/dexcharge/bridge_evaluate.py": {
+      "bytes": 21594,
+      "sha256": "2a6dd8596173b6b10c5777ef98541b96e46cbfb9cb458d54ebea437f8a321487"
+    },
+    "src/dexcharge/bridge_grasp_adapter.py": {
+      "bytes": 5391,
+      "sha256": "f67788ee78e99a08afe1fa704c8d62082c598e4611731bcf22816eaa077cc45f"
+    },
+    "src/dexcharge/bridge_grip_supervisor.py": {
+      "bytes": 3547,
+      "sha256": "427fa381e3f780f465d5db7df5e2cc3498aa3c213b4a66a71c2587f12b67e302"
+    },
+    "src/dexcharge/bridge_model.py": {
+      "bytes": 10427,
+      "sha256": "cb91ce13adadf322c11c20f163995e68bfd9a876e8a73082617e1957b5ceff9c"
+    },
+    "src/dexcharge/bridge_sensors.py": {
+      "bytes": 3854,
+      "sha256": "992bdbf047e37ba29d8979f4aa03118a970088c7d0728d99e3b2104861c01737"
+    },
+    "src/dexcharge/controller.py": {
+      "bytes": 17421,
+      "sha256": "7055e8f937519c0bba2515d89b9ef3cca4391605f1147b778436284b828ab54f"
+    },
+    "src/dexcharge/episode.py": {
+      "bytes": 13661,
+      "sha256": "e83f8a0f663e2b11fc3b6d049c673345763cf999248cfaffce9c55ff6c22141d"
+    },
+    "src/dexcharge/evaluate.py": {
+      "bytes": 12344,
+      "sha256": "8c75ed0ffcbb81e48a8fed6433cd82c2965fadb6c496f627493fe8232fb46d8d"
+    },
+    "src/dexcharge/grasp_controller.py": {
+      "bytes": 35643,
+      "sha256": "32eace43652035bf9823f7b437fb22f70b03df75e4a5414dff7b16ebaceaba0f"
+    },
+    "src/dexcharge/grasp_episode.py": {
+      "bytes": 36041,
+      "sha256": "69c1e0d7ff6cda08642d9ebabad8ad344f197cf831b7e736028640d95dc9610b"
+    },
+    "src/dexcharge/grasp_recovery.py": {
+      "bytes": 77656,
+      "sha256": "ea5e85d973d60493b5cf5590ca53e5fe0e0ae32bc6cb0cd07a20df0c193eced7"
+    },
+    "src/dexcharge/hand_model.py": {
+      "bytes": 20099,
+      "sha256": "6817d5e21794c60e76e398393b8a0887b37300d9740bdb7067a217f6788c3599"
+    },
+    "src/dexcharge/hand_sensors.py": {
+      "bytes": 10044,
+      "sha256": "632f2a671a9a06059d8f8cb13a7f8526a6aea5ffff624875e5f768d092508345"
+    },
+    "src/dexcharge/keying.py": {
+      "bytes": 14294,
+      "sha256": "1bb5c922afae5223a4a59fe02a8790c58748fb455c8f671b73e94ca2d781b45c"
+    },
+    "src/dexcharge/phase2a_validate.py": {
+      "bytes": 21657,
+      "sha256": "902eea1f4d304e0bb3672209431c3c93d742ba4d5a4069b6e57c9e002eaed962"
+    },
+    "src/dexcharge/sensors.py": {
+      "bytes": 7968,
+      "sha256": "b0b67e1ec33021ff2154459f0cfa5e873c65d3c4b2311da719f2da7a7b2f4b76"
+    },
+    "src/dexcharge/validate.py": {
+      "bytes": 29429,
+      "sha256": "7c9a2b8010c14e1dcf33db36f5d88d16c52eb65f21395eb1d820709965f762bc"
+    }
+  },
+  "git_history_required": false,
+  "note": "Expected hashes are committed with the release candidate and are validated without requiring any Git object or remote.",
+  "source_release": "64617dd26f741c459925f2a54cb63410d8ecb3b2"
+}

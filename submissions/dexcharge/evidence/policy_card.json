@@ -1,0 +1,38 @@
+{
+  "action_space": "controllers write only data.ctrl for stage and finger actuators",
+  "allowed_observations": [
+    "stage and compliance joint state",
+    "20 finger joint positions and velocities",
+    "five fingertip touch values",
+    "palm touch",
+    "wrist force and torque",
+    "four genuine connector-nose touch sensors during insertion",
+    "controller state and command history"
+  ],
+  "baseline": "same grasp and common seat target, but straight open-loop insertion without tactile alignment correction",
+  "forbidden_observations": [
+    "connector world pose",
+    "socket world pose",
+    "hidden pickup or socket perturbation",
+    "evaluator insertion depth and alignment error",
+    "evaluator success labels",
+    "seed lookup",
+    "MjModel, MjData, or raw complete sensordata"
+  ],
+  "grip_supervisor": "retains load-bearing handoff, monitors calibrated finger and palm touch, and applies bounded per-digit recovery",
+  "insertion_supervisor": "guarded contact, tactile localization, bounded correction hypotheses, sensor-gated axial insertion, jam backoff, and seat confirmation",
+  "integrity": {
+    "connector_free_body": true,
+    "connector_hand_weld_or_equality": false,
+    "runtime_object_teleport": false,
+    "seed_lookup": false
+  },
+  "no_tactile_adaptation_ablation": "Phase 2A controller variant with tactile-driven action adaptation disabled while common safety/state gating remains",
+  "policy": "deterministic non-learned controller",
+  "randomization": {
+    "phase2a_full_grasp_seeds": "201-216",
+    "phase2a_holdout_seeds": "1201-1232",
+    "phase2b_pilot_seeds": "301-308"
+  },
+  "robot": "20-DOF five-digit prismatic tactile prototype"
+}

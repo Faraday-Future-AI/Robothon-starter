@@ -1,0 +1,51 @@
+{
+  "actual_mujoco_frame_fraction": 0.823529,
+  "actual_mujoco_frames": 672,
+  "authoritative_linkage": "observer frames and displayed outcomes are generated from the same seed-201 and seed-301 episode executions",
+  "duration_s": 68.0,
+  "fps": 12,
+  "keyframes_path": "media/keyframes.png",
+  "keyframes_sha256": "9e87e3b4e9b02c1441f7423625a11e5102e08461574ffe755b7ff9d804ae6505",
+  "required_cameras": [
+    "hand_overview_cam",
+    "transport_cam",
+    "tug_test_view_cam"
+  ],
+  "schematic_only_video": false,
+  "segments": [
+    {
+      "actual_mujoco_frames": 0,
+      "frame_count": 60,
+      "name": "title"
+    },
+    {
+      "actual_mujoco_frames": 156,
+      "frame_count": 156,
+      "name": "phase2a_pickup_transport"
+    },
+    {
+      "actual_mujoco_frames": 108,
+      "frame_count": 108,
+      "name": "phase2a_tug"
+    },
+    {
+      "actual_mujoco_frames": 144,
+      "frame_count": 144,
+      "name": "phase2b_open_loop_seed301"
+    },
+    {
+      "actual_mujoco_frames": 264,
+      "frame_count": 264,
+      "name": "phase2b_tactile_seed301"
+    },
+    {
+      "actual_mujoco_frames": 0,
+      "frame_count": 84,
+      "name": "final_card"
+    }
+  ],
+  "size_mb": 1.633,
+  "total_frames": 816,
+  "video_path": "media/demo.mp4",
+  "video_sha256": "d63f7a810490d4d0cb441b362fce95943b7e5db3494ddf5deec0fd56f3be0afc"
+}

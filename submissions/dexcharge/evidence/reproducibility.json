@@ -1,0 +1,58 @@
+{
+  "fresh_source_export_without_dot_git": {
+    "commands": [
+      {
+        "command": "bash submissions/dexcharge/run.sh setup",
+        "exit_code": 0,
+        "runtime_s": 4.983
+      },
+      {
+        "command": "bash submissions/dexcharge/run.sh quick",
+        "exit_code": 0,
+        "runtime_s": 4.79
+      },
+      {
+        "command": "bash submissions/dexcharge/run.sh validate",
+        "exit_code": 0,
+        "runtime_s": 1.253
+      }
+    ],
+    "git_remotes_required": false,
+    "git_repository_present": false,
+    "registration_mode": "registered",
+    "source_snapshot_object_required": false
+  },
+  "normal_clean_worktree": {
+    "command": "bash submissions/dexcharge/run.sh all",
+    "commands": {
+      "demo": {
+        "runtime_s": 31.423,
+        "status": "PASS",
+        "timestamp_utc_note": "runtime recorded by release wrapper"
+      },
+      "evaluate": {
+        "runtime_s": 430.951,
+        "status": "PASS",
+        "timestamp_utc_note": "runtime recorded by release wrapper"
+      },
+      "quick": {
+        "runtime_s": 4.605,
+        "status": "PASS",
+        "timestamp_utc_note": "runtime recorded by release wrapper"
+      },
+      "setup": {
+        "runtime_s": 0.0,
+        "status": "PASS",
+        "timestamp_utc_note": "runtime recorded by release wrapper"
+      },
+      "validate": {
+        "runtime_s": 0.369,
+        "status": "FIRST_SCORE_READY_REGISTERED",
+        "timestamp_utc_note": "runtime recorded by release wrapper"
+      }
+    },
+    "exit_code": 0,
+    "recorded_in_manifest": true
+  },
+  "status": "PASS"
+}

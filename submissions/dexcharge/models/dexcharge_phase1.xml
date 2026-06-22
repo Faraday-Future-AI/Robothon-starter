@@ -1,0 +1,181 @@
+<mujoco model="dexcharge_phase1">
+  <compiler angle="radian" eulerseq="xyz" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" cone="elliptic" impratio="5"/>
+  <visual>
+    <global offwidth="960" offheight="544"/>
+  </visual>
+
+  <default>
+    <geom friction="1.05 0.05 0.015" solref="0.018 1" solimp="0.84 0.97 0.004" density="900"/>
+    <joint damping="0.25" armature="0.002"/>
+    <site rgba="0.1 0.8 1.0 0.35"/>
+  </default>
+
+  <asset>
+    <material name="mat_floor" rgba="0.12 0.13 0.14 1"/>
+    <material name="mat_fixture" rgba="0.95 0.72 0.10 1"/>
+    <material name="mat_connector" rgba="0.18 0.21 0.24 1"/>
+    <material name="mat_key" rgba="0.04 0.45 1.0 1"/>
+    <material name="mat_socket" rgba="0.32 0.34 0.38 1"/>
+    <material name="mat_target" rgba="0.1 0.8 0.25 0.45"/>
+    <material name="mat_warn" rgba="1.0 0.22 0.12 0.9"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="-0.4 -0.7 1.2" dir="0.4 0.6 -1" diffuse="0.9 0.9 0.85"/>
+    <light name="fill_light" pos="0.4 0.5 0.7" dir="-0.2 -0.4 -1" diffuse="0.35 0.38 0.45"/>
+    <camera name="overview_cam" pos="0.18 -0.38 0.28" xyaxes="0.92 0.39 0 -0.20 0.47 0.86"/>
+    <camera name="connector_closeup_cam" pos="0.03 -0.18 0.145" xyaxes="0.97 0.24 0 -0.08 0.33 0.94"/>
+
+    <geom name="floor" type="plane" size="1.0 0.7 0.04" material="mat_floor"/>
+    <geom name="workcell_backplate" type="box" pos="0.115 0 0.045" size="0.012 0.090 0.045" material="mat_socket" contype="0" conaffinity="0"/>
+    <geom name="nominal_target_y" type="box" pos="0.040 0 0.100" size="0.090 0.0006 0.001" material="mat_target" contype="0" conaffinity="0"/>
+    <geom name="nominal_target_z" type="box" pos="0.040 0 0.100" size="0.090 0.001 0.0006" material="mat_target" contype="0" conaffinity="0"/>
+    <geom name="safe_force_marker" type="box" pos="0.027 -0.044 0.123" size="0.055 0.002 0.002" material="mat_warn" contype="0" conaffinity="0"/>
+
+    <body name="stage_x_body" pos="-0.020 0 0.100">
+      <joint name="stage_x" type="slide" axis="1 0 0" range="-0.025 0.075" damping="1.0" armature="0.01"/>
+      <inertial pos="0 0 0" mass="0.04" diaginertia="0.00002 0.00002 0.00002"/>
+      <geom name="stage_x_carriage" type="box" pos="-0.018 0 -0.026" size="0.016 0.020 0.006" rgba="0.45 0.48 0.52 1" contype="0" conaffinity="0"/>
+      <body name="stage_y_body">
+        <joint name="stage_y" type="slide" axis="0 1 0" range="-0.014 0.014" damping="0.9" armature="0.008"/>
+        <inertial pos="0 0 0" mass="0.035" diaginertia="0.000018 0.000018 0.000018"/>
+        <body name="stage_z_body">
+          <joint name="stage_z" type="slide" axis="0 0 1" range="-0.014 0.014" damping="0.9" armature="0.008"/>
+          <inertial pos="0 0 0" mass="0.032" diaginertia="0.000016 0.000016 0.000016"/>
+          <body name="stage_roll_body">
+            <joint name="stage_roll" type="hinge" axis="1 0 0" range="-0.18 0.18" damping="0.20" armature="0.003"/>
+            <inertial pos="0 0 0" mass="0.028" diaginertia="0.000014 0.000014 0.000014"/>
+            <body name="stage_pitch_body">
+              <joint name="stage_pitch" type="hinge" axis="0 1 0" range="-0.16 0.16" damping="0.20" armature="0.003"/>
+              <inertial pos="0 0 0" mass="0.026" diaginertia="0.000013 0.000013 0.000013"/>
+              <body name="stage_yaw_body">
+                <joint name="stage_yaw" type="hinge" axis="0 0 1" range="-0.22 0.22" damping="0.20" armature="0.003"/>
+                <inertial pos="0 0 0" mass="0.024" diaginertia="0.000012 0.000012 0.000012"/>
+
+                <body name="compliance_x_body">
+                  <joint name="compliance_x" type="slide" axis="1 0 0" range="-0.012 0.004" stiffness="3600" damping="18.0" armature="0.002"/>
+                  <inertial pos="0 0 0" mass="0.024" diaginertia="0.000012 0.000012 0.000012"/>
+                  <body name="compliance_y_body">
+                    <joint name="compliance_y" type="slide" axis="0 1 0" range="-0.009 0.009" stiffness="260" damping="4.5" armature="0.001"/>
+                    <inertial pos="0 0 0" mass="0.020" diaginertia="0.00001 0.00001 0.00001"/>
+                    <body name="compliance_z_body">
+                    <joint name="compliance_z" type="slide" axis="0 0 1" range="-0.009 0.009" stiffness="760" damping="7.5" armature="0.001"/>
+                    <inertial pos="0 0 0" mass="0.018" diaginertia="0.000009 0.000009 0.000009"/>
+                    <body name="compliance_roll_body">
+                      <joint name="compliance_roll" type="hinge" axis="1 0 0" range="-0.16 0.16" stiffness="0.42" damping="0.090" armature="0.0005"/>
+                      <inertial pos="0 0 0" mass="0.016" diaginertia="0.000008 0.000008 0.000008"/>
+                      <body name="compliance_pitch_body">
+                        <joint name="compliance_pitch" type="hinge" axis="0 1 0" range="-0.18 0.18" stiffness="0.95" damping="0.160" armature="0.0005"/>
+                        <inertial pos="0 0 0" mass="0.014" diaginertia="0.000007 0.000007 0.000007"/>
+                        <body name="compliance_yaw_body">
+                          <joint name="compliance_yaw" type="hinge" axis="0 0 1" range="-0.24 0.24" stiffness="0.45" damping="0.110" armature="0.0005"/>
+                          <inertial pos="0 0 0" mass="0.012" diaginertia="0.000006 0.000006 0.000006"/>
+
+                          <body name="dev_fixture" pos="-0.018 0 0">
+                            <geom name="dev_fixture_clamp" type="box" pos="-0.004 0 0" size="0.010 0.018 0.018" material="mat_fixture" mass="0.06" contype="0" conaffinity="0"/>
+                            <geom name="dev_fixture_handle" type="box" pos="-0.020 0 0.021" size="0.020 0.003 0.003" material="mat_fixture" contype="0" conaffinity="0"/>
+                            <site name="fixture_label_site" pos="-0.022 0 0.030" size="0.004" rgba="1 0.85 0.1 1"/>
+                            <site name="wrist_wrench_site" pos="-0.017 0 0" size="0.003" rgba="1 0.1 0.1 1"/>
+
+                            <body name="connector" pos="0.010 0 0">
+                              <inertial pos="0.020 0 0" mass="0.11" diaginertia="0.00008 0.00008 0.00008"/>
+                              <geom name="connector_shoulder" type="box" pos="-0.004 0 0" size="0.006 0.0135 0.0135" material="mat_connector" contype="1" conaffinity="1"/>
+                              <geom name="connector_body" type="box" pos="0.012 0 0" size="0.014 0.0090 0.0090" material="mat_connector" contype="1" conaffinity="1"/>
+                              <geom name="connector_nose" type="box" pos="0.032 0 0" size="0.014 0.0062 0.0062" material="mat_connector" contype="1" conaffinity="1"/>
+                              <geom name="connector_nose_top_chamfer" type="box" pos="0.045 0 0.0047" euler="0 -0.32 0" size="0.006 0.0058 0.0013" material="mat_connector" contype="1" conaffinity="1"/>
+                              <geom name="connector_nose_bottom_chamfer" type="box" pos="0.045 0 -0.0047" euler="0 0.32 0" size="0.006 0.0058 0.0013" material="mat_connector" contype="1" conaffinity="1"/>
+                              <geom name="connector_key_rail" type="box" pos="0.030 0.0048 0.0088" size="0.014 0.0016 0.0026" material="mat_key" contype="1" conaffinity="1"/>
+                              <geom name="connector_orientation_marker" type="box" pos="0.002 -0.0104 0.0104" size="0.005 0.0012 0.0012" material="mat_key" contype="0" conaffinity="0"/>
+                              <site name="connector_frame" pos="0 0 0" size="0.003" rgba="0 1 0 1"/>
+                              <site name="connector_tip" pos="0.048 0 0" size="0.003" rgba="1 0 0 1"/>
+                              <site name="touch_left_site" type="box" pos="0.034 0.0069 0" size="0.018 0.0020 0.0060" rgba="0 0.6 1 0.20"/>
+                              <site name="touch_right_site" type="box" pos="0.034 -0.0069 0" size="0.018 0.0020 0.0060" rgba="0 0.6 1 0.20"/>
+                              <site name="touch_top_site" type="box" pos="0.034 0 0.0069" size="0.018 0.0060 0.0020" rgba="0 0.6 1 0.20"/>
+                              <site name="touch_bottom_site" type="box" pos="0.034 0 -0.0069" size="0.018 0.0060 0.0020" rgba="0 0.6 1 0.20"/>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+	          </body>
+	        </body>
+	      </body>
+	    </body>
+
+	    <body name="socket_root" pos="0.085 0 0.100" euler="0 0 0">
+      <geom name="socket_mount" type="box" pos="0.010 0 0" size="0.010 0.040 0.034" material="mat_socket" contype="0" conaffinity="0"/>
+      <geom name="socket_left_leadin" type="capsule" fromto="-0.044 0.0225 0 -0.020 0.0122 0" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_right_leadin" type="capsule" fromto="-0.044 -0.0225 0 -0.020 -0.0122 0" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_top_leadin" type="capsule" fromto="-0.044 0 0.0225 -0.020 0 0.0122" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_bottom_leadin" type="capsule" fromto="-0.044 0 -0.0225 -0.020 0 -0.0122" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_left_wall" type="capsule" fromto="-0.020 0.0122 0 0.052 0.0122 0" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_right_wall" type="capsule" fromto="-0.020 -0.0122 0 0.052 -0.0122 0" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_top_wall_left" type="capsule" fromto="-0.020 -0.0060 0.0122 0.052 -0.0060 0.0122" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_top_wall_key_channel" type="capsule" fromto="-0.020 0.0078 0.0165 0.052 0.0078 0.0165" size="0.0015" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_bottom_wall" type="capsule" fromto="-0.020 0 -0.0122 0.052 0 -0.0122" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
+      <geom name="socket_anti_rotation_rib" type="box" pos="0.000 -0.0070 -0.0118" size="0.0060 0.0013 0.0011" material="mat_warn" contype="1" conaffinity="1"/>
+      <geom name="socket_seating_stop_top" type="box" pos="0.056 0 0.0165" size="0.0025 0.018 0.0022" material="mat_warn" contype="1" conaffinity="1"/>
+      <geom name="socket_seating_stop_bottom" type="box" pos="0.056 0 -0.0165" size="0.0025 0.018 0.0022" material="mat_warn" contype="1" conaffinity="1"/>
+      <geom name="socket_key_visual" type="box" pos="-0.032 0.0078 0.0145" size="0.010 0.004 0.001" material="mat_key" contype="0" conaffinity="0"/>
+      <site name="socket_frame" pos="0 0 0" size="0.003" rgba="1 1 0 1"/>
+      <site name="socket_entrance" pos="-0.032 0 0" size="0.002" rgba="0 1 1 1"/>
+      <site name="socket_seat" pos="0.046 0 0" size="0.002" rgba="1 0.5 0 1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_stage_x" joint="stage_x" kp="460" ctrllimited="true" ctrlrange="-0.025 0.075" forcelimited="true" forcerange="-48 48"/>
+    <position name="act_stage_y" joint="stage_y" kp="520" ctrllimited="true" ctrlrange="-0.014 0.014" forcelimited="true" forcerange="-36 36"/>
+    <position name="act_stage_z" joint="stage_z" kp="520" ctrllimited="true" ctrlrange="-0.014 0.014" forcelimited="true" forcerange="-36 36"/>
+    <position name="act_stage_roll" joint="stage_roll" kp="12" ctrllimited="true" ctrlrange="-0.18 0.18" forcelimited="true" forcerange="-3.5 3.5"/>
+    <position name="act_stage_pitch" joint="stage_pitch" kp="14" ctrllimited="true" ctrlrange="-0.16 0.16" forcelimited="true" forcerange="-3.5 3.5"/>
+    <position name="act_stage_yaw" joint="stage_yaw" kp="14" ctrllimited="true" ctrlrange="-0.22 0.22" forcelimited="true" forcerange="-3.5 3.5"/>
+  </actuator>
+
+  <sensor>
+    <touch name="touch_left" site="touch_left_site"/>
+    <touch name="touch_right" site="touch_right_site"/>
+    <touch name="touch_top" site="touch_top_site"/>
+    <touch name="touch_bottom" site="touch_bottom_site"/>
+    <jointpos name="stage_x_pos" joint="stage_x"/>
+    <jointpos name="stage_y_pos" joint="stage_y"/>
+    <jointpos name="stage_z_pos" joint="stage_z"/>
+    <jointpos name="stage_roll_pos" joint="stage_roll"/>
+    <jointpos name="stage_pitch_pos" joint="stage_pitch"/>
+    <jointpos name="stage_yaw_pos" joint="stage_yaw"/>
+    <jointvel name="stage_x_vel" joint="stage_x"/>
+    <jointvel name="stage_y_vel" joint="stage_y"/>
+    <jointvel name="stage_z_vel" joint="stage_z"/>
+    <jointvel name="stage_roll_vel" joint="stage_roll"/>
+    <jointvel name="stage_pitch_vel" joint="stage_pitch"/>
+    <jointvel name="stage_yaw_vel" joint="stage_yaw"/>
+    <jointpos name="compliance_x_pos" joint="compliance_x"/>
+    <jointpos name="compliance_y_pos" joint="compliance_y"/>
+    <jointpos name="compliance_z_pos" joint="compliance_z"/>
+    <jointpos name="compliance_roll_pos" joint="compliance_roll"/>
+    <jointpos name="compliance_pitch_pos" joint="compliance_pitch"/>
+    <jointpos name="compliance_yaw_pos" joint="compliance_yaw"/>
+    <jointvel name="compliance_x_vel" joint="compliance_x"/>
+    <jointvel name="compliance_y_vel" joint="compliance_y"/>
+    <jointvel name="compliance_z_vel" joint="compliance_z"/>
+    <jointvel name="compliance_roll_vel" joint="compliance_roll"/>
+    <jointvel name="compliance_pitch_vel" joint="compliance_pitch"/>
+    <jointvel name="compliance_yaw_vel" joint="compliance_yaw"/>
+    <force name="wrist_force" site="wrist_wrench_site"/>
+    <torque name="wrist_torque" site="wrist_wrench_site"/>
+    <actuatorfrc name="act_stage_x_force" actuator="act_stage_x"/>
+    <actuatorfrc name="act_stage_y_force" actuator="act_stage_y"/>
+    <actuatorfrc name="act_stage_z_force" actuator="act_stage_z"/>
+    <framepos name="connector_frame_pos" objtype="site" objname="connector_frame"/>
+    <framequat name="connector_frame_quat" objtype="site" objname="connector_frame"/>
+    <framepos name="connector_tip_pos" objtype="site" objname="connector_tip"/>
+    <framepos name="socket_frame_pos" objtype="site" objname="socket_frame"/>
+    <framequat name="socket_frame_quat" objtype="site" objname="socket_frame"/>
+  </sensor>
+</mujoco>

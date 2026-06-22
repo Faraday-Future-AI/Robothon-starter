@@ -1,0 +1,224 @@
+{
+  "records": {
+    "grasp_tug": {
+      "camera": [
+        "hand_overview_cam",
+        "transport_cam",
+        "tug_test_view_cam"
+      ],
+      "command_stream_hash": "31b85311ccdc0cb43755449b31bf8d0f86a3d4e08c3c998ccaf0b2b50fc4cd50",
+      "controller": "AdaptiveTactileGraspController",
+      "failure_reason": "success",
+      "first_rendered_simulation_time_s": 0.502,
+      "last_rendered_simulation_time_s": 10.918,
+      "rendered_frame_count": 264,
+      "seed": 201,
+      "segment": "phase2a_grasp_tug",
+      "source_episode_hash": "1c2e83d4de802c35f2be79133cf1452eb15778e5afb88ac3ab3c2e00613393d8",
+      "source_record_match": "PASS",
+      "source_record_match_details": {
+        "checks": {
+          "command_stream_hash": true,
+          "controller": true,
+          "failure_reason": true,
+          "seed": true,
+          "state_transition_hash": true,
+          "success": true,
+          "terminal_metrics": {
+            "continuous_tug_sample_count": true,
+            "max_tug_induced_translation_drift_m": true,
+            "object_dropped": true,
+            "peak_actual_pad_force_n": true,
+            "peak_total_actual_pad_force_n": true,
+            "tug_survived": true
+          },
+          "tug_sample_count": true
+        },
+        "status": "PASS"
+      },
+      "state_transition_hash": "c3bd6376e6a1ef126e327be81c9727012a1e401f2c1bdc4d563622943bf6f7e7",
+      "success": true,
+      "terminal_metrics": {
+        "continuous_tug_sample_count": 150,
+        "max_tug_induced_translation_drift_m": 0.00047935,
+        "object_dropped": false,
+        "peak_actual_pad_force_n": 1.092694,
+        "peak_total_actual_pad_force_n": 2.078005,
+        "tug_survived": true
+      }
+    },
+    "open_loop": {
+      "camera": [
+        "hand_overview_cam",
+        "transport_cam"
+      ],
+      "command_stream_hash": "9abf54cba9ee4eafd56fbae86a2fc024f11c1e09929cbc4535f861ccb677a62e",
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "failure_reason": "lateral_error_exceeds_threshold",
+      "first_rendered_simulation_time_s": 0.002,
+      "last_rendered_simulation_time_s": 15.0,
+      "rendered_frame_count": 144,
+      "seed": 301,
+      "segment": "phase2b_open_loop_seed301",
+      "source_episode_hash": "c4330fbf613f3bd816aa25e4d69b8bdd66cb30bf14b5f64ec2db9187dd3e4f3c",
+      "source_record_match": "PASS",
+      "source_record_match_details": {
+        "checks": {
+          "command_stream_hash": true,
+          "controller": true,
+          "failure_reason": true,
+          "hidden_randomization": true,
+          "seed": true,
+          "state_transition_hash": true,
+          "success": true,
+          "terminal_metrics": {
+            "controller_claimed_seat": true,
+            "controller_terminal_state": true,
+            "insertion_depth_m": true,
+            "lateral_error_m": true,
+            "peak_connector_socket_force_n": true,
+            "pitch_error_deg": true,
+            "roll_error_deg": true,
+            "seated_hold_s": true,
+            "yaw_error_deg": true
+          }
+        },
+        "status": "PASS"
+      },
+      "state_transition_hash": "04392e1703d4f0d434ba162ae081d593488b1163bd903c121604dd97ec91be5f",
+      "success": false,
+      "terminal_metrics": {
+        "controller_claimed_seat": false,
+        "controller_terminal_state": "ATTEMPT_FINISHED",
+        "insertion_depth_m": 0.03330273,
+        "lateral_error_m": 0.00266079,
+        "peak_connector_socket_force_n": 2.51404155,
+        "pitch_error_deg": -1.10628747,
+        "roll_error_deg": -1.51251257,
+        "seated_hold_s": 0.0,
+        "yaw_error_deg": 1.65032018
+      }
+    },
+    "tactile": {
+      "camera": [
+        "hand_overview_cam",
+        "transport_cam"
+      ],
+      "command_stream_hash": "9f805e7815226a1b1a78bbb5da44fb49499041903270cdfb330c12758b635dec",
+      "controller": "HandHeldTactileInsertionController",
+      "failure_reason": "success",
+      "first_rendered_simulation_time_s": 0.002,
+      "last_rendered_simulation_time_s": 17.0,
+      "rendered_frame_count": 264,
+      "seed": 301,
+      "segment": "phase2b_tactile_seed301",
+      "source_episode_hash": "baecadcd684196cf135f2866558b0961f905decbc23ade7a60faf837f2a57d78",
+      "source_record_match": "PASS",
+      "source_record_match_details": {
+        "checks": {
+          "command_stream_hash": true,
+          "controller": true,
+          "failure_reason": true,
+          "hidden_randomization": true,
+          "seed": true,
+          "state_transition_hash": true,
+          "success": true,
+          "terminal_metrics": {
+            "controller_claimed_seat": true,
+            "controller_terminal_state": true,
+            "insertion_depth_m": true,
+            "lateral_error_m": true,
+            "peak_connector_socket_force_n": true,
+            "pitch_error_deg": true,
+            "roll_error_deg": true,
+            "seated_hold_s": true,
+            "yaw_error_deg": true
+          }
+        },
+        "status": "PASS"
+      },
+      "state_transition_hash": "4fdb6b166d4aa1e5ff94f66c28bb69c5798ade556258343a9262301ffc408462",
+      "success": true,
+      "terminal_metrics": {
+        "controller_claimed_seat": true,
+        "controller_terminal_state": "SEAT_CONFIRMED",
+        "insertion_depth_m": 0.04018658,
+        "lateral_error_m": 0.00187277,
+        "peak_connector_socket_force_n": 2.44403194,
+        "pitch_error_deg": -0.48552246,
+        "roll_error_deg": -2.24997875,
+        "seated_hold_s": 0.322,
+        "yaw_error_deg": -1.22819758
+      }
+    }
+  },
+  "same_seed_hidden_physics": "PASS",
+  "selected_video_seed": 301,
+  "source_records": {
+    "grasp_tug": {
+      "continuous_tug_sample_count": 150,
+      "failure_reason": "success",
+      "seed": 201,
+      "success": true,
+      "tug_survived": true
+    },
+    "open_loop": {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "failure_reason": "lateral_error_exceeds_threshold",
+      "hidden_randomization": {
+        "connector_x_m": 0.00046627522049984483,
+        "connector_y_m": -0.0012046340351105941,
+        "connector_yaw_deg": -1.834805763528795,
+        "seed": 301,
+        "socket_pitch_deg": 1.2806195160554352,
+        "socket_roll_deg": 1.1531563596861982,
+        "socket_y_m": -0.0005955560311154044,
+        "socket_yaw_deg": -0.9142358050187658,
+        "socket_z_m": -0.0017982846673343746
+      },
+      "metrics": {
+        "controller_claimed_seat": false,
+        "controller_terminal_state": "ATTEMPT_FINISHED",
+        "insertion_depth_m": 0.03330273,
+        "lateral_error_m": 0.00266079,
+        "minimum_active_fingers_during_insertion": 5,
+        "peak_connector_socket_force_n": 2.51404155,
+        "pitch_error_deg": -1.10628747,
+        "roll_error_deg": -1.51251257,
+        "seated_hold_s": 0.0,
+        "yaw_error_deg": 1.65032018
+      },
+      "seed": 301,
+      "success": false
+    },
+    "tactile": {
+      "controller": "HandHeldTactileInsertionController",
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_x_m": 0.00046627522049984483,
+        "connector_y_m": -0.0012046340351105941,
+        "connector_yaw_deg": -1.834805763528795,
+        "seed": 301,
+        "socket_pitch_deg": 1.2806195160554352,
+        "socket_roll_deg": 1.1531563596861982,
+        "socket_y_m": -0.0005955560311154044,
+        "socket_yaw_deg": -0.9142358050187658,
+        "socket_z_m": -0.0017982846673343746
+      },
+      "metrics": {
+        "controller_claimed_seat": true,
+        "controller_terminal_state": "SEAT_CONFIRMED",
+        "insertion_depth_m": 0.04018658,
+        "lateral_error_m": 0.00187277,
+        "minimum_active_fingers_during_insertion": 5,
+        "peak_connector_socket_force_n": 2.44403194,
+        "pitch_error_deg": -0.48552246,
+        "roll_error_deg": -2.24997875,
+        "seated_hold_s": 0.322,
+        "yaw_error_deg": -1.22819758
+      },
+      "seed": 301,
+      "success": true
+    }
+  }
+}

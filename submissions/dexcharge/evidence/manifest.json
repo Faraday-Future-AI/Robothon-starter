@@ -1,0 +1,99 @@
+{
+  "artifact_hashes": {
+    "evidence/CORE_BEHAVIOR_EXPECTED.json": "5baa1346edd9ffde630e883188025c959be350d920f1bac2178ff533440d06fd",
+    "evidence/core_behavior_validation.json": "3da7fb28e887c34e662532b7375cae384ca66713bfe39a4c061098f0ea2480a8",
+    "evidence/demo_manifest.json": "76e036f93a71c17804af50190595b948b0157ad36f9a8507c289036c6db4392b",
+    "evidence/demo_records.json": "bc7972836a02fdaa84450c51f0eb8bac500380096c6aa40c7b21a26a746c83ed",
+    "evidence/grasp_comparison.csv": "6978e75237bf827c5e29a59d0bae813ab6747bfd6b9bc8beb43b638e40de370f",
+    "evidence/insertion_comparison.csv": "a4a5bb7ff8b91fee09f94d511d47222000d5412e02826b384ebd794b40bf0f86",
+    "evidence/limitations.json": "be960af2605292e095dec3cedf0f8d524dbe396d5e2265d2d928c754b479522a",
+    "evidence/metrics.json": "94b30f049280d9b8b3bc13f1c72379632c7b79514816776165d50b179e44f54b",
+    "evidence/render_observer_equivalence.json": "b01fe88c6045b9706fe3565e609dc6cf4b8686b7f1430956f0902dd6f56d2c25",
+    "evidence/reproducibility.json": "092cf3917ab512ce03556faf849d76c9def4e08e8f356a75e23d15c6697fce7e",
+    "evidence/validation.json": "f93d3e1c85d6e7cc128c0c1df4f2d292afb49a69c96876137bee2ce9700dce73",
+    "media/demo.mp4": "d63f7a810490d4d0cb441b362fce95943b7e5db3494ddf5deec0fd56f3be0afc",
+    "media/keyframes.png": "9e87e3b4e9b02c1441f7423625a11e5102e08461574ffe755b7ff9d804ae6505"
+  },
+  "base": "upstream/main",
+  "commands": {
+    "demo": {
+      "runtime_s": 31.423,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "evaluate": {
+      "runtime_s": 430.951,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "quick": {
+      "runtime_s": 4.605,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "setup": {
+      "runtime_s": 0.0,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "validate": {
+      "runtime_s": 0.384,
+      "status": "FIRST_SCORE_READY_REGISTERED",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    }
+  },
+  "demo": {
+    "actual_mujoco_frame_fraction": 0.823529,
+    "actual_mujoco_frames": 672,
+    "authoritative_linkage": "observer frames and displayed outcomes are generated from the same seed-201 and seed-301 episode executions",
+    "duration_s": 68.0,
+    "fps": 12,
+    "keyframes_path": "media/keyframes.png",
+    "keyframes_sha256": "9e87e3b4e9b02c1441f7423625a11e5102e08461574ffe755b7ff9d804ae6505",
+    "required_cameras": [
+      "hand_overview_cam",
+      "transport_cam",
+      "tug_test_view_cam"
+    ],
+    "schematic_only_video": false,
+    "segments": [
+      {
+        "actual_mujoco_frames": 0,
+        "frame_count": 60,
+        "name": "title"
+      },
+      {
+        "actual_mujoco_frames": 156,
+        "frame_count": 156,
+        "name": "phase2a_pickup_transport"
+      },
+      {
+        "actual_mujoco_frames": 108,
+        "frame_count": 108,
+        "name": "phase2a_tug"
+      },
+      {
+        "actual_mujoco_frames": 144,
+        "frame_count": 144,
+        "name": "phase2b_open_loop_seed301"
+      },
+      {
+        "actual_mujoco_frames": 264,
+        "frame_count": 264,
+        "name": "phase2b_tactile_seed301"
+      },
+      {
+        "actual_mujoco_frames": 0,
+        "frame_count": 84,
+        "name": "final_card"
+      }
+    ],
+    "size_mb": 1.633,
+    "total_frames": 816,
+    "video_path": "media/demo.mp4",
+    "video_sha256": "d63f7a810490d4d0cb441b362fce95943b7e5db3494ddf5deec0fd56f3be0afc"
+  },
+  "project": "DexCharge",
+  "release_branch": "submission/dexcharge-first-score-final-rc",
+  "source_release": "64617dd26f741c459925f2a54cb63410d8ecb3b2"
+}

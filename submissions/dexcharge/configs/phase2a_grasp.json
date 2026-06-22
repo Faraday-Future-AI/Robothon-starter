@@ -1,0 +1,118 @@
+{
+  "quick_seeds": [201, 202, 203, 204],
+  "pilot_seeds": [201, 202, 203, 204, 205, 206, 207, 208],
+  "full_seeds": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216],
+  "randomization": {
+    "connector_x_m": [-0.002, 0.002],
+    "connector_y_m": [-0.003, 0.003],
+    "connector_yaw_deg": [-4.0, 4.0],
+    "connector_pitch_deg": [-1.5, 1.5],
+    "connector_roll_deg": [-1.5, 1.5],
+    "connector_mass_kg": [0.28, 0.42],
+    "friction_multiplier": [0.90, 1.10]
+  },
+  "simulation": {
+    "timestep_s": 0.002,
+    "control_dt_s": 0.02,
+    "max_time_s": 14.0,
+    "nominal_repeats": 3,
+    "passive_settle_s": 0.50
+  },
+  "success": {
+    "min_lift_height_m": 0.050,
+    "min_cradle_clear_time_s": 0.35,
+    "min_transport_distance_m": 0.10,
+    "max_translation_drift_m": 0.008,
+    "max_orientation_drift_deg": 10.0,
+    "tug_force_n": 4.0,
+    "tug_duration_s": 0.30,
+    "max_post_tug_translation_drift_m": 0.010,
+    "max_per_finger_force_n": 25.0,
+    "max_total_grasp_force_n": 80.0,
+    "min_multifinger_hold_s": 0.20
+  },
+  "controller": {
+    "stage_home": [-0.060, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "stage_pregrasp": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "stage_load_verify": [0.0, 0.0, 0.005, 0.0, 0.0, 0.0],
+    "stage_lift_5mm": [0.0, 0.0, 0.005, 0.0, 0.0, 0.0],
+    "stage_lift_15mm": [0.0, 0.0, 0.015, 0.0, 0.0, 0.0],
+    "stage_lift_30mm": [0.0, 0.0, 0.030, 0.0, 0.0, 0.0],
+    "stage_lift": [0.0, 0.0, 0.055, 0.0, 0.0, 0.0],
+    "stage_transport": [0.106, 0.0, 0.055, 0.0, 0.0, 0.0],
+    "stage_handoff": [0.111, 0.0, 0.055, 0.0, 0.0, 0.0],
+    "open_finger_target": -0.25,
+    "baseline_close_target": 0.03,
+    "adaptive_close_target": 0.12,
+    "adaptive_balance_increment": 0.00008,
+    "adaptive_sensor_squeeze_increment": 0.00008,
+    "adaptive_sensor_squeeze_max_m": 0.0030,
+    "max_regrasps": 2,
+    "touch_threshold_n": 0.004,
+    "evaluator_touch_activation_n": {
+      "thumb": 0.050000,
+      "index": 0.018000,
+      "middle": 0.020000,
+      "ring": 0.022000,
+      "little": 0.024000
+    },
+    "evaluator_palm_touch_activation_n": 0.050000,
+    "touch_upper_n": 3.0,
+    "touch_bands_n": {
+      "thumb": [0.123112, 0.615563],
+      "index": [0.076121, 0.380607],
+      "middle": [0.084503, 0.422515],
+      "ring": [0.094537, 0.472684],
+      "little": [0.101818, 0.509089]
+    },
+    "palm_touch_threshold_n": 0.002,
+    "stage_position_tolerance_m": 0.003,
+    "stage_velocity_tolerance": 0.030,
+    "finger_position_tolerance": 0.0012,
+    "finger_velocity_tolerance": 0.050,
+    "hand_home_open_pose": [
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0
+    ],
+    "hand_pregrasp_open_pose": [
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0
+    ],
+    "hand_precontact_pose": [
+      0.0, -0.0075, 0.0, -0.0017,
+      0.0, 0.0075, 0.0, 0.0017,
+      0.0, 0.0075, 0.0, 0.0017,
+      0.0, 0.0075, 0.0, 0.0017,
+      0.0, 0.0075, 0.0, 0.0017
+    ],
+    "hand_baseline_contact_pose": [
+      0.0, -0.0155, 0.0, -0.0056,
+      0.0, 0.0155, 0.0, 0.0056,
+      0.0, 0.0155, 0.0, 0.0056,
+      0.0, 0.0155, 0.0, 0.0056,
+      0.0, 0.0155, 0.0, 0.0056
+    ],
+    "hand_adaptive_initial_contact_pose": [
+      0.0, -0.0160, 0.0, -0.0060,
+      0.0, 0.0160, 0.0, 0.0060,
+      0.0, 0.0160, 0.0, 0.0060,
+      0.0, 0.0160, 0.0, 0.0060,
+      0.0, 0.0160, 0.0, 0.0060
+    ],
+    "command_rate_limits": {
+      "stage_x": 0.0010,
+      "stage_y": 0.00065,
+      "stage_z": 0.0010,
+      "stage_roll": 0.010,
+      "stage_pitch": 0.010,
+      "stage_yaw": 0.010,
+      "finger": 0.00035
+    }
+  }
+}

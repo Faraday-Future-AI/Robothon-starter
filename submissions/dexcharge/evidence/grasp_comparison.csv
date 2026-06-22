@@ -1,0 +1,17 @@
+seed,baseline_success,ablation_success,adaptive_success,baseline_reason,ablation_reason,adaptive_reason,adaptive_tug_survived,adaptive_drop,adaptive_peak_pad_force_n,adaptive_peak_total_pad_force_n
+201,False,False,True,tug_not_survived,tug_not_survived,success,True,False,1.092694,2.078005
+202,True,True,True,success,success,success,True,False,1.098389,2.209933
+203,True,True,True,success,success,success,True,False,1.099097,2.191483
+204,False,False,True,tug_not_survived,tug_not_survived,success,True,False,1.104182,2.088981
+205,True,False,True,success,tug_not_survived,success,True,False,1.089062,2.089584
+206,True,False,True,success,translation_drift_too_high,success,True,False,0.694888,2.070317
+207,True,True,True,success,success,success,True,False,1.111464,2.188953
+208,True,True,True,success,success,success,True,False,1.086905,2.114095
+209,True,True,True,success,success,success,True,False,1.104015,2.18309
+210,True,True,True,success,success,success,True,False,1.096316,2.117991
+211,True,True,True,success,success,success,True,False,1.093753,2.195351
+212,True,True,True,success,success,success,True,False,1.108829,2.146607
+213,True,True,True,success,success,success,True,False,1.097432,2.097132
+214,True,True,True,success,success,success,True,False,1.106336,2.253704
+215,False,False,True,translation_drift_too_high,translation_drift_too_high,success,True,False,0.684527,2.650954
+216,True,True,True,success,success,success,True,False,1.096144,2.094155
