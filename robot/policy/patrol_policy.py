@@ -241,19 +241,8 @@ class PatrolPolicy:
         if self._target_wp:
             target_pos = self.route_sampler.graph.position(self._target_wp)
             future_error = self.state_predictor.get_future_error(target_pos, 5)
-            # 预测未来偏离太大 → 提前恢复
-            if future_error > 0.5 and self.recovery.phase == RecoveryPhase.IDLE:
-                should_recover, reason = self.recovery.check_trigger(
-                    self._robot_pos,
-                    context.get("obstacle_density", 0),
-                    context.get("battery_level", 1.0),
-                    context.get("line_error", 0),
-                )
-                if should_recover:
-                    self.recovery.start_recovery(
-                        self._robot_pos,
-                        {"reason": reason, "future_error": future_error},
-                    )
+            # 预测信息用于UI显示，不自动触发恢复
+            # recovery只由stagnation触发
         else:
             target_pos = self.route_sampler.graph.position(self._current_wp)
 

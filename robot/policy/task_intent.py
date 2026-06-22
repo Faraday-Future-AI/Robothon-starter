@@ -126,9 +126,9 @@ class TaskIntentLayer:
         self._step_count = 0
 
         # 意图切换阈值
-        self._danger_threshold = 0.85     # 障碍密度 > 0.7 → 切换避障
+        self._danger_threshold = 0.9     # 障碍密度 > 0.7 → 切换避障
         self._battery_threshold = 0.15    # 电量 < 0.2 → 返回基站
-        self._confusion_threshold = 20   # 连续N步未进展 → 恢复
+        self._confusion_threshold = 500   # 连续N步未进展 → 恢复
         self._max_stack_depth = 3        # 意图栈最大深度
 
         # 追踪

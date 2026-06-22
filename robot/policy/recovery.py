@@ -43,7 +43,7 @@ class AdaptiveRecovery:
         self._environment_snapshot = {}
 
         # 触发条件
-        self._stagnation_threshold = 25   # 连续N步无进展
+        self._stagnation_threshold = 500   # 连续N步无进展
         self._stagnation_counter = 0
         self._last_moved_pos = None
 
@@ -167,7 +167,7 @@ class AdaptiveRecovery:
             return {"phase": "RE_LOCALIZE", "action": "no_graph",
                     "target": None, "recovery_plan": ["skip_to_plan"]}
 
-        # 找最近的waypoint
+        # 找最近且距离>0.2m的waypoint（避免选到当前位置）
         all_wps = waypoints_graph.all_waypoints()
         nearest_wp = None
         nearest_dist = float("inf")
