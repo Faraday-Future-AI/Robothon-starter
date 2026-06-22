@@ -144,6 +144,21 @@ def make_force_plot(closed, openl):
         pts = [(X(i), Y(f)) for i, f in enumerate(trace)]
         if len(pts) > 1:
             d.line(pts, fill=col, width=3)
+
+    # Zoomed inset on the first ~0.4 s, where the two controllers actually DIVERGE: open-loop
+    # slams to its peak the instant it touches; closed-loop ramps gently to the hold. (The full
+    # traces sit near each other at ~2 N afterwards, so this inset carries the real difference.)
+    ix0, iy0, iw, ih = W - 348, 70, 300, 150
+    d.rectangle([ix0, iy0, ix0 + iw, iy0 + ih], fill=(20, 23, 32), outline=COL["grid"])
+    d.text((ix0 + 8, iy0 + 4), "first 0.4 s (contact transient)", font=_font(13), fill=COL["muted"])
+    nz = min(len(ct), len(ot), 22)
+    ixf = lambda i: ix0 + 12 + (iw - 24) * (i / max(1, nz - 1))
+    iyf = lambda f: iy0 + ih - 10 - (ih - 36) * (f / ymax)
+    d.line([ix0 + 12, iyf(budget), ix0 + iw - 12, iyf(budget)], fill=COL["budget"], width=1)
+    for trace, col in ((ot, COL["bad"]), (ct, COL["ok"])):
+        pts = [(ixf(i), iyf(trace[i])) for i in range(nz)]
+        if len(pts) > 1:
+            d.line(pts, fill=col, width=2)
     # legend
     ly = pad_t + 6
     for col, label in ((COL["ok"], f"closed-loop: peak {cr_raw['peak_grip_N']:.1f} N -> INTACT"),
@@ -177,6 +192,44 @@ def make_gif(closed, openl):
     print("[OK] results/crush_vs_save.gif", len(out), "frames")
 
 
+def make_tracking_plot():
+    """Stepped-setpoint force tracking: command the grip loop through a schedule and plot
+    commanded (dashed) vs MEASURED (solid) contact force — the dexterous-hand entries' signature
+    force-quality figure. Annotates the whole-schedule tracking RMSE."""
+    tr = G.force_tracking_trial(0)
+    t, cmd, meas, segs = tr["t"], tr["cmd"], tr["meas"], tr["segments"]
+    W, H = 900, 440
+    pad_l, pad_r, pad_t, pad_b = 78, 24, 56, 52
+    pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
+    ymax = max(max(cmd), max(meas)) * 1.2
+    n = len(t)
+    img = Image.new("RGB", (W, H), COL["bg"])
+    d = ImageDraw.Draw(img)
+    d.text((pad_l, 16), "Stepped-setpoint grip-force tracking", font=_font(22, True), fill=COL["ink"])
+    X = lambda i: pad_l + pw * (i / max(1, n - 1))
+    Y = lambda f: pad_t + ph * (1 - f / ymax)
+    for fv in range(0, int(ymax) + 1):
+        d.line([pad_l, Y(fv), W - pad_r, Y(fv)], fill=COL["grid"], width=1)
+        d.text((pad_l - 26, Y(fv) - 9), f"{fv}", font=_font(15), fill=COL["muted"])
+    d.text((20, pad_t - 4), "N", font=_font(15), fill=COL["muted"])
+    # commanded staircase (dashed) + measured (solid)
+    cmd_pts = [(X(i), Y(cmd[i])) for i in range(n)]
+    for i in range(0, n - 1, 6):
+        d.line([cmd_pts[i], cmd_pts[min(i + 3, n - 1)]], fill=COL["budget"], width=2)
+    meas_pts = [(X(i), Y(meas[i])) for i in range(n)]
+    d.line(meas_pts, fill=COL["ok"], width=3)
+    # per-segment RMSE labels
+    seg_len = n // max(1, len(segs))
+    for k, s in enumerate(segs):
+        cx = X(k * seg_len + seg_len // 2)
+        d.text((cx - 34, Y(s["target_N"]) - 40), f"{s['target_N']}N", font=_font(15, True), fill=COL["budget"])
+        d.text((cx - 40, Y(s["target_N"]) - 22), f"RMSE {s['rmse_N']:.3f}", font=_font(13), fill=COL["muted"])
+    d.text((pad_l, H - 30), f"commanded (orange) vs measured (green) - whole-schedule tracking RMSE "
+                            f"{tr['overall_rmse_N']:.3f} N", font=_font(16), fill=COL["ink"])
+    img.save(os.path.join(RES, "tracking_plot.png"))
+    print("[OK] results/tracking_plot.png", img.size, "overall RMSE", tr["overall_rmse_N"], "N")
+
+
 def main():
     os.makedirs(RES, exist_ok=True)
     closed = run_mode(False)
@@ -185,6 +238,7 @@ def main():
           f"open peak {openl[0]['peak_grip_N']} N cracked={openl[0]['cracked']}")
     make_side_by_side(closed, openl)
     make_force_plot(closed, openl)
+    make_tracking_plot()
     make_gif(closed, openl)
 
 

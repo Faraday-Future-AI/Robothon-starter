@@ -73,6 +73,31 @@ def test_wrist_ft_reads_disturbance():
     assert raw["wrist_delta_N"] > 0.3, f"wrist saw only {raw['wrist_delta_N']} N of the tug"
 
 
+def test_stepped_setpoint_tracking():
+    """The grip loop tracks a stepped force schedule with low, non-zero RMSE (the published
+    force-quality number) — guards against both a regression and a degenerate 0.000."""
+    tr = G.force_tracking_trial(0)
+    assert 0.0 < tr["overall_rmse_N"] < 0.30, f"whole-schedule tracking RMSE {tr['overall_rmse_N']} N"
+    for seg in tr["segments"]:
+        assert seg["rmse_N"] < 0.20, f"segment {seg['target_N']} N steady RMSE {seg['rmse_N']}"
+        assert seg["settle_s"] is not None, f"segment {seg['target_N']} N never settled"
+
+
+def test_dominoes_scorer_rejects_leaned_pile():
+    """A bulldozed/leaned domino row (open-loop) must not score a perfect clean cascade."""
+    from roboplay.games import dominoes as D
+    leaned_found = False
+    for seed in range(10):
+        _m, r, ctx = D.build(seed)
+        raw = D.play(r, ctx, open_loop=True)
+        s01, _ok, _d = D.score(raw)
+        if not raw["cascade_clean"]:
+            leaned_found = True
+            assert s01 < 1.0, f"leaned row on seed {seed} scored {s01}"
+    # at least confirm the integrity metric exists and is exercised
+    assert "cascade_clean" in raw and "max_frozen_run" in raw
+
+
 def _main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

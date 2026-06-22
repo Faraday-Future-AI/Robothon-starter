@@ -136,6 +136,44 @@ class Robot:
                 "settle_s": round(settled_at * dt, 2) if settled_at is not None else None,
                 "rmse_N": round(rmse, 3)}
 
+    def grip_track(self, obj_body, schedule, seg_ticks=45, gain=12.0, max_step=7.0):
+        """Hold an already-grasped object and step the force SETPOINT through `schedule`
+        (a list of target newtons), regulating on the measured mj_contactForce each tick and
+        recording commanded vs measured force. Returns the trace plus per-segment settle time
+        and steady-state RMSE and the whole-schedule tracking RMSE — the stepped-setpoint
+        force-tracking benchmark the dexterous-hand entries report."""
+        from . import measure as M
+        dt = self.substeps * self.m.opt.timestep
+        t, cmd, meas, segments = [], [], [], []
+        tick = 0
+        for target in schedule:
+            seg, settled, consec = [], None, 0
+            for k in range(seg_ticks):
+                f = M.grasp_force(self.m, self.d, obj_body)
+                step = float(np.clip(gain * (target - f), -max_step, max_step))
+                self.d.ctrl[self.grip_act] = float(
+                    np.clip(self.d.ctrl[self.grip_act] - step, 0.0, scene.GRIPPER_OPEN))
+                self.step(1)
+                fm = M.grasp_force(self.m, self.d, obj_body)
+                t.append(round(tick * dt, 3)); cmd.append(target); meas.append(round(fm, 4))
+                seg.append(fm)
+                if abs(target - fm) < 0.1:
+                    consec += 1
+                    if consec >= 6 and settled is None:
+                        settled = k
+                else:
+                    consec = 0
+                tick += 1
+            tail = seg[len(seg) // 2:]                     # steady-state = 2nd half of the segment
+            segments.append({
+                "target_N": target,
+                "settle_s": round(settled * dt, 2) if settled is not None else None,
+                "rmse_N": round(float(np.sqrt(np.mean([(target - x) ** 2 for x in tail]))), 4),
+            })
+        overall = float(np.sqrt(np.mean([(c - m) ** 2 for c, m in zip(cmd, meas)])))
+        return {"t": t, "cmd": cmd, "meas": meas, "segments": segments,
+                "overall_rmse_N": round(overall, 4)}
+
     # --- inverse kinematics ----------------------------------------------------
     def ik(self, target_pos, point_down=True, q_init=None, iters=160, tol=1.5e-3):
         """Damped-least-squares IK on a scratch MjData (does not disturb the sim).

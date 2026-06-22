@@ -24,10 +24,12 @@ def run_all(seeds=range(8), games=None, verbose=True):
             if verbose:
                 print(f"  [{g:9s} seed {s}] {res.points:3d} pts  {res.detail}")
     summary = summarize(rows, games)
-    summary["ablation"] = _ablation(seeds)
+    ablation, ablation_trials = _ablation(seeds, rows)
+    summary["ablation"] = ablation
     os.makedirs(RESULTS_DIR, exist_ok=True)
     with open(os.path.join(RESULTS_DIR, "benchmark.json"), "w", encoding="utf-8") as fp:
-        json.dump({"summary": summary, "trials": [r.as_dict() for r in rows]},
+        json.dump({"summary": summary, "trials": [r.as_dict() for r in rows],
+                   "ablation_trials": ablation_trials},
                   fp, indent=2, ensure_ascii=False)
     _write_csv(rows)
     return summary, rows
@@ -65,8 +67,9 @@ def _headline(game, gr):
     """A short, game-specific measured headline for the README/summary."""
     raw = [r.raw for r in gr]
     if game == "dominoes":
+        clean = sum(x["cascade_clean"] for x in raw)
         fr = float(np.mean([x["fraction"] for x in raw]))
-        return f"mean {fr*100:.0f}% of the row toppled by one tap"
+        return f"{clean}/{len(raw)} clean cascades, mean {fr*100:.0f}% of the row toppled"
     if game == "bowling":
         pd = float(np.mean([x["pins_down"] for x in raw]))
         strikes = sum(x["strike"] for x in raw)
@@ -87,34 +90,66 @@ def _headline(game, gr):
     return ""
 
 
-def _ablation(seeds, games=("minigolf", "stacking", "eggcrane")):
-    """Closed-loop (measured feedback) vs open-loop (blind) on the same seeds, to show
-    the measured control is earned — the pattern the strongest entries report. For the
-    egg-crane the headline metric is the same-object force margin: the controlled grip stays
-    under the fragile budget, the blind slam spikes past it and cracks the glass."""
-    out = {}
-    for g in games:
+# Per-ablation game: (the measured observable the loop closes on, the headline metric key,
+# whether the headline is the success-rate or the mean of that metric).
+_ABL = {
+    "eggcrane": ("contact force", "peak_grip_N", "success"),
+    "minigolf": ("ball->cup aim", "dist_to_cup_mm", "success"),
+    "stacking": ("visual-servo placement", "tower_tiers", "success"),
+    "bowling":  ("pin-centroid aim", "pins_down", "mean_metric"),
+}
+
+
+def _ablation(seeds, rows):
+    """Closed-loop (the game's measured-feedback controller) vs open-loop (same task, that
+    feedback removed), on the SAME seeds. Closed-loop results are taken from the committed main
+    benchmark trials; the open-loop arm is run here and EVERY per-seed open-loop trial is
+    returned so a reader can count the X/N themselves — no headline rests on an uncommitted run.
+
+    Only games with a genuine, non-strawman feedback signal are ablated: eggcrane (force),
+    minigolf + bowling (aim), stacking (placement). Dominoes is intentionally excluded — its
+    cascade is robust to how the first piece is tipped, so a closed-vs-open gap would be
+    manufactured; it still closes its own loop on measured tilt for consistent tipping."""
+    seeds = [int(s) for s in seeds]
+    closed_by = {(r.game, r.seed): r for r in rows}
+    out, trials = {}, []
+    for g, (observable, mkey, headline) in _ABL.items():
         mod = engine.load(g)
-        cl, ol = [], []
-        cl_peak, ol_peak = [], []
+        per_seed = []
         for s in seeds:
-            for flag, acc, pk in ((False, cl, cl_peak), (True, ol, ol_peak)):
-                _model, robot, ctx = mod.build(int(s))
-                raw = mod.play(robot, ctx, open_loop=flag)
-                _s01, ok, _detail = mod.score(raw)
-                acc.append(bool(ok))
-                if "peak_grip_N" in raw:
-                    pk.append(float(raw["peak_grip_N"]))
-        entry = {"closed_loop_success": round(sum(cl) / len(cl), 3),
-                 "open_loop_success": round(sum(ol) / len(ol), 3)}
-        if cl_peak and ol_peak:
-            entry["closed_loop_peak_grip_N"] = round(float(np.mean(cl_peak)), 2)
-            entry["open_loop_peak_grip_N"] = round(float(np.mean(ol_peak)), 2)
-        out[g] = entry
-    out["note"] = ("closed-loop = measured feedback (visual-servo / aim-at-cup / force-regulated "
-                   "grip); open-loop = blind. Egg-crane: closed grip stays under the fragile "
-                   "force budget, blind slam cracks the glass.")
-    return out
+            cr = closed_by.get((g, s))
+            row = {"seed": s,
+                   "closed_success": bool(cr.success) if cr else None,
+                   "closed_metric": (cr.raw.get(mkey) if cr else None)}
+            _m, robot, ctx = mod.build(s)
+            raw = mod.play(robot, ctx, open_loop=True)
+            s01, ok, _det = mod.score(raw)
+            row["open_success"] = bool(ok)
+            row["open_metric"] = raw.get(mkey)
+            per_seed.append(row)
+            trials.append({"game": g, "seed": s, "mode": "open_loop",
+                           "success": bool(ok), "score01": round(float(s01), 3),
+                           mkey: raw.get(mkey)})
+        n = len(per_seed)
+        cm = [r["closed_metric"] for r in per_seed if r["closed_metric"] is not None]
+        om = [r["open_metric"] for r in per_seed if r["open_metric"] is not None]
+        out[g] = {
+            "feedback_type": observable,
+            "headline_metric": headline,
+            "metric_key": mkey,
+            "n": n,
+            "closed_loop_success": round(sum(1 for r in per_seed if r["closed_success"]) / n, 3),
+            "open_loop_success": round(sum(1 for r in per_seed if r["open_success"]) / n, 3),
+            "closed_mean_metric": round(float(np.mean(cm)), 2) if cm else None,
+            "open_mean_metric": round(float(np.mean(om)), 2) if om else None,
+            "per_seed": per_seed,
+        }
+    out["note"] = ("closed-loop = the game's measured-feedback controller; open-loop = the same "
+                   "task with that feedback removed (blind), same seeds. Feedback closed on: "
+                   "eggcrane=contact FORCE, minigolf/bowling=AIM, stacking=visual-servo PLACEMENT. "
+                   "Headline metric is success-rate except bowling (mean pins). Every per-seed "
+                   "open-loop trial is committed in benchmark.json['ablation_trials'].")
+    return out, trials
 
 
 def _write_csv(rows):

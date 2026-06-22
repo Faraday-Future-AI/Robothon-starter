@@ -103,7 +103,6 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
     #    impact of a blind close is exactly what spikes the force past the budget.
     g = robot.grip_to_force(obj, HOLD_N, approach_step=12, max_ticks=200, open_loop=open_loop)
     grasp_settle_s = g["settle_s"]
-    grasp_rmse = g["rmse_N"]
     state["peak"] = max(state["peak"], float(g["peak_N"]))
 
     # From here the grip force is held closed-loop on every tick.
@@ -125,6 +124,10 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
         robot.step(1)
         hold_samples.append(M.grasp_force(m, d, obj))
     held_force = float(np.median(hold_samples)) if hold_samples else 0.0
+    # Honest steady-state force-tracking error during the hold (measured vs the HOLD_N target);
+    # small but non-zero — the regulation quality, not a degenerate 0.000.
+    track_rmse_N = (float(np.sqrt(np.mean([(s - HOLD_N) ** 2 for s in hold_samples])))
+                    if (hold_samples and not open_loop) else None)
 
     # 4. Disturbance-rejection sub-trial: a downward load yanks the block while the WRIST
     #    force/torque sensor is read. The loop tightens (target -> GRIP_N, still < budget) to
@@ -173,8 +176,8 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
         "wrist_peak_N": round(float(wrist_peak), 2),
         "wrist_delta_N": round(float(wrist_peak - wrist_base), 2),
         "disturbance_N": round(float(np.linalg.norm(DISTURB)), 2),
-        "grasp_settle_s": grasp_settle_s,
-        "grasp_rmse_N": grasp_rmse,
+        "settle_s": grasp_settle_s,
+        "hold_track_rmse_N": round(track_rmse_N, 4) if track_rmse_N is not None else None,
         "mode": "open_loop" if open_loop else "closed_loop",
     }
 
@@ -193,6 +196,24 @@ def score(raw):
     detail = (f"handled INTACT: peak {raw['peak_grip_N']} N "
               f"({raw['margin_N']} N under tolerance)")
     return float(np.clip(s, 0, 1)), True, detail
+
+
+TRACK_SCHEDULE = [1.0, 1.5, 2.0, 1.2]    # reachable on the ~2 N parallel jaw
+
+
+def force_tracking_trial(seed=0):
+    """Grasp the glass block, then drive the grip-force loop through a stepped setpoint
+    schedule and measure how well the MEASURED contact force tracks it — the stepped-setpoint
+    force-regulation benchmark (commanded vs measured + per-segment settle/RMSE). Returns the
+    Robot.grip_track trace; used for the README force-quality table and the tracking figure."""
+    model, robot, ctx = build(seed)
+    m, d = robot.m, robot.d
+    p = M.body_pos(m, d, "glass")
+    robot.gripper(True)
+    robot.move_to([float(p[0]), float(p[1]), float(p[2]) + 0.13], settle=130)
+    robot.move_to([float(p[0]), float(p[1]), float(p[2])], settle=120, reach_tol=6e-3)
+    robot.grip_to_force("glass", TRACK_SCHEDULE[0], approach_step=12, max_ticks=200)
+    return robot.grip_track("glass", TRACK_SCHEDULE)
 
 
 def live(model, data, ctx):

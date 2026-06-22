@@ -53,14 +53,24 @@ def build(seed: int):
     return model, robot, ctx
 
 
-def play(robot: Robot, ctx) -> dict:
+def play(robot: Robot, ctx, open_loop=False) -> dict:
     m, d = robot.m, robot.d
     pins = ctx["pins"]
     ball0 = M.body_pos(m, d, "ball")
     cz = scene.TABLE_H + BALL_R                   # strike the ball at its centre height
-    # Aim at the head pin: roll straight down the lane (+x).
-    behind = np.array([ball0[0] - 0.10, ball0[1], cz])
-    follow = np.array([ball0[0] + 0.13, ball0[1], cz])   # drive well through the ball -> firm roll
+
+    # Closed loop: AIM the roll at the MEASURED pin centroid (the pin triangle is offset from
+    # the ball's lane by a per-seed entry angle, so aiming at where the pins actually are puts
+    # the ball into the pack). Open-loop ablation: roll blindly straight down the lane (+x),
+    # ignoring where the pins sit — a plausible naive bowler that catches only the near pins.
+    pin_xy = np.mean([M.body_pos(m, d, nm)[:2] for nm, _home in pins], axis=0)
+    if open_loop:
+        direction = np.array([1.0, 0.0])
+    else:
+        v = pin_xy - ball0[:2]
+        direction = v / max(1e-6, float(np.linalg.norm(v)))
+    behind = np.array([ball0[0] - 0.10 * direction[0], ball0[1] - 0.10 * direction[1], cz])
+    follow = np.array([ball0[0] + 0.13 * direction[0], ball0[1] + 0.13 * direction[1], cz])
 
     robot.gripper(False)                          # closed fist rolls the ball
     robot.move_to(behind + [0, 0, 0.12], settle=130)

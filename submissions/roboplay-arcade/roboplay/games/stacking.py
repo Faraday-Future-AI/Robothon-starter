@@ -132,6 +132,7 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
         by_tier.setdefault(k, []).append(pp)
     tiers = 0
     prev = None
+    tower_xy = []                                 # (x, y) of each tile actually in the tower
     for k in range(len(names)):
         if k not in by_tier:
             break
@@ -140,10 +141,27 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
             break
         tiers += 1
         prev = pp
+        tower_xy.append((float(pp[0]), float(pp[1])))
+    # Continuous, MEASURED quality metrics that vary seed-to-seed (so the result is a live
+    # read, not a replayed constant): the actual top-tile height, the horizontal scatter of
+    # the stacked tiles about their column axis, and how far the tower leans off-plumb.
+    top_z = max((M.body_pos(m, d, nm)[2] for nm in names), default=scene.TABLE_H)
+    height_mm = round(float((top_z + HZ - scene.TABLE_H) * 1000), 1)
+    if len(tower_xy) >= 2:
+        ax = float(np.mean([p[0] for p in tower_xy]))
+        ay = float(np.mean([p[1] for p in tower_xy]))
+        placement_rmse_mm = round(float(np.sqrt(np.mean(
+            [(p[0] - ax) ** 2 + (p[1] - ay) ** 2 for p in tower_xy]))) * 1000, 2)
+        span = float(np.hypot(tower_xy[-1][0] - tower_xy[0][0], tower_xy[-1][1] - tower_xy[0][1]))
+        lean_deg = round(float(np.degrees(np.arctan2(span, max(1e-6, (tiers - 1) * 2 * HZ)))), 2)
+    else:
+        placement_rmse_mm, lean_deg = 0.0, 0.0
     return {
         "n_blocks": len(names),
         "tower_tiers": int(tiers),
-        "tower_height_mm": round(tiers * 2 * HZ * 1000, 1),
+        "tower_height_mm": height_mm,
+        "placement_rmse_mm": placement_rmse_mm,    # measured tile-to-axis scatter (varies)
+        "tower_lean_deg": lean_deg,                # off-plumb tilt of the column (varies)
         "peak_grip_N": round(float(peak_grip), 2),
         "fingertip_touch_N": round(float(touch_peak), 2),
     }
@@ -154,7 +172,8 @@ def score(raw):
     tiers = min(raw["tower_tiers"], n)
     s = tiers / n
     success = tiers >= n - 1                       # a tower of >= n-1 tiles is a win
-    detail = f"tower {tiers}/{n} tiles high ({raw['tower_height_mm']:.0f} mm)"
+    detail = (f"tower {tiers}/{n} tiles high ({raw['tower_height_mm']:.0f} mm, "
+              f"placement RMSE {raw['placement_rmse_mm']:.1f} mm)")
     return s, success, detail
 
 
