@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+out/_*.mp4
+out/demo.mp4
+out/shadow_demo.mp4
+out/hand_pose.png
+out/*.json
+!out/metrics.json
+out/scan_log.json
+out/log_test.json

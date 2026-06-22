@@ -1,0 +1,17 @@
+{
+  "input_text": "hello world",
+  "decoded_text": "hello world",
+  "char_accuracy": 1.0,
+  "dot_precision": 1.0,
+  "dot_recall": 1.0,
+  "dot_f1": 1.0,
+  "n_cells": 11,
+  "reply": "h",
+  "write": {
+    "reply": "h",
+    "placed": 3,
+    "success": 3,
+    "success_rate": 1.0,
+    "max_xy_err_mm": 0.0
+  }
+}

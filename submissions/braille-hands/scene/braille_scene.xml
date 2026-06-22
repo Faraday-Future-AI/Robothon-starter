@@ -1,0 +1,62 @@
+<mujoco model="braille_hands">
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="2048"/>
+  </visual>
+  <default>
+    <geom solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.05 0.005"/>
+  </default>
+
+  <worldbody>
+    <light name="top" pos="0.2 0 0.6" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.2 0.2 0.22 1"/>
+
+    <!-- READ tiles -->
+    <body name="tile_0" pos="0.00000 0 0.02000">
+      <geom name="tilebase_0" type="box" size="0.02050 0.01920 0.00500" rgba="0.85 0.85 0.88 1"/>
+      <geom name="dot_0_1" type="box" pos="0.00000 0.00000 0.00900" size="0.00350 0.00350 0.00400" rgba="0.15 0.45 0.95 1"/>
+      <geom name="dot_0_2" type="box" pos="0.00000 -0.01200 0.00900" size="0.00350 0.00350 0.00400" rgba="0.15 0.45 0.95 1"/>
+      <geom name="dot_0_5" type="box" pos="0.01200 -0.01200 0.00900" size="0.00350 0.00350 0.00400" rgba="0.15 0.45 0.95 1"/>
+    </body>
+    <body name="tile_1" pos="0.04500 0 0.02000">
+      <geom name="tilebase_1" type="box" size="0.02050 0.01920 0.00500" rgba="0.85 0.85 0.88 1"/>
+      <geom name="dot_1_2" type="box" pos="0.00000 -0.01200 0.00900" size="0.00350 0.00350 0.00400" rgba="0.15 0.45 0.95 1"/>
+      <geom name="dot_1_4" type="box" pos="0.01200 0.00000 0.00900" size="0.00350 0.00350 0.00400" rgba="0.15 0.45 0.95 1"/>
+    </body>
+
+    <!-- WRITE station -->
+    <body name="write_tile" pos="0.10500 0 0.02000">
+      <geom name="write_base" type="box" size="0.022 0.055 0.00500" rgba="0.80 0.82 0.78 1"/>
+      <site name="target_1" type="cylinder" pos="0.00000 0.00000 0.00550" size="0.00455 0.0005" rgba="0.2 0.8 0.4 0.5"/>
+      <site name="target_4" type="cylinder" pos="0.01200 0.00000 0.00550" size="0.00455 0.0005" rgba="0.2 0.8 0.4 0.5"/>
+    </body>
+    <body name="peg_0" pos="0.09850 -0.04000 0.02900">
+      <freejoint name="peg_0_j"/>
+      <geom name="peg_0_g" type="box" size="0.00350 0.00350 0.00400" mass="0.002" rgba="0.95 0.55 0.15 1"/>
+    </body>
+    <body name="peg_1" pos="0.11150 -0.04000 0.02900">
+      <freejoint name="peg_1_j"/>
+      <geom name="peg_1_g" type="box" size="0.00350 0.00350 0.00400" mass="0.002" rgba="0.95 0.55 0.15 1"/>
+    </body>
+
+    <!-- tactile probe: sphere on x/y/z slides -->
+    <body name="probe" pos="0.00000 0 0.07500">
+      <joint name="px" type="slide" axis="1 0 0" range="-0.10000 0.15500" damping="2"/>
+      <joint name="py" type="slide" axis="0 1 0" range="-0.07 0.05" damping="2"/>
+      <joint name="pz" type="slide" axis="0 0 1" range="-0.12 0.15" damping="2"/>
+      <geom name="probe_tip" type="sphere" size="0.00300" rgba="0.95 0.3 0.2 1"/>
+      <site name="tip_site" type="sphere" pos="0 0 0" size="0.00660"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="ax" joint="px" kp="80"  ctrlrange="-0.10000 0.15500"/>
+    <position name="ay" joint="py" kp="80"  ctrlrange="-0.07 0.05"/>
+    <position name="az" joint="pz" kp="120" ctrlrange="-0.12 0.15"/>
+  </actuator>
+
+  <sensor>
+    <touch name="tip_touch" site="tip_site"/>
+  </sensor>
+</mujoco>
