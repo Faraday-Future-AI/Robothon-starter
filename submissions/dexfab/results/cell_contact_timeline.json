@@ -1,0 +1,56 @@
+[
+  {
+    "stage": "approach",
+    "caption": "Approach the fragile vial",
+    "mean_force_N": 0.0,
+    "peak_force_N": 0.0
+  },
+  {
+    "stage": "grasp",
+    "caption": "Closed-loop tactile grasp (REAL physics)",
+    "mean_force_N": 2.291,
+    "peak_force_N": 3.022
+  },
+  {
+    "stage": "secure",
+    "caption": "Grip secured below the crush limit",
+    "mean_force_N": 3.0,
+    "peak_force_N": 3.0
+  },
+  {
+    "stage": "lift",
+    "caption": "Lift the vial off the cradle",
+    "mean_force_N": 3.0,
+    "peak_force_N": 3.0
+  },
+  {
+    "stage": "transport",
+    "caption": "Transport to the assembly pod",
+    "mean_force_N": 3.0,
+    "peak_force_N": 3.0
+  },
+  {
+    "stage": "place",
+    "caption": "Lower into the pod",
+    "mean_force_N": 3.0,
+    "peak_force_N": 3.0
+  },
+  {
+    "stage": "release",
+    "caption": "Gentle release",
+    "mean_force_N": 1.538,
+    "peak_force_N": 2.983
+  },
+  {
+    "stage": "confirm",
+    "caption": "Press the audit-confirm button",
+    "mean_force_N": 0.0,
+    "peak_force_N": 0.0
+  },
+  {
+    "stage": "retreat",
+    "caption": "Operation complete",
+    "mean_force_N": 0.0,
+    "peak_force_N": 0.0
+  }
+]

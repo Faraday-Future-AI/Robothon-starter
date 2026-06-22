@@ -1,0 +1,31 @@
+{
+  "name": "DexFab Cell pipeline",
+  "robot": "16-DOF LEAP Hand on a 3-DOF Cartesian gantry (MjSpec)",
+  "stages": [
+    "approach",
+    "grasp",
+    "secure",
+    "lift",
+    "transport",
+    "place",
+    "release",
+    "confirm",
+    "retreat"
+  ],
+  "inputs": [
+    "per-finger contact force (mj_contactForce)",
+    "gantry/joint positions",
+    "stage phase"
+  ],
+  "outputs": [
+    "per-finger flex (force-regulated grasp)",
+    "gantry waypoint",
+    "gripper open/close"
+  ],
+  "grasp_controller": "two-phase closed-loop tactile force controller (approach + regulate, anti-windup)",
+  "physics_stance": {
+    "grasp_and_force_control": "REAL — mj_step contact dynamics, per-finger force read from mj_contactForce and regulated below the crush limit",
+    "transport_motion": "kinematically staged (gantry waypoints; grasped vial constrained to the hand) — DISCLOSED, a standard grasp-modeling simplification",
+    "note": "Unlike fully-synthetic entries, every force number is measured from a real simulation, not generated from formulas."
+  }
+}

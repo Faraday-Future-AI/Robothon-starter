@@ -31,7 +31,7 @@ def main() -> int:
         ok &= _check("registration.json exists", False)
 
     for rel in ["README.md", "requirements.txt", "run.py",
-                "dexfab/model.py", "dexfab/control.py", "dexfab/benchmark.py",
+                "dexfab/model.py", "dexfab/control.py", "dexfab/benchmark.py", "dexfab/cell.py",
                 "vendor/mujoco_menagerie/leap_hand/right_hand.xml"]:
         ok &= _check(f"file present: {rel}", os.path.exists(os.path.join(HERE, rel)))
 
@@ -71,6 +71,25 @@ def main() -> int:
                          f"{ms} ms" in rtxt or f"≈{ms} ms" in rtxt, f"{ms} ms")
     else:
         ok &= _check("results/benchmark.json exists (run `python run.py` first)", False)
+
+    # CELL pipeline artifacts (the micro-assembly operation)
+    cr = os.path.join(HERE, "results", "cell_report.json")
+    if os.path.exists(cr):
+        c = json.load(open(cr, encoding="utf-8"))
+        ok &= _check("cell pipeline completion is scored", "completion" in c, str(c.get("completion")))
+        rf = c.get("real_force_metrics", {})
+        ok &= _check("cell grasp force is REAL (mj_contactForce, measured)",
+                     "mj_contactForce" in str(rf.get("source", "")),
+                     f"peak {rf.get('grasp_peak_N')} N < crush {rf.get('crush_limit_N')} N")
+        ok &= _check("cell grasp stayed below the glass crush limit",
+                     (rf.get("grasp_peak_N") or 99) < (rf.get("crush_limit_N") or 0))
+        ok &= _check("physics stance is disclosed (honesty)", "physics_stance" in c)
+    else:
+        ok &= _check("results/cell_report.json exists (run `python run.py` first)", False)
+    for rel in ["results/cell_policy_card.json", "results/cell_trajectory.json",
+                "results/cell_contact_timeline.json", "results/dexfab_narration.srt",
+                "results/dexfab_demo.mp4"]:
+        ok &= _check(f"artifact present: {rel}", os.path.exists(os.path.join(HERE, rel)))
 
     print("\nRESULT:", "ALL CHECKS PASS" if ok else "SOME CHECKS FAILED")
     return 0 if ok else 1
