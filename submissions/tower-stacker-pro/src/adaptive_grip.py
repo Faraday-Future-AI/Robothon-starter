@@ -76,7 +76,7 @@ class AdaptiveGripController:
             return f"Closing: force={total_force:.2f}N active={active_pads}", False
             
         # Gripper open states (reset target)
-        elif state in [0, 7]:  # STATE_IDLE, STATE_OPEN_GRIPPER
+        elif state in [0, 7, 8, 9, 10]:  # STATE_IDLE, STATE_OPEN_GRIPPER, STATE_LIFT_PLACE, STATE_RETRACT, STATE_DONE
             self.grip_target = 255.0
             self.data.ctrl[7] = 255.0
             self.initial_grasp_tactile_sum = 0.0

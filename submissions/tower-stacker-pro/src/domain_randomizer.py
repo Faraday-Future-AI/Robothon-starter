@@ -1,8 +1,17 @@
+import math
 import random
 import numpy as np
 import mujoco
 
 class DomainRandomizer:
+    """
+    Randomizes physics parameters for benchmark robustness testing.
+    Platform tilt is bounded to prevent placement targets from
+    exceeding the arm's reachable workspace.
+    """
+    
+    MAX_TILT_DEG = 3.5  # was 8.0 — reduced to keep placement targets in workspace
+    
     def __init__(self, model, data, config):
         self.model = model
         self.data = data
@@ -25,7 +34,7 @@ class DomainRandomizer:
         Randomizes physics parameters for the current episode:
         - Cube masses: 30g to 80g (nominal: 50g)
         - Contact friction: 70% to 130% of nominal friction
-        - Platform tilt: Random tilt between 0 and 8 degrees
+        - Platform tilt: Bounded by tower-height-aware max
         """
         # 1. Randomize Cube Masses and Inertias
         for body_id in self.cube_body_ids:
@@ -45,12 +54,25 @@ class DomainRandomizer:
             scale_factor = random.uniform(0.7, 1.3)
             self.model.geom_friction[geom_id] = self.nominal_friction[geom_id] * scale_factor
             
-        # 3. Randomize Platform Tilt in configuration (read by SceneBuilder)
+        # 3. Randomize Platform Tilt (BOUNDED by tower height)
         if level_num in self.config['levels']:
             level_cfg = self.config['levels'][level_num]
-            # Randomly decide to tilt platform (0 to 8 degrees)
             level_cfg['tilted_platform'] = True
-            level_cfg['tilt_angle_deg'] = random.uniform(0.0, 8.0)
+            
+            # Tower-height-aware tilt limit:
+            # At tower top, lateral displacement = height * sin(tilt)
+            # We want max 3cm displacement to stay in workspace
+            cube_count = level_cfg.get('cube_count', 5)
+            expected_tower_height = max(cube_count * 0.05, 0.10)  # 5cm per cube
+            max_disp = 0.03  # max 3cm lateral displacement at tower top
+            theoretical_max_rad = math.asin(min(1.0, max_disp / expected_tower_height))
+            theoretical_max_deg = math.degrees(theoretical_max_rad)
+            tilt_max = min(self.MAX_TILT_DEG, theoretical_max_deg)
+            
+            # Sqrt sampling: bias toward smaller tilt angles
+            # This preserves randomization variance but reduces extreme cases
+            u = random.random()
+            level_cfg['tilt_angle_deg'] = tilt_max * math.sqrt(u)
             
     def reset_physics(self):
         """

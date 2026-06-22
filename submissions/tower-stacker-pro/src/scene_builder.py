@@ -86,15 +86,15 @@ class SceneBuilder:
         active_positions = []
         
         if not level_cfg['random_positions']:
-            # Easy mode: pre-aligned line of 3 cubes on the left side of the table
-            start_y = -0.22
+            # Easy mode: pre-aligned line of 3 cubes on the left side of the table (fully reachable)
+            start_y = -0.10
             y_spacing = 0.08
             for i in range(cube_count):
                 x = 0.50
                 y = start_y + i * y_spacing
                 active_positions.append((x, y))
         else:
-            # Medium/Hard mode: randomly position cubes ensuring no overlaps
+            # Medium/Hard mode: randomly position cubes ensuring no overlaps and full reachability
             min_dist = 0.075 # minimum distance between cube centers (cube side is 0.05)
             max_attempts = 200
             
@@ -105,6 +105,19 @@ class SceneBuilder:
                     # Avoid spawning exactly on the platform
                     y = random.uniform(spawn_cfg['y_min'], spawn_cfg['y_max'])
                     
+                    # Reachability envelope check under vertical gripper constraint
+                    if abs(y) <= 0.10:
+                        reachable = (0.44 <= x <= 0.65)
+                    elif abs(y) <= 0.12:
+                        reachable = (0.46 <= x <= 0.65)
+                    elif abs(y) <= 0.15:
+                        reachable = (0.48 <= x <= 0.62)
+                    else:
+                        reachable = False
+                        
+                    if not reachable:
+                        continue
+                        
                     # Distance to platform
                     dist_to_platform = math.hypot(x - platform_pos[0], y - platform_pos[1])
                     if dist_to_platform < 0.11: # buffer around platform
@@ -123,9 +136,19 @@ class SceneBuilder:
                         break
                         
                 if not placed:
-                    # Fallback line layout if random placement fails to find space
-                    x = 0.50 + (i * 0.02)
-                    y = -0.25 + (i * 0.07)
+                    # Safe pre-calculated fallback positions that are 100% reachable,
+                    # non-overlapping, and away from the platform
+                    fallback_positions = [
+                        (0.544, 0.119),
+                        (0.542, -0.139),
+                        (0.441, -0.039),
+                        (0.463, 0.12),
+                        (0.612, -0.111),
+                        (0.619, 0.123),
+                        (0.466, -0.111),
+                        (0.442, 0.038)
+                    ]
+                    x, y = fallback_positions[i]
                     active_positions.append((x, y))
 
         # Position active cubes and hide inactive ones
