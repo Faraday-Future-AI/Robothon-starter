@@ -8,7 +8,8 @@ import pytest
 
 from src.skills import (
     GraspNeedle, OrientNeedle, InsertNeedle, PullSuture,
-    TieKnot, RegraspNeedle, StabilizeTissue, ReleaseObject, FingerGait,
+    TieKnot, RegraspNeedle, StabilizeTissue, BimanualStabilizeTissue,
+    ReleaseObject, FingerGait,
     SkillStatus,
 )
 
@@ -297,9 +298,10 @@ class TestSkillRegistry:
         assert get_skill("tie_knot") == TieKnot
         assert get_skill("regrasp_needle") == RegraspNeedle
         assert get_skill("stabilize_tissue") == StabilizeTissue
+        assert get_skill("bimanual_stabilize") == BimanualStabilizeTissue
         assert get_skill("release_object") == ReleaseObject
         assert get_skill("finger_gait") == FingerGait
-        assert len(SKILL_REGISTRY) == 9
+        assert len(SKILL_REGISTRY) == 10
 
     def test_get_skill_raises_on_unknown(self):
         from src.skills import get_skill

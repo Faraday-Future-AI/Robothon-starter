@@ -86,13 +86,19 @@ class ResidualSurgicalController:
                 self._actuator_addrs[jname] = i
 
         self._needle_bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "needle")
-        self._pod_target = np.array([0.45, 0.20, 0.79], dtype=float)
+        self._pod_target = np.array([0.45, 0.20, 0.40], dtype=float)
 
         self._adaptive_mode: str = "normal"
         self._consecutive_near_miss: int = 0
         self._fine_stage_active: bool = False
         self._boosted_steps: int = 0
         self._max_boosted_steps: int = 200
+
+    def tick(self, sim_dt: float, skill_name: str = "unknown") -> None:
+        """Single-timestep convenience: compute + apply corrections."""
+        corrections = self.compute_correction(skill_name)
+        if corrections:
+            self.apply_corrections(corrections)
 
     def reset(self) -> None:
         self.state = ResidualState()

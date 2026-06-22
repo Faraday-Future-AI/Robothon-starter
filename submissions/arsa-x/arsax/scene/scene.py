@@ -19,6 +19,7 @@ class SurgicalScene:
         self,
         width: int = 1280,
         height: int = 720,
+        bimanual: bool = False,
     ):
         if MANAGERIE_MISSING:
             raise RuntimeError(
@@ -28,12 +29,13 @@ class SurgicalScene:
 
         self.width = width
         self.height = height
+        self.bimanual = bimanual
 
         try:
-            self.model = build_scene_model_from_xml()
+            self.model = build_scene_model_from_xml(bimanual=bimanual)
         except Exception as exc:
             print(f"[scene] XML load failed ({exc}), falling back to Python")
-            self.model = build_scene_model()
+            self.model = build_scene_model(bimanual=bimanual)
         self.data = mujoco.MjData(self.model)
         self._renderer_available = True
         try:

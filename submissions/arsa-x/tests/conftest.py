@@ -150,6 +150,11 @@ _MINIMAL_XML = dedent("""\
   <equality>
     <weld name="needle_grasp_weld" body1="hand_palm" body2="needle" active="false"/>
   </equality>
+
+  <!-- Wrist force sensor for force-guided descent tests -->
+  <sensor>
+    <force name="sensor_wrist_force" site="grasp_center"/>
+  </sensor>
 </mujoco>
 """)
 

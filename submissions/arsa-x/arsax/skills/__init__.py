@@ -14,6 +14,7 @@ from .regrasp import RegraspNeedle
 from .stabilize import StabilizeTissue
 from .release import ReleaseObject
 from .gait import FingerGait
+from .bimanual import BimanualStabilizeTissue
 
 SKILL_REGISTRY = {
     "grasp_needle": GraspNeedle,
@@ -23,6 +24,7 @@ SKILL_REGISTRY = {
     "tie_knot": TieKnot,
     "regrasp_needle": RegraspNeedle,
     "stabilize_tissue": StabilizeTissue,
+    "bimanual_stabilize": BimanualStabilizeTissue,
     "release_object": ReleaseObject,
     "finger_gait": FingerGait,
 }
@@ -39,6 +41,7 @@ __all__ = [
     "SkillBase", "SkillResult", "SkillStatus",
     "GraspNeedle", "OrientNeedle", "InsertNeedle",
     "PullSuture", "TieKnot", "RegraspNeedle",
-    "StabilizeTissue", "ReleaseObject", "FingerGait",
+    "StabilizeTissue", "BimanualStabilizeTissue",
+    "ReleaseObject", "FingerGait",
     "SKILL_REGISTRY", "get_skill",
 ]

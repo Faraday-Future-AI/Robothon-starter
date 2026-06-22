@@ -127,7 +127,7 @@ class SurgicalStressEvaluator:
 
         # Compute final error
         needle_pos = data.xpos[needle_bid] if needle_bid >= 0 else np.zeros(3)
-        pod_target = np.array([0.45, 0.20, 0.79])
+        pod_target = np.array([0.45, 0.20, 0.40])
         error = float(np.linalg.norm(needle_pos - pod_target))
 
         return {

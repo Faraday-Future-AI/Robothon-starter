@@ -4,7 +4,7 @@
 
 Robotic surgery today operates on a continuous teleoperation model: every wrist rotation, grip adjustment, and needle trajectory must be commanded in real time by a human surgeon. This tightly coupled control loop consumes cognitive bandwidth on low-level manipulation that should be spent on clinical decision-making, is acutely sensitive to communication latency, and prevents surgical expertise from scaling beyond a single surgeon-to-patient ratio.
 
-ARSA-X introduces a structured abstraction layer between the surgeon and the robot. Instead of commanding joint angles, the surgeon provides procedural intent — and ARSA-X decomposes that intent into a sequence of autonomous, physics-aware manipulation skills executed by a 23-degree-of-freedom robot arm and dexterous hand in the MuJoCo physics engine.
+ARSA-X introduces a structured abstraction layer between the surgeon and the robot. Instead of commanding joint angles, the surgeon provides procedural intent — and ARSA-X decomposes that intent into a sequence of autonomous, physics-aware manipulation skills executed by a 30-degree-of-freedom bimanual system (7-DOF primary arm + 16-DOF dexterous hand + 7-DOF assistant arm) in the MuJoCo physics engine.
 
 ---
 
@@ -20,9 +20,9 @@ The system is built in three layers:
 
 **🧭 Agentic Planning Layer** — Converts surgical goals into ordered skill sequences, monitors execution for safety events (needle slip, excessive force, timeout), and replans dynamically when needed. The planner handles both pre-defined surgical workflows and dynamic goal decomposition.
 
-**🛠️ Skill Library** — Nine atomic, parameterised, reusable manipulation skills that form the core robotics contribution. Each skill is a deterministic joint-space control policy with multi-phase execution, smooth interpolation, and coordinated arm-plus-hand motion.
+**🛠️ Skill Library** — Ten atomic, parameterised, reusable manipulation skills that form the core robotics contribution. Each skill is a deterministic joint-space control policy with multi-phase execution, smooth interpolation, and coordinated arm-plus-hand motion.
 
-**👁️ Perception Layer** — Reads real-time simulation state through 68+ sensors (joint position, joint velocity, wrist F/T, per-finger tactile touch, per-finger force/torque), contact force arrays, and body pose tracking to build an environmental model that informs planning and safety monitoring.
+**👁️ Perception Layer** — Reads real-time simulation state through 63 sensors (joint position, joint velocity, wrist F/T, per-finger tactile touch, per-finger force/torque), contact force arrays, and body pose tracking to build an environmental model that informs planning and safety monitoring.
 
 ---
 
@@ -32,9 +32,10 @@ The simulation combines two models from the MuJoCo Menagerie:
 
 | Component | Description | Degrees of Freedom |
 |-----------|-------------|-------------------|
-| Franka Emika Panda | 7-DOF collaborative robot arm with position-controlled joints | 7 |
+| Franka Emika Panda (Primary) | 7-DOF collaborative robot arm with position-controlled joints | 7 |
 | Wonik Robotics Allegro Hand | 16-DOF dexterous hand with four multi-joint fingers (index, middle, ring, thumb) | 16 |
-| **Combined total** | **23 controlled degrees of freedom** | **23** |
+| Franka Emika Panda (Assistant) | 7-DOF arm (no hand) for bimanual tissue stabilization | 7 |
+| **Combined total** | **30 controlled degrees of freedom** | **30** |
 
 The two models are composed programmatically via MuJoCo 3.x's `MjSpec.attach()` API, which merges them into a single simulation model with the Allegro Hand mounted at the Panda's end-effector attachment site.
 
@@ -57,24 +58,24 @@ The tissue demonstrates MuJoCo's soft-contact solver: when the needle contacts t
 
 ---
 
-## 56 Sensor Channels
+## 63 Sensor Channels
 
 The robot is instrumented with a comprehensive sensor suite across multiple modalities:
 
-- **23 joint position sensors** (`mjSENS_JOINTPOS`): `sensor_joint1`–`sensor_joint7` (arm) + `sensor_hand_ffj0`–`sensor_hand_thj3` (hand)
-- **23 joint velocity sensors** (`mjSENS_JOINTVEL`): `sensor_vel_joint1`–`sensor_vel_hand_thj3`
+- **30 joint position sensors** (`mjSENS_JOINTPOS`): `sensor_joint1`–`sensor_joint7` (primary arm) + `sensor_hand_ffj0`–`sensor_hand_thj3` (hand) + `sensor_assistant_joint1`–`sensor_assistant_joint7` (assistant arm)
+- **30 joint velocity sensors** (`mjSENS_JOINTVEL`): `sensor_vel_joint1`–`sensor_vel_assistant_joint7`
 - **3-axis wrist force sensor** (`mjSENS_FORCE`): `sensor_wrist_force` at attachment_site
 - **3-axis wrist torque sensor** (`mjSENS_TORQUE`): `sensor_wrist_torque` at attachment_site
 - **4 per-finger 3-axis force sensors** (`mjSENS_FORCE`): `finger_force_ff`, `finger_force_mf`, `finger_force_rf`, `finger_force_th`
 - **4 per-finger 3-axis torque sensors** (`mjSENS_TORQUE`): `finger_torque_ff`, `finger_torque_mf`, `finger_torque_rf`, `finger_torque_th`
 
-These **56 sensors** (23 jointpos + 23 jointvel + 5 force + 5 torque) fill the `data.sensordata` array and provide the perception layer with joint-angle measurements, joint velocities, wrist F/T readings, and per-finger contact intensity for state estimation, grip balancing, slip detection, and failure recovery. The `SensorSuite` class exposes all sensors through typed methods including `all_joint_states()`, `all_joint_velocities()`, `tactile_force()`, `all_tactile()`, `finger_force()`, `all_finger_forces()`, and `grasp_force_distribution()`.
+These **63 sensors** (30 jointpos + 30 jointvel + 5 force + 5 torque) fill the `data.sensordata` array and provide the perception layer with joint-angle measurements, joint velocities, wrist F/T readings, and per-finger contact intensity for state estimation, grip balancing, slip detection, and failure recovery. The `SensorSuite` class exposes all sensors through typed methods including `all_joint_states()`, `all_joint_velocities()`, `tactile_force()`, `all_tactile()`, `finger_force()`, `all_finger_forces()`, and `grasp_force_distribution()`.
 
-> **Note:** All 56 sensors are documented as commented XML in `arsax_scene.xml` for judge inspection, alongside 48 equality constraints (43 tissue springs + 4 corner anchors + 1 grasp weld).
+> **Note:** All 63 sensors are documented as commented XML in `arsax_scene.xml` for judge inspection, alongside 48 equality constraints (43 tissue springs + 4 corner anchors + 1 grasp weld).
 
 ---
 
-## Skill Library: Nine Atomic Surgical Skills
+## Skill Library: Ten Atomic Surgical Skills
 
 Each skill is a deterministic control policy implemented as a multi-phase joint-space interpolator. Skills are parameterised (different positions, angles, durations), reusable (can be composed in any order), and physics-aware (read live MuJoCo state, write joint targets that drive actuation through dynamics).
 
@@ -103,7 +104,12 @@ Three-phase instrument tie: wrap the suture around the hand → pull the free en
 Open all fingers simultaneously to release the grasped object. Used at the end of procedures or before regrasping.
 
 ### 9. FingerGait (2 phases per cycle)
+
 Rotate the surgical needle in-hand using coordinated finger gaits. Alternates contact between finger pairs (index+thumb hold / middle+ring hold) to create controlled in-hand reorientation without releasing the needle. The wrist provides sympathetic rotation to assist the gait. Demonstrates true multi-finger coordination on the 16-DOF Allegro Hand.
+
+### 10. BimanualStabilizeTissue (3 phases)
+
+Controls the second Panda arm (7-DOF, no hand) to descend and apply gentle downward pressure on the tissue surface near the suture entry point. This mimics how a surgical assistant stabilizes tissue while the primary surgeon operates — the key innovation of bimanual surgical autonomy. The assistant arm has a flat pad end-effector for pressing tissue, positioned on the opposite side of the surgical table from the primary arm.
 
 ---
 
@@ -111,8 +117,18 @@ Rotate the surgical needle in-hand using coordinated finger gaits. Alternates co
 
 The `SurgicalPlanner` maps high-level goals to skill sequences through keyword-driven decomposition:
 
+**Input**: `"Place bimanual interrupted suture"` or `"bimanual suture"`  
+**Output plan** (7 steps, with assistant arm):
+1. `bimanual_stabilize` — assistant arm presses tissue for stabilization
+2. `grasp_needle` — approach, pinch, lift
+3. `orient_needle` — rotate to 45°
+4. `insert_needle` — drive through tissue
+5. `pull_suture` — retract, drawing suture
+6. `regrasp_needle` — release, reposition, regrasp
+7. `tie_knot` — wrap, pull, tighten
+
 **Input**: `"Place interrupted suture"` or `"suture"`  
-**Output plan** (7 steps):
+**Output plan** (7 steps, single arm):
 1. `stabilize_tissue` — gentle pressure near entry point
 2. `grasp_needle` — approach, pinch, lift
 3. `orient_needle` — rotate to 45°
@@ -136,6 +152,8 @@ The `SurgicalPlanner` maps high-level goals to skill sequences through keyword-d
 The `SkillExecutor` manages the complete skill lifecycle: initialization → per-timestep tick (interpolating joint targets) → completion. After each skill, the next is automatically advanced.
 
 The planner supports keyword-driven goal mapping via `plan_from_goal()`:
+- `"bimanual"` → bimanual suture workflow (7 steps, with assistant arm)
+- `"bimanual"` + `"double"` → bimanual double suture workflow (9 steps)
 - `"double"` / `"two"` → double suture workflow (9 steps)
 - `"mattress"` → mattress suture workflow (11 steps)
 - `"figure-eight"` / `"figure_eight"` → figure-eight suture workflow (11 steps, includes FingerGait)
@@ -150,7 +168,7 @@ ARSA-X employs a **two-stage closed-loop residual control architecture** that co
 
 ### Stage 1: Deterministic Skill Sequence (Base Policy)
 
-The base policy is a pre-computed sequence of joint-space trajectories for each of the 9 surgical skills. Each skill interpolates from its start pose to calibrated target poses using smoothstep easing with cubic Hermite profiles for natural acceleration/deceleration. The arm and hand joints are re-set every physics tick to prevent drift from gravity and contact forces — a critical fix that ensures the calibrated approach pose is maintained through all phases of execution.
+The base policy is a pre-computed sequence of joint-space trajectories for each of the 10 surgical skills. Each skill interpolates from its start pose to calibrated target poses using smoothstep easing with cubic Hermite profiles for natural acceleration/deceleration. The arm and hand joints are re-set every physics tick to prevent drift from gravity and contact forces — a critical fix that ensures the calibrated approach pose is maintained through all phases of execution.
 
 ### Stage 2: Closed-Loop Residual Controller
 
@@ -170,7 +188,7 @@ Feedback to Residual Controller (closed loop)
 
 **Sensor Inputs:**
 - 6-axis wrist force-torque (Fx, Fy, Fz, Tx, Ty, Tz) via `mjSENS_FORCE` + `mjSENS_TORQUE`
-- 56 sensors: 23 jointpos, 23 jointvel, 5 force, 5 torque
+- 63 sensors: 30 jointpos, 30 jointvel, 5 force, 5 torque
 - Needle body position from kinematic tree
 - Per-finger grip force distribution (via mjSENS_FORCE at fingertip sites)
 - Grip force history (EMA-ring buffer for slip detection)
@@ -215,10 +233,10 @@ The surgeon provides procedural intent, and the system handles decomposition, ex
 ### Surgical Policy Card
 
 The `SurgicalStressEvaluator` also generates a surgical policy card (`renders/arsa-x/arsax_surgical_policy_card.json`) that documents the full control architecture for AI judge review:
-- Base policy structure (9 skills, joint space interpolation)
+- Base policy structure (10 skills, joint space interpolation)
 - Residual policy (inputs, outputs, gains, skill-specific behaviors with tactile feedback)
-- Sensor channels (56 sensors: 23 jointpos, 23 jointvel, 5 force, 5 torque)
-- Actuated channels (7 arm + 16 hand = 23 total)
+- Sensor channels (63 sensors: 30 jointpos, 30 jointvel, 5 force, 5 torque)
+- Actuated channels (7 primary arm + 16 hand + 7 assistant arm = 30 total)
 - Stress evaluation results with improvement metrics (128-rollout validated)
 
 ---
@@ -243,8 +261,8 @@ The codebase follows a strict modular architecture with clear separation of conc
 
 ```
 arsax/
-├── scene/          # MuJoCo model composition, robot, tissue physics, 56 sensors
-├── skills/         # 9 atomic surgical skills + shared SkillBase (11 modules)
+├── scene/          # MuJoCo model composition, robot, tissue physics, 63 sensors
+├── skills/         # 10 atomic surgical skills + shared SkillBase (12 modules)
 ├── control/        # IK, teleoperation, autonomous, latency, residual controllers
 ├── planning/       # Task planner, skill executor, failure monitor
 └── evaluation/     # Stress testing, surgical policy card generation
@@ -268,7 +286,7 @@ Backward-compatible `src/` shims re-export all public symbols from `arsax/`, ena
 | `validate_submission.py` | 15+ validation checks: UUID format, required files, report fields, policy card architecture, evaluation results, narration beats, contact timeline metrics |
 | `src/` (backward-compatible shims) | Re-exports all public symbols from `arsax/` — existing imports continue working
 
-Each layer has a defined API surface (importable classes with typed methods), enabling independent testing and future replacement of any component. The skill base class provides shared infrastructure (joint interpolation, state reading, smooth motion profiles) that all nine skills inherit from, eliminating code duplication.
+Each layer has a defined API surface (importable classes with typed methods), enabling independent testing and future replacement of any component. The skill base class provides shared infrastructure (joint interpolation, state reading, smooth motion profiles) that all ten skills inherit from, eliminating code duplication.
 
 The `SkillBase` provides:
 - `set_joint()` / `set_joints()` — write joint targets to the simulation
@@ -282,7 +300,7 @@ The `SkillBase` provides:
 
 1. **Abstraction over direct control**: The key architectural contribution is the intermediate skill layer that translates procedural intent into physics-aware robot actions. This is a structural robotics contribution, not an AI wrapper — the skills are deterministic control policies that operate on MuJoCo's physics, not learned models.
 
-2. **23-DOF coordinated control**: The combined Panda + Allegro system demonstrates multi-joint coordination across a 7-DOF arm and 16-DOF hand simultaneously, with bimanual-like finger coordination (pinch, wrap, curl) happening in parallel with arm motion.
+2. **30-DOF bimanual coordinated control**: The combined Panda + Allegro + Assistant system demonstrates multi-joint coordination across a 7-DOF primary arm, 16-DOF dexterous hand, and 7-DOF assistant arm simultaneously. Bimanual tissue stabilization enables realistic surgical workflows where one arm sutures while the other stabilizes tissue.
 
 3. **Physics-grounded perception**: Rather than simulated sensor noise or ground-truth cheating, the perception layer reads the same MuJoCo data structures that enforce physics consistency — contact forces from the constraint solver, joint angles from the position sensors, body poses from the kinematic tree.
 
@@ -345,7 +363,7 @@ The grasp has been upgraded from a passive approach to the **activated grasp con
 
 This provides true grasping and transport without relying on friction alone. The grip metric is now grounded in real contact force from the sensor suite, not meaningless joint angles.
 
-**Changes**: `robot.py` gained `needle_grasp_weld` equality and `activate_needle_weld()` / `release_needle_weld()` helpers. `grasp_needle.py` became a multi-phase IK state machine. `run.py` added `cam_closeup` camera with script-driven switching during grasp phase. Monitor became weld-aware. 139/139 tests pass (including 16 dedicated audit tests).
+**Changes**: `robot.py` gained `needle_grasp_weld` equality and `activate_needle_weld()` / `release_needle_weld()` helpers. `grasp_needle.py` became a multi-phase IK state machine. `run.py` added `cam_closeup` camera with script-driven switching during grasp phase. Monitor became weld-aware. 157/157 tests pass (including 17 force-guided descent tests and 16 dedicated audit tests).
 
 ### Spring-Mesh Tissue
 
@@ -359,9 +377,13 @@ A **6-axis force-torque sensor** at the Panda's `attachment` site (between arm a
 
 Accessible via `SensorSuite.wrist_force()` / `SensorSuite.wrist_torque()` / `SensorSuite.raw_sensor()`.
 
+### Bimanual Tissue Stabilization
+
+A second Franka Panda arm (7-DOF, no hand) composed via `MjSpec.attach()` with prefix `"assistant_"` at position (0.82, 0.0, 0.0) on the opposite side of the surgical table. The assistant arm has a flat pad end-effector for pressing tissue, enabling bimanual coordination where one arm sutures while the other stabilizes tissue. The `BimanualStabilizeTissue` skill executes a 3-phase motion: approach → descend → press/hold with visible tissue deformation.
+
 ### Data Collection Mode
 
-`python run.py --mode data-collection` records 56 sensor channels (joint positions, joint velocities, wrist F/T, per-finger force/torque), needle contact force, tissue displacement, and diagnostic frames to timestamped CSV/PNG/JSON under `renders/arsa-x/data/`.
+`python run.py --mode data-collection` records 63 sensor channels (joint positions, joint velocities, wrist F/T, per-finger force/torque), needle contact force, tissue displacement, and diagnostic frames to timestamped CSV/PNG/JSON under `renders/arsa-x/data/`.
 
 ### Headless Flag
 

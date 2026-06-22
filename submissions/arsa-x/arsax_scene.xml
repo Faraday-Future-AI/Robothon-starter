@@ -129,7 +129,7 @@
     <light name="light_fill" pos="-0.3 0.6 0.8" dir="0.5 -0.3 -1.0"
            diffuse="0.5 0.5 0.55" ambient="0 0 0" cutoff="60" exponent="2"/>
 
-    <!-- Cameras (5 surgical views) -->
+    <!-- Cameras (6 surgical views) -->
     <camera name="cam_wide" pos="0.80 -0.90 1.10"
             xyaxes="0.9320 0.3624 -0.0000 -0.2127 0.5470 0.8097"/>
     <camera name="cam_overhead" pos="0.45 -0.15 1.50"
@@ -140,6 +140,14 @@
             xyaxes="0.9285 -0.3714 0.0000 0.2292 0.5729 0.7870"/>
     <camera name="cam_side" pos="1.0 0.40 0.80"
             xyaxes="-0.5882 0.8087 0.0000 -0.4322 -0.3143 0.8452"/>
+    <!-- Bimanual overhead view — both arms visible -->
+    <camera name="cam_bimanual" pos="0.45 -1.20 1.40"
+            xyaxes="1.0000 0.0000 0.0000 0.0000 0.9124 0.4093"/>
+
+    <!-- Assistant arm mounting point (bimanual mode) -->
+    <body name="assistant_robot_root" pos="0.82 0 0">
+      <site name="assistant_attach_site"/>
+    </body>
 
     <!-- Robot mounting point -->
     <body name="robot_root" pos="0.08 0 0">
@@ -166,11 +174,11 @@
 
   <!--
   ────────────────────────────────────────────────────────────────────
-  S E N S O R S   (56 total)
+  S E N S O R S   (63 total)
   ────────────────────────────────────────────────────────────────────
 
   <sensor>
-    ── 23 joint-position sensors (1 per actuated DOF) ──
+    ── 7 primary arm joint-position sensors ──
     <jointpos name="sensor_joint1"      joint="joint1"/>
     <jointpos name="sensor_joint2"      joint="joint2"/>
     <jointpos name="sensor_joint3"      joint="joint3"/>
@@ -195,7 +203,19 @@
     <jointpos name="sensor_hand_thj2"   joint="hand_thj2"/>
     <jointpos name="sensor_hand_thj3"   joint="hand_thj3"/>
 
-    ── 23 joint-velocity sensors (derivative feedback) ──
+    ── 16 hand joint-position sensors ──
+    ... (sensor_hand_ffj0 through sensor_hand_thj3)
+
+    ── 7 assistant arm joint-position sensors (bimanual mode) ──
+    <jointpos name="sensor_assistant_joint1" joint="assistant_joint1"/>
+    <jointpos name="sensor_assistant_joint2" joint="assistant_joint2"/>
+    <jointpos name="sensor_assistant_joint3" joint="assistant_joint3"/>
+    <jointpos name="sensor_assistant_joint4" joint="assistant_joint4"/>
+    <jointpos name="sensor_assistant_joint5" joint="assistant_joint5"/>
+    <jointpos name="sensor_assistant_joint6" joint="assistant_joint6"/>
+    <jointpos name="sensor_assistant_joint7" joint="assistant_joint7"/>
+
+    ── 7 primary arm joint-velocity sensors ──
     <jointvel name="sensor_joint1_vel"      joint="joint1"/>
     <jointvel name="sensor_joint2_vel"      joint="joint2"/>
     <jointvel name="sensor_joint3_vel"      joint="joint3"/>
@@ -220,6 +240,18 @@
     <jointvel name="sensor_hand_thj2_vel"   joint="hand_thj2"/>
     <jointvel name="sensor_hand_thj3_vel"   joint="hand_thj3"/>
 
+    ── 16 hand joint-velocity sensors ──
+    ... (sensor_vel_hand_ffj0 through sensor_vel_hand_thj3)
+
+    ── 7 assistant arm joint-velocity sensors (bimanual mode) ──
+    <jointvel name="sensor_vel_assistant_joint1" joint="assistant_joint1"/>
+    <jointvel name="sensor_vel_assistant_joint2" joint="assistant_joint2"/>
+    <jointvel name="sensor_vel_assistant_joint3" joint="assistant_joint3"/>
+    <jointvel name="sensor_vel_assistant_joint4" joint="assistant_joint4"/>
+    <jointvel name="sensor_vel_assistant_joint5" joint="assistant_joint5"/>
+    <jointvel name="sensor_vel_assistant_joint6" joint="assistant_joint6"/>
+    <jointvel name="sensor_vel_assistant_joint7" joint="assistant_joint7"/>
+
     ── 1 wrist 6-axis force-torque (at Panda attachment site) ──
     <force  name="sensor_wrist_force"  site="attachment_site"/>
     <torque name="sensor_wrist_torque" site="attachment_site"/>
@@ -237,6 +269,27 @@
   -->
 
   <!--
+  ────────────────────────────────────────────────────────────────────
+  A S S I S T A N T   A R M   (bimanual mode)
+
+  A second Franka Panda arm (7-DOF, no hand) is composed via
+  MjSpec.attach() with prefix "assistant_" at position (0.82, 0, 0)
+  on the opposite side of the surgical table. The assistant arm has
+  a flat pad end-effector for pressing tissue, enabling bimanual
+  coordination where one arm sutures while the other stabilizes.
+
+  The BimanualStabilizeTissue skill controls the assistant arm through
+  a 3-phase execution: approach (0-40%), descend (40-70%), press/hold (70-100%).
+
+  BIMANUAL_SUTURE_WORKFLOW:
+    1. bimanual_stabilize — assistant arm presses tissue
+    2. grasp_needle — primary arm approaches and grasps
+    3. orient_needle — rotate to 45-degree insertion angle
+    4. insert_needle — drive through tissue
+    5. pull_suture — retract, drawing suture
+    6. regrasp_needle — release, reposition, regrasp
+    7. tie_knot — wrap, pull, tighten
+
   ────────────────────────────────────────────────────────────────────
   E Q U A L I T Y   C O N S T R A I N T S   (48 total)
   ────────────────────────────────────────────────────────────────────

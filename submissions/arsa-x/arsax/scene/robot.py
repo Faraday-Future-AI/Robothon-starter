@@ -60,6 +60,25 @@ HAND_KV = 0.0
 
 
 # ---------------------------------------------------------------------------
+# Assistant arm (second Panda for bimanual tissue stabilization)
+# ---------------------------------------------------------------------------
+
+ASSISTANT_PREFIX = "assistant_"
+ASSISTANT_PANDA_JOINTS = [f"{ASSISTANT_PREFIX}{j}" for j in PANDA_JOINTS]
+
+# Preset poses for the assistant arm
+ASSISTANT_HOME_POSE = {
+    "joint1": 0.0, "joint2": -0.60, "joint3": 0.0,
+    "joint4": -2.20, "joint5": -0.50, "joint6": 1.80, "joint7": 0.0,
+}
+
+ASSISTANT_TISSUE_PRESS_POSE = {
+    "joint1": 0.0, "joint2": -0.45, "joint3": 0.0,
+    "joint4": -2.50, "joint5": -0.55, "joint6": 2.00, "joint7": 0.0,
+}
+
+
+# ---------------------------------------------------------------------------
 # Utilities
 # ---------------------------------------------------------------------------
 
@@ -150,6 +169,63 @@ def release_needle_weld(model: mujoco.MjModel, data: mujoco.MjData) -> None:
 # Robot interface
 # ---------------------------------------------------------------------------
 
+class AssistantArm:
+    """Interface for the second Panda arm (no hand) used in bimanual procedures."""
+
+    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData):
+        self.model = model
+        self.data = data
+        self._joint_addrs: dict[str, int] = {}
+        self._actuator_map: dict[str, int] = {}
+
+        for jn in PANDA_JOINTS:
+            prefixed = f"{ASSISTANT_PREFIX}{jn}"
+            jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, prefixed)
+            if jid >= 0:
+                self._joint_addrs[jn] = int(model.jnt_qposadr[jid])
+
+        for i in range(model.nu):
+            act_jid = int(model.actuator_trnid[i][0])
+            jname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, act_jid)
+            if jname and jname.startswith(ASSISTANT_PREFIX):
+                short_name = jname[len(ASSISTANT_PREFIX):]
+                self._actuator_map[short_name] = i
+
+    @property
+    def available(self) -> bool:
+        """True if the assistant arm joints were found in the model."""
+        return len(self._actuator_map) > 0
+
+    def set_joint(self, name: str, value: float) -> None:
+        if name in self._actuator_map:
+            self.data.ctrl[self._actuator_map[name]] = float(value)
+        if name in self._joint_addrs:
+            self.data.qpos[self._joint_addrs[name]] = float(value)
+
+    def set_pose(self, joint_values: dict[str, float]) -> None:
+        for n, v in joint_values.items():
+            self.set_joint(n, v)
+
+    def set_home(self) -> None:
+        self.set_pose(ASSISTANT_HOME_POSE)
+
+    def set_tissue_press(self) -> None:
+        self.set_pose(ASSISTANT_TISSUE_PRESS_POSE)
+
+    def end_effector_pos(self) -> np.ndarray:
+        bid = mujoco.mj_name2id(
+            self.model, mujoco.mjtObj.mjOBJ_BODY, f"{ASSISTANT_PREFIX}attachment"
+        )
+        if bid < 0:
+            return np.zeros(3)
+        return self.data.xpos[bid].copy()
+
+    def get_joint(self, name: str) -> float:
+        if name in self._joint_addrs:
+            return float(self.data.qpos[self._joint_addrs[name]])
+        return 0.0
+
+
 class ARSALRobot:
     """High-level interface for the combined Panda + Allegro Hand robot."""
 
@@ -238,6 +314,42 @@ def _tune_hand_actuators(model: mujoco.MjModel) -> None:
             model.actuator_biasprm[i][0] = 0.0
             model.actuator_biasprm[i][1] = -HAND_KP
             model.actuator_biasprm[i][2] = -HAND_KV
+
+
+def attach_assistant_arm(spec: mujoco.MjSpec, wb: mujoco.MjsBody) -> None:
+    """Attach a second Panda arm (no hand) for bimanual tissue stabilization.
+
+    The assistant arm is positioned on the opposite side of the surgical table
+    from the primary arm.  It has a flat pad end-effector for pressing tissue,
+    enabling bimanual coordination during suturing procedures.
+    """
+    panda_xml = str((PANDA_DIR / "panda_nohand.xml").resolve())
+    assistant_spec = mujoco.MjSpec.from_file(panda_xml)
+
+    # Add a flat pad at the end-effector for tissue pressing
+    attach_body = assistant_spec.body("attachment")
+    if attach_body is not None:
+        # Names use bare names here — the attach() prefix "assistant_" will
+        # be prepended automatically, yielding "assistant_pad" etc.
+        attach_body.add_geom(
+            name="pad",
+            type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+            size=(0.025, 0.005),
+            pos=(0.0, 0.0, -0.02),
+            rgba=(0.6, 0.6, 0.65, 1.0),
+            contype=3, conaffinity=3, condim=3,
+            friction=(0.5, 0.01, 0.01),
+        )
+        attach_body.add_site(
+            name="pad_site",
+            pos=(0.0, 0.0, -0.03),
+            size=(0.005,),
+        )
+
+    # Create root body on the opposite side of the tissue
+    assistant_root = wb.add_body(name="assistant_robot_root", pos=(0.82, 0.0, 0.0))
+    assistant_root.add_site(name="assistant_attach_site")
+    spec.attach(assistant_spec, prefix=ASSISTANT_PREFIX, site=assistant_root.first_site())
 
 
 # ---------------------------------------------------------------------------
@@ -336,7 +448,7 @@ def _add_sensors(spec: mujoco.MjSpec, all_joints: list[str]) -> None:
 # ---------------------------------------------------------------------------
 
 
-def build_scene_model() -> mujoco.MjModel:
+def build_scene_model(bimanual: bool = False) -> mujoco.MjModel:
     """Build the complete surgical scene with robot, table, tissue, needle."""
     scene_spec = mujoco.MjSpec()
     scene_spec.option.timestep = 0.002
@@ -469,7 +581,17 @@ def build_scene_model() -> mujoco.MjModel:
     root.add_site(name="robot_attach_site")
     scene_spec.attach(panda_spec, prefix="", site=root.first_site())
 
-    _add_sensors(scene_spec, PANDA_JOINTS + ALLEGRO_JOINTS)
+    all_joints = list(PANDA_JOINTS + ALLEGRO_JOINTS)
+    if bimanual:
+        attach_assistant_arm(scene_spec, wb)
+        all_joints += ASSISTANT_PANDA_JOINTS
+        # Bimanual camera for overhead view of both arms
+        scene_spec.worldbody.add_camera(
+            name="cam_bimanual",
+            pos=(0.45, -1.20, 1.40),
+            xyaxes=_camera_xyaxes((0.45, -1.20, 1.40), (0.45, 0.0, 0.35)),
+        )
+    _add_sensors(scene_spec, all_joints)
 
     weld = scene_spec.add_equality()
     weld.name = NEEDLE_WELD_NAME
@@ -488,7 +610,7 @@ def build_scene_model() -> mujoco.MjModel:
     return model
 
 
-def build_scene_model_from_xml() -> mujoco.MjModel:
+def build_scene_model_from_xml(bimanual: bool = False) -> mujoco.MjModel:
     """Build the surgical scene from arsax_scene.xml + Python robot assembly."""
     scene_xml = _HERE / "arsax_scene.xml"
     if not scene_xml.exists():
@@ -557,7 +679,11 @@ def build_scene_model_from_xml() -> mujoco.MjModel:
         root_site = robot_root.first_site()
     scene_spec.attach(panda_spec, prefix="", site=root_site)
 
-    _add_sensors(scene_spec, PANDA_JOINTS + ALLEGRO_JOINTS)
+    all_joints = list(PANDA_JOINTS + ALLEGRO_JOINTS)
+    if bimanual:
+        attach_assistant_arm(scene_spec, wb)
+        all_joints += ASSISTANT_PANDA_JOINTS
+    _add_sensors(scene_spec, all_joints)
 
     weld = scene_spec.add_equality()
     weld.name = NEEDLE_WELD_NAME

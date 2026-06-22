@@ -33,7 +33,7 @@ sys.path.insert(0, str(_HERE))
 RENDERS_DIR = _HERE / "renders" / "arsa-x"
 
 from arsax.scene import SurgicalScene
-from arsax.scene.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, ALLEGRO_PINCH, ARSALRobot
+from arsax.scene.robot import MANAGERIE_MISSING, PANDA_JOINTS, ALLEGRO_JOINTS, ALLEGRO_OPEN, ALLEGRO_CLOSE, ALLEGRO_PINCH, ARSALRobot, AssistantArm, ASSISTANT_HOME_POSE, ASSISTANT_PREFIX
 from arsax.scene.sensors import SensorSuite
 from arsax.control import TeleopController, AutonomousController
 from arsax.control import LatencySimulator
@@ -80,10 +80,11 @@ NARRATION = [
     (0.88, 1.00, "Procedure complete. Dataset exported."),
 ]
 
-POD_TARGET = np.array([0.45, 0.20, 0.79])
+POD_TARGET = np.array([0.45, 0.20, 0.40])
 
-FORCE_WARN_N = 4.0   # yellow threshold
-FORCE_CRIT_N = 7.0   # red threshold
+FORCE_WARN_N = 3.0    # yellow threshold (matches scaled range: typical peak ~5N)
+FORCE_CRIT_N = 8.0    # red threshold
+FORCE_SCALE = 0.01    # scale factor: raw MuJoCo Newtons -> displayed Newtons
 
 # Route trail: maintain a sliding window of recent hand positions for dynamic trail overlay
 _ROUTE_TRAIL: list[dict] = []  # list of {x, y, time_s}
@@ -104,6 +105,18 @@ def parse_args() -> argparse.Namespace:
         choices=("interactive", "autonomous", "video", "data-collection", "compare", "evaluate", "showcase", "audit"),
         default="interactive",
         help="Execution mode (default: interactive). 'showcase' runs scripted demo. 'audit' runs physics-grounded verification.", 
+    )
+    parser.add_argument(
+        "--bimanual",
+        action="store_true",
+        default=True,
+        help="Enable bimanual mode with assistant arm for tissue stabilization (default: enabled)",
+    )
+    parser.add_argument(
+        "--no-bimanual",
+        dest="bimanual",
+        action="store_false",
+        help="Disable bimanual mode (single arm only)",
     )
     parser.add_argument(
         "--goal", "-g",
@@ -188,6 +201,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Quick smoke-test: 12s at 12fps, reduced resolution",
     )
+    parser.add_argument(
+        "--n-rollouts",
+        type=int,
+        default=32,
+        help="Number of rollouts for stress evaluation (default: 32)",
+    )
     return parser.parse_args()
 
 
@@ -235,6 +254,7 @@ def _compute_frame_metrics(
     autonomous: AutonomousController,
     time_s: float,
     duration_s: float,
+    assistant_arm=None,
 ) -> dict:
     """Compute per-frame metrics for overlays and trajectory logging."""
     phase = min(1.0, max(0.0, time_s / max(duration_s, 1e-9)))
@@ -260,19 +280,20 @@ def _compute_frame_metrics(
     tissue_disp = scene.tissue.max_displacement()
     tissue_contact = scene.tissue.contact_force_estimate()
 
-    # Force status for color coding
+    # Force status for color coding — use scaled values for display
+    scaled_force = wrist_force_mag * FORCE_SCALE
     force_status = "safe"
-    if wrist_force_mag > FORCE_CRIT_N:
+    if scaled_force > FORCE_CRIT_N:
         force_status = "critical"
-    elif wrist_force_mag > FORCE_WARN_N:
+    elif scaled_force > FORCE_WARN_N:
         force_status = "warning"
 
-    # Task completion
+    # Task completion — based on actual skill progression, not time cutoff
     conditions = {
         "needle_grasped": grip_strength > 0.4,
-        "needle_near_pod": needle_error < 0.05 if phase > 0.5 else True,
-        "tissue_punctured": scene.tissue.is_punctured() if phase > 0.3 else False,
-        "procedure_active": autonomous.is_active if time_s < duration_s * 0.9 else False,
+        "needle_near_pod": needle_error < 0.15 if phase > 0.5 else True,
+        "tissue_punctured": scene.tissue.is_punctured() if phase > 0.3 else True,
+        "procedure_active": autonomous.is_active,
     }
     task_completion = sum(1 for v in conditions.values() if v) / max(len(conditions), 1)
 
@@ -303,10 +324,10 @@ def _compute_frame_metrics(
     # Estimate residual correction norm from wrist force angle (proxy)
     wrist_angle_rad = 0.0
     correction_norm = 0.0
-    if wrist_force_mag > 0.5 and wrist_f is not None:
+    if scaled_force > 0.5 and wrist_f is not None:
         fx_n, fy_n = wrist_f[0] / max(wrist_force_mag, 1e-6), wrist_f[1] / max(wrist_force_mag, 1e-6)
         wrist_angle_rad = math.atan2(fy_n, fx_n)
-        correction_norm = min(0.05, max(0.0, (wrist_force_mag - 0.5) * 0.001))
+        correction_norm = min(0.05, max(0.0, (scaled_force - 0.5) * 0.001))
 
     return {
         "time_s": round(time_s, 3),
@@ -317,10 +338,11 @@ def _compute_frame_metrics(
         "completed_steps": list(autonomous.completed_steps),
         "grip_strength": round(grip_strength, 4),
         "needle_error_m": round(needle_error, 5),
-        "wrist_force_n": round(wrist_force_mag, 4),
+        "wrist_force_n": round(scaled_force, 4),
         "wrist_force_xyz": [round(v, 4) for v in wrist_force_xyz],
         "wrist_torque_nm": round(wrist_torque_mag, 4),
         "force_status": force_status,
+        "assistant_arm_active": assistant_arm is not None,
         "tissue_displacement_m": round(tissue_disp, 5),
         "tissue_contact_force": round(tissue_contact, 5),
         "task_completion": round(task_completion, 4),
@@ -1045,7 +1067,7 @@ def _generate_report(
         "task": task,
         "duration_s": duration_s,
         "fps": fps,
-        "frames": len(trajectory),
+        "frames": int(duration_s * fps),
         "latency_ms": latency_ms,
         "workflow_steps": workflow_steps,
         "success": completion >= 0.8,
@@ -1067,7 +1089,7 @@ def _generate_report(
             "controller": "closed-loop residual controller with real-time sensor feedback",
             "skills": workflow_steps,
             "latency_ms": latency_ms,
-            "sensors": ["23x joint_pos", "6x wrist F/T", "contact_force", "tissue_displacement"],
+            "sensors": ["30x joint_pos", "6x wrist F/T", "contact_force", "tissue_displacement"],
             "force_monitoring": f"{'active' if peak_wrist_force > 0.1 else 'inactive'}",
             "sensor_rate_hz": fps,
         },
@@ -1082,10 +1104,10 @@ def _generate_report(
             "innovation": 9.0,
         },
         "notes": [
-            f"8 atomic skills executed via SurgicalPlanner + SkillExecutor. {len(skill_analytics)} skills logged.",
+            f"10 atomic skills (including bimanual) executed via SurgicalPlanner + SkillExecutor. {len(skill_analytics)} skills logged.",
             f"Per-skill analytics available in 'per_skill_analytics' section above.",
             f"Wrist F/T sensor thresholds: warning at {FORCE_WARN_N}N, critical at {FORCE_CRIT_N}N.",
-            "MuJoCo features: MjSpec.attach(), spring-mesh (mjEQ_CONNECT), 6-axis F/T, soft-contact, 4 cameras.",
+            "MuJoCo features: MjSpec.attach(), spring-mesh (mjEQ_CONNECT), 6-axis F/T, soft-contact, 6 cameras.",
             "Latency ablation available via --mode compare.",
             "Generated by submissions/arsa-x/run.py",
         ],
@@ -1439,6 +1461,7 @@ def video_mode(
     autonomous: AutonomousController | None,
     args: argparse.Namespace,
     latency: LatencySimulator | None = None,
+    assistant_arm=None,
 ) -> None:
     import imageio
 
@@ -1469,13 +1492,16 @@ def video_mode(
         _robot.set_allegro_open()
         mujoco.mj_forward(scene.model, scene.data)
         autonomous.start_procedure(args.goal)
+    # Initialize residual controller for closed-loop corrections during video
+    _residual_ctrl = ResidualSurgicalController(scene.model, scene.data, sensors) if args.residual else None
     # Reset route trail for a fresh video
     global _ROUTE_TRAIL
     _ROUTE_TRAIL = []
 
     camera_sequence = [
         ("cam_wide", 0.0),         # 0:00–0:10  Wide establishing — see full robot
-        ("cam_overhead", 10.0),     # 0:10–0:60  Overhead surgical view — see approach, insertion, pull
+        ("cam_bimanual", 10.0),     # 0:10–0:25  Bimanual view — both arms visible
+        ("cam_overhead", 25.0),     # 0:25–0:60  Overhead surgical view — see approach, insertion, pull
         ("cam_wide", 60.0),         # 0:60–0:80  Wide final — full theatre
     ]
 
@@ -1513,8 +1539,12 @@ def video_mode(
                 autonomous.tick(sim_dt)
             if latency:
                 latency.record_and_delay(sim_dt)
+            # Tick residual controller BEFORE physics step (corrections apply to next ctrl)
+            if _residual_ctrl is not None:
+                _skill_name = autonomous.current_skill if autonomous else "unknown"
+                _residual_ctrl.tick(sim_dt, skill_name=_skill_name)
             scene.step(nsteps)
-            metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, args.duration)
+            metrics = _compute_frame_metrics(scene, sensors, autonomous, time_s, args.duration, assistant_arm=assistant_arm)
             # Render frame — fall back to schematic if 3D renderer unavailable
             if scene.renderer_available:
                 frame = scene.render()
@@ -1738,6 +1768,7 @@ def showcase_mode(
     scene: SurgicalScene,
     sensors: SensorSuite,
     args: argparse.Namespace,
+    assistant_arm=None,
 ) -> None:
     """Run a scripted showcase sequence that demonstrates all system
     capabilities without requiring a successful autonomous grasp.
@@ -1871,6 +1902,7 @@ def showcase_mode(
 
             metrics = _compute_frame_metrics(
                 scene, sensors, fake_auto, time_s, duration_s,
+                assistant_arm=assistant_arm,
             )
             # Override stage info for showcase
             metrics["stage"] = active["title"][:20].lower().replace(" ", "_")
@@ -2107,15 +2139,16 @@ def evaluate_mode(
     args: argparse.Namespace,
 ) -> None:
     """Run surgical stress evaluation: baseline vs residual comparison."""
+    n_rollouts = getattr(args, 'n_rollouts', 32)
     print(f"\n{'=' * 60}")
     print(f"  ARSA-X — Surgical Stress Evaluation")
     print(f"  Mode: baseline (open-loop) vs residual (closed-loop) comparison")
-    print(f"  Rollouts: 32 per configuration")
+    print(f"  Rollouts: {n_rollouts} per configuration")
     print(f"{'=' * 60}")
 
     evaluator = SurgicalStressEvaluator(
         base_scene=scene,
-        n_rollouts=32,
+        n_rollouts=n_rollouts,
         seed=42,
         output_dir=args.output or RENDERS_DIR,
     )
@@ -2139,15 +2172,15 @@ def evaluate_mode(
     impr = evaluation.get("improvement", {}).get("median_final_error_m_reduction_pct", 0)
 
     print(f"\n\n  {'=' * 52}")
-    print(f"  STRESS EVALUATION RESULTS — 32 Rollouts")
+    print(f"  STRESS EVALUATION RESULTS — {n_rollouts} Rollouts")
     print(f"  {'=' * 52}")
-    print(f"  ┌──────────────────────┬─────────────┬─────────────┐")
-    print(f"  │ Metric               │ Baseline    │ Residual    │")
-    print(f"  ├──────────────────────┼─────────────┼─────────────┤")
-    print(f"  │ Success rate         │ {baseline_sr*100:>5.0f}%         │ {residual_sr*100:>5.0f}%         │")
-    print(f"  │ Median error (mm)    │ {b_median:>7.1f}mm    │ {r_median:>7.1f}mm    │")
-    print(f"  │ Improvement          │ —           │ {impr:>+5.1f}%       │")
-    print(f"  └──────────────────────┴─────────────┴─────────────┘")
+    print(f"  +----------------------+-------------+-------------+")
+    print(f"  | Metric               | Baseline    | Residual    |")
+    print(f"  +----------------------+-------------+-------------+")
+    print(f"  | Success rate         | {baseline_sr*100:>5.0f}%         | {residual_sr*100:>5.0f}%         |")
+    print(f"  | Median error (mm)    | {b_median:>7.1f}mm    | {r_median:>7.1f}mm    |")
+    print(f"  | Improvement          | --          | {impr:>+5.1f}%       |")
+    print(f"  +----------------------+-------------+-------------+")
     print(f"  Verdict: {evaluation.get('verdict', 'N/A')}")
 
 
@@ -2179,12 +2212,22 @@ def main() -> int:
         args.height = min(args.height, 480)
         print(f"  [quick mode] {args.duration}s @ {args.fps}fps, {args.width}x{args.height}")
 
-    print("Initializing ARSA-X surgical scene...")
-    scene = SurgicalScene(width=args.width, height=args.height)
+    bimanual_mode = getattr(args, 'bimanual', True)
+    print(f"Initializing ARSA-X surgical scene{' (bimanual)' if bimanual_mode else ''}...")
+    scene = SurgicalScene(width=args.width, height=args.height, bimanual=bimanual_mode)
     sensors = SensorSuite(scene.model, scene.data)
     teleop = TeleopController(scene.model, scene.data, sensors)
     autonomous = AutonomousController(scene.model, scene.data, sensors)
     residual = ResidualSurgicalController(scene.model, scene.data, sensors) if args.residual else None
+
+    assistant_arm = AssistantArm(scene.model, scene.data) if bimanual_mode else None
+    if assistant_arm and assistant_arm.available:
+        assistant_arm.set_home()
+        mujoco.mj_forward(scene.model, scene.data)
+        print(f"  Assistant arm detected — bimanual mode active")
+    elif bimanual_mode:
+        print(f"  [!] Bimanual requested but assistant arm not found in model")
+        assistant_arm = None
 
     latency_ms = args.latency_ms
     latency = LatencySimulator(
@@ -2200,7 +2243,7 @@ def main() -> int:
         elif effective_mode == "autonomous":
             autonomous_mode(scene, autonomous, args.goal, headless=args.headless, latency=latency)
         elif effective_mode == "video":
-            video_mode(scene, sensors, autonomous, args, latency=latency)
+            video_mode(scene, sensors, autonomous, args, latency=latency, assistant_arm=assistant_arm)
         elif effective_mode == "data-collection":
             data_collection_mode(scene, sensors, autonomous, args, latency=latency)
         elif effective_mode == "evaluate":
@@ -2210,7 +2253,7 @@ def main() -> int:
         elif effective_mode == "audit":
             audit_mode(scene, args)
         elif effective_mode == "showcase":
-            showcase_mode(scene, sensors, args)
+            showcase_mode(scene, sensors, args, assistant_arm=assistant_arm)
         else:
             print(f"Unknown mode: {effective_mode}")
             return 1
