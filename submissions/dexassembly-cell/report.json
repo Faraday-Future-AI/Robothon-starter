@@ -1,0 +1,87 @@
+{
+  "n_tasks": 6,
+  "n_success": 6,
+  "success_rate": 1.0,
+  "score_0_100": 100.0,
+  "sim_time_s": 52.15,
+  "wall_time_s": 662.8,
+  "tasks": [
+    {
+      "name": "part_red",
+      "kind": "sort",
+      "success": "True",
+      "detail": {
+        "placement_err_m": 0.0153,
+        "final_z": 0.0359,
+        "hold_grip_N": 28.64,
+        "recoveries": 0
+      }
+    },
+    {
+      "name": "part_green",
+      "kind": "sort",
+      "success": "True",
+      "detail": {
+        "placement_err_m": 0.0476,
+        "final_z": 0.0359,
+        "hold_grip_N": 23.22,
+        "recoveries": 0
+      }
+    },
+    {
+      "name": "inspect_sort_part_blue",
+      "kind": "inspect_sort",
+      "success": "True",
+      "detail": {
+        "inspected": true,
+        "placement_err_m": 0.0477,
+        "recoveries": 0
+      }
+    },
+    {
+      "name": "inspect_button",
+      "kind": "button",
+      "success": true,
+      "detail": {
+        "press_depth_mm": 18.73
+      }
+    },
+    {
+      "name": "cable_inspect",
+      "kind": "cable",
+      "success": true,
+      "detail": {
+        "max_deflection_mm": 86.7,
+        "peak_wrist_load_N": 361.5
+      }
+    },
+    {
+      "name": "tool_use",
+      "kind": "tool_use",
+      "success": true,
+      "detail": {
+        "tool_lifted": true,
+        "probe_press_mm": 10.31,
+        "hold_grip_N": 28.07
+      }
+    }
+  ],
+  "narration_srt": "C:\\Users\\Tekena\\Documents\\learning\\Robothon-starter\\submissions\\dexassembly-cell\\outputs\\narration.srt",
+  "video": "C:\\Users\\Tekena\\Documents\\learning\\Robothon-starter\\submissions\\dexassembly-cell\\outputs\\dexassembly_demo.mp4",
+  "dataset": {
+    "n_samples": 2508,
+    "sample_hz": 50.0,
+    "image_hz": 3.0,
+    "n_images": 152,
+    "nq": 56,
+    "nv": 52,
+    "nu": 20,
+    "fields": {
+      "qpos": "generalized positions (gantry, hand, free objects)",
+      "qvel": "generalized velocities",
+      "ctrl": "commanded actuator targets (4 gantry + 16 hand)",
+      "grip_forces": "fingertip touch-sensor forces [index, middle, ring, thumb] (N)",
+      "ncon": "active contact count"
+    }
+  }
+}
