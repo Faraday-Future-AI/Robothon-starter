@@ -304,7 +304,7 @@ def validate_narration() -> None:
         "Stabilizing tissue",
         "Grasping",
         "Orienting",
-        "Driving needle",
+        "Inserting needle",
         "Pulling suture",
         "Tying surgical knot",
     ]
