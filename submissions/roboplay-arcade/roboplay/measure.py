@@ -59,6 +59,16 @@ def touch(model, data) -> tuple:
     return tuple(out)
 
 
+def wrist_ft(model, data) -> tuple:
+    """Wrist force-torque sensor: (|force| N, |torque| N·m) at the gripper mount."""
+    out = []
+    for nm in ("wrist_force", "wrist_torque"):
+        sid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SENSOR, nm)
+        a = model.sensor_adr[sid]
+        out.append(float(np.linalg.norm(data.sensordata[a:a + 3])))
+    return tuple(out)
+
+
 def settle(model, data, max_ticks=400, substeps=10, speed_tol=0.02):
     """Step until everything is (nearly) at rest, so props start from a stable state."""
     for _ in range(max_ticks):

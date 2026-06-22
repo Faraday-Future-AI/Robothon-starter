@@ -76,11 +76,17 @@ def play(robot: Robot, ctx) -> dict:
         down.append(tilt >= DOWN_TILT or moved > 0.05)
     n_down = int(sum(down))
     ball = M.body_pos(m, d, "ball")
+    # Honest telemetry: forward travel down the lane (+x) only, and only while the ball is
+    # still on the table. A ball knocked backward or off the end would otherwise log a
+    # nonsensical large negative distance next to a high pin count.
+    on_lane = bool(ball[2] > scene.TABLE_H - 0.04)
+    fwd_mm = (ball[0] - ball0[0]) * 1000.0
     return {
         "n_pins": len(pins),
         "pins_down": n_down,
         "strike": n_down == len(pins),
-        "ball_travel_mm": round((ball[0] - ball0[0]) * 1000, 1),
+        "ball_travel_mm": round(max(0.0, fwd_mm), 1) if on_lane else 0.0,
+        "ball_on_lane": on_lane,
     }
 
 

@@ -6,26 +6,53 @@ Registration UUID: `ef1f045d-03ae-4a86-bcc6-be32560cf7ce`
 
 > The same UUID is in `submissions/roboplay-arcade/registration.json`.
 
-> **This PR supersedes #183 (same UUID).** v2 adds fingertip touch + wrist force/torque sensors and grasp-force telemetry (3.5 N, from `mj_contactForce`), an explicit closed-loop-vs-open-loop ablation, and gameplay stills + a GIF embedded in the README so the robot is visible without running anything.
+> **This PR supersedes #183 (same UUID).** v3 adds a fifth game — **Don't Crush It**, a closed-loop
+> **grip-force** task built on a new force regulator (`Robot.grip_to_force`) that tracks the measured
+> `mj_contactForce`. Its headline is a **same-object crush ablation** (controlled grip handles the
+> glass intact at 2.18 N; a blind slam cracks it at 3.67 N), plus an active **wrist force/torque**
+> disturbance-rejection trial, a `tests/` suite, a `validate_submission.py` honesty auditor, per-seed
+> benchmark variance, and crush-vs-save / force-vs-time figures embedded in the README.
 
 ## Project Summary
 
 - **Project name**: RoboPlay Arcade
-- **Robot platform**: Franka Emika Panda (7-DOF arm + parallel gripper) with **fingertip touch + wrist force/torque sensors added in code** (vendored XML untouched), MuJoCo, from `mujoco_menagerie`
-- **Task goal**: One Franka Panda autonomously plays — and self-scores at — four tabletop physics games (Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking). Each game has a clear win condition and every score is measured from the running simulation.
-- **Technical approach**: Programmatic MjSpec scene building (props per game, vendored robot XML untouched) + damped-least-squares IK (`mj_jacSite`) + closed-loop motion primitives (measured-tilt domino tip, momentum swipe, visual-servo stacking with drift compensation). **Tactile force read from the contact stream**; all scores from `mj_step` / `mj_contactForce` / sensors / body poses — nothing scripted or teleported (the official examples animate `qpos` with `smoothstep`; this runs real physics).
-- **Core features**: 4 games on one arm with measured win conditions; **tactile grasp-force telemetry (3.5 N) + touch/force sensors**; a **closed-vs-open-loop ablation** (stacking 100%→80%, putt-sink 70%→40% blind); a 40-trial deterministic-seed benchmark; a (state, action) trajectory export; **gameplay stills + GIF embedded in the README**; a narrated demo video — all produced by the code.
-- **Highlights**: 93.5 / 100 overall, 92% win across 40 trials; one tap cascades 100% of the domino row; grasp force 3.5 N (1.8 N/fingertip); closed-loop beats open-loop on the ablation; full benchmark + ablation in ~80 s on CPU (no GPU).
-- **Current limitations**: bowling/mini-golf use a fixed calibrated stroke and vary the aim (not stroke distance); stacking uses wide flat tiles to stay in reach; the parallel-jaw gripper means dexterity is pick-place + aimed contact, not in-hand manipulation.
-- **Future improvements**: modulate stroke energy to a measured target distance; a 5th projectile game (basketball); learn stroke/placement from the exported (state, action) rollouts; cube towers via re-grasping.
+- **Robot platform**: Franka Emika Panda (7-DOF arm + parallel gripper) with **fingertip touch + wrist
+  force/torque sensors added in code** (vendored XML untouched, hash-checked), MuJoCo, from
+  `mujoco_menagerie`.
+- **Task goal**: One Franka Panda autonomously plays — and self-scores at — five tabletop physics games
+  (Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking, **Don't Crush It**). Each has a clear
+  win condition and every score is measured from the running simulation.
+- **Technical approach**: Programmatic MjSpec scene building (vendored robot XML untouched) +
+  damped-least-squares IK (`mj_jacSite`) + closed-loop primitives — measured-tilt domino tip, momentum
+  swipe, visual-servo stacking, and a **closed-loop grip-FORCE regulator** on `mj_contactForce`. All
+  scores from `mj_step` / `mj_contactForce` / sensors / body poses — nothing scripted or teleported
+  (the official examples animate `qpos` with `smoothstep`; this runs real physics, and
+  `validate_submission.py` scans the games to prove no prop is teleported).
+- **Core features**: 5 games on one arm with measured win conditions; **closed-loop grip-force control**;
+  a **same-object crush ablation** (intact vs cracked); **wrist-F/T disturbance rejection**; a 50-trial
+  deterministic-seed benchmark with per-seed variance; a (state, action) trajectory export; a `tests/`
+  suite + self-audit; gameplay montage, looping GIF, crush-vs-save figure and force-vs-time plot
+  embedded in the README; a narrated demo video — all produced by the code.
+- **Highlights**: 92.6 / 100 overall, 94 % win across 50 trials; crush ablation **10/10 intact
+  (2.18 N) vs 0/10 (3.67 N) blind**; closed-loop beats open-loop on three games; tests 4/4 and audit
+  13/13; full benchmark + ablation in ~2 min on CPU (no GPU).
+- **Current limitations**: bowling/mini-golf use a fixed calibrated stroke and vary the aim; stacking
+  uses wide flat tiles to stay in reach; "Don't Crush It" is pick-hold-place (a long lateral carry of a
+  rigid block would need grip-force spikes past the fragile budget); the parallel jaw means dexterity is
+  force-regulated grasping + aimed contact, not in-hand manipulation.
+- **Future improvements**: modulate stroke energy to a measured target distance; a soft/deformable
+  fragile object (MuJoCo flex) so the crush is visible; learn stroke/placement/grip-force from the
+  exported rollouts; cube towers via re-grasping.
 
 ## How to Run
 
 ```bash
 pip install -r requirements.txt
-python run.py            # full 40-trial benchmark -> results/benchmark.{json,csv}
-python run.py --collect  # (state, action) trajectories -> results/trajectories/
-python run.py --demo     # arcade demo video -> results/demo.mp4
+python run.py                  # full 50-trial benchmark -> results/benchmark.{json,csv}
+python run.py --collect        # (state, action) trajectories -> results/trajectories/
+python run.py --demo           # arcade demo video -> results/demo.mp4
+python tests/test_force_control.py     # force-control test suite (4/4)
+python validate_submission.py          # honesty / reproducibility self-audit (13/13)
 ```
 
 Pure CPU, no GPU. Outputs are committed under `results/`.

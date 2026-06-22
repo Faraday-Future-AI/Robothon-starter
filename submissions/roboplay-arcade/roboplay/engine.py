@@ -15,7 +15,7 @@ from dataclasses import dataclass, field, asdict
 import importlib
 import numpy as np
 
-GAMES = ["dominoes", "bowling", "minigolf", "stacking"]
+GAMES = ["dominoes", "bowling", "minigolf", "stacking", "eggcrane"]
 
 
 @dataclass

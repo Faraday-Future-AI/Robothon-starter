@@ -1,16 +1,18 @@
 {
   "summary": {
-    "n_games": 4,
-    "n_trials": 40,
-    "overall_mean_points": 93.5,
-    "overall_success_rate": 0.925,
+    "n_games": 5,
+    "n_trials": 50,
+    "overall_mean_points": 92.6,
+    "overall_success_rate": 0.94,
     "per_game": {
       "dominoes": {
         "title": "Domino Topple",
         "n_trials": 10,
         "success_rate": 1.0,
         "mean_points": 100.0,
+        "std_points": 0.0,
         "mean_score01": 1.0,
+        "std_score01": 0.0,
         "headline": "mean 100% of the row toppled by one tap"
       },
       "bowling": {
@@ -18,7 +20,9 @@
         "n_trials": 10,
         "success_rate": 1.0,
         "mean_points": 82.0,
+        "std_points": 9.8,
         "mean_score01": 0.82,
+        "std_score01": 0.098,
         "headline": "mean 8.2/10 pins, 2/10 strikes"
       },
       "minigolf": {
@@ -26,7 +30,9 @@
         "n_trials": 10,
         "success_rate": 0.7,
         "mean_points": 91.8,
+        "std_points": 12.5,
         "mean_score01": 0.918,
+        "std_score01": 0.126,
         "headline": "7/10 sunk, mean 22 mm from the cup"
       },
       "stacking": {
@@ -34,8 +40,20 @@
         "n_trials": 10,
         "success_rate": 1.0,
         "mean_points": 100.0,
+        "std_points": 0.0,
         "mean_score01": 1.0,
+        "std_score01": 0.0,
         "headline": "mean tower 4.0 tiles, grip 3.5 N (tactile)"
+      },
+      "eggcrane": {
+        "title": "Don't Crush It",
+        "n_trials": 10,
+        "success_rate": 1.0,
+        "mean_points": 89.2,
+        "std_points": 1.2,
+        "mean_score01": 0.891,
+        "std_score01": 0.012,
+        "headline": "10/10 handled intact, peak 2.2 N (< 3.0 N budget)"
       }
     },
     "ablation": {
@@ -45,9 +63,17 @@
       },
       "stacking": {
         "closed_loop_success": 1.0,
-        "open_loop_success": 0.8
+        "open_loop_success": 0.8,
+        "closed_loop_peak_grip_N": 3.54,
+        "open_loop_peak_grip_N": 3.54
       },
-      "note": "closed-loop = measured feedback (visual-servo / aim-at-cup); open-loop = blind"
+      "eggcrane": {
+        "closed_loop_success": 1.0,
+        "open_loop_success": 0.0,
+        "closed_loop_peak_grip_N": 2.18,
+        "open_loop_peak_grip_N": 3.67
+      },
+      "note": "closed-loop = measured feedback (visual-servo / aim-at-cup / force-regulated grip); open-loop = blind. Egg-crane: closed grip stays under the fragile force budget, blind slam cracks the glass."
     }
   },
   "trials": [
@@ -310,7 +336,8 @@
         "n_pins": 10,
         "pins_down": 8,
         "strike": false,
-        "ball_travel_mm": 144.2
+        "ball_travel_mm": 144.2,
+        "ball_on_lane": true
       }
     },
     {
@@ -325,7 +352,8 @@
         "n_pins": 10,
         "pins_down": 7,
         "strike": false,
-        "ball_travel_mm": -1068.1
+        "ball_travel_mm": 0.0,
+        "ball_on_lane": false
       }
     },
     {
@@ -340,7 +368,8 @@
         "n_pins": 10,
         "pins_down": 8,
         "strike": false,
-        "ball_travel_mm": 196.4
+        "ball_travel_mm": 196.4,
+        "ball_on_lane": true
       }
     },
     {
@@ -355,7 +384,8 @@
         "n_pins": 10,
         "pins_down": 8,
         "strike": false,
-        "ball_travel_mm": 195.4
+        "ball_travel_mm": 195.4,
+        "ball_on_lane": true
       }
     },
     {
@@ -370,7 +400,8 @@
         "n_pins": 10,
         "pins_down": 7,
         "strike": false,
-        "ball_travel_mm": 176.8
+        "ball_travel_mm": 176.8,
+        "ball_on_lane": true
       }
     },
     {
@@ -385,7 +416,8 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 186.5
+        "ball_travel_mm": 186.5,
+        "ball_on_lane": true
       }
     },
     {
@@ -400,7 +432,8 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 230.5
+        "ball_travel_mm": 230.5,
+        "ball_on_lane": true
       }
     },
     {
@@ -415,7 +448,8 @@
         "n_pins": 10,
         "pins_down": 8,
         "strike": false,
-        "ball_travel_mm": 235.3
+        "ball_travel_mm": 235.3,
+        "ball_on_lane": true
       }
     },
     {
@@ -430,7 +464,8 @@
         "n_pins": 10,
         "pins_down": 8,
         "strike": false,
-        "ball_travel_mm": -1266.5
+        "ball_travel_mm": 0.0,
+        "ball_on_lane": false
       }
     },
     {
@@ -445,7 +480,8 @@
         "n_pins": 10,
         "pins_down": 8,
         "strike": false,
-        "ball_travel_mm": 250.3
+        "ball_travel_mm": 250.3,
+        "ball_on_lane": true
       }
     },
     {
@@ -746,6 +782,246 @@
         "tower_height_mm": 88.0,
         "peak_grip_N": 3.54,
         "fingertip_touch_N": 1.77
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 0,
+      "score01": 0.906,
+      "points": 91,
+      "success": true,
+      "detail": "handled INTACT: peak 1.88 N (1.12 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 1.88,
+        "force_budget_N": 3.0,
+        "margin_N": 1.12,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.68,
+        "grasp_rmse_N": 0.055,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 1,
+      "score01": 0.889,
+      "points": 89,
+      "success": true,
+      "detail": "handled INTACT: peak 2.21 N (0.79 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 2.21,
+        "force_budget_N": 3.0,
+        "margin_N": 0.79,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.46,
+        "grasp_rmse_N": 0.073,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 2,
+      "score01": 0.895,
+      "points": 90,
+      "success": true,
+      "detail": "handled INTACT: peak 2.09 N (0.91 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 2.09,
+        "force_budget_N": 3.0,
+        "margin_N": 0.91,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.0,
+        "grasp_rmse_N": 0.053,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 3,
+      "score01": 0.877,
+      "points": 88,
+      "success": true,
+      "detail": "handled INTACT: peak 2.46 N (0.54 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.51,
+        "peak_grip_N": 2.46,
+        "force_budget_N": 3.0,
+        "margin_N": 0.54,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 0.84,
+        "grasp_rmse_N": 0.0,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 4,
+      "score01": 0.881,
+      "points": 88,
+      "success": true,
+      "detail": "handled INTACT: peak 2.37 N (0.63 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 2.37,
+        "force_budget_N": 3.0,
+        "margin_N": 0.63,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 2.3,
+        "grasp_rmse_N": 0.0,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 5,
+      "score01": 0.911,
+      "points": 91,
+      "success": true,
+      "detail": "handled INTACT: peak 1.78 N (1.22 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 1.78,
+        "force_budget_N": 3.0,
+        "margin_N": 1.22,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.98,
+        "grasp_rmse_N": 0.056,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 6,
+      "score01": 0.877,
+      "points": 88,
+      "success": true,
+      "detail": "handled INTACT: peak 2.45 N (0.55 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 2.45,
+        "force_budget_N": 3.0,
+        "margin_N": 0.55,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.8,
+        "grasp_rmse_N": 0.0,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 7,
+      "score01": 0.901,
+      "points": 90,
+      "success": true,
+      "detail": "handled INTACT: peak 1.97 N (1.03 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 1.97,
+        "force_budget_N": 3.0,
+        "margin_N": 1.03,
+        "wrist_peak_N": 8.82,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.68,
+        "grasp_rmse_N": 0.07,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 8,
+      "score01": 0.89,
+      "points": 89,
+      "success": true,
+      "detail": "handled INTACT: peak 2.2 N (0.8 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 2.2,
+        "force_budget_N": 3.0,
+        "margin_N": 0.8,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 1.48,
+        "grasp_rmse_N": 0.0,
+        "mode": "closed_loop"
+      }
+    },
+    {
+      "game": "eggcrane",
+      "title": "Don't Crush It",
+      "seed": 9,
+      "score01": 0.878,
+      "points": 88,
+      "success": true,
+      "detail": "handled INTACT: peak 2.43 N (0.57 N under tolerance)",
+      "raw": {
+        "placed": true,
+        "cracked": false,
+        "retained_through_disturbance": true,
+        "held_force_N": 1.5,
+        "peak_grip_N": 2.43,
+        "force_budget_N": 3.0,
+        "margin_N": 0.57,
+        "wrist_peak_N": 8.65,
+        "wrist_delta_N": 0.7,
+        "disturbance_N": 0.7,
+        "grasp_settle_s": 2.28,
+        "grasp_rmse_N": 0.0,
+        "mode": "closed_loop"
       }
     }
   ]

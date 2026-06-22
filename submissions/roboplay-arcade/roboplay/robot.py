@@ -88,6 +88,54 @@ class Robot:
                for j in ("finger_joint1", "finger_joint2")]
         return float(self.d.qpos[adr[0]] + self.d.qpos[adr[1]])
 
+    def grip_to_force(self, obj_body, target_N, gain=12.0, tol=0.12, settle_ticks=8,
+                      max_ticks=140, max_step=7.0, approach_step=16.0, open_loop=False):
+        """Closed-loop grip-FORCE regulator: modulate the gripper tendon ctrl so the
+        MEASURED contact force on `obj_body` (mj_contactForce) tracks `target_N`.
+        Grip force rises as ctrl falls, so ctrl -= gain * (target - measured); the per-tick
+        change is rate-limited to `max_step` so the jaws close gently and don't overshoot
+        (a slam spikes the transient force well past the target and would crack a fragile part).
+        `open_loop` = the ablation arm: slam fully closed (max squeeze), no feedback.
+        Returns the measured final/peak force, settle time, and tracking RMSE."""
+        from . import measure as M
+        dt = self.substeps * self.m.opt.timestep
+        if open_loop:
+            self.d.ctrl[self.grip_act] = scene.GRIPPER_CLOSE       # blind maximum squeeze
+            peak = 0.0
+            for _ in range(max_ticks):
+                self.step(1)
+                peak = max(peak, M.grasp_force(self.m, self.d, obj_body))
+            return {"final_N": round(M.grasp_force(self.m, self.d, obj_body), 3),
+                    "peak_N": round(peak, 3), "settle_s": None, "rmse_N": None}
+        errs = []
+        peak = 0.0
+        settled_at = None
+        consec = 0
+        for tick in range(max_ticks):
+            f = M.grasp_force(self.m, self.d, obj_body)
+            peak = max(peak, f)
+            err = target_N - f
+            if f < 0.1:
+                step = approach_step                 # not in contact yet: close gently to find it
+            else:
+                step = float(np.clip(gain * err, -max_step, max_step))   # in contact: rate-limited
+            errs.append(err)
+            self.d.ctrl[self.grip_act] = float(
+                np.clip(self.d.ctrl[self.grip_act] - step, 0.0, scene.GRIPPER_OPEN))
+            self.step(1)
+            if f >= 0.1 and abs(err) < tol:          # only count "settled" once gripping
+                consec += 1
+                if consec >= settle_ticks and settled_at is None:
+                    settled_at = tick
+            else:
+                consec = 0
+        tail = errs[-30:] if len(errs) >= 30 else errs
+        rmse = float(np.sqrt(np.mean([e * e for e in tail]))) if tail else 0.0
+        return {"final_N": round(M.grasp_force(self.m, self.d, obj_body), 3),
+                "peak_N": round(peak, 3),
+                "settle_s": round(settled_at * dt, 2) if settled_at is not None else None,
+                "rmse_N": round(rmse, 3)}
+
     # --- inverse kinematics ----------------------------------------------------
     def ik(self, target_pos, point_down=True, q_init=None, iters=160, tol=1.5e-3):
         """Damped-least-squares IK on a scratch MjData (does not disturb the sim).

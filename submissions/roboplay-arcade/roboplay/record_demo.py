@@ -21,7 +21,8 @@ PANEL = 400
 SCENE_W = W - PANEL
 
 # Seeds chosen to show each game off well (all still measured live, not faked).
-SEGMENTS = [("dominoes", 3), ("bowling", 5), ("minigolf", 6), ("stacking", 2)]
+SEGMENTS = [("dominoes", 3), ("bowling", 5), ("minigolf", 6), ("stacking", 2),
+            ("eggcrane", 4)]
 
 COL = {
     "bg": (14, 16, 22), "panel": (20, 23, 32), "ink": (238, 240, 245),
@@ -147,7 +148,7 @@ def record(out_path=None, fps=30, stride=2):
     frames += _card(
         [("RoboPlay Arcade", 60, COL["ink"], True),
          ("a Franka Panda that plays a physics-games arcade", 26, COL["accent"], False)],
-        n=70, sub=["Dominoes  -  Bowling  -  Mini-Golf  -  Block Stacking",
+        n=70, sub=["Dominoes - Bowling - Mini-Golf - Stacking - Fragile Handling",
                    "every score on screen is read live from MuJoCo"])
 
     for gidx, (game, seed) in enumerate(SEGMENTS):

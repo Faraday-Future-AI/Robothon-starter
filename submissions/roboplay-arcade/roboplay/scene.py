@@ -196,3 +196,32 @@ def add_sphere_body(spec, name, pos, radius, rgba, mass=None, friction=(0.6, 0.0
     if mass is not None:
         g.mass = mass
     return b
+
+
+def add_ellipsoid_body(spec, name, pos, radii, rgba, mass=None, friction=(1.6, 0.05, 0.002)):
+    """An egg-shaped free body (round in xy, taller in z) — stable to grasp across its
+    minor axis with the parallel jaws, unlike a pure sphere that squirts out."""
+    b = add_free_body(spec, name, pos)
+    g = b.add_geom()
+    g.name = name + "_g"
+    g.type = mujoco.mjtGeom.mjGEOM_ELLIPSOID
+    g.size = list(radii)
+    g.rgba = list(rgba)
+    g.friction = list(friction)
+    g.condim = 4
+    if mass is not None:
+        g.mass = mass
+    return b
+
+
+def add_static_box(spec, name, pos, half, rgba, friction=(1.0, 0.02, 0.001)):
+    """A fixed (world-attached) box — used for nests, walls and other furniture."""
+    g = spec.worldbody.add_geom()
+    g.name = name
+    g.type = mujoco.mjtGeom.mjGEOM_BOX
+    g.size = list(half)
+    g.pos = list(pos)
+    g.rgba = list(rgba)
+    g.friction = list(friction)
+    g.condim = 3
+    return g
