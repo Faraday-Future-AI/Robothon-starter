@@ -101,71 +101,50 @@ def make_side_by_side(closed, openl):
     canvas.paste(panels[0], (0, 70))
     canvas.paste(panels[1], (cw + gap, 70))
     d = ImageDraw.Draw(canvas)
-    d.text((16, 16), "Don't Crush It  -  same block, same arm, the only difference is the control loop",
-           font=_font(24, True), fill=COL["ink"])
+    d.text((16, 14), "Don't Crush It  -  same block, same arm, the only difference is the control loop",
+           font=_font(23, True), fill=COL["ink"])
+    d.text((16, 44), f"one seed shown (seed {SEED}); benchmark means: closed 2.18 N intact vs open "
+                     f"3.67 N cracked over 10 seeds", font=_font(14), fill=COL["muted"])
     canvas.save(os.path.join(RES, "crush_vs_save.png"))
     print("[OK] results/crush_vs_save.png", canvas.size)
 
 
 def make_force_plot(closed, openl):
     (cr_raw, ct, _cf), (or_raw, ot, _of) = closed, openl
-    W, H = 900, 460
-    pad_l, pad_r, pad_t, pad_b = 78, 24, 56, 56
+    W, H = 900, 470
+    pad_l, pad_r, pad_t, pad_b = 70, 24, 84, 52
     pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
     budget = cr_raw["force_budget_N"]
     n = max(len(ct), len(ot))
     ymax = max(budget * 1.25, max(ct + ot) * 1.1)
     img = Image.new("RGB", (W, H), COL["bg"])
     d = ImageDraw.Draw(img)
-    d.text((pad_l, 16), "Grip force vs time  -  fragile-handling control", font=_font(22, True), fill=COL["ink"])
+    d.text((pad_l, 14), "Grip force vs time - the gentle close never spikes; the blind slam does",
+           font=_font(20, True), fill=COL["ink"])
+    # legend on one line under the title (left), clear of the plot and the inset
+    d.line([pad_l, 50, pad_l + 28, 50], fill=COL["ok"], width=4)
+    d.text((pad_l + 36, 42), f"closed-loop  (peak {cr_raw['peak_grip_N']:.1f} N -> INTACT)", font=_font(15), fill=COL["ink"])
+    d.line([pad_l + 330, 50, pad_l + 358, 50], fill=COL["bad"], width=4)
+    d.text((pad_l + 366, 42), f"open-loop  (peak {or_raw['peak_grip_N']:.1f} N -> CRACKED)", font=_font(15), fill=COL["ink"])
 
-    def X(i):
-        return pad_l + pw * (i / max(1, n - 1))
-
-    def Y(f):
-        return pad_t + ph * (1 - f / ymax)
-
-    # gridlines + y labels (N)
+    X = lambda i: pad_l + pw * (i / max(1, n - 1))
+    Y = lambda f: pad_t + ph * (1 - f / ymax)
     for fv in range(0, int(ymax) + 1):
-        y = Y(fv)
-        d.line([pad_l, y, W - pad_r, y], fill=COL["grid"], width=1)
-        d.text((pad_l - 30, y - 9), f"{fv}", font=_font(15), fill=COL["muted"])
-    d.text((20, pad_t - 4), "N", font=_font(15), fill=COL["muted"])
-    d.text((W - pad_r - 70, H - 30), "time ->", font=_font(15), fill=COL["muted"])
-
-    # budget line
+        d.line([pad_l, Y(fv), W - pad_r, Y(fv)], fill=COL["grid"], width=1)
+        d.text((pad_l - 24, Y(fv) - 9), f"{fv}", font=_font(15), fill=COL["muted"])
+    d.text((18, pad_t - 6), "N", font=_font(15), fill=COL["muted"])
+    d.text((W - pad_r - 60, H - 28), "time ->", font=_font(15), fill=COL["muted"])
+    # budget line, labelled on the LEFT (the inset lives on the right)
     yb = Y(budget)
     d.line([pad_l, yb, W - pad_r, yb], fill=COL["budget"], width=2)
-    d.text((W - pad_r - 150, yb - 22), f"fragile budget {budget:.1f} N",
-           font=_font(16, True), fill=COL["budget"])
-
-    for trace, col, label in ((ot, COL["bad"], "open-loop (slam)"),
-                              (ct, COL["ok"], "closed-loop (regulated)")):
+    d.text((pad_l + 8, yb - 20), f"fragile budget {budget:.1f} N", font=_font(15, True), fill=COL["budget"])
+    for trace, col in ((ot, COL["bad"]), (ct, COL["ok"])):
         pts = [(X(i), Y(f)) for i, f in enumerate(trace)]
         if len(pts) > 1:
             d.line(pts, fill=col, width=3)
-
-    # Zoomed inset on the first ~0.4 s, where the two controllers actually DIVERGE: open-loop
-    # slams to its peak the instant it touches; closed-loop ramps gently to the hold. (The full
-    # traces sit near each other at ~2 N afterwards, so this inset carries the real difference.)
-    ix0, iy0, iw, ih = W - 348, 70, 300, 150
-    d.rectangle([ix0, iy0, ix0 + iw, iy0 + ih], fill=(20, 23, 32), outline=COL["grid"])
-    d.text((ix0 + 8, iy0 + 4), "first 0.4 s (contact transient)", font=_font(13), fill=COL["muted"])
-    nz = min(len(ct), len(ot), 22)
-    ixf = lambda i: ix0 + 12 + (iw - 24) * (i / max(1, nz - 1))
-    iyf = lambda f: iy0 + ih - 10 - (ih - 36) * (f / ymax)
-    d.line([ix0 + 12, iyf(budget), ix0 + iw - 12, iyf(budget)], fill=COL["budget"], width=1)
-    for trace, col in ((ot, COL["bad"]), (ct, COL["ok"])):
-        pts = [(ixf(i), iyf(trace[i])) for i in range(nz)]
-        if len(pts) > 1:
-            d.line(pts, fill=col, width=2)
-    # legend
-    ly = pad_t + 6
-    for col, label in ((COL["ok"], f"closed-loop: peak {cr_raw['peak_grip_N']:.1f} N -> INTACT"),
-                       (COL["bad"], f"open-loop: peak {or_raw['peak_grip_N']:.1f} N -> CRACKED")):
-        d.line([W - pad_r - 250, ly + 8, W - pad_r - 220, ly + 8], fill=col, width=4)
-        d.text((W - pad_r - 212, ly), label, font=_font(15), fill=COL["ink"])
-        ly += 24
+    # Call out the open-loop first-contact impact spike directly on the trace.
+    op = max(range(len(ot)), key=lambda i: ot[i])
+    d.text((X(op) + 8, Y(ot[op]) - 6), f"{ot[op]:.1f} N impact", font=_font(15, True), fill=COL["bad"])
     img.save(os.path.join(RES, "fragile_plot.png"))
     print("[OK] results/fragile_plot.png", img.size)
 

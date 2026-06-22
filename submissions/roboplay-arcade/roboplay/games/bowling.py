@@ -59,15 +59,16 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
     ball0 = M.body_pos(m, d, "ball")
     cz = scene.TABLE_H + BALL_R                   # strike the ball at its centre height
 
-    # Closed loop: AIM the roll at the MEASURED pin centroid (the pin triangle is offset from
-    # the ball's lane by a per-seed entry angle, so aiming at where the pins actually are puts
-    # the ball into the pack). Open-loop ablation: roll blindly straight down the lane (+x),
-    # ignoring where the pins sit — a plausible naive bowler that catches only the near pins.
+    # Closed loop: AIM the roll into the pack, at the midpoint between the MEASURED head pin and
+    # the pin centroid (the triangle is offset from the ball's lane by a per-seed entry angle, so
+    # this enters the pocket head-on and scatters the most pins). Open-loop ablation: roll blindly
+    # straight down the lane (+x), ignoring where the pins sit — a plausible naive bowler.
     pin_xy = np.mean([M.body_pos(m, d, nm)[:2] for nm, _home in pins], axis=0)
+    head_xy = M.body_pos(m, d, pins[0][0])[:2]
     if open_loop:
         direction = np.array([1.0, 0.0])
     else:
-        v = pin_xy - ball0[:2]
+        v = 0.5 * (pin_xy + head_xy) - ball0[:2]
         direction = v / max(1e-6, float(np.linalg.norm(v)))
     behind = np.array([ball0[0] - 0.10 * direction[0], ball0[1] - 0.10 * direction[1], cz])
     follow = np.array([ball0[0] + 0.13 * direction[0], ball0[1] + 0.13 * direction[1], cz])

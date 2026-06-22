@@ -28,8 +28,8 @@ Registration UUID: `ef1f045d-03ae-4a86-bcc6-be32560cf7ce`
   momentum/aim swipe, visual-servo stacking, and a closed-loop grip-**force** servo on `mj_contactForce`.
   Every score from `mj_step` / `mj_contactForce` / sensors / body poses; nothing scripted or teleported
   (`validate_submission.py` scans for it and cross-checks the README against `benchmark.json`).
-- **Core results**: **93.4 / 100** over 50 trials, per-seed mean ± std. Committed closed-vs-open
-  ablation: crush **100%→0%** (2.18 vs 3.67 N), putt **70%→40%**, stack **100%→80%**, bowling **9.1→8.2**
+- **Core results**: **94.0 / 100** over 50 trials, per-seed mean ± std. Committed closed-vs-open
+  ablation: crush **100%→0%** (peak 2.18 vs 3.67 N impact), putt **70%→40%**, stack **100%→80%**, bowling **9.4→8.2**
   pins. Stepped-setpoint force tracking **0.15 N** RMSE. Domino cascade-integrity scoring (a leaned pile
   is penalised, not scored 100). `tests/` 6/6, `validate_submission.py` 25/25, full `results/evidence/` pack.
 - **Honesty**: 0 prop-state writes in any task; every per-seed open-loop ablation trial committed;

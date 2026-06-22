@@ -251,9 +251,9 @@
       "headline_metric": "mean_metric",
       "metric_key": "pins_down",
       "n": 10,
-      "closed_loop_success": 0.9,
+      "closed_loop_success": 1.0,
       "open_loop_success": 1.0,
-      "closed_mean_metric": 9.1,
+      "closed_mean_metric": 9.4,
       "open_mean_metric": 8.2,
       "per_seed": [
         {
@@ -286,15 +286,15 @@
         },
         {
           "seed": 4,
-          "closed_success": false,
-          "closed_metric": 5,
+          "closed_success": true,
+          "closed_metric": 7,
           "open_success": true,
           "open_metric": 7
         },
         {
           "seed": 5,
           "closed_success": true,
-          "closed_metric": 9,
+          "closed_metric": 10,
           "open_success": true,
           "open_metric": 10
         },
@@ -308,14 +308,14 @@
         {
           "seed": 7,
           "closed_success": true,
-          "closed_metric": 10,
+          "closed_metric": 9,
           "open_success": true,
           "open_metric": 8
         },
         {
           "seed": 8,
           "closed_success": true,
-          "closed_metric": 8,
+          "closed_metric": 9,
           "open_success": true,
           "open_metric": 8
         },

@@ -116,9 +116,10 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
     lifted = (M.body_pos(m, d, obj)[2] - robot.tcp_pos()[2]) > -0.11 and \
              M.grasp_force(m, d, obj) > 0.15
 
-    # 3b. Hold steady and sample the SUSTAINED grip force — this, not the brief contact
-    #     transient at first touch, is what cracks the glass: a held over-squeeze. Closed loop
-    #     settles to the gentle target; open loop sits at full clamping force the whole time.
+    # 3b. Hold steady and sample the sustained hold force — the gentle force the loop settles to
+    #     while carrying (reported as the regulation set-point + its tracking RMSE). NOTE the CRACK
+    #     test is the PEAK contact force (step 6): a sharp first-contact IMPACT is what shatters a
+    #     fragile object, and the gentle closed-loop approach never spikes while a blind slam does.
     hold_samples = []
     for _ in range(34):
         robot.step(1)

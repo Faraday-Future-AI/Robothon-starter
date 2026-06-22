@@ -4,7 +4,7 @@
   "dimensions": {
     "Reproducibility": {
       "self_score_0_10": 9,
-      "evidence": "one command (python run.py); pure CPU; deterministic seeds; tests/ 4/4; validate_submission.py self-audit; vendored panda.xml sha256 in manifest.json"
+      "evidence": "one command (python run.py); pure CPU; deterministic seeds; tests/ 6/6; validate_submission.py self-audit; vendored panda.xml sha256 in manifest.json"
     },
     "Depth_of_MuJoCo_use": {
       "self_score_0_10": 7,

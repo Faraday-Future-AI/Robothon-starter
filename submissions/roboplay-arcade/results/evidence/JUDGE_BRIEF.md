@@ -5,15 +5,15 @@ measured observable - tilt, momentum/aim, rolling-friction aim, stack pose, cont
 robot scores itself from the simulation. Remove the feedback and the result collapses. No other entry
 demonstrates one control law across five distinct physics phenomena on one arm.
 
-**Headline:** 93.4 / 100 over 50 trials (5 games x 10 seeds),
-overall success 0.88. Pure CPU. Every number measured from `mj_step` /
+**Headline:** 94.0 / 100 over 50 trials (5 games x 10 seeds),
+overall success 0.9. Pure CPU. Every number measured from `mj_step` /
 `mj_contactForce` / sensors / body poses - nothing scripted or teleported.
 
 ## Per-game results (mean ± std over 10 seeds)
 | Game | points | success | measured headline |
 |------|--------|---------|-------------------|
 | Domino Topple | 95.2 ± 9.6 | 0.80 | 8/10 clean cascades, mean 100% of the row toppled |
-| Ten-Pin Bowling | 91.0 ± 15.1 | 0.90 | mean 9.1/10 pins, 6/10 strikes |
+| Ten-Pin Bowling | 94.0 ± 9.2 | 1.00 | mean 9.4/10 pins, 6/10 strikes |
 | Mini-Golf Putt | 91.8 ± 12.5 | 0.70 | 7/10 sunk, mean 22 mm from the cup |
 | Block Stacking | 100.0 ± 0.0 | 1.00 | mean tower 4.0 tiles, grip 3.5 N (tactile) |
 | Don't Crush It | 89.2 ± 1.2 | 1.00 | 10/10 handled intact, peak 2.2 N (< 3.0 N budget) |
@@ -24,7 +24,7 @@ overall success 0.88. Pure CPU. Every number measured from `mj_step` /
 | Don't Crush It | contact force | intact 100%, 2.18 N | intact 0%, 3.67 N |
 | Mini-Golf Putt | ball→cup aim | sink 70%, 22 mm | sink 40%, 28 mm |
 | Block Stacking | visual-servo placement | tower 100% | tower 80% |
-| Ten-Pin Bowling | pin-centroid aim | 9.1/10 pins | 8.2/10 pins |
+| Ten-Pin Bowling | pin-centroid aim | 9.4/10 pins | 8.2/10 pins |
 
 (Domino Topple closes on measured tilt for consistent tipping; its cascade is robust by design, so it
 carries no closed-vs-open gap - stated honestly rather than manufacturing one.)

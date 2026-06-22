@@ -84,6 +84,9 @@ def main():
     panda_xml = os.path.join(HERE, "vendor", "mujoco_menagerie", "franka_emika_panda", "panda.xml")
     model_stats = _model_stats()
     honesty = _no_teleport_audit()
+    # Derive the test count from the suite so the scorecard can never drift from reality.
+    test_src = open(os.path.join(HERE, "tests", "test_force_control.py"), encoding="utf-8").read()
+    n_tests = test_src.count("def test_")
 
     # --- ablation.json -------------------------------------------------------
     json.dump({"ablation": abl, "ablation_trials": bench.get("ablation_trials", [])},
@@ -120,7 +123,7 @@ def main():
         "overall_self_estimate_0_100": 86,
         "dimensions": {
             "Reproducibility": {"self_score_0_10": 9,
-                "evidence": "one command (python run.py); pure CPU; deterministic seeds; tests/ 4/4; "
+                "evidence": f"one command (python run.py); pure CPU; deterministic seeds; tests/ {n_tests}/{n_tests}; "
                             "validate_submission.py self-audit; vendored panda.xml sha256 in manifest.json"},
             "Depth_of_MuJoCo_use": {"self_score_0_10": 7,
                 "evidence": "manifest.json mujoco_footprint: touch x2 + wrist F/T + mj_contactForce + "

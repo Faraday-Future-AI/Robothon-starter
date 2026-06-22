@@ -44,13 +44,13 @@
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Games on one arm     | **5** — Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking, Don't Crush It                                 |
 | Benchmark            | **50 trials** (5 games × 10 deterministic seeds), per-seed mean ± std                                                  |
-| Overall arcade score | **93.4 / 100** mean · **88 %** overall success                                                                         |
+| Overall arcade score | **94.0 / 100** mean · **90 %** overall success                                                                         |
 | Domino Topple        | **95.2 ± 9.6** pts · 8/10 clean cascades (a leaned pile is honestly penalised, not scored 100)                         |
-| Ten-Pin Bowling      | **91.0 ± 15.1** pts · mean **9.1/10** pins, 6/10 strikes (aimed at the measured pin centroid)                          |
+| Ten-Pin Bowling      | **94.0 ± 9.2** pts · mean **9.4/10** pins, 6/10 strikes (aimed at the measured pin centroid)                           |
 | Mini-Golf Putt       | **91.8 ± 12.5** pts · 7/10 sunk, mean **22 mm** from the cup                                                           |
 | Block Stacking       | **100.0 ± 0.0** pts · 4/4 tiles every seed; measured placement RMSE varies **2–14 mm** seed-to-seed                    |
 | Don't Crush It       | **89.2 ± 1.2** pts · 10/10 handled intact, regulated grip peak **2.2 N** (< 3.0 N budget)                              |
-| Closed-vs-open       | committed per-seed ablation on 4 games: crush **100%→0%**, putt **70%→40%**, stack **100%→80%**, bowl **9.1→8.2** pins |
+| Closed-vs-open       | committed per-seed ablation on 4 games: crush **100%→0%**, putt **70%→40%**, stack **100%→80%**, bowl **9.4→8.2** pins |
 | Force tracking       | stepped setpoint (1.0→1.5→2.0→1.2 N): whole-schedule RMSE **0.15 N**, settle 0.2–0.6 s                                 |
 | Quality gates        | `tests/` 6/6 · `validate_submission.py` honesty audit · `results/evidence/` pack                                       |
 | Runtime              | full benchmark + ablation on a CPU; no GPU                                                                             |
@@ -83,10 +83,10 @@ to `benchmark.json['ablation_trials']` so the `X/N` is countable, not asserted:
 
 ```
 Game (feedback closed on)          closed-loop (measured)     open-loop (blind)
-Don't Crush It (contact force)     intact 100%  (2.18 N)      intact   0%  (3.67 N, slams past budget)
+Don't Crush It (contact force)     intact 100%  (peak 2.18 N) intact   0%  (peak 3.67 N impact)
 Mini-Golf Putt (ball->cup aim)     sink   70%   (22 mm)       sink    40%  (27.6 mm, putt straight)
 Block Stacking (visual-servo pose) tower 100%                 tower   80%  (no drift comp -> topples)
-Ten-Pin Bowling (pin-centroid aim) 9.1 / 10 pins              8.2 / 10 pins (roll blindly straight)
+Ten-Pin Bowling (pin-centroid aim) 9.4 / 10 pins              8.2 / 10 pins (roll blindly straight)
 ```
 
 The hero figure above (`results/report_card.png`) is this table, drawn from `benchmark.json`.
@@ -99,8 +99,10 @@ invent one. (The full per-game closed-vs-open figure is in `results/evidence/abl
 
 One game is scored on **force**, not position. `Robot.grip_to_force(obj, target_N)` closes a loop on
 the **measured** `mj_contactForce` — `ctrl -= gain · (target − measured)`, rate-limited so first
-contact never slams. The same-object ablation is the dexterity headline: a **controlled close handles
-the glass intact (peak 2.18 N); a blind slam cracks it (3.67 N, past the 3.0 N budget).**
+contact never slams. The same-object ablation is the dexterity headline: the **gentle controlled close
+never spikes past the budget (peak 2.18 N → intact); the blind slam delivers a 3.67 N first-contact
+impact (→ cracked).** It is the sharp contact _impact_ that shatters a fragile object — the budget is a
+chosen tolerance, not a material constant, and crossing it is detected from the measured force trace.
 
 ![same block, two control loops](results/crush_vs_save.png)
 

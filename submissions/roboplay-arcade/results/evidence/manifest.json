@@ -23,7 +23,7 @@
   ],
   "sha256": {
     "panda.xml": "c5a92e6ff47e7282ea303ffe13530ffe150248a22bb4b349a9369881e52facf0",
-    "benchmark.json": "419340e20bf69761c2f266945e7f62525f409257740783425e29be54b23dabcd"
+    "benchmark.json": "95638e8e9fee3effb24a3809a50ecfa06a3392f207bd5e020893561b6aa2ce1f"
   },
   "mujoco_footprint": {
     "note": "sensor-modality breadth across five distinct scenes (not a raw-size claim)",
@@ -137,6 +137,7 @@
     "gameplay.png",
     "report_card.png",
     "scoreboard.png",
+    "tracking_plot.png",
     "trajectories"
   ]
 }

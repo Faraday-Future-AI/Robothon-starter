@@ -124,6 +124,20 @@ def check_ablation_backed():
        "; ".join(detail) if detail else "every X/N is countable in ablation_trials")
 
 
+def check_ablation_direction():
+    """The thesis is closed-loop >= open-loop. Assert it on every ablated game's success rate so
+    a silent inversion (closed worse than open) can't hide behind a switched headline metric."""
+    abl = _bench()["summary"].get("ablation", {})
+    bad = []
+    for g, e in abl.items():
+        if g == "note":
+            continue
+        if e["closed_loop_success"] + 0.001 < e["open_loop_success"]:
+            bad.append(f"{g}: closed {e['closed_loop_success']} < open {e['open_loop_success']}")
+    ok("closed-loop success >= open-loop on every ablated game", not bad,
+       "; ".join(bad) if bad else "no inversion - the feedback helps (or ties) everywhere it is cited")
+
+
 def check_no_degenerate_wins():
     """A leaned-pile domino row cannot score 100; a cracked egg cannot be a success."""
     b = _bench()
@@ -176,6 +190,7 @@ def main():
     check_vendored_xml_unchanged()
     check_no_teleport()
     check_ablation_backed()
+    check_ablation_direction()
     check_no_degenerate_wins()
     check_games_run()
     check_readme_matches_benchmark()

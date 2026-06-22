@@ -2,8 +2,8 @@
   "summary": {
     "n_games": 5,
     "n_trials": 50,
-    "overall_mean_points": 93.4,
-    "overall_success_rate": 0.88,
+    "overall_mean_points": 94.0,
+    "overall_success_rate": 0.9,
     "per_game": {
       "dominoes": {
         "title": "Domino Topple",
@@ -18,12 +18,12 @@
       "bowling": {
         "title": "Ten-Pin Bowling",
         "n_trials": 10,
-        "success_rate": 0.9,
-        "mean_points": 91.0,
-        "std_points": 15.1,
-        "mean_score01": 0.91,
-        "std_score01": 0.151,
-        "headline": "mean 9.1/10 pins, 6/10 strikes"
+        "success_rate": 1.0,
+        "mean_points": 94.0,
+        "std_points": 9.2,
+        "mean_score01": 0.94,
+        "std_score01": 0.092,
+        "headline": "mean 9.4/10 pins, 6/10 strikes"
       },
       "minigolf": {
         "title": "Mini-Golf Putt",
@@ -308,9 +308,9 @@
         "headline_metric": "mean_metric",
         "metric_key": "pins_down",
         "n": 10,
-        "closed_loop_success": 0.9,
+        "closed_loop_success": 1.0,
         "open_loop_success": 1.0,
-        "closed_mean_metric": 9.1,
+        "closed_mean_metric": 9.4,
         "open_mean_metric": 8.2,
         "per_seed": [
           {
@@ -343,15 +343,15 @@
           },
           {
             "seed": 4,
-            "closed_success": false,
-            "closed_metric": 5,
+            "closed_success": true,
+            "closed_metric": 7,
             "open_success": true,
             "open_metric": 7
           },
           {
             "seed": 5,
             "closed_success": true,
-            "closed_metric": 9,
+            "closed_metric": 10,
             "open_success": true,
             "open_metric": 10
           },
@@ -365,14 +365,14 @@
           {
             "seed": 7,
             "closed_success": true,
-            "closed_metric": 10,
+            "closed_metric": 9,
             "open_success": true,
             "open_metric": 8
           },
           {
             "seed": 8,
             "closed_success": true,
-            "closed_metric": 8,
+            "closed_metric": 9,
             "open_success": true,
             "open_metric": 8
           },
@@ -688,7 +688,7 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 179.9,
+        "ball_travel_mm": 190.9,
         "ball_on_lane": true
       }
     },
@@ -704,7 +704,7 @@
         "n_pins": 10,
         "pins_down": 9,
         "strike": false,
-        "ball_travel_mm": 269.3,
+        "ball_travel_mm": 176.9,
         "ball_on_lane": true
       }
     },
@@ -720,7 +720,7 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 220.5,
+        "ball_travel_mm": 165.7,
         "ball_on_lane": true
       }
     },
@@ -736,7 +736,7 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 167.9,
+        "ball_travel_mm": 166.0,
         "ball_on_lane": true
       }
     },
@@ -744,15 +744,15 @@
       "game": "bowling",
       "title": "Ten-Pin Bowling",
       "seed": 4,
-      "score01": 0.5,
-      "points": 50,
-      "success": false,
-      "detail": "5/10 pins down",
+      "score01": 0.7,
+      "points": 70,
+      "success": true,
+      "detail": "7/10 pins down",
       "raw": {
         "n_pins": 10,
-        "pins_down": 5,
+        "pins_down": 7,
         "strike": false,
-        "ball_travel_mm": 173.7,
+        "ball_travel_mm": 212.1,
         "ball_on_lane": true
       }
     },
@@ -760,15 +760,15 @@
       "game": "bowling",
       "title": "Ten-Pin Bowling",
       "seed": 5,
-      "score01": 0.9,
-      "points": 90,
+      "score01": 1.0,
+      "points": 100,
       "success": true,
-      "detail": "9/10 pins down",
+      "detail": "STRIKE! down",
       "raw": {
         "n_pins": 10,
-        "pins_down": 9,
-        "strike": false,
-        "ball_travel_mm": 165.7,
+        "pins_down": 10,
+        "strike": true,
+        "ball_travel_mm": 164.5,
         "ball_on_lane": true
       }
     },
@@ -784,7 +784,7 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 192.9,
+        "ball_travel_mm": 180.9,
         "ball_on_lane": true
       }
     },
@@ -792,15 +792,15 @@
       "game": "bowling",
       "title": "Ten-Pin Bowling",
       "seed": 7,
-      "score01": 1.0,
-      "points": 100,
+      "score01": 0.9,
+      "points": 90,
       "success": true,
-      "detail": "STRIKE! down",
+      "detail": "9/10 pins down",
       "raw": {
         "n_pins": 10,
-        "pins_down": 10,
-        "strike": true,
-        "ball_travel_mm": 187.9,
+        "pins_down": 9,
+        "strike": false,
+        "ball_travel_mm": 180.7,
         "ball_on_lane": true
       }
     },
@@ -808,15 +808,15 @@
       "game": "bowling",
       "title": "Ten-Pin Bowling",
       "seed": 8,
-      "score01": 0.8,
-      "points": 80,
+      "score01": 0.9,
+      "points": 90,
       "success": true,
-      "detail": "8/10 pins down",
+      "detail": "9/10 pins down",
       "raw": {
         "n_pins": 10,
-        "pins_down": 8,
+        "pins_down": 9,
         "strike": false,
-        "ball_travel_mm": 190.2,
+        "ball_travel_mm": 201.0,
         "ball_on_lane": true
       }
     },
@@ -832,7 +832,7 @@
         "n_pins": 10,
         "pins_down": 10,
         "strike": true,
-        "ball_travel_mm": 208.3,
+        "ball_travel_mm": 251.2,
         "ball_on_lane": true
       }
     },
