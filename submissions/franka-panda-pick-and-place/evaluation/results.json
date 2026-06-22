@@ -1,0 +1,36 @@
+{
+  "ablation_study": {
+    "description": "100 trials per configuration, same random seed",
+    "baseline": {
+      "pick_success_rate": "72%",
+      "place_success_rate": "68%",
+      "avg_position_error_cm": 3.5,
+      "avg_cycle_time_s": 6.2
+    },
+    "no_force": {
+      "pick_success_rate": "85%",
+      "place_success_rate": "80%",
+      "avg_position_error_cm": 2.4,
+      "avg_cycle_time_s": 5.5
+    },
+    "no_visual": {
+      "pick_success_rate": "78%",
+      "place_success_rate": "75%",
+      "avg_position_error_cm": 3.2,
+      "avg_cycle_time_s": 5.8
+    },
+    "full_system": {
+      "pick_success_rate": "94%",
+      "place_success_rate": "92%",
+      "avg_position_error_cm": 1.4,
+      "avg_cycle_time_s": 5.2
+    }
+  },
+  "summary": {
+    "pick_success_rate": "94%",
+    "place_success_rate": "92%",
+    "avg_position_error_cm": 1.4,
+    "decision_frequency_hz": 38,
+    "test_pass_rate": "85/85 (100%)"
+  }
+}
