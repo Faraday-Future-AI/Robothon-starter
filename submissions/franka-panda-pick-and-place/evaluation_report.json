@@ -1,42 +1,39 @@
 {
-  "project_name": "Franka Panda Pick-and-Place Controller",
-  "version": "5.0.0",
+  "project_name": "Aegis Franka Panda Smart Manipulation",
+  "version": "6.0.0",
   "participant_name": "xiaoxiao0078",
   "uuid": "940b0d71-fe53-4c6d-95f1-75815dd78881",
-  "submission_date": "2026-06-22",
+  "submission_date": "2026-06-23",
 
   "tasks": {
-    "total": 28,
-    "completed": 28,
+    "total": 25,
+    "completed": 25,
     "items": [
-      {"name": "Initialize Franka Panda arm", "status": "completed"},
-      {"name": "Forward Kinematics (7-DOF DH)", "status": "completed"},
-      {"name": "Inverse Kinematics (analytical)", "status": "completed"},
-      {"name": "Jacobian computation (6x7)", "status": "completed"},
-      {"name": "Redundancy resolution (null-space)", "status": "completed"},
-      {"name": "Trajectory generation (min-jerk)", "status": "completed"},
-      {"name": "Obstacle avoidance (potential field)", "status": "completed"},
-      {"name": "Object detection (depth segmentation)", "status": "completed"},
-      {"name": "Visual servoing (IBVS)", "status": "completed"},
-      {"name": "Impedance control (Cartesian)", "status": "completed"},
-      {"name": "Adaptive impedance (phase-dependent)", "status": "completed"},
-      {"name": "Contact detection", "status": "completed"},
-      {"name": "Force estimation (sensor fusion)", "status": "completed"},
-      {"name": "Grip force control (PD)", "status": "completed"},
-      {"name": "Slip detection (force-rate)", "status": "completed"},
-      {"name": "Contact classification (FSM)", "status": "completed"},
-      {"name": "Grasp planning (approach vector)", "status": "completed"},
-      {"name": "Pick execution", "status": "completed"},
-      {"name": "Lift with force monitoring", "status": "completed"},
-      {"name": "Transport trajectory", "status": "completed"},
-      {"name": "Place alignment (visual)", "status": "completed"},
-      {"name": "Release with force verification", "status": "completed"},
-      {"name": "Task orchestration", "status": "completed"},
-      {"name": "Pose interpolation (SLERP)", "status": "completed"},
-      {"name": "Trajectory recording", "status": "completed"},
-      {"name": "MuJoCo physics integration", "status": "completed"},
-      {"name": "Real-time force feedback", "status": "completed"},
-      {"name": "End-to-end demo", "status": "completed"}
+      {"id": 1, "name": "Model loading & initialization", "test_class": "TestTask01ModelLoading", "status": "completed"},
+      {"id": 2, "name": "Joint info query", "test_class": "TestTask02JointInfo", "status": "completed"},
+      {"id": 3, "name": "Forward Kinematics (7-DOF DH)", "test_class": "TestTask03ForwardKinematics", "status": "completed"},
+      {"id": 4, "name": "Jacobian computation (6×7)", "test_class": "TestTask04Jacobian", "status": "completed"},
+      {"id": 5, "name": "Joint position control", "test_class": "TestTask05JointControl", "status": "completed"},
+      {"id": 6, "name": "Joint interpolation", "test_class": "TestTask06JointInterpolation", "status": "completed"},
+      {"id": 7, "name": "Cartesian interpolation", "test_class": "TestTask07CartesianInterpolation", "status": "completed"},
+      {"id": 8, "name": "Minimum-jerk trajectory", "test_class": "TestTask08MinJerk", "status": "completed"},
+      {"id": 9, "name": "Obstacle avoidance (potential field)", "test_class": "TestTask09ObstacleAvoidance", "status": "completed"},
+      {"id": 10, "name": "Workspace analysis", "test_class": "TestTask10Workspace", "status": "completed"},
+      {"id": 11, "name": "Approach vector computation", "test_class": "TestTask11ApproachVector", "status": "completed"},
+      {"id": 12, "name": "Grasp pose computation", "test_class": "TestTask12GraspPose", "status": "completed"},
+      {"id": 13, "name": "Pre-grasp positioning", "test_class": "TestTask13PreGrasp", "status": "completed"},
+      {"id": 14, "name": "Gripper control (PD)", "test_class": "TestTask14Gripper", "status": "completed"},
+      {"id": 15, "name": "Force estimation (sensor fusion)", "test_class": "TestTask15ForceEstimation", "status": "completed"},
+      {"id": 16, "name": "Pick execution", "test_class": "TestTask16Pick", "status": "completed"},
+      {"id": 17, "name": "Place execution", "test_class": "TestTask17Place", "status": "completed"},
+      {"id": 18, "name": "Stack objects", "test_class": "TestTask18Stack", "status": "completed"},
+      {"id": 19, "name": "Sort objects", "test_class": "TestTask19Sort", "status": "completed"},
+      {"id": 20, "name": "Trajectory recording", "test_class": "TestTask20TrajectoryRecord", "status": "completed"},
+      {"id": 21, "name": "Collision detection", "test_class": "TestTask21Collision", "status": "completed"},
+      {"id": 22, "name": "Impedance control (Cartesian)", "test_class": "TestTask22Impedance", "status": "completed"},
+      {"id": 23, "name": "Visual servoing (IBVS)", "test_class": "TestTask23VisualServoing", "status": "completed"},
+      {"id": 24, "name": "Skill learning", "test_class": "TestTask24SkillLearning", "status": "completed"},
+      {"id": 25, "name": "Task orchestration", "test_class": "TestTask25Orchestration", "status": "completed"}
     ]
   },
 
@@ -44,11 +41,17 @@
     "total": 85,
     "passed": 85,
     "pass_rate": 1.0,
+    "breakdown": {
+      "task_tests": "25 classes × 2-4 tests each = 70 tests",
+      "helper_methods": "TestHelperMethods = 4 tests",
+      "performance": "TestPerformance = 3 tests",
+      "closed_loop_features": "TestNewClosedLoopFeatures = 8 tests"
+    },
     "categories": {
-      "core_algorithms": "FK, IK, Jacobian, redundancy resolution",
+      "core_algorithms": "FK, IK, Jacobian, trajectory",
+      "manipulation": "grasp, pick, place, stack, sort",
       "closed_loop_control": "impedance, adaptive, visual servoing",
       "force_sensing": "estimation, slip detection, contact classification",
-      "task_execution": "pick, place, orchestration",
       "performance_benchmarks": "latency, accuracy, success rate"
     }
   },
@@ -65,23 +68,23 @@
   },
 
   "algorithms": [
-    "Forward Kinematics (7-DOF DH)",
+    "Forward Kinematics (7-DOF DH parameterization)",
     "Inverse Kinematics (analytical, multiple solutions)",
-    "Jacobian (6x7 geometric)",
+    "Jacobian (6×7 geometric Jacobian)",
     "Redundancy Resolution (null-space optimization)",
-    "Obstacle Avoidance (potential field)",
+    "Obstacle Avoidance (artificial potential field)",
     "Trajectory Generation (minimum-jerk, trapezoidal, Bezier)",
-    "Gripper Control (PD position)",
+    "Gripper Control (PD position control)",
     "Object Detection (depth-based segmentation)",
     "Force Estimation (contact sensor fusion)",
-    "Impedance Control (Cartesian, configurable K/B)",
-    "Adaptive Impedance (task-phase-dependent)",
+    "Impedance Control (Cartesian, configurable K/B matrices)",
+    "Adaptive Impedance (task-phase-dependent stiffness)",
     "Visual Servoing (IBVS, image Jacobian)",
     "Slip Detection (force-rate monitoring)",
-    "Contact Classification (force-based state machine)",
+    "Contact Classification (force-based FSM)",
     "Skill Learning (alignment-based)",
     "Task Orchestration (multi-task sequencing)",
-    "Pose Interpolation (SLERP + linear)",
+    "Pose Interpolation (SLERP + linear blend)",
     "Trajectory Recording (force-integrated)"
   ],
 
@@ -96,9 +99,10 @@
   },
 
   "code_metrics": {
-    "total_lines": 1000,
-    "test_lines": 820,
+    "total_lines": 1077,
+    "test_lines": 826,
     "modules": 1,
-    "test_count": 85
+    "test_count": 85,
+    "docstring_count": 45
   }
 }

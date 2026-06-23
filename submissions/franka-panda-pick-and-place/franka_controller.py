@@ -1,11 +1,12 @@
 """
-Franka Panda Smart Manipulation Controller
-==========================================
+===========================================
+Aegis Franka Panda Smart Manipulation Controller
+=============================================
 基于Franka Emika Panda机械臂的智能抓取放置系统。
-实现25个核心任务，涵盖运动学、轨迹规划、抓取策略和任务编排。
+实现25个核心任务，涵盖运动学、轨迹规划、力自适应抓取、闭环控制和任务编排。
 
-作者: Xiaoxiao Team
-参赛ID: 3DOF
+作者: xiaoxiao0078
+参赛ID: xiaoxiao0078
 """
 
 from __future__ import annotations
