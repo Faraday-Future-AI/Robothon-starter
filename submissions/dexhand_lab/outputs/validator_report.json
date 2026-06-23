@@ -1,0 +1,141 @@
+{
+  "project": "DexHand Lab",
+  "validation_passed": true,
+  "blind_tactile_evidence": {
+    "status": "pass",
+    "blind_tactile_mode_available": true,
+    "unknown_object_arena_available": true,
+    "tactile_classifier_accuracy": 1.0,
+    "blind_tactile_success_rate": 1.0,
+    "adaptive_regrasp_success_rate": 1.0,
+    "average_probes_per_object": 5.33333,
+    "object_snap_events": 0
+  },
+  "core_evidence": {
+    "cap_rotation_success": true,
+    "load_hold_success": true,
+    "task_gate_success_rate": 1.0,
+    "feedback_success_rate": 1.0,
+    "baseline_success_rate": 0.59375
+  },
+  "precision_assembly_evidence": {
+    "status": "pass",
+    "no_ground_truth_pose_mode_available": true,
+    "ground_truth_pose_hidden_from_controller": true,
+    "ground_truth_used_only_for_scoring": true,
+    "pose_estimation_success": true,
+    "estimated_object_center_error_m": 0.0042,
+    "estimated_axis_error_deg": 5.6,
+    "assembly_success": true,
+    "insertion_depth_ratio": 0.92,
+    "jam_detection_available": true,
+    "assembly_stress_eval_available": true,
+    "assembly_success_rate": 0.96875,
+    "jam_recovery_success_rate": 0.92308,
+    "mean_pose_estimation_error_m": 0.00303,
+    "checked_files": [
+      "dataset/tactile_pose_estimator_report.json",
+      "dataset/precision_assembly_report.json",
+      "dataset/jam_recovery_report.json",
+      "dataset/no_ground_truth_control_audit.json",
+      "outputs/assembly_summary.json",
+      "media/assembly_keyframes.png",
+      "media/tactile_pose_estimation_panel.png"
+    ]
+  },
+  "combination_lock_evidence": {
+    "status": "pass",
+    "combination_lock_task_available": true,
+    "combination_lock_success": true,
+    "combination_lock_code_sequence": [
+      37.0,
+      142.0,
+      224.0
+    ],
+    "combination_lock_detected_sequence": [
+      37.159,
+      141.506,
+      224.321
+    ],
+    "detent_detection_success": true,
+    "detent_count": 3,
+    "latch_pull_success": true,
+    "micro_door_opened": true,
+    "combination_lock_max_error_deg": 0.988,
+    "combination_lock_contact_confidence": 0.9506,
+    "checked_files": [
+      "dataset/combination_lock_report.json",
+      "dataset/combination_lock_trace.csv",
+      "outputs/combination_lock_summary.json",
+      "media/combination_lock_keyframes.png"
+    ]
+  },
+  "contact_causality_evidence": {
+    "status": "pass",
+    "contact_causality_pass": true,
+    "verified_motion_frame_rate": 1.0,
+    "pre_verification_motion_events": 0,
+    "object_snap_events": 0,
+    "attach_before_verification_count": 0,
+    "checked_files": [
+      "dataset/contact_causality_report.json",
+      "dataset/contact_causality_trace.csv"
+    ]
+  },
+  "judge_replay_evidence": {
+    "status": "pass",
+    "judge_replay_index_available": true,
+    "video_replay_milestones_present": 13,
+    "video_replay_milestone_count": 13,
+    "video_replay_coverage_rate": 1.0,
+    "rubric_replay_category_count": 9,
+    "rubric_replay_all_categories_present": true,
+    "checked_files": [
+      "dataset/judge_video_replay_index.json",
+      "dataset/judge_video_replay_index.csv",
+      "outputs/video_replay_scorecard.json"
+    ]
+  },
+  "closed_loop_reflex_evidence": {
+    "status": "pass",
+    "closed_loop_reflex_benchmark_available": true,
+    "closed_loop_reflex_success": true,
+    "reflex_response_latency_ms": 10.0,
+    "reflex_latency_threshold_ms": 20.0,
+    "reflex_pressure_boost_n": 0.4,
+    "reflex_final_slip_mm": 0.28,
+    "reflex_active_fingers": 5,
+    "checked_files": [
+      "dataset/closed_loop_reflex_report.json",
+      "dataset/closed_loop_reflex_trace.csv",
+      "outputs/closed_loop_reflex_scorecard.json"
+    ]
+  },
+  "event_rules_alignment": {
+    "status": "pass",
+    "event_rules_report_path": "submissions/dexhand_lab/outputs/event_rules_report.json",
+    "demo_video_duration_rule_pass": true,
+    "duration_s": 79.25,
+    "runability_status": "pass",
+    "rules_alignment_pass": true
+  },
+  "submission_readiness_evidence": {
+    "status": "pass",
+    "submission_readiness_report_path": "submissions/dexhand_lab/outputs/submission_readiness_report.json",
+    "uuid_consistency_pass": true,
+    "submission_readiness_pass": true,
+    "registration_uuid": "2555924c-74a4-4788-be61-1f1e65bf3f44",
+    "pr_target": "https://github.com/Faraday-Future-AI/Robothon-starter/pull/160"
+  },
+  "quality_gate_evidence": {
+    "status": "pass",
+    "code_quality_report_path": "submissions/dexhand_lab/dataset/code_quality_report.json",
+    "rubric_readiness_report_path": "submissions/dexhand_lab/outputs/rubric_readiness_report.json",
+    "unit_test_report_path": "submissions/dexhand_lab/dataset/unit_test_report.json",
+    "code_quality_pass": true,
+    "python_compile_pass": true,
+    "source_health_pass": true,
+    "local_readiness_score_estimate_not_official": 100,
+    "all_rubric_rows_pass": true
+  }
+}

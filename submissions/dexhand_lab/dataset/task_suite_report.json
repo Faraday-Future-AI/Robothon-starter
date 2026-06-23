@@ -1,0 +1,208 @@
+{
+  "project": "DexHand Lab",
+  "suite": "39-gate deterministic dexterity verification",
+  "gate_count": 39,
+  "gates_passed": 39,
+  "success_rate": 1.0,
+  "failed_gates": [],
+  "max_pose_error_m": 0.02439,
+  "max_rotation_error_deg": 0.0,
+  "final_task_success": true,
+  "gates": [
+    {
+      "gate": 1,
+      "name": "hand_skeleton_valid",
+      "passed": true
+    },
+    {
+      "gate": 2,
+      "name": "five_fingers_present",
+      "passed": true
+    },
+    {
+      "gate": 3,
+      "name": "thumb_opposition_visible",
+      "passed": true
+    },
+    {
+      "gate": 4,
+      "name": "fingertip_pads_present",
+      "passed": true
+    },
+    {
+      "gate": 5,
+      "name": "sphere_classified",
+      "passed": true
+    },
+    {
+      "gate": 6,
+      "name": "sphere_enclosure_grasp_success",
+      "passed": true
+    },
+    {
+      "gate": 7,
+      "name": "cube_classified",
+      "passed": true
+    },
+    {
+      "gate": 8,
+      "name": "cube_opposing_face_grasp_success",
+      "passed": true
+    },
+    {
+      "gate": 9,
+      "name": "cylinder_classified",
+      "passed": true
+    },
+    {
+      "gate": 10,
+      "name": "cylinder_side_body_grasp_success",
+      "passed": true
+    },
+    {
+      "gate": 11,
+      "name": "top_down_cylinder_grasp_count_zero",
+      "passed": true
+    },
+    {
+      "gate": 12,
+      "name": "stylus_classified",
+      "passed": true
+    },
+    {
+      "gate": 13,
+      "name": "stylus_tripod_success",
+      "passed": true
+    },
+    {
+      "gate": 14,
+      "name": "checkpoint_touch_success",
+      "passed": true
+    },
+    {
+      "gate": 15,
+      "name": "index_only_button_press_success",
+      "passed": true
+    },
+    {
+      "gate": 16,
+      "name": "cap_object_classified",
+      "passed": true
+    },
+    {
+      "gate": 17,
+      "name": "cap_rotation_224_success",
+      "passed": true
+    },
+    {
+      "gate": 18,
+      "name": "slip_recovery_success",
+      "passed": true
+    },
+    {
+      "gate": 19,
+      "name": "load_hold_success",
+      "passed": true
+    },
+    {
+      "gate": 20,
+      "name": "no_snap_verified",
+      "passed": true
+    },
+    {
+      "gate": 21,
+      "name": "combination_lock_task_available",
+      "passed": true
+    },
+    {
+      "gate": 22,
+      "name": "combination_lock_success",
+      "passed": true
+    },
+    {
+      "gate": 23,
+      "name": "combination_lock_detent_detection_success",
+      "passed": true
+    },
+    {
+      "gate": 24,
+      "name": "combination_lock_latch_pull_success",
+      "passed": true
+    },
+    {
+      "gate": 25,
+      "name": "combination_lock_micro_door_opened",
+      "passed": true
+    },
+    {
+      "gate": 26,
+      "name": "combination_lock_visible_in_main_demo",
+      "passed": true
+    },
+    {
+      "gate": 27,
+      "name": "precision_assembly_visible_in_main_demo",
+      "passed": true
+    },
+    {
+      "gate": 28,
+      "name": "contact_causality_pass",
+      "passed": true
+    },
+    {
+      "gate": 29,
+      "name": "verified_motion_frame_rate_high",
+      "passed": true
+    },
+    {
+      "gate": 30,
+      "name": "judge_replay_index_available",
+      "passed": true
+    },
+    {
+      "gate": 31,
+      "name": "video_replay_coverage_high",
+      "passed": true
+    },
+    {
+      "gate": 32,
+      "name": "closed_loop_reflex_benchmark_available",
+      "passed": true
+    },
+    {
+      "gate": 33,
+      "name": "closed_loop_reflex_success",
+      "passed": true
+    },
+    {
+      "gate": 34,
+      "name": "reflex_latency_under_20ms",
+      "passed": true
+    },
+    {
+      "gate": 35,
+      "name": "vial_uncap_deliver_task_available",
+      "passed": true
+    },
+    {
+      "gate": 36,
+      "name": "vial_uncap_deliver_success",
+      "passed": true
+    },
+    {
+      "gate": 37,
+      "name": "vial_cap_removed",
+      "passed": true
+    },
+    {
+      "gate": 38,
+      "name": "pill_delivery_success",
+      "passed": true
+    },
+    {
+      "gate": 39,
+      "name": "vial_no_crush_force_pass",
+      "passed": true
+    }
+  ]
+}

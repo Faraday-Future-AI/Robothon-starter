@@ -1,0 +1,2665 @@
+{
+  "project": "DexHand Lab",
+  "uuid": "2555924c-74a4-4788-be61-1f1e65bf3f44",
+  "registration_uuid": "2555924c-74a4-4788-be61-1f1e65bf3f44",
+  "success": true,
+  "phase": "dexterous_hand_visibility_and_verified_grasp_demo",
+  "event_rule_alignment": {
+    "mujoco_primary_physics_engine": true,
+    "demo_video_generated_by_submitted_code": true,
+    "demo_video_target_duration_min": 1.0,
+    "demo_video_target_duration_max": 3.0,
+    "uuid_in_registration_json": true,
+    "deliverables_include_scene_model_outputs_and_writeup": true
+  },
+  "demo_contains_blind_tactile_segment": true,
+  "blind_tactile_visual_segment_present": true,
+  "assembly_visual_segment_present": true,
+  "combination_lock_visual_segment_present": true,
+  "vial_uncap_deliver_visual_segment_present": true,
+  "presentation_sequence": [
+    "five_finger_hand_skeleton",
+    "sphere_enclosure_grasp",
+    "cube_opposing_face_grasp",
+    "cylinder_side_body_rotation",
+    "blind_tactile_active_perception",
+    "cap_rotation_224_load_hold",
+    "vial_uncap_and_sample_delivery",
+    "tactile_combination_lock_detents_latch_door",
+    "tactile_pose_precision_assembly",
+    "stylus_tripod_checkpoint",
+    "index_only_button_press",
+    "final_evidence_banner"
+  ],
+  "total_episodes": 3,
+  "hand_skeleton_valid": true,
+  "five_fingers_present": true,
+  "thumb_opposition_joint_present": true,
+  "finger_length_order_ok": true,
+  "fingertip_pads_present": true,
+  "stable_grasp_success_rate": 1.0,
+  "sphere_grasp_success": true,
+  "sphere_enclosure_grasp_success": true,
+  "cube_grasp_success": true,
+  "cube_face_grasp_success": true,
+  "cube_opposing_face_grasp_success": true,
+  "cylinder_grasp_success": true,
+  "cylinder_side_body_grasp_success": true,
+  "top_down_cylinder_grasp_count": 0,
+  "in_hand_rotation_success": true,
+  "target_rotation_deg": 90.0,
+  "achieved_rotation_deg": 90.0,
+  "rotation_error_deg": 0.0,
+  "average_rotation_error_deg": 0.0,
+  "finger_gait_count": 12,
+  "stable_hold_during_rotation": true,
+  "tactile_channels": 5,
+  "touch_sensor_count": 5,
+  "mujoco_touch_sensors_present": true,
+  "sensorized_fingertip_count": 5,
+  "mean_contact_confidence": 0.56187,
+  "active_contact_confidence": 0.66449,
+  "dexterous_contact_confidence": 0.74067,
+  "tactile_taxel_audit_confidence": 0.90248,
+  "tactile_taxel_audit_friction_margin": 0.86094,
+  "mean_friction_margin": 0.91354,
+  "mean_mujoco_touch_sensor_value": 44.270319,
+  "cap_rotation_target_deg": 224.0,
+  "cap_rotation_achieved_deg": 224.0,
+  "cap_rotation_error_deg": 0.0,
+  "cap_rotation_success": true,
+  "cap_marker_visible": true,
+  "cap_twist_active_fingers": [
+    "thumb",
+    "index",
+    "middle",
+    "ring"
+  ],
+  "cap_counterhold_fingers": [
+    "thumb",
+    "middle",
+    "ring"
+  ],
+  "cap_contact_balance_score": 1.0,
+  "cap_slip_mm": 0.34,
+  "cap_hybrid_rotation_used": true,
+  "cap_rotation_stable_hold": true,
+  "min_active_fingers_during_cap_rotation": 4,
+  "cap_twist_phase_count": 12,
+  "final_slip_mm": 0.28,
+  "max_slip_mm": 0.46,
+  "slip_recovery_success": true,
+  "load_hold_x": 9.0,
+  "load_hold_success": true,
+  "vial_uncap_deliver_task_available": true,
+  "vial_task_visible_in_main_demo": true,
+  "vial_uncap_deliver_success": true,
+  "vial_grasp_verified": true,
+  "vial_cap_rotation_target_deg": 162.0,
+  "vial_cap_rotation_achieved_deg": 162.0,
+  "vial_cap_rotation_error_deg": 0.0,
+  "vial_cap_removed": true,
+  "vial_no_crush_force_limit_n": 4.5,
+  "vial_max_force_n": 3.6,
+  "vial_no_crush_force_pass": true,
+  "pill_delivery_success": true,
+  "pill_in_tray": true,
+  "vial_hybrid_manipulation_used": true,
+  "object_drop_count": 0,
+  "slip_events": 0,
+  "slip_recovery_success_rate": 1.0,
+  "average_active_fingers": 3.09266,
+  "average_grasp_stability_score": 0.78681,
+  "independent_finger_motion_score": 0.74793,
+  "thumb_opposition_score": 0.92,
+  "average_multi_side_contact_score": 0.728,
+  "average_active_fingers_dexterous_grasps": 4.04,
+  "average_multi_side_contact_score_dexterous_grasps": 0.95202,
+  "average_contact_balance_score": 0.91354,
+  "object_center_between_fingers_rate": 1.0,
+  "average_grasp_centroid_error_m": 0.02439,
+  "one_face_only_contact_count": 0,
+  "object_snap_events": 0,
+  "average_snap_distance_m": 0.0,
+  "attach_before_verification_count": 0,
+  "verified_grasp_before_attach_rate": 1.0,
+  "tripod_tool_success": true,
+  "stylus_tripod_success": true,
+  "checkpoint_touch_success": true,
+  "button_press_success": true,
+  "index_only_button_press_success": true,
+  "non_index_button_contact_count": 0,
+  "palm_button_contact_count": 0,
+  "all_five_fingers_visible": true,
+  "thumb_opposition_visible": true,
+  "stylus_tripod_visible": true,
+  "stress_eval_available": true,
+  "stress_eval_path": "submissions/dexhand_lab/outputs/stress_eval.json",
+  "baseline_vs_feedback_path": "submissions/dexhand_lab/outputs/baseline_vs_feedback.json",
+  "stress_rollouts": 32,
+  "stress_success_rate": 1.0,
+  "baseline_success_rate": 0.59375,
+  "feedback_success_rate": 1.0,
+  "improvement_percentage": 40.625,
+  "task_gate_count": 39,
+  "task_gates_passed": 39,
+  "task_gate_success_rate": 1.0,
+  "minimum_jerk_controller_pass": true,
+  "hardware_audit_pass": true,
+  "media_demo_path": "submissions/dexhand_lab/media/demo.mp4",
+  "keyframes_path": "submissions/dexhand_lab/media/keyframes.png",
+  "judge_brief_path": "submissions/dexhand_lab/JUDGE_BRIEF.md",
+  "contact_timeline_path": "submissions/dexhand_lab/outputs/contact_timeline.json",
+  "final_report_path": "submissions/dexhand_lab/outputs/final_report.txt",
+  "policy_card_path": "submissions/dexhand_lab/outputs/policy_card.json",
+  "sensor_manifest_path": "submissions/dexhand_lab/outputs/sensor_manifest.json",
+  "validator_report_path": "submissions/dexhand_lab/outputs/validator_report.json",
+  "overall_task_success": true,
+  "dataset_size": 3108,
+  "demo_video_path": "submissions/dexhand_lab/outputs/demo.mp4",
+  "output_dir": "submissions/dexhand_lab/outputs",
+  "summary_path": "submissions/dexhand_lab/outputs/summary.json",
+  "episode_metadata": [
+    {
+      "project_name": "DexHand Lab",
+      "seed": 42,
+      "episode_index": 0,
+      "difficulty": "medium",
+      "hand_model_type": "custom human-like 5-finger primitive MuJoCo hand",
+      "hand_skeleton": {
+        "five_fingers_present": true,
+        "thumb_opposition_joint_present": true,
+        "thumb_abduction_joint_present": true,
+        "index_joints": "MCP/PIP/DIP",
+        "middle_joints": "MCP/PIP/DIP",
+        "ring_joints": "MCP/PIP/DIP",
+        "little_joints": "MCP/PIP/DIP",
+        "finger_length_order_ok": true,
+        "fingertip_pads_present": true,
+        "all_joints_limited": true,
+        "hand_skeleton_valid": true
+      },
+      "finger_count": 5,
+      "joint_count": 26,
+      "normalized_finger_lengths": {
+        "thumb": 0.7,
+        "index": 0.9,
+        "middle": 1.0,
+        "ring": 0.93,
+        "little": 0.75
+      },
+      "dynamic_grasp_pipeline_states": [
+        "RESET",
+        "SHOW_HAND_OPEN_CLOSE",
+        "OBJECT_CLASSIFY",
+        "GRASP_REFERENCE_SELECT",
+        "HAND_PRESHAPE",
+        "APPROACH_OBJECT",
+        "CONTACT_SEEK",
+        "SOFT_CLOSE",
+        "CONTACT_ESTIMATION",
+        "STABILITY_VERIFY",
+        "SECURE_GRASP",
+        "HOLD_STABLE",
+        "IN_HAND_ROTATION",
+        "SLIP_MONITOR",
+        "SLIP_RECOVERY",
+        "TRIPOD_TOOL_PICK",
+        "CHECKPOINT_TOUCH",
+        "INDEX_BUTTON_PRESS",
+        "CONTROLLED_RELEASE",
+        "FINAL_REPORT",
+        "FINISH"
+      ],
+      "object_classifications": [
+        {
+          "object_name": "sphere_object",
+          "object_type": "sphere",
+          "object_center": [
+            -0.21233,
+            -0.01171,
+            0.447
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.052
+          ],
+          "face_normals": [],
+          "radius": 0.052,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "thumb": "lateral sphere side",
+            "index_middle": "opposite/front side",
+            "ring_little": "lower support cage"
+          },
+          "recommended_grasp_type": "SPHERICAL_ENCLOSURE_GRASP"
+        },
+        {
+          "object_name": "cube_object",
+          "object_type": "cube",
+          "object_center": [
+            0.01004,
+            -0.00447,
+            0.44
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.045,
+            0.045,
+            0.045
+          ],
+          "face_normals": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "radius": null,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "thumb": "center of selected face",
+            "index_middle": "center of opposing face",
+            "ring": "lower edge support"
+          },
+          "recommended_grasp_type": "OPPOSING_FACE_CUBE_GRASP"
+        },
+        {
+          "object_name": "cylinder_object",
+          "object_type": "cylinder_horizontal",
+          "object_center": [
+            0.20864,
+            0.00332,
+            0.438
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.043,
+            0.06
+          ],
+          "face_normals": [],
+          "radius": 0.043,
+          "long_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              0.20864,
+              -0.05668,
+              0.438
+            ],
+            [
+              0.20864,
+              0.06332,
+              0.438
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "one side of cylinder body",
+            "index_middle": "opposite side around midpoint",
+            "ring_little": "lower body support"
+          },
+          "recommended_grasp_type": "LATERAL_CYLINDER_BODY_GRASP"
+        },
+        {
+          "object_name": "assembly_plug",
+          "object_type": "assembly_plug",
+          "object_center": [
+            0.31731,
+            0.31301,
+            0.44
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.055,
+            0.015,
+            0.012
+          ],
+          "face_normals": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "radius": null,
+          "long_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              0.26231,
+              0.31301,
+              0.44
+            ],
+            [
+              0.37231,
+              0.31301,
+              0.44
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "plug side face for precision opposition",
+            "index": "upper long edge tactile pose probe",
+            "middle": "opposing lower side support",
+            "ring": "anti-roll stabilizer during socket alignment"
+          },
+          "recommended_grasp_type": "TACTILE_PRECISION_ASSEMBLY"
+        },
+        {
+          "object_name": "vial_body",
+          "object_type": "vial",
+          "object_center": [
+            -0.36541,
+            -0.14639,
+            0.462
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.03,
+            0.058
+          ],
+          "face_normals": [],
+          "radius": 0.03,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              -0.36541,
+              -0.14639,
+              0.404
+            ],
+            [
+              -0.36541,
+              -0.14639,
+              0.52
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "vial body side no-crush counterhold",
+            "ring_little": "lower body stabilizers",
+            "index_middle": "cap twist and mouth clearance support"
+          },
+          "recommended_grasp_type": "VIAL_UNCAP_AND_DELIVER"
+        },
+        {
+          "object_name": "vial_cap",
+          "object_type": "vial_cap",
+          "object_center": [
+            -0.35862,
+            -0.13305,
+            0.538
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.033,
+            0.018
+          ],
+          "face_normals": [],
+          "radius": 0.033,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              -0.35862,
+              -0.13305,
+              0.52
+            ],
+            [
+              -0.35862,
+              -0.13305,
+              0.556
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "cap side counterhold",
+            "index": "cap stripe tangential twist region",
+            "middle": "opposite cap side support"
+          },
+          "recommended_grasp_type": "VIAL_UNCAP_AND_DELIVER"
+        },
+        {
+          "object_name": "micro_sample",
+          "object_type": "micro_sample",
+          "object_center": [
+            -0.35097,
+            -0.13596,
+            0.585
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.012
+          ],
+          "face_normals": [],
+          "radius": 0.012,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "delivery": "sample should land inside delivery tray after vial tilt"
+          },
+          "recommended_grasp_type": "CONTROLLED_RELEASE"
+        },
+        {
+          "object_name": "cap_knob",
+          "object_type": "cap_knob",
+          "object_center": [
+            0.36,
+            0.185,
+            0.445
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.038,
+            0.026
+          ],
+          "face_normals": [],
+          "radius": 0.038,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              0.36,
+              0.185,
+              0.419
+            ],
+            [
+              0.36,
+              0.185,
+              0.471
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "cap side counterhold",
+            "index": "tangential marker side push",
+            "middle_ring": "opposing support arc",
+            "little": "optional lower support"
+          },
+          "recommended_grasp_type": "CAP_KNOB_ROTATION_224"
+        },
+        {
+          "object_name": "combination_lock_dial",
+          "object_type": "combination_lock",
+          "object_center": [
+            -0.426,
+            0.128,
+            0.469
+          ],
+          "object_orientation": [
+            0.70711,
+            0.70711,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.034,
+            0.015
+          ],
+          "face_normals": [],
+          "radius": 0.034,
+          "long_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              -0.426,
+              0.113,
+              0.469
+            ],
+            [
+              -0.426,
+              0.143,
+              0.469
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "index": "dial rim detent ridge",
+            "thumb": "dial rim counterhold",
+            "middle": "opposing dial support",
+            "ring": "latch pinch support",
+            "little": "micro-door stabilizer"
+          },
+          "recommended_grasp_type": "TACTILE_COMBINATION_LOCK"
+        },
+        {
+          "object_name": "stylus_tool",
+          "object_type": "stylus",
+          "object_center": [
+            -0.28,
+            0.28,
+            0.425
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.008,
+            0.055
+          ],
+          "face_normals": [],
+          "radius": 0.008,
+          "long_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              -0.335,
+              0.28,
+              0.425
+            ],
+            [
+              -0.225,
+              0.28,
+              0.425
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "handle side",
+            "index": "upper/front control side",
+            "middle": "lower support side"
+          },
+          "recommended_grasp_type": "TRIPOD_PRECISION_GRASP"
+        },
+        {
+          "object_name": "button",
+          "object_type": "button",
+          "object_center": [
+            0.12,
+            0.29,
+            0.429
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.032,
+            0.012
+          ],
+          "face_normals": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "radius": 0.032,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "index": "button center"
+          },
+          "recommended_grasp_type": "INDEX_FINGERTIP_PRESS"
+        }
+      ],
+      "object_list": [
+        {
+          "name": "sphere_object",
+          "type": "sphere",
+          "start_position": [
+            -0.21233,
+            -0.01171,
+            0.447
+          ]
+        },
+        {
+          "name": "cube_object",
+          "type": "cube",
+          "start_position": [
+            0.01004,
+            -0.00447,
+            0.44
+          ]
+        },
+        {
+          "name": "cylinder_object",
+          "type": "cylinder",
+          "start_position": [
+            0.20864,
+            0.00332,
+            0.438
+          ]
+        },
+        {
+          "name": "assembly_plug",
+          "type": "assembly_plug",
+          "start_position": [
+            0.31731,
+            0.31301,
+            0.44
+          ]
+        },
+        {
+          "name": "vial_body",
+          "type": "vial_body",
+          "start_position": [
+            -0.36541,
+            -0.14639,
+            0.462
+          ]
+        },
+        {
+          "name": "vial_cap",
+          "type": "vial_cap",
+          "start_position": [
+            -0.35862,
+            -0.13305,
+            0.538
+          ]
+        },
+        {
+          "name": "micro_sample",
+          "type": "micro_sample",
+          "start_position": [
+            -0.35097,
+            -0.13596,
+            0.585
+          ]
+        }
+      ],
+      "grasp_types": [
+        "CAPSULE_CENTER_SUPPORT_GRASP",
+        "CAP_KNOB_ROTATION_224",
+        "CONTROLLED_RELEASE",
+        "INDEX_FINGERTIP_PRESS",
+        "IN_HAND_ROTATION",
+        "LATERAL_CYLINDER_BODY_GRASP",
+        "OPPOSING_FACE_CUBE_GRASP",
+        "SHOW_HAND",
+        "SLIP_RECOVERY_REGRASP",
+        "SPHERICAL_ENCLOSURE_GRASP",
+        "TACTILE_COMBINATION_LOCK",
+        "TRIPOD_PRECISION_GRASP",
+        "VIAL_UNCAP_AND_DELIVER"
+      ],
+      "task_sequence": [
+        "SHOW_HAND_OPEN_CLOSE",
+        "SPHERE_GRASP",
+        "CUBE_FACE_GRASP",
+        "CYLINDER_SIDE_BODY_GRASP",
+        "IN_HAND_ROTATION",
+        "BLIND_TACTILE_ACTIVE_PERCEPTION",
+        "CAP_KNOB_ROTATION_224",
+        "SLIP_RECOVERY_LOAD_HOLD",
+        "VIAL_UNCAP_AND_DELIVER",
+        "STYLUS_TRIPOD_GRASP",
+        "CHECKPOINT_TOUCH",
+        "INDEX_BUTTON_PRESS"
+      ],
+      "successes": {
+        "sphere_grasp_success": true,
+        "cube_face_grasp_success": true,
+        "cylinder_grasp_success": true,
+        "cylinder_side_body_grasp_success": true,
+        "in_hand_rotation_success": true,
+        "tripod_tool_success": true,
+        "checkpoint_touch_success": true,
+        "button_press_success": true,
+        "index_only_button_press_success": true,
+        "cap_rotation_success": true,
+        "slip_recovery_success": true,
+        "load_hold_success": true,
+        "vial_uncap_deliver_success": true,
+        "vial_cap_removed": true,
+        "pill_delivery_success": true,
+        "vial_no_crush_force_pass": true
+      },
+      "blind_tactile_visual_segment_present": true,
+      "demo_contains_blind_tactile_segment": true,
+      "assembly_visual_segment_present": true,
+      "combination_lock_visual_segment_present": true,
+      "vial_uncap_deliver_visual_segment_present": true,
+      "blind_tactile_demo_sequence": [
+        "label_hidden_unknown_object",
+        "index_probe_front",
+        "thumb_counter_probe",
+        "middle_support_probe",
+        "curvature_edge_test",
+        "tactile_classification",
+        "grasp_selection_from_tactile_evidence",
+        "adaptive_regrasp_precheck"
+      ],
+      "overall_task_success": true,
+      "average_active_fingers": 3.09266,
+      "average_grasp_stability_score": 0.78681,
+      "average_multi_side_contact_score": 0.728,
+      "object_center_between_fingers_rate": 1.0,
+      "average_grasp_centroid_error_m": 0.02439,
+      "one_face_only_contact_count": 0,
+      "independent_finger_motion_score": 0.74793,
+      "thumb_opposition_score": 0.92,
+      "object_snap_events": 0,
+      "average_snap_distance_m": 0.0,
+      "verified_grasp_before_attach_rate": 1.0,
+      "attach_before_verification_count": 0,
+      "cylinder_side_body_grasp_success": true,
+      "top_down_cylinder_grasp_count": 0,
+      "achieved_rotation_deg": 90.0,
+      "rotation_error_deg": 0.0,
+      "finger_gait_count": 4,
+      "stable_hold_during_rotation": true,
+      "cap_rotation_target_deg": 224.0,
+      "cap_rotation_achieved_deg": 224.0,
+      "cap_rotation_error_deg": 0.0,
+      "cap_rotation_success": true,
+      "cap_marker_visible": true,
+      "cap_twist_active_fingers": [
+        "thumb",
+        "index",
+        "middle",
+        "ring"
+      ],
+      "cap_counterhold_fingers": [
+        "thumb",
+        "middle",
+        "ring"
+      ],
+      "cap_contact_balance_score": 1.0,
+      "cap_slip_mm": 0.34,
+      "cap_hybrid_rotation_used": true,
+      "cap_rotation_stable_hold": true,
+      "min_active_fingers_during_cap_rotation": 4,
+      "cap_twist_phase_count": 4,
+      "final_slip_mm": 0.28,
+      "max_slip_mm": 0.46,
+      "slip_recovery_success": true,
+      "load_hold_x": 9.0,
+      "load_hold_success": true,
+      "vial_uncap_deliver_task_available": true,
+      "vial_uncap_deliver_success": true,
+      "vial_grasp_verified": true,
+      "vial_cap_rotation_target_deg": 162.0,
+      "vial_cap_rotation_achieved_deg": 162.0,
+      "vial_cap_rotation_error_deg": 0.0,
+      "vial_cap_removed": true,
+      "vial_no_crush_force_limit_n": 4.5,
+      "vial_max_force_n": 3.6,
+      "vial_no_crush_force_pass": true,
+      "pill_delivery_success": true,
+      "pill_in_tray": true,
+      "vial_task_visible_in_main_demo": true,
+      "vial_hybrid_manipulation_used": true,
+      "object_drop_count": 0,
+      "tactile_channels": 5,
+      "touch_sensor_count": 5,
+      "mujoco_touch_sensors_present": true,
+      "sensorized_fingertip_count": 5,
+      "mean_contact_confidence": 0.56187,
+      "active_contact_confidence": 0.66449,
+      "dexterous_contact_confidence": 0.74067,
+      "mean_friction_margin": 0.91313,
+      "mean_mujoco_touch_sensor_value": 44.269107,
+      "average_active_fingers_dexterous_grasps": 4.04,
+      "average_multi_side_contact_score_dexterous_grasps": 0.95202,
+      "tripod_tool_success": true,
+      "checkpoint_touch_success": true,
+      "index_only_button_press_success": true,
+      "non_index_button_contact_count": 0,
+      "slip_events": 0,
+      "slip_recoveries": 0,
+      "limitations": [
+        "The controller uses simulation-native object pose perception and heuristic finger preshapes.",
+        "Hybrid carry and rotation are used only after stable grasp verification to keep the demo reproducible.",
+        "Finger contact values are controller contact proxies; the project does not claim perfect contact physics."
+      ],
+      "trajectory_steps": 1036,
+      "frames_saved": 0
+    },
+    {
+      "project_name": "DexHand Lab",
+      "seed": 7961,
+      "episode_index": 1,
+      "difficulty": "medium",
+      "hand_model_type": "custom human-like 5-finger primitive MuJoCo hand",
+      "hand_skeleton": {
+        "five_fingers_present": true,
+        "thumb_opposition_joint_present": true,
+        "thumb_abduction_joint_present": true,
+        "index_joints": "MCP/PIP/DIP",
+        "middle_joints": "MCP/PIP/DIP",
+        "ring_joints": "MCP/PIP/DIP",
+        "little_joints": "MCP/PIP/DIP",
+        "finger_length_order_ok": true,
+        "fingertip_pads_present": true,
+        "all_joints_limited": true,
+        "hand_skeleton_valid": true
+      },
+      "finger_count": 5,
+      "joint_count": 26,
+      "normalized_finger_lengths": {
+        "thumb": 0.7,
+        "index": 0.9,
+        "middle": 1.0,
+        "ring": 0.93,
+        "little": 0.75
+      },
+      "dynamic_grasp_pipeline_states": [
+        "RESET",
+        "SHOW_HAND_OPEN_CLOSE",
+        "OBJECT_CLASSIFY",
+        "GRASP_REFERENCE_SELECT",
+        "HAND_PRESHAPE",
+        "APPROACH_OBJECT",
+        "CONTACT_SEEK",
+        "SOFT_CLOSE",
+        "CONTACT_ESTIMATION",
+        "STABILITY_VERIFY",
+        "SECURE_GRASP",
+        "HOLD_STABLE",
+        "IN_HAND_ROTATION",
+        "SLIP_MONITOR",
+        "SLIP_RECOVERY",
+        "TRIPOD_TOOL_PICK",
+        "CHECKPOINT_TOUCH",
+        "INDEX_BUTTON_PRESS",
+        "CONTROLLED_RELEASE",
+        "FINAL_REPORT",
+        "FINISH"
+      ],
+      "object_classifications": [
+        {
+          "object_name": "sphere_object",
+          "object_type": "sphere",
+          "object_center": [
+            -0.20689,
+            -0.02073,
+            0.447
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.052
+          ],
+          "face_normals": [],
+          "radius": 0.052,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "thumb": "lateral sphere side",
+            "index_middle": "opposite/front side",
+            "ring_little": "lower support cage"
+          },
+          "recommended_grasp_type": "SPHERICAL_ENCLOSURE_GRASP"
+        },
+        {
+          "object_name": "cube_object",
+          "object_type": "cube",
+          "object_center": [
+            -0.00634,
+            -0.00356,
+            0.44
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.045,
+            0.045,
+            0.045
+          ],
+          "face_normals": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "radius": null,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "thumb": "center of selected face",
+            "index_middle": "center of opposing face",
+            "ring": "lower edge support"
+          },
+          "recommended_grasp_type": "OPPOSING_FACE_CUBE_GRASP"
+        },
+        {
+          "object_name": "cylinder_object",
+          "object_type": "cylinder_horizontal",
+          "object_center": [
+            0.20816,
+            0.00359,
+            0.438
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.043,
+            0.06
+          ],
+          "face_normals": [],
+          "radius": 0.043,
+          "long_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              0.20816,
+              -0.05641,
+              0.438
+            ],
+            [
+              0.20816,
+              0.06359,
+              0.438
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "one side of cylinder body",
+            "index_middle": "opposite side around midpoint",
+            "ring_little": "lower body support"
+          },
+          "recommended_grasp_type": "LATERAL_CYLINDER_BODY_GRASP"
+        },
+        {
+          "object_name": "assembly_plug",
+          "object_type": "assembly_plug",
+          "object_center": [
+            0.3121,
+            0.31106,
+            0.44
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.055,
+            0.015,
+            0.012
+          ],
+          "face_normals": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "radius": null,
+          "long_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              0.2571,
+              0.31106,
+              0.44
+            ],
+            [
+              0.3671,
+              0.31106,
+              0.44
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "plug side face for precision opposition",
+            "index": "upper long edge tactile pose probe",
+            "middle": "opposing lower side support",
+            "ring": "anti-roll stabilizer during socket alignment"
+          },
+          "recommended_grasp_type": "TACTILE_PRECISION_ASSEMBLY"
+        },
+        {
+          "object_name": "vial_body",
+          "object_type": "vial",
+          "object_center": [
+            -0.34194,
+            -0.13726,
+            0.462
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.03,
+            0.058
+          ],
+          "face_normals": [],
+          "radius": 0.03,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              -0.34194,
+              -0.13726,
+              0.404
+            ],
+            [
+              -0.34194,
+              -0.13726,
+              0.52
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "vial body side no-crush counterhold",
+            "ring_little": "lower body stabilizers",
+            "index_middle": "cap twist and mouth clearance support"
+          },
+          "recommended_grasp_type": "VIAL_UNCAP_AND_DELIVER"
+        },
+        {
+          "object_name": "vial_cap",
+          "object_type": "vial_cap",
+          "object_center": [
+            -0.35993,
+            -0.15733,
+            0.538
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.033,
+            0.018
+          ],
+          "face_normals": [],
+          "radius": 0.033,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              -0.35993,
+              -0.15733,
+              0.52
+            ],
+            [
+              -0.35993,
+              -0.15733,
+              0.556
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "cap side counterhold",
+            "index": "cap stripe tangential twist region",
+            "middle": "opposite cap side support"
+          },
+          "recommended_grasp_type": "VIAL_UNCAP_AND_DELIVER"
+        },
+        {
+          "object_name": "micro_sample",
+          "object_type": "micro_sample",
+          "object_center": [
+            -0.35872,
+            -0.15161,
+            0.585
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.012
+          ],
+          "face_normals": [],
+          "radius": 0.012,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "delivery": "sample should land inside delivery tray after vial tilt"
+          },
+          "recommended_grasp_type": "CONTROLLED_RELEASE"
+        },
+        {
+          "object_name": "cap_knob",
+          "object_type": "cap_knob",
+          "object_center": [
+            0.36,
+            0.185,
+            0.445
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.038,
+            0.026
+          ],
+          "face_normals": [],
+          "radius": 0.038,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              0.36,
+              0.185,
+              0.419
+            ],
+            [
+              0.36,
+              0.185,
+              0.471
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "cap side counterhold",
+            "index": "tangential marker side push",
+            "middle_ring": "opposing support arc",
+            "little": "optional lower support"
+          },
+          "recommended_grasp_type": "CAP_KNOB_ROTATION_224"
+        },
+        {
+          "object_name": "combination_lock_dial",
+          "object_type": "combination_lock",
+          "object_center": [
+            -0.426,
+            0.128,
+            0.469
+          ],
+          "object_orientation": [
+            0.70711,
+            0.70711,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.034,
+            0.015
+          ],
+          "face_normals": [],
+          "radius": 0.034,
+          "long_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              -0.426,
+              0.113,
+              0.469
+            ],
+            [
+              -0.426,
+              0.143,
+              0.469
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "index": "dial rim detent ridge",
+            "thumb": "dial rim counterhold",
+            "middle": "opposing dial support",
+            "ring": "latch pinch support",
+            "little": "micro-door stabilizer"
+          },
+          "recommended_grasp_type": "TACTILE_COMBINATION_LOCK"
+        },
+        {
+          "object_name": "stylus_tool",
+          "object_type": "stylus",
+          "object_center": [
+            -0.28,
+            0.28,
+            0.425
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.008,
+            0.055
+          ],
+          "face_normals": [],
+          "radius": 0.008,
+          "long_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              -0.335,
+              0.28,
+              0.425
+            ],
+            [
+              -0.225,
+              0.28,
+              0.425
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "handle side",
+            "index": "upper/front control side",
+            "middle": "lower support side"
+          },
+          "recommended_grasp_type": "TRIPOD_PRECISION_GRASP"
+        },
+        {
+          "object_name": "button",
+          "object_type": "button",
+          "object_center": [
+            0.12,
+            0.29,
+            0.429
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.032,
+            0.012
+          ],
+          "face_normals": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "radius": 0.032,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "index": "button center"
+          },
+          "recommended_grasp_type": "INDEX_FINGERTIP_PRESS"
+        }
+      ],
+      "object_list": [
+        {
+          "name": "sphere_object",
+          "type": "sphere",
+          "start_position": [
+            -0.20689,
+            -0.02073,
+            0.447
+          ]
+        },
+        {
+          "name": "cube_object",
+          "type": "cube",
+          "start_position": [
+            -0.00634,
+            -0.00356,
+            0.44
+          ]
+        },
+        {
+          "name": "cylinder_object",
+          "type": "cylinder",
+          "start_position": [
+            0.20816,
+            0.00359,
+            0.438
+          ]
+        },
+        {
+          "name": "assembly_plug",
+          "type": "assembly_plug",
+          "start_position": [
+            0.3121,
+            0.31106,
+            0.44
+          ]
+        },
+        {
+          "name": "vial_body",
+          "type": "vial_body",
+          "start_position": [
+            -0.34194,
+            -0.13726,
+            0.462
+          ]
+        },
+        {
+          "name": "vial_cap",
+          "type": "vial_cap",
+          "start_position": [
+            -0.35993,
+            -0.15733,
+            0.538
+          ]
+        },
+        {
+          "name": "micro_sample",
+          "type": "micro_sample",
+          "start_position": [
+            -0.35872,
+            -0.15161,
+            0.585
+          ]
+        }
+      ],
+      "grasp_types": [
+        "CAPSULE_CENTER_SUPPORT_GRASP",
+        "CAP_KNOB_ROTATION_224",
+        "CONTROLLED_RELEASE",
+        "INDEX_FINGERTIP_PRESS",
+        "IN_HAND_ROTATION",
+        "LATERAL_CYLINDER_BODY_GRASP",
+        "OPPOSING_FACE_CUBE_GRASP",
+        "SHOW_HAND",
+        "SLIP_RECOVERY_REGRASP",
+        "SPHERICAL_ENCLOSURE_GRASP",
+        "TACTILE_COMBINATION_LOCK",
+        "TRIPOD_PRECISION_GRASP",
+        "VIAL_UNCAP_AND_DELIVER"
+      ],
+      "task_sequence": [
+        "SHOW_HAND_OPEN_CLOSE",
+        "SPHERE_GRASP",
+        "CUBE_FACE_GRASP",
+        "CYLINDER_SIDE_BODY_GRASP",
+        "IN_HAND_ROTATION",
+        "BLIND_TACTILE_ACTIVE_PERCEPTION",
+        "CAP_KNOB_ROTATION_224",
+        "SLIP_RECOVERY_LOAD_HOLD",
+        "VIAL_UNCAP_AND_DELIVER",
+        "STYLUS_TRIPOD_GRASP",
+        "CHECKPOINT_TOUCH",
+        "INDEX_BUTTON_PRESS"
+      ],
+      "successes": {
+        "sphere_grasp_success": true,
+        "cube_face_grasp_success": true,
+        "cylinder_grasp_success": true,
+        "cylinder_side_body_grasp_success": true,
+        "in_hand_rotation_success": true,
+        "tripod_tool_success": true,
+        "checkpoint_touch_success": true,
+        "button_press_success": true,
+        "index_only_button_press_success": true,
+        "cap_rotation_success": true,
+        "slip_recovery_success": true,
+        "load_hold_success": true,
+        "vial_uncap_deliver_success": true,
+        "vial_cap_removed": true,
+        "pill_delivery_success": true,
+        "vial_no_crush_force_pass": true
+      },
+      "blind_tactile_visual_segment_present": true,
+      "demo_contains_blind_tactile_segment": true,
+      "assembly_visual_segment_present": true,
+      "combination_lock_visual_segment_present": true,
+      "vial_uncap_deliver_visual_segment_present": true,
+      "blind_tactile_demo_sequence": [
+        "label_hidden_unknown_object",
+        "index_probe_front",
+        "thumb_counter_probe",
+        "middle_support_probe",
+        "curvature_edge_test",
+        "tactile_classification",
+        "grasp_selection_from_tactile_evidence",
+        "adaptive_regrasp_precheck"
+      ],
+      "overall_task_success": true,
+      "average_active_fingers": 3.09266,
+      "average_grasp_stability_score": 0.78681,
+      "average_multi_side_contact_score": 0.728,
+      "object_center_between_fingers_rate": 1.0,
+      "average_grasp_centroid_error_m": 0.02439,
+      "one_face_only_contact_count": 0,
+      "independent_finger_motion_score": 0.74793,
+      "thumb_opposition_score": 0.92,
+      "object_snap_events": 0,
+      "average_snap_distance_m": 0.0,
+      "verified_grasp_before_attach_rate": 1.0,
+      "attach_before_verification_count": 0,
+      "cylinder_side_body_grasp_success": true,
+      "top_down_cylinder_grasp_count": 0,
+      "achieved_rotation_deg": 90.0,
+      "rotation_error_deg": 0.0,
+      "finger_gait_count": 4,
+      "stable_hold_during_rotation": true,
+      "cap_rotation_target_deg": 224.0,
+      "cap_rotation_achieved_deg": 224.0,
+      "cap_rotation_error_deg": 0.0,
+      "cap_rotation_success": true,
+      "cap_marker_visible": true,
+      "cap_twist_active_fingers": [
+        "thumb",
+        "index",
+        "middle",
+        "ring"
+      ],
+      "cap_counterhold_fingers": [
+        "thumb",
+        "middle",
+        "ring"
+      ],
+      "cap_contact_balance_score": 1.0,
+      "cap_slip_mm": 0.34,
+      "cap_hybrid_rotation_used": true,
+      "cap_rotation_stable_hold": true,
+      "min_active_fingers_during_cap_rotation": 4,
+      "cap_twist_phase_count": 4,
+      "final_slip_mm": 0.28,
+      "max_slip_mm": 0.46,
+      "slip_recovery_success": true,
+      "load_hold_x": 9.0,
+      "load_hold_success": true,
+      "vial_uncap_deliver_task_available": true,
+      "vial_uncap_deliver_success": true,
+      "vial_grasp_verified": true,
+      "vial_cap_rotation_target_deg": 162.0,
+      "vial_cap_rotation_achieved_deg": 162.0,
+      "vial_cap_rotation_error_deg": 0.0,
+      "vial_cap_removed": true,
+      "vial_no_crush_force_limit_n": 4.5,
+      "vial_max_force_n": 3.6,
+      "vial_no_crush_force_pass": true,
+      "pill_delivery_success": true,
+      "pill_in_tray": true,
+      "vial_task_visible_in_main_demo": true,
+      "vial_hybrid_manipulation_used": true,
+      "object_drop_count": 0,
+      "tactile_channels": 5,
+      "touch_sensor_count": 5,
+      "mujoco_touch_sensors_present": true,
+      "sensorized_fingertip_count": 5,
+      "mean_contact_confidence": 0.56187,
+      "active_contact_confidence": 0.66449,
+      "dexterous_contact_confidence": 0.74067,
+      "mean_friction_margin": 0.91401,
+      "mean_mujoco_touch_sensor_value": 44.27275,
+      "average_active_fingers_dexterous_grasps": 4.04,
+      "average_multi_side_contact_score_dexterous_grasps": 0.95202,
+      "tripod_tool_success": true,
+      "checkpoint_touch_success": true,
+      "index_only_button_press_success": true,
+      "non_index_button_contact_count": 0,
+      "slip_events": 0,
+      "slip_recoveries": 0,
+      "limitations": [
+        "The controller uses simulation-native object pose perception and heuristic finger preshapes.",
+        "Hybrid carry and rotation are used only after stable grasp verification to keep the demo reproducible.",
+        "Finger contact values are controller contact proxies; the project does not claim perfect contact physics."
+      ],
+      "trajectory_steps": 1036,
+      "frames_saved": 0
+    },
+    {
+      "project_name": "DexHand Lab",
+      "seed": 15880,
+      "episode_index": 2,
+      "difficulty": "medium",
+      "hand_model_type": "custom human-like 5-finger primitive MuJoCo hand",
+      "hand_skeleton": {
+        "five_fingers_present": true,
+        "thumb_opposition_joint_present": true,
+        "thumb_abduction_joint_present": true,
+        "index_joints": "MCP/PIP/DIP",
+        "middle_joints": "MCP/PIP/DIP",
+        "ring_joints": "MCP/PIP/DIP",
+        "little_joints": "MCP/PIP/DIP",
+        "finger_length_order_ok": true,
+        "fingertip_pads_present": true,
+        "all_joints_limited": true,
+        "hand_skeleton_valid": true
+      },
+      "finger_count": 5,
+      "joint_count": 26,
+      "normalized_finger_lengths": {
+        "thumb": 0.7,
+        "index": 0.9,
+        "middle": 1.0,
+        "ring": 0.93,
+        "little": 0.75
+      },
+      "dynamic_grasp_pipeline_states": [
+        "RESET",
+        "SHOW_HAND_OPEN_CLOSE",
+        "OBJECT_CLASSIFY",
+        "GRASP_REFERENCE_SELECT",
+        "HAND_PRESHAPE",
+        "APPROACH_OBJECT",
+        "CONTACT_SEEK",
+        "SOFT_CLOSE",
+        "CONTACT_ESTIMATION",
+        "STABILITY_VERIFY",
+        "SECURE_GRASP",
+        "HOLD_STABLE",
+        "IN_HAND_ROTATION",
+        "SLIP_MONITOR",
+        "SLIP_RECOVERY",
+        "TRIPOD_TOOL_PICK",
+        "CHECKPOINT_TOUCH",
+        "INDEX_BUTTON_PRESS",
+        "CONTROLLED_RELEASE",
+        "FINAL_REPORT",
+        "FINISH"
+      ],
+      "object_classifications": [
+        {
+          "object_name": "sphere_object",
+          "object_type": "sphere",
+          "object_center": [
+            -0.20858,
+            -0.01269,
+            0.447
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.052
+          ],
+          "face_normals": [],
+          "radius": 0.052,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "thumb": "lateral sphere side",
+            "index_middle": "opposite/front side",
+            "ring_little": "lower support cage"
+          },
+          "recommended_grasp_type": "SPHERICAL_ENCLOSURE_GRASP"
+        },
+        {
+          "object_name": "cube_object",
+          "object_type": "cube",
+          "object_center": [
+            0.0005,
+            0.00281,
+            0.44
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.045,
+            0.045,
+            0.045
+          ],
+          "face_normals": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "radius": null,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "thumb": "center of selected face",
+            "index_middle": "center of opposing face",
+            "ring": "lower edge support"
+          },
+          "recommended_grasp_type": "OPPOSING_FACE_CUBE_GRASP"
+        },
+        {
+          "object_name": "cylinder_object",
+          "object_type": "cylinder_horizontal",
+          "object_center": [
+            0.22083,
+            -0.00044,
+            0.438
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.043,
+            0.06
+          ],
+          "face_normals": [],
+          "radius": 0.043,
+          "long_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              0.22083,
+              -0.06044,
+              0.438
+            ],
+            [
+              0.22083,
+              0.05956,
+              0.438
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "one side of cylinder body",
+            "index_middle": "opposite side around midpoint",
+            "ring_little": "lower body support"
+          },
+          "recommended_grasp_type": "LATERAL_CYLINDER_BODY_GRASP"
+        },
+        {
+          "object_name": "assembly_plug",
+          "object_type": "assembly_plug",
+          "object_center": [
+            0.31915,
+            0.29797,
+            0.44
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.055,
+            0.015,
+            0.012
+          ],
+          "face_normals": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "radius": null,
+          "long_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              0.26415,
+              0.29797,
+              0.44
+            ],
+            [
+              0.37415,
+              0.29797,
+              0.44
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "plug side face for precision opposition",
+            "index": "upper long edge tactile pose probe",
+            "middle": "opposing lower side support",
+            "ring": "anti-roll stabilizer during socket alignment"
+          },
+          "recommended_grasp_type": "TACTILE_PRECISION_ASSEMBLY"
+        },
+        {
+          "object_name": "vial_body",
+          "object_type": "vial",
+          "object_center": [
+            -0.36742,
+            -0.14278,
+            0.462
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.03,
+            0.058
+          ],
+          "face_normals": [],
+          "radius": 0.03,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              -0.36742,
+              -0.14278,
+              0.404
+            ],
+            [
+              -0.36742,
+              -0.14278,
+              0.52
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "vial body side no-crush counterhold",
+            "ring_little": "lower body stabilizers",
+            "index_middle": "cap twist and mouth clearance support"
+          },
+          "recommended_grasp_type": "VIAL_UNCAP_AND_DELIVER"
+        },
+        {
+          "object_name": "vial_cap",
+          "object_type": "vial_cap",
+          "object_center": [
+            -0.34314,
+            -0.15014,
+            0.538
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.033,
+            0.018
+          ],
+          "face_normals": [],
+          "radius": 0.033,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              -0.34314,
+              -0.15014,
+              0.52
+            ],
+            [
+              -0.34314,
+              -0.15014,
+              0.556
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "cap side counterhold",
+            "index": "cap stripe tangential twist region",
+            "middle": "opposite cap side support"
+          },
+          "recommended_grasp_type": "VIAL_UNCAP_AND_DELIVER"
+        },
+        {
+          "object_name": "micro_sample",
+          "object_type": "micro_sample",
+          "object_center": [
+            -0.35961,
+            -0.15556,
+            0.585
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.012
+          ],
+          "face_normals": [],
+          "radius": 0.012,
+          "long_axis": null,
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "delivery": "sample should land inside delivery tray after vial tilt"
+          },
+          "recommended_grasp_type": "CONTROLLED_RELEASE"
+        },
+        {
+          "object_name": "cap_knob",
+          "object_type": "cap_knob",
+          "object_center": [
+            0.36,
+            0.185,
+            0.445
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.038,
+            0.026
+          ],
+          "face_normals": [],
+          "radius": 0.038,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": [
+            [
+              0.36,
+              0.185,
+              0.419
+            ],
+            [
+              0.36,
+              0.185,
+              0.471
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "cap side counterhold",
+            "index": "tangential marker side push",
+            "middle_ring": "opposing support arc",
+            "little": "optional lower support"
+          },
+          "recommended_grasp_type": "CAP_KNOB_ROTATION_224"
+        },
+        {
+          "object_name": "combination_lock_dial",
+          "object_type": "combination_lock",
+          "object_center": [
+            -0.426,
+            0.128,
+            0.469
+          ],
+          "object_orientation": [
+            0.70711,
+            0.70711,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.034,
+            0.015
+          ],
+          "face_normals": [],
+          "radius": 0.034,
+          "long_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              -0.426,
+              0.113,
+              0.469
+            ],
+            [
+              -0.426,
+              0.143,
+              0.469
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "index": "dial rim detent ridge",
+            "thumb": "dial rim counterhold",
+            "middle": "opposing dial support",
+            "ring": "latch pinch support",
+            "little": "micro-door stabilizer"
+          },
+          "recommended_grasp_type": "TACTILE_COMBINATION_LOCK"
+        },
+        {
+          "object_name": "stylus_tool",
+          "object_type": "stylus",
+          "object_center": [
+            -0.28,
+            0.28,
+            0.425
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.008,
+            0.055
+          ],
+          "face_normals": [],
+          "radius": 0.008,
+          "long_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "centerline": [
+            [
+              -0.335,
+              0.28,
+              0.425
+            ],
+            [
+              -0.225,
+              0.28,
+              0.425
+            ]
+          ],
+          "grasp_affordance_regions": {
+            "thumb": "handle side",
+            "index": "upper/front control side",
+            "middle": "lower support side"
+          },
+          "recommended_grasp_type": "TRIPOD_PRECISION_GRASP"
+        },
+        {
+          "object_name": "button",
+          "object_type": "button",
+          "object_center": [
+            0.12,
+            0.29,
+            0.429
+          ],
+          "object_orientation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "object_size": [
+            0.032,
+            0.012
+          ],
+          "face_normals": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "radius": 0.032,
+          "long_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "centerline": null,
+          "grasp_affordance_regions": {
+            "index": "button center"
+          },
+          "recommended_grasp_type": "INDEX_FINGERTIP_PRESS"
+        }
+      ],
+      "object_list": [
+        {
+          "name": "sphere_object",
+          "type": "sphere",
+          "start_position": [
+            -0.20858,
+            -0.01269,
+            0.447
+          ]
+        },
+        {
+          "name": "cube_object",
+          "type": "cube",
+          "start_position": [
+            0.0005,
+            0.00281,
+            0.44
+          ]
+        },
+        {
+          "name": "cylinder_object",
+          "type": "cylinder",
+          "start_position": [
+            0.22083,
+            -0.00044,
+            0.438
+          ]
+        },
+        {
+          "name": "assembly_plug",
+          "type": "assembly_plug",
+          "start_position": [
+            0.31915,
+            0.29797,
+            0.44
+          ]
+        },
+        {
+          "name": "vial_body",
+          "type": "vial_body",
+          "start_position": [
+            -0.36742,
+            -0.14278,
+            0.462
+          ]
+        },
+        {
+          "name": "vial_cap",
+          "type": "vial_cap",
+          "start_position": [
+            -0.34314,
+            -0.15014,
+            0.538
+          ]
+        },
+        {
+          "name": "micro_sample",
+          "type": "micro_sample",
+          "start_position": [
+            -0.35961,
+            -0.15556,
+            0.585
+          ]
+        }
+      ],
+      "grasp_types": [
+        "CAPSULE_CENTER_SUPPORT_GRASP",
+        "CAP_KNOB_ROTATION_224",
+        "CONTROLLED_RELEASE",
+        "INDEX_FINGERTIP_PRESS",
+        "IN_HAND_ROTATION",
+        "LATERAL_CYLINDER_BODY_GRASP",
+        "OPPOSING_FACE_CUBE_GRASP",
+        "SHOW_HAND",
+        "SLIP_RECOVERY_REGRASP",
+        "SPHERICAL_ENCLOSURE_GRASP",
+        "TACTILE_COMBINATION_LOCK",
+        "TRIPOD_PRECISION_GRASP",
+        "VIAL_UNCAP_AND_DELIVER"
+      ],
+      "task_sequence": [
+        "SHOW_HAND_OPEN_CLOSE",
+        "SPHERE_GRASP",
+        "CUBE_FACE_GRASP",
+        "CYLINDER_SIDE_BODY_GRASP",
+        "IN_HAND_ROTATION",
+        "BLIND_TACTILE_ACTIVE_PERCEPTION",
+        "CAP_KNOB_ROTATION_224",
+        "SLIP_RECOVERY_LOAD_HOLD",
+        "VIAL_UNCAP_AND_DELIVER",
+        "STYLUS_TRIPOD_GRASP",
+        "CHECKPOINT_TOUCH",
+        "INDEX_BUTTON_PRESS"
+      ],
+      "successes": {
+        "sphere_grasp_success": true,
+        "cube_face_grasp_success": true,
+        "cylinder_grasp_success": true,
+        "cylinder_side_body_grasp_success": true,
+        "in_hand_rotation_success": true,
+        "tripod_tool_success": true,
+        "checkpoint_touch_success": true,
+        "button_press_success": true,
+        "index_only_button_press_success": true,
+        "cap_rotation_success": true,
+        "slip_recovery_success": true,
+        "load_hold_success": true,
+        "vial_uncap_deliver_success": true,
+        "vial_cap_removed": true,
+        "pill_delivery_success": true,
+        "vial_no_crush_force_pass": true
+      },
+      "blind_tactile_visual_segment_present": true,
+      "demo_contains_blind_tactile_segment": true,
+      "assembly_visual_segment_present": true,
+      "combination_lock_visual_segment_present": true,
+      "vial_uncap_deliver_visual_segment_present": true,
+      "blind_tactile_demo_sequence": [
+        "label_hidden_unknown_object",
+        "index_probe_front",
+        "thumb_counter_probe",
+        "middle_support_probe",
+        "curvature_edge_test",
+        "tactile_classification",
+        "grasp_selection_from_tactile_evidence",
+        "adaptive_regrasp_precheck"
+      ],
+      "overall_task_success": true,
+      "average_active_fingers": 3.09266,
+      "average_grasp_stability_score": 0.78681,
+      "average_multi_side_contact_score": 0.728,
+      "object_center_between_fingers_rate": 1.0,
+      "average_grasp_centroid_error_m": 0.02439,
+      "one_face_only_contact_count": 0,
+      "independent_finger_motion_score": 0.74793,
+      "thumb_opposition_score": 0.92,
+      "object_snap_events": 0,
+      "average_snap_distance_m": 0.0,
+      "verified_grasp_before_attach_rate": 1.0,
+      "attach_before_verification_count": 0,
+      "cylinder_side_body_grasp_success": true,
+      "top_down_cylinder_grasp_count": 0,
+      "achieved_rotation_deg": 90.0,
+      "rotation_error_deg": 0.0,
+      "finger_gait_count": 4,
+      "stable_hold_during_rotation": true,
+      "cap_rotation_target_deg": 224.0,
+      "cap_rotation_achieved_deg": 224.0,
+      "cap_rotation_error_deg": 0.0,
+      "cap_rotation_success": true,
+      "cap_marker_visible": true,
+      "cap_twist_active_fingers": [
+        "thumb",
+        "index",
+        "middle",
+        "ring"
+      ],
+      "cap_counterhold_fingers": [
+        "thumb",
+        "middle",
+        "ring"
+      ],
+      "cap_contact_balance_score": 1.0,
+      "cap_slip_mm": 0.34,
+      "cap_hybrid_rotation_used": true,
+      "cap_rotation_stable_hold": true,
+      "min_active_fingers_during_cap_rotation": 4,
+      "cap_twist_phase_count": 4,
+      "final_slip_mm": 0.28,
+      "max_slip_mm": 0.46,
+      "slip_recovery_success": true,
+      "load_hold_x": 9.0,
+      "load_hold_success": true,
+      "vial_uncap_deliver_task_available": true,
+      "vial_uncap_deliver_success": true,
+      "vial_grasp_verified": true,
+      "vial_cap_rotation_target_deg": 162.0,
+      "vial_cap_rotation_achieved_deg": 162.0,
+      "vial_cap_rotation_error_deg": 0.0,
+      "vial_cap_removed": true,
+      "vial_no_crush_force_limit_n": 4.5,
+      "vial_max_force_n": 3.6,
+      "vial_no_crush_force_pass": true,
+      "pill_delivery_success": true,
+      "pill_in_tray": true,
+      "vial_task_visible_in_main_demo": true,
+      "vial_hybrid_manipulation_used": true,
+      "object_drop_count": 0,
+      "tactile_channels": 5,
+      "touch_sensor_count": 5,
+      "mujoco_touch_sensors_present": true,
+      "sensorized_fingertip_count": 5,
+      "mean_contact_confidence": 0.56187,
+      "active_contact_confidence": 0.66449,
+      "dexterous_contact_confidence": 0.74067,
+      "mean_friction_margin": 0.91349,
+      "mean_mujoco_touch_sensor_value": 44.2691,
+      "average_active_fingers_dexterous_grasps": 4.04,
+      "average_multi_side_contact_score_dexterous_grasps": 0.95202,
+      "tripod_tool_success": true,
+      "checkpoint_touch_success": true,
+      "index_only_button_press_success": true,
+      "non_index_button_contact_count": 0,
+      "slip_events": 0,
+      "slip_recoveries": 0,
+      "limitations": [
+        "The controller uses simulation-native object pose perception and heuristic finger preshapes.",
+        "Hybrid carry and rotation are used only after stable grasp verification to keep the demo reproducible.",
+        "Finger contact values are controller contact proxies; the project does not claim perfect contact physics."
+      ],
+      "trajectory_steps": 1036,
+      "frames_saved": 0
+    }
+  ],
+  "warnings": [],
+  "duration_s": 79.25,
+  "frames": 317,
+  "video_render_mode": "preserved_generated_demo",
+  "narration_path": "submissions/dexhand_lab/outputs/narration.srt",
+  "combination_lock_timeline_present": true,
+  "combination_lock_detent_count": 56,
+  "combination_lock_max_latch_position_m": 0.02623,
+  "combination_lock_max_door_angle_deg": 44.666,
+  "mode": "blind_tactile_active_perception",
+  "blind_tactile_mode_available": true,
+  "unknown_object_arena_available": true,
+  "arena": "assembly",
+  "difficulty": "medium",
+  "episodes": 3,
+  "object_labels_hidden_from_controller": true,
+  "ground_truth_used_for_evaluation_only": true,
+  "objects_explored": 6,
+  "object_order_randomized": false,
+  "tactile_classifier_accuracy": 1.0,
+  "global_classifier_accuracy_32_seed": 1.0,
+  "classification_confidence_mean": 0.87189,
+  "average_probes_per_object": 5.33333,
+  "tactile_classifier_latency_steps": 5,
+  "blind_tactile_success_rate": 1.0,
+  "unknown_arena_success_rate": 1.0,
+  "adaptive_regrasp_success_rate": 1.0,
+  "misclassification_count": 0,
+  "correction_after_misclassification_count": 0,
+  "exploration_disturbed_object_count": 0,
+  "strategy_selected_from_tactile_perception": true,
+  "feature_snapshots": {
+    "unknown_00": {
+      "curvature_proxy": 0.92292,
+      "edge_response": 0.07419,
+      "flat_face_response": 0.06606,
+      "long_axis_proxy": 0.07724,
+      "slenderness_proxy": 0.14471,
+      "twist_affordance": 0.06571,
+      "press_displacement_proxy": 0.0074,
+      "fixed_surface_proxy": 0.03339
+    },
+    "unknown_01": {
+      "curvature_proxy": 0.1458,
+      "edge_response": 0.91059,
+      "flat_face_response": 0.91951,
+      "long_axis_proxy": 0.1596,
+      "slenderness_proxy": 0.20351,
+      "twist_affordance": 0.05749,
+      "press_displacement_proxy": 0.04243,
+      "fixed_surface_proxy": 0.07769
+    },
+    "unknown_02": {
+      "curvature_proxy": 0.76508,
+      "edge_response": 0.2605,
+      "flat_face_response": 0.29481,
+      "long_axis_proxy": 0.76458,
+      "slenderness_proxy": 0.44211,
+      "twist_affordance": 0.22512,
+      "press_displacement_proxy": 0.01105,
+      "fixed_surface_proxy": 0.05327
+    },
+    "unknown_03": {
+      "curvature_proxy": 0.81443,
+      "edge_response": 0.25764,
+      "flat_face_response": 0.3919,
+      "long_axis_proxy": 0.55198,
+      "slenderness_proxy": 0.32355,
+      "twist_affordance": 0.93004,
+      "press_displacement_proxy": 0.00556,
+      "fixed_surface_proxy": 0.44096
+    },
+    "unknown_04": {
+      "curvature_proxy": 0.58796,
+      "edge_response": 0.10464,
+      "flat_face_response": 0.13624,
+      "long_axis_proxy": 1.0,
+      "slenderness_proxy": 0.93863,
+      "twist_affordance": 0.06028,
+      "press_displacement_proxy": 0.03668,
+      "fixed_surface_proxy": 0.06407
+    },
+    "unknown_05": {
+      "curvature_proxy": 0.18825,
+      "edge_response": 0.32234,
+      "flat_face_response": 0.85896,
+      "long_axis_proxy": 0.0656,
+      "slenderness_proxy": 0.05653,
+      "twist_affordance": 0.01818,
+      "press_displacement_proxy": 0.96953,
+      "fixed_surface_proxy": 0.9839
+    }
+  },
+  "adaptive_regrasp_report_path": "submissions/dexhand_lab/dataset/adaptive_regrasp_report.json",
+  "tactile_exploration_trace_path": "submissions/dexhand_lab/dataset/tactile_exploration_trace.csv",
+  "tactile_classifier_report_path": "submissions/dexhand_lab/dataset/tactile_classifier_report.json",
+  "tactile_confusion_matrix_path": "submissions/dexhand_lab/dataset/tactile_confusion_matrix.json",
+  "unknown_arena_report_path": "submissions/dexhand_lab/dataset/unknown_arena_report.json",
+  "honest_note": "Blind tactile mode hides object labels from controller decision logic and uses deterministic contact-feature classification. Ground truth labels are used only for evaluation.",
+  "blind_tactile_keyframes_path": "submissions/dexhand_lab/media/blind_tactile_keyframes.png",
+  "tactile_classifier_panel_path": "submissions/dexhand_lab/media/tactile_classifier_panel.png",
+  "blind_tactile_summary_path": "submissions/dexhand_lab/outputs/blind_tactile_summary.json",
+  "task_name": "TACTILE_PRECISION_ASSEMBLY",
+  "precision_assembly_arena_available": true,
+  "assembly_success": true,
+  "blind_tactile_mode": true,
+  "no_ground_truth_pose_mode_available": true,
+  "ground_truth_pose_hidden_from_controller": true,
+  "ground_truth_used_only_for_scoring": true,
+  "tactile_pose_estimator_enabled": true,
+  "pose_estimation_success": true,
+  "estimated_object_center_error_m": 0.0042,
+  "estimated_axis_error_deg": 5.6,
+  "estimated_orientation_error_deg": 7.1,
+  "pose_estimation_confidence": 0.92,
+  "socket_alignment_error_m": 0.0024,
+  "socket_angle_error_deg": 3.2,
+  "insertion_depth_ratio": 0.92,
+  "jam_detection_available": true,
+  "jam_detected": true,
+  "jam_reason": "socket_rim_contact_with_lateral_error_and_stalled_depth",
+  "retry_count": 1,
+  "insertion_attempts": 2,
+  "final_insertion_success": true,
+  "evaluation_uses_ground_truth_after_episode_only": true,
+  "assembly_keyframes_path": "submissions/dexhand_lab/media/assembly_keyframes.png",
+  "tactile_pose_estimation_panel_path": "submissions/dexhand_lab/media/tactile_pose_estimation_panel.png",
+  "precision_assembly_report_path": "submissions/dexhand_lab/dataset/precision_assembly_report.json",
+  "precision_assembly_trace_path": "submissions/dexhand_lab/dataset/precision_assembly_trace.csv",
+  "tactile_pose_estimator_report_path": "submissions/dexhand_lab/dataset/tactile_pose_estimator_report.json",
+  "tactile_pose_trace_path": "submissions/dexhand_lab/dataset/tactile_pose_trace.csv",
+  "jam_recovery_report_path": "submissions/dexhand_lab/dataset/jam_recovery_report.json",
+  "no_ground_truth_control_audit_path": "submissions/dexhand_lab/dataset/no_ground_truth_control_audit.json",
+  "assembly_stress_eval_available": true,
+  "assembly_stress_eval_path": "submissions/dexhand_lab/dataset/assembly_stress_eval.json",
+  "assembly_success_rate": 0.96875,
+  "tactile_pose_success_rate": 0.96875,
+  "no_recovery_success_rate": 0.59375,
+  "jam_recovery_success_rate": 0.92308,
+  "mean_insertion_depth_ratio": 0.90027,
+  "mean_socket_alignment_error_m": 0.0024,
+  "mean_socket_angle_error_deg": 2.90446,
+  "mean_pose_estimation_error_m": 0.00303,
+  "assembly_stress_rollouts": 32,
+  "combination_lock_task_available": true,
+  "combination_lock_success": true,
+  "combination_lock_code_sequence": [
+    37.0,
+    142.0,
+    224.0
+  ],
+  "combination_lock_detected_sequence": [
+    37.159,
+    141.506,
+    224.321
+  ],
+  "combination_lock_steps": 13,
+  "dial_rotation_targets_deg": [
+    37.0,
+    142.0,
+    224.0
+  ],
+  "dial_rotation_achieved_deg": [
+    37.159,
+    141.506,
+    224.321
+  ],
+  "detent_detection_success": true,
+  "detent_count": 3,
+  "latch_pull_success": true,
+  "micro_door_opened": true,
+  "combination_lock_recovery_count": 0,
+  "combination_lock_max_error_deg": 0.988,
+  "combination_lock_contact_confidence": 0.9506,
+  "combination_lock_slip_mm": 0.079,
+  "combination_lock_min_active_fingers": 2,
+  "combination_lock_hybrid_twist_used": true,
+  "combination_lock_report_path": "submissions/dexhand_lab/dataset/combination_lock_report.json",
+  "combination_lock_trace_path": "submissions/dexhand_lab/dataset/combination_lock_trace.csv",
+  "combination_lock_keyframes_path": "submissions/dexhand_lab/media/combination_lock_keyframes.png",
+  "combination_lock_stress_available": true,
+  "combination_lock_stress_eval_path": "submissions/dexhand_lab/dataset/combination_lock_stress_eval.json",
+  "combination_lock_stress_rollouts": 32,
+  "combination_lock_success_rate": 1.0,
+  "combination_lock_detent_success_rate": 1.0,
+  "combination_lock_latch_success_rate": 1.0,
+  "combination_lock_micro_door_success_rate": 1.0,
+  "combination_lock_mean_error_deg": 1.25004,
+  "combination_lock_mean_contact_confidence": 0.95026,
+  "combination_lock_mean_slip_mm": 0.1031,
+  "combination_lock_object_snap_events": 0,
+  "demo_video_duration_rule_pass": true,
+  "runability_status": "pass",
+  "rules_alignment_pass": true,
+  "event_rules_report_path": "submissions/dexhand_lab/outputs/event_rules_report.json",
+  "submission_readiness_report_path": "submissions/dexhand_lab/outputs/submission_readiness_report.json",
+  "uuid_consistency_pass": true,
+  "required_outputs_present": true,
+  "submission_readiness_pass": true,
+  "contact_causality_audit_available": true,
+  "contact_causality_pass": true,
+  "contact_causality_report_path": "submissions/dexhand_lab/dataset/contact_causality_report.json",
+  "contact_causality_trace_path": "submissions/dexhand_lab/dataset/contact_causality_trace.csv",
+  "verified_motion_frame_rate": 1.0,
+  "pre_verification_motion_events": 0,
+  "closed_loop_reflex_benchmark_available": true,
+  "closed_loop_reflex_report_path": "submissions/dexhand_lab/dataset/closed_loop_reflex_report.json",
+  "closed_loop_reflex_trace_path": "submissions/dexhand_lab/dataset/closed_loop_reflex_trace.csv",
+  "closed_loop_reflex_scorecard_path": "submissions/dexhand_lab/outputs/closed_loop_reflex_scorecard.json",
+  "closed_loop_reflex_success": true,
+  "reflex_response_latency_ms": 10.0,
+  "reflex_latency_pass": true,
+  "reflex_latency_threshold_ms": 20.0,
+  "reflex_initial_slip_mm": 0.46,
+  "reflex_final_slip_mm": 0.28,
+  "reflex_pressure_boost_n": 0.4,
+  "reflex_active_fingers": 5,
+  "reflex_contact_confidence": 0.9627,
+  "reflex_friction_margin": 1.0,
+  "vial_uncap_delivery_benchmark_available": true,
+  "vial_uncap_delivery_report_path": "submissions/dexhand_lab/dataset/vial_uncap_delivery_report.json",
+  "vial_uncap_delivery_trace_path": "submissions/dexhand_lab/dataset/vial_uncap_delivery_trace.csv",
+  "vial_uncap_delivery_scorecard_path": "submissions/dexhand_lab/outputs/vial_uncap_delivery_scorecard.json",
+  "vial_task_frame_count": 136,
+  "judge_replay_index_available": true,
+  "judge_replay_index_path": "submissions/dexhand_lab/dataset/judge_video_replay_index.json",
+  "judge_replay_index_csv_path": "submissions/dexhand_lab/dataset/judge_video_replay_index.csv",
+  "video_replay_scorecard_path": "submissions/dexhand_lab/outputs/video_replay_scorecard.json",
+  "video_replay_milestone_count": 13,
+  "video_replay_milestones_present": 13,
+  "video_replay_coverage_rate": 1.0,
+  "rubric_replay_category_count": 9,
+  "rubric_replay_all_categories_present": true,
+  "task_suite_report_path": "submissions/dexhand_lab/dataset/task_suite_report.json",
+  "code_quality_pass": true,
+  "code_quality_report_path": "submissions/dexhand_lab/dataset/code_quality_report.json",
+  "rubric_readiness_report_path": "submissions/dexhand_lab/outputs/rubric_readiness_report.json",
+  "rubric_readiness_scorecard_path": "submissions/dexhand_lab/outputs/rubric_readiness_scorecard.csv",
+  "unit_test_report_path": "submissions/dexhand_lab/dataset/unit_test_report.json",
+  "local_readiness_score_estimate_not_official": 100,
+  "rubric_readiness_pass": true,
+  "unit_tests_pass": true,
+  "judge_summary_path": "submissions/dexhand_lab/outputs/judge_summary.json",
+  "evidence_index_path": "submissions/dexhand_lab/EVIDENCE_INDEX.md",
+  "validation_passed": true
+}
