@@ -175,7 +175,7 @@ class VideoRenderer:
         caption = CAPTIONS.get(state_machine.state, "Deterministic Cartesian gantry initialization.")
         draw.text((28, 647), caption, font=self.font_body, fill=(244, 248, 250, 255))
         footer = (
-            f"seed={snapshot['seed']}   uuid=6ac73abc-62a5-40fc-8033-01fb9ee6b4a1   "
+            f"seed={snapshot['seed']}   uuid=a7f8714d-dc6e-4da1-8adb-aa2cd4f21456   "
             f"sim_t={snapshot['time']:.2f}s   {state_machine.last_event}"
         )
         draw.text((28, 687), footer, font=self.font_small, fill=(128, 166, 180, 255))

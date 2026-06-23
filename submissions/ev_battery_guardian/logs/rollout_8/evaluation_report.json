@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "uuid": "6ac73abc-62a5-40fc-8033-01fb9ee6b4a1",
+  "uuid": "a7f8714d-dc6e-4da1-8adb-aa2cd4f21456",
   "project_name": "EV-Battery Guardian",
   "seed": 50,
   "rollout_index": 8,
@@ -34,34 +34,34 @@
       "measured": true
     },
     "approach_hot_cell": {
-      "xy_error_m": 2.503053945512632e-06,
+      "xy_error_m": 2.5030539453119185e-06,
       "z_error_m": 0.0019843455868902016,
       "tip_xyz": [
         0.004131728846038959,
-        0.07122981007282428,
+        0.07122981007378239,
         0.07198434558689021
       ],
       "measured": true
     },
     "contact_gated_grasp": {
-      "left_touch_n": 3.087817085392482,
-      "right_touch_n": 3.089831651801677,
+      "left_touch_n": 3.0878170853924756,
+      "right_touch_n": 3.089831651801683,
       "weld_active": true,
       "assist": "live-relative-pose weld",
       "measured": true
     },
     "force_limited_lift": {
       "cell_height_m": 0.22159221454140018,
-      "max_grip_force_n": 3.089831651801677,
+      "max_grip_force_n": 3.089831651801683,
       "force_limit_n": 8.0,
       "measured": true
     },
     "quarantine_placement": {
       "inside": true,
-      "speed_m_s": 0.00019983811907847856,
+      "speed_m_s": 0.00019983811907845823,
       "cell_xyz": [
-        0.4000021065276405,
-        -0.32000084601896456,
+        0.40000210652764057,
+        -0.32000084601896434,
         0.05688681115656495
       ],
       "measured": true
@@ -72,19 +72,19 @@
       "measured": true
     },
     "replacement_connector_inserted": {
-      "seat_xy_error_m": 1.3313747549822558e-05,
+      "seat_xy_error_m": 1.331374754978526e-05,
       "seat_z_error_m": 0.0018901372801708796,
-      "speed_m_s": 7.720152797169277e-05,
+      "speed_m_s": 7.720152797169262e-05,
       "connector_xyz": [
-        0.45998951570990965,
-        -0.02000820582324458,
+        0.4599895157099097,
+        -0.02000820582324459,
         0.05689013728017088
       ],
       "measured": true
     },
     "self_test_pressed": {
       "button_depth_m": 0.0025278390939966833,
-      "button_touch_n": 1.0170777689552364,
+      "button_touch_n": 1.0170777689552362,
       "interaction": "physical nub press",
       "measured": true
     }

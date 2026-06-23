@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "uuid": "6ac73abc-62a5-40fc-8033-01fb9ee6b4a1",
+  "uuid": "a7f8714d-dc6e-4da1-8adb-aa2cd4f21456",
   "project_name": "EV-Battery Guardian",
   "seed": 43,
   "rollout_index": 1,
@@ -34,35 +34,35 @@
       "measured": true
     },
     "approach_hot_cell": {
-      "xy_error_m": 7.545793161849507e-11,
+      "xy_error_m": 7.54579038629552e-11,
       "z_error_m": 0.0019796854976447675,
       "tip_xyz": [
-        -0.16029000007632818,
-        0.08760203365428326,
+        -0.1602900000754397,
+        0.08760203365428328,
         0.07197968549764477
       ],
       "measured": true
     },
     "contact_gated_grasp": {
-      "left_touch_n": 3.0887832727241844,
-      "right_touch_n": 3.088783099888553,
+      "left_touch_n": 3.0887832727530533,
+      "right_touch_n": 3.0887830998597527,
       "weld_active": true,
       "assist": "live-relative-pose weld",
       "measured": true
     },
     "force_limited_lift": {
-      "cell_height_m": 0.2215945121272322,
-      "max_grip_force_n": 3.0887832727241844,
+      "cell_height_m": 0.22159451212723183,
+      "max_grip_force_n": 3.0887832727530533,
       "force_limit_n": 8.0,
       "measured": true
     },
     "quarantine_placement": {
       "inside": true,
-      "speed_m_s": 0.00019978768811129393,
+      "speed_m_s": 0.00019978768811145463,
       "cell_xyz": [
-        0.4000002092980004,
-        -0.32000008224652915,
-        0.05688681251864154
+        0.4000002092980008,
+        -0.3200000822465291,
+        0.05688681251864153
       ],
       "measured": true
     },
@@ -72,12 +72,12 @@
       "measured": true
     },
     "replacement_connector_inserted": {
-      "seat_xy_error_m": 1.3376911288100641e-05,
+      "seat_xy_error_m": 1.3376911288130895e-05,
       "seat_z_error_m": 0.001890137292914866,
-      "speed_m_s": 7.720105981134631e-05,
+      "speed_m_s": 7.720105981134499e-05,
       "connector_xyz": [
         0.45998953472175874,
-        -0.020008331848951004,
+        -0.020008331848951053,
         0.056890137292914866
       ],
       "measured": true

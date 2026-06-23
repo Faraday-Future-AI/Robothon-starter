@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "uuid": "6ac73abc-62a5-40fc-8033-01fb9ee6b4a1",
+  "uuid": "a7f8714d-dc6e-4da1-8adb-aa2cd4f21456",
   "project_name": "EV-Battery Guardian",
   "seed": 48,
   "rollout_index": 6,
@@ -44,21 +44,21 @@
       "measured": true
     },
     "contact_gated_grasp": {
-      "left_touch_n": 3.0887348698486936,
-      "right_touch_n": 3.088835416145048,
+      "left_touch_n": 3.0887348698486816,
+      "right_touch_n": 3.088835416145006,
       "weld_active": true,
       "assist": "live-relative-pose weld",
       "measured": true
     },
     "force_limited_lift": {
       "cell_height_m": 0.2215769309461444,
-      "max_grip_force_n": 3.088835416145048,
+      "max_grip_force_n": 3.088835416145006,
       "force_limit_n": 8.0,
       "measured": true
     },
     "quarantine_placement": {
       "inside": true,
-      "speed_m_s": 0.00020017298787411468,
+      "speed_m_s": 0.00020017298787411387,
       "cell_xyz": [
         0.40000024832652464,
         -0.3200150724887875,
@@ -72,19 +72,19 @@
       "measured": true
     },
     "replacement_connector_inserted": {
-      "seat_xy_error_m": 1.3275496752871565e-05,
+      "seat_xy_error_m": 1.3275496752873718e-05,
       "seat_z_error_m": 0.0018901372801620048,
-      "speed_m_s": 7.720152829700218e-05,
+      "speed_m_s": 7.720152829700833e-05,
       "connector_xyz": [
         0.45998958985569766,
-        -0.020008238186064873,
+        -0.020008238186064876,
         0.056890137280162005
       ],
       "measured": true
     },
     "self_test_pressed": {
       "button_depth_m": 0.0025278390939968594,
-      "button_touch_n": 1.0170777689576143,
+      "button_touch_n": 1.0170777689576145,
       "interaction": "physical nub press",
       "measured": true
     }
