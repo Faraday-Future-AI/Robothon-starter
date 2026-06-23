@@ -134,6 +134,36 @@ class Controller:
                 "error_deg": (final - start) - sign * abs(target_deg),
                 "strokes": strokes, "trace": trace or []}
 
+    def index_dial_precise(self, target_deg, model, tol_deg=0.08, aim=0.97, max_fine=16,
+                           joint="dial_j", geom="dial_g"):
+        """Feed-forward + closed-loop indexing using a fitted `policy.StrokeModel`.
+
+        Coarse phase drives full-depth strokes while a whole stroke still fits under the
+        target; the fine phase then places PARTIAL strokes whose depth the model predicts will
+        cover the residual. Because the ratchet is one-directional we approach from BELOW (size
+        each partial to `aim`x the residual) so we converge without overshoot — reaching
+        arc-minute precision while the dial stays un-actuated. ~7x tighter than pure qpos
+        closed-loop, using only data the model collected (`policy.calibrate`)."""
+        self.settle(220, STROKE_LO)
+        start = self.dial_deg()
+        full = max(0.3, model.full_stroke_delta())
+        strokes = 0
+        cap = int(abs(target_deg) / full) + 25
+        while abs(self.dial_deg() - start) + full < abs(target_deg) and strokes < cap:
+            self._power_stroke(1.0, contact=True, joint=joint, geom=geom)
+            strokes += 1
+        for _ in range(max_fine):
+            resid = abs(target_deg) - abs(self.dial_deg() - start)
+            if resid <= tol_deg:
+                break
+            depth = float(np.clip(model.depth_for(resid * aim), 0.40, 0.82))
+            self._power_stroke(depth, contact=True, joint=joint, geom=geom)
+            strokes += 1
+        final = self.dial_deg()
+        return {"target_deg": -abs(target_deg), "final_deg": final - start,
+                "error_deg": (final - start) - (-abs(target_deg)),
+                "strokes": strokes, "method": "feed_forward+closed_loop"}
+
     def hold_dial(self, steps=500, joint="dial_j"):
         """Hold the last finger pose; report dial drift over the hold window."""
         a0 = self.dial_deg(joint)

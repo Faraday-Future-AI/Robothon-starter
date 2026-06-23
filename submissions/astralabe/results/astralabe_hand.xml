@@ -25,7 +25,7 @@
           <body name="index_dist" pos="0.026 0 0">
             <joint name="index_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
             <geom size="0.008 0.01" pos="0.01 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
-            <site name="index_tip" pos="0.02 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+            <site name="index_tip" pos="0.01 0 0" size="0.0212" rgba="1 0.3 0.3 0"/>
           </body>
         </body>
       </body>
@@ -38,7 +38,7 @@
           <body name="middle_dist" pos="0.03 0 0">
             <joint name="middle_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
             <geom size="0.008 0.011" pos="0.011 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
-            <site name="middle_tip" pos="0.022 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+            <site name="middle_tip" pos="0.011 0 0" size="0.0222" rgba="1 0.3 0.3 0"/>
           </body>
         </body>
       </body>
@@ -51,7 +51,7 @@
           <body name="ring_dist" pos="0.028 0 0">
             <joint name="ring_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
             <geom size="0.008 0.0105" pos="0.0105 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
-            <site name="ring_tip" pos="0.021 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+            <site name="ring_tip" pos="0.0105 0 0" size="0.0217" rgba="1 0.3 0.3 0"/>
           </body>
         </body>
       </body>
@@ -64,7 +64,7 @@
           <body name="pinky_dist" pos="0.022 0 0">
             <joint name="pinky_dist_j" pos="0 0 0" axis="0 1 0" limited="true" range="0 0.0305433"/>
             <geom size="0.008 0.009" pos="0.009 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
-            <site name="pinky_tip" pos="0.018 0 0" size="0.0096" rgba="1 0.3 0.3 0"/>
+            <site name="pinky_tip" pos="0.009 0 0" size="0.0202" rgba="1 0.3 0.3 0"/>
           </body>
         </body>
       </body>
@@ -77,7 +77,7 @@
           <body name="thumb_mid" pos="0.028 0 0">
             <joint name="thumb_mid_j" pos="0 0 0" axis="0 1 0" limited="true" range="-0.00349066 0.0279253"/>
             <geom size="0.0095 0.011" pos="0.011 0 0" quat="0.707107 0 -0.707107 0" type="capsule" condim="4" friction="2.2 0.06 0.003" rgba="0.86 0.8 0.74 1"/>
-            <site name="thumb_tip" pos="0.022 0 0" size="0.011" rgba="1 0.3 0.3 0"/>
+            <site name="thumb_tip" pos="0.011 0 0" size="0.023" rgba="1 0.3 0.3 0"/>
           </body>
         </body>
       </body>
@@ -106,4 +106,29 @@
     <general name="thumb_prox_j_a" joint="thumb_prox_j" ctrllimited="true" ctrlrange="-0.2 1.6" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
     <general name="thumb_mid_j_a" joint="thumb_mid_j" ctrllimited="true" ctrlrange="-0.2 1.6" biastype="affine" gainprm="1.1" biasprm="0 -1.1 -0.16"/>
   </actuator>
+
+  <sensor>
+    <touch site="index_tip" name="index_touch"/>
+    <touch site="middle_tip" name="middle_touch"/>
+    <touch site="ring_tip" name="ring_touch"/>
+    <touch site="pinky_tip" name="pinky_touch"/>
+    <touch site="thumb_tip" name="thumb_touch"/>
+    <jointpos joint="dial_j" name="dial_encoder_pos"/>
+    <jointvel joint="dial_j" name="dial_encoder_vel"/>
+    <jointpos joint="index_prox_j" name="index_prox_j_pos"/>
+    <jointpos joint="index_mid_j" name="index_mid_j_pos"/>
+    <jointpos joint="index_dist_j" name="index_dist_j_pos"/>
+    <jointpos joint="middle_prox_j" name="middle_prox_j_pos"/>
+    <jointpos joint="middle_mid_j" name="middle_mid_j_pos"/>
+    <jointpos joint="middle_dist_j" name="middle_dist_j_pos"/>
+    <jointpos joint="ring_prox_j" name="ring_prox_j_pos"/>
+    <jointpos joint="ring_mid_j" name="ring_mid_j_pos"/>
+    <jointpos joint="ring_dist_j" name="ring_dist_j_pos"/>
+    <jointpos joint="pinky_prox_j" name="pinky_prox_j_pos"/>
+    <jointpos joint="pinky_mid_j" name="pinky_mid_j_pos"/>
+    <jointpos joint="pinky_dist_j" name="pinky_dist_j_pos"/>
+    <jointpos joint="thumb_opp_j" name="thumb_opp_j_pos"/>
+    <jointpos joint="thumb_prox_j" name="thumb_prox_j_pos"/>
+    <jointpos joint="thumb_mid_j" name="thumb_mid_j_pos"/>
+  </sensor>
 </mujoco>

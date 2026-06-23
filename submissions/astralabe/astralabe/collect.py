@@ -106,6 +106,8 @@ stable across runs; regenerate with `python run.py --dataset`.
 ## Files
 - `episodes.jsonl` — one JSON object per row (always written)
 - `episodes.h5` — same numeric columns as HDF5 ({'present' if h5 else 'install h5py to enable'})
+- `stroke_calibration.json` — depth->Delta-angle calibration fit by `run.py --policy` (the
+  data the feed-forward precision controller learns from); written when the policy runs.
 """
     with open(os.path.join(out_dir, "dataset_card.md"), "w", encoding="utf-8") as fh:
         fh.write(card)
