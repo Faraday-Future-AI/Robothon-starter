@@ -1,0 +1,6180 @@
+{
+  "project": "Micro Suture Lab v2",
+  "finger_order": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "little"
+  ],
+  "sample_count": 385,
+  "summary": {
+    "max_active_fingers": 5,
+    "stable_five_finger_samples": 147,
+    "median_contact_balance_score": 0.6635,
+    "peak_slip_observer_mm": 18.186,
+    "final_slip_observer_mm": 0.0
+  },
+  "timeline": [
+    {
+      "time_s": 0.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1162,
+        "middle": 0.0912,
+        "ring": 0.0097,
+        "little": 0.0085
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0451,
+      "contact_balance_score": 0.8832,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 0.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.125,
+        "middle": 0.1001,
+        "ring": 0.0113,
+        "little": 0.0099
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0493,
+      "contact_balance_score": 0.8743,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 0.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1359,
+        "middle": 0.1112,
+        "ring": 0.0134,
+        "little": 0.0118
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0545,
+      "contact_balance_score": 0.8632,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 0.5,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.148,
+        "middle": 0.1236,
+        "ring": 0.0158,
+        "little": 0.0138
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0602,
+      "contact_balance_score": 0.851,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 0.667,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1607,
+        "middle": 0.1364,
+        "ring": 0.0182,
+        "little": 0.0159
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0662,
+      "contact_balance_score": 0.8382,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 0.833,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1735,
+        "middle": 0.1495,
+        "ring": 0.0206,
+        "little": 0.0181
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0723,
+      "contact_balance_score": 0.8252,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 1.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1862,
+        "middle": 0.1623,
+        "ring": 0.0231,
+        "little": 0.0202
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0784,
+      "contact_balance_score": 0.8124,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 1.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1986,
+        "middle": 0.1749,
+        "ring": 0.0254,
+        "little": 0.0223
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0842,
+      "contact_balance_score": 0.7998,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 1.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2104,
+        "middle": 0.187,
+        "ring": 0.0277,
+        "little": 0.0242
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0899,
+      "contact_balance_score": 0.7879,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 1.5,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2217,
+        "middle": 0.1984,
+        "ring": 0.0299,
+        "little": 0.0261
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0952,
+      "contact_balance_score": 0.7765,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 1.667,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2323,
+        "middle": 0.2092,
+        "ring": 0.0319,
+        "little": 0.0279
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1003,
+      "contact_balance_score": 0.7658,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 1.833,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2421,
+        "middle": 0.2192,
+        "ring": 0.0338,
+        "little": 0.0296
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1049,
+      "contact_balance_score": 0.7558,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 2.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2511,
+        "middle": 0.2283,
+        "ring": 0.0355,
+        "little": 0.0311
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1092,
+      "contact_balance_score": 0.7467,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 2.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2591,
+        "middle": 0.2365,
+        "ring": 0.037,
+        "little": 0.0324
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.113,
+      "contact_balance_score": 0.7386,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 2.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2662,
+        "middle": 0.2436,
+        "ring": 0.0384,
+        "little": 0.0336
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1164,
+      "contact_balance_score": 0.7315,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 2.5,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2722,
+        "middle": 0.2498,
+        "ring": 0.0396,
+        "little": 0.0346
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1192,
+      "contact_balance_score": 0.7254,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 2.667,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2772,
+        "middle": 0.2549,
+        "ring": 0.0405,
+        "little": 0.0355
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1216,
+      "contact_balance_score": 0.7203,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 2.833,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2812,
+        "middle": 0.2589,
+        "ring": 0.0413,
+        "little": 0.0361
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1235,
+      "contact_balance_score": 0.7163,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 3.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.284,
+        "middle": 0.2617,
+        "ring": 0.0418,
+        "little": 0.0366
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1248,
+      "contact_balance_score": 0.7134,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 3.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2857,
+        "middle": 0.2634,
+        "ring": 0.0421,
+        "little": 0.0369
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1256,
+      "contact_balance_score": 0.7117,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 3.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2862,
+        "middle": 0.264,
+        "ring": 0.0422,
+        "little": 0.037
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1259,
+      "contact_balance_score": 0.7112,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 3.5,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2857,
+        "middle": 0.2635,
+        "ring": 0.0421,
+        "little": 0.0369
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1256,
+      "contact_balance_score": 0.7116,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 3.667,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2841,
+        "middle": 0.2618,
+        "ring": 0.0418,
+        "little": 0.0366
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1249,
+      "contact_balance_score": 0.7132,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 3.833,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2813,
+        "middle": 0.259,
+        "ring": 0.0413,
+        "little": 0.0361
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1235,
+      "contact_balance_score": 0.7161,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 4.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2776,
+        "middle": 0.2552,
+        "ring": 0.0406,
+        "little": 0.0355
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1218,
+      "contact_balance_score": 0.7198,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 4.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2728,
+        "middle": 0.2504,
+        "ring": 0.0397,
+        "little": 0.0347
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1195,
+      "contact_balance_score": 0.7246,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 4.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2671,
+        "middle": 0.2445,
+        "ring": 0.0386,
+        "little": 0.0337
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1168,
+      "contact_balance_score": 0.7303,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 4.5,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2605,
+        "middle": 0.2378,
+        "ring": 0.0373,
+        "little": 0.0326
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1136,
+      "contact_balance_score": 0.737,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 4.667,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.253,
+        "middle": 0.2302,
+        "ring": 0.0359,
+        "little": 0.0314
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1101,
+      "contact_balance_score": 0.7445,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 4.833,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2448,
+        "middle": 0.2219,
+        "ring": 0.0343,
+        "little": 0.03
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1062,
+      "contact_balance_score": 0.7528,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 5.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.236,
+        "middle": 0.213,
+        "ring": 0.0326,
+        "little": 0.0285
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.102,
+      "contact_balance_score": 0.7617,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 5.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2267,
+        "middle": 0.2035,
+        "ring": 0.0308,
+        "little": 0.027
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0976,
+      "contact_balance_score": 0.771,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 5.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.217,
+        "middle": 0.1937,
+        "ring": 0.029,
+        "little": 0.0254
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.093,
+      "contact_balance_score": 0.7808,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 5.5,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2071,
+        "middle": 0.1836,
+        "ring": 0.0271,
+        "little": 0.0237
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0883,
+      "contact_balance_score": 0.7908,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 5.667,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1972,
+        "middle": 0.1735,
+        "ring": 0.0252,
+        "little": 0.022
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0836,
+      "contact_balance_score": 0.8008,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 5.833,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1876,
+        "middle": 0.1637,
+        "ring": 0.0233,
+        "little": 0.0204
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.079,
+      "contact_balance_score": 0.8104,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 6.0,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1784,
+        "middle": 0.1544,
+        "ring": 0.0216,
+        "little": 0.0189
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0747,
+      "contact_balance_score": 0.8197,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 6.167,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1702,
+        "middle": 0.146,
+        "ring": 0.02,
+        "little": 0.0175
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0707,
+      "contact_balance_score": 0.828,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 6.333,
+      "stage": "scan",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1632,
+        "middle": 0.139,
+        "ring": 0.0187,
+        "little": 0.0163
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0674,
+      "contact_balance_score": 0.835,
+      "slip_observer_mm": 0.0,
+      "event": "scan"
+    },
+    {
+      "time_s": 6.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1585,
+        "middle": 0.1342,
+        "ring": 0.0177,
+        "little": 0.0155
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0652,
+      "contact_balance_score": 0.8398,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 6.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1582,
+        "middle": 0.1339,
+        "ring": 0.0177,
+        "little": 0.0154
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.065,
+      "contact_balance_score": 0.8401,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 6.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1627,
+        "middle": 0.1386,
+        "ring": 0.0185,
+        "little": 0.0161
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0672,
+      "contact_balance_score": 0.8356,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 7.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.172,
+        "middle": 0.1481,
+        "ring": 0.0202,
+        "little": 0.0175
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0716,
+      "contact_balance_score": 0.8264,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 7.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.1857,
+        "middle": 0.1622,
+        "ring": 0.0228,
+        "little": 0.0196
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0781,
+      "contact_balance_score": 0.8127,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 7.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2033,
+        "middle": 0.1803,
+        "ring": 0.0261,
+        "little": 0.0223
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0864,
+      "contact_balance_score": 0.795,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 7.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2244,
+        "middle": 0.2019,
+        "ring": 0.03,
+        "little": 0.0255
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.0964,
+      "contact_balance_score": 0.7739,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 7.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2482,
+        "middle": 0.2264,
+        "ring": 0.0344,
+        "little": 0.0292
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1076,
+      "contact_balance_score": 0.7501,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 7.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.2744,
+        "middle": 0.2533,
+        "ring": 0.0393,
+        "little": 0.0332
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.12,
+      "contact_balance_score": 0.7238,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 8.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0,
+        "index": 0.3026,
+        "middle": 0.2822,
+        "ring": 0.0446,
+        "little": 0.0376
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1334,
+      "contact_balance_score": 0.6956,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 8.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.028,
+        "index": 0.3324,
+        "middle": 0.3128,
+        "ring": 0.0501,
+        "little": 0.0421
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1531,
+      "contact_balance_score": 0.6938,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 8.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0624,
+        "index": 0.3634,
+        "middle": 0.3447,
+        "ring": 0.0559,
+        "little": 0.0469
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1747,
+      "contact_balance_score": 0.6816,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 8.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.0981,
+        "index": 0.3954,
+        "middle": 0.3776,
+        "ring": 0.0618,
+        "little": 0.0517
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.1969,
+      "contact_balance_score": 0.6544,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 8.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.1346,
+        "index": 0.4282,
+        "middle": 0.4113,
+        "ring": 0.0679,
+        "little": 0.0567
+      },
+      "active_fingers": 0,
+      "mean_contact": 0.2197,
+      "contact_balance_score": 0.6265,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 8.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.1719,
+        "index": 0.4616,
+        "middle": 0.4456,
+        "ring": 0.0741,
+        "little": 0.0618
+      },
+      "active_fingers": 1,
+      "mean_contact": 0.243,
+      "contact_balance_score": 0.5982,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 9.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.2095,
+        "index": 0.4953,
+        "middle": 0.4803,
+        "ring": 0.0804,
+        "little": 0.0669
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.2665,
+      "contact_balance_score": 0.5695,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 9.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.2475,
+        "index": 0.5292,
+        "middle": 0.5152,
+        "ring": 0.0867,
+        "little": 0.072
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.2901,
+      "contact_balance_score": 0.5407,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 9.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.2855,
+        "index": 0.5631,
+        "middle": 0.5501,
+        "ring": 0.093,
+        "little": 0.0771
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.3138,
+      "contact_balance_score": 0.5119,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 9.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.3235,
+        "index": 0.597,
+        "middle": 0.585,
+        "ring": 0.0992,
+        "little": 0.0821
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.3374,
+      "contact_balance_score": 0.4829,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 9.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.3612,
+        "index": 0.6306,
+        "middle": 0.6196,
+        "ring": 0.1054,
+        "little": 0.0871
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.3608,
+      "contact_balance_score": 0.4543,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 9.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.3987,
+        "index": 0.6638,
+        "middle": 0.6539,
+        "ring": 0.1115,
+        "little": 0.092
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.384,
+      "contact_balance_score": 0.426,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 10.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.4356,
+        "index": 0.6966,
+        "middle": 0.6877,
+        "ring": 0.1176,
+        "little": 0.0969
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.4069,
+      "contact_balance_score": 0.3981,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 10.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.472,
+        "index": 0.7289,
+        "middle": 0.7209,
+        "ring": 0.1235,
+        "little": 0.1016
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.4294,
+      "contact_balance_score": 0.3705,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 10.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.5077,
+        "index": 0.7604,
+        "middle": 0.7535,
+        "ring": 0.1293,
+        "little": 0.1063
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.4514,
+      "contact_balance_score": 0.3437,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 10.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.5426,
+        "index": 0.7913,
+        "middle": 0.7853,
+        "ring": 0.135,
+        "little": 0.1108
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.473,
+      "contact_balance_score": 0.3173,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 10.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.5767,
+        "index": 0.8214,
+        "middle": 0.8164,
+        "ring": 0.1405,
+        "little": 0.1152
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.494,
+      "contact_balance_score": 0.2917,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 10.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.6099,
+        "index": 0.8506,
+        "middle": 0.8466,
+        "ring": 0.1459,
+        "little": 0.1194
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.5145,
+      "contact_balance_score": 0.2667,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 11.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.6422,
+        "index": 0.879,
+        "middle": 0.8759,
+        "ring": 0.1511,
+        "little": 0.1235
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.5343,
+      "contact_balance_score": 0.2424,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 11.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.6735,
+        "index": 0.9064,
+        "middle": 0.9043,
+        "ring": 0.1561,
+        "little": 0.1274
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.5535,
+      "contact_balance_score": 0.219,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 11.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.7037,
+        "index": 0.933,
+        "middle": 0.9318,
+        "ring": 0.1609,
+        "little": 0.1312
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.5721,
+      "contact_balance_score": 0.1962,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 11.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.733,
+        "index": 0.9586,
+        "middle": 0.9583,
+        "ring": 0.1656,
+        "little": 0.1349
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.5901,
+      "contact_balance_score": 0.1744,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 11.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.7613,
+        "index": 0.9834,
+        "middle": 0.9839,
+        "ring": 0.1701,
+        "little": 0.1384
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6074,
+      "contact_balance_score": 0.1526,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 11.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.7886,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1744,
+        "little": 0.1418
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.621,
+      "contact_balance_score": 0.14,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 12.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.815,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1786,
+        "little": 0.1451
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6277,
+      "contact_balance_score": 0.1433,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 12.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.8406,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1827,
+        "little": 0.1482
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6343,
+      "contact_balance_score": 0.1465,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 12.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.8654,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1866,
+        "little": 0.1513
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6407,
+      "contact_balance_score": 0.1496,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 12.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.8895,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1905,
+        "little": 0.1543
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6469,
+      "contact_balance_score": 0.1527,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 12.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.913,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1942,
+        "little": 0.1573
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6529,
+      "contact_balance_score": 0.1557,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 12.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.9359,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.1979,
+        "little": 0.1602
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6588,
+      "contact_balance_score": 0.1586,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 13.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.9584,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2016,
+        "little": 0.163
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6646,
+      "contact_balance_score": 0.1614,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 13.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 0.9804,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2051,
+        "little": 0.1659
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6703,
+      "contact_balance_score": 0.1643,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 13.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2086,
+        "little": 0.1687
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6755,
+      "contact_balance_score": 0.1671,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 13.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.212,
+        "little": 0.1714
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6767,
+      "contact_balance_score": 0.1698,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 13.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2153,
+        "little": 0.1741
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6779,
+      "contact_balance_score": 0.1725,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 13.833,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2184,
+        "little": 0.1766
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.679,
+      "contact_balance_score": 0.1749,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 14.0,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2213,
+        "little": 0.1789
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.68,
+      "contact_balance_score": 0.1772,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 14.167,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2239,
+        "little": 0.1811
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.681,
+      "contact_balance_score": 0.1794,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 14.333,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2261,
+        "little": 0.183
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6818,
+      "contact_balance_score": 0.1812,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 14.5,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.228,
+        "little": 0.1845
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6825,
+      "contact_balance_score": 0.1827,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 14.667,
+      "stage": "grasp",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2294,
+        "little": 0.1857
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.683,
+      "contact_balance_score": 0.1838,
+      "slip_observer_mm": 0.0,
+      "event": "grasp"
+    },
+    {
+      "time_s": 14.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2304,
+        "little": 0.1866
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6834,
+      "contact_balance_score": 0.1846,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 15.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2315,
+        "little": 0.1876
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6838,
+      "contact_balance_score": 0.1856,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 15.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2327,
+        "little": 0.1886
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6843,
+      "contact_balance_score": 0.1865,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 15.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2339,
+        "little": 0.1897
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6847,
+      "contact_balance_score": 0.1876,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 15.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2351,
+        "little": 0.1908
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6852,
+      "contact_balance_score": 0.1887,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 15.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2364,
+        "little": 0.1919
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6857,
+      "contact_balance_score": 0.1897,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 15.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2376,
+        "little": 0.193
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6861,
+      "contact_balance_score": 0.1908,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 16.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2389,
+        "little": 0.1941
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6866,
+      "contact_balance_score": 0.1919,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 16.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2401,
+        "little": 0.1953
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6871,
+      "contact_balance_score": 0.1931,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 16.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2413,
+        "little": 0.1964
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6875,
+      "contact_balance_score": 0.1941,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 16.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2425,
+        "little": 0.1975
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.688,
+      "contact_balance_score": 0.1952,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 16.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2437,
+        "little": 0.1986
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6885,
+      "contact_balance_score": 0.1963,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 16.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2449,
+        "little": 0.1996
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6889,
+      "contact_balance_score": 0.1973,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 17.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2461,
+        "little": 0.2007
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6894,
+      "contact_balance_score": 0.1984,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 17.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2473,
+        "little": 0.2018
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6898,
+      "contact_balance_score": 0.1996,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 17.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2485,
+        "little": 0.203
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6903,
+      "contact_balance_score": 0.2008,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 17.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2497,
+        "little": 0.2041
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6908,
+      "contact_balance_score": 0.2019,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 17.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.251,
+        "little": 0.2053
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6913,
+      "contact_balance_score": 0.2031,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 17.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2524,
+        "little": 0.2066
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6918,
+      "contact_balance_score": 0.2044,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 18.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2539,
+        "little": 0.208
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6924,
+      "contact_balance_score": 0.2059,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 18.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2555,
+        "little": 0.2095
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.693,
+      "contact_balance_score": 0.2074,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 18.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2572,
+        "little": 0.2111
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6937,
+      "contact_balance_score": 0.209,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 18.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2592,
+        "little": 0.2129
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6944,
+      "contact_balance_score": 0.2108,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 18.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2614,
+        "little": 0.2149
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6953,
+      "contact_balance_score": 0.2128,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 18.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2638,
+        "little": 0.2171
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6962,
+      "contact_balance_score": 0.2151,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 19.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2665,
+        "little": 0.2196
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6972,
+      "contact_balance_score": 0.2176,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 19.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2695,
+        "little": 0.2223
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6984,
+      "contact_balance_score": 0.2203,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 19.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2728,
+        "little": 0.2253
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.6996,
+      "contact_balance_score": 0.2233,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 19.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2764,
+        "little": 0.2286
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.701,
+      "contact_balance_score": 0.2266,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 19.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2803,
+        "little": 0.2321
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7025,
+      "contact_balance_score": 0.23,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 19.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2844,
+        "little": 0.2358
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.704,
+      "contact_balance_score": 0.2337,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 20.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2887,
+        "little": 0.2397
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7057,
+      "contact_balance_score": 0.2376,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 20.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2932,
+        "little": 0.2438
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7074,
+      "contact_balance_score": 0.2417,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 20.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.2979,
+        "little": 0.248
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7092,
+      "contact_balance_score": 0.2459,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 20.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3027,
+        "little": 0.2523
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.711,
+      "contact_balance_score": 0.2501,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 20.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3076,
+        "little": 0.2567
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7129,
+      "contact_balance_score": 0.2545,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 20.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3125,
+        "little": 0.2611
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7147,
+      "contact_balance_score": 0.2589,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 21.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3174,
+        "little": 0.2656
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7166,
+      "contact_balance_score": 0.2634,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 21.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3224,
+        "little": 0.2701
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7185,
+      "contact_balance_score": 0.2679,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 21.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3273,
+        "little": 0.2745
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7204,
+      "contact_balance_score": 0.2722,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 21.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3322,
+        "little": 0.2789
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7222,
+      "contact_balance_score": 0.2766,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 21.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.337,
+        "little": 0.2833
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7241,
+      "contact_balance_score": 0.281,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 21.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3417,
+        "little": 0.2876
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7259,
+      "contact_balance_score": 0.2853,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 22.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3464,
+        "little": 0.2918
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7276,
+      "contact_balance_score": 0.2895,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 22.167,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3509,
+        "little": 0.2959
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7294,
+      "contact_balance_score": 0.2937,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 22.333,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3553,
+        "little": 0.2999
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.731,
+      "contact_balance_score": 0.2977,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 22.5,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3596,
+        "little": 0.3038
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7327,
+      "contact_balance_score": 0.3016,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 22.667,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3638,
+        "little": 0.3076
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7343,
+      "contact_balance_score": 0.3055,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 22.833,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3678,
+        "little": 0.3113
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7358,
+      "contact_balance_score": 0.3092,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 23.0,
+      "stage": "entry",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3717,
+        "little": 0.3148
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7373,
+      "contact_balance_score": 0.3128,
+      "slip_observer_mm": 0.0,
+      "event": "entry"
+    },
+    {
+      "time_s": 23.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3754,
+        "little": 0.3183
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7387,
+      "contact_balance_score": 0.3163,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 23.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.379,
+        "little": 0.3216
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7401,
+      "contact_balance_score": 0.3197,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 23.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3825,
+        "little": 0.3248
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7415,
+      "contact_balance_score": 0.323,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 23.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3859,
+        "little": 0.3279
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7428,
+      "contact_balance_score": 0.3262,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 23.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3891,
+        "little": 0.3309
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.744,
+      "contact_balance_score": 0.3293,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 24.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3922,
+        "little": 0.3338
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7452,
+      "contact_balance_score": 0.3323,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 24.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3953,
+        "little": 0.3367
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7464,
+      "contact_balance_score": 0.3353,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 24.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.3983,
+        "little": 0.3394
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7475,
+      "contact_balance_score": 0.3381,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 24.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4012,
+        "little": 0.3422
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7487,
+      "contact_balance_score": 0.341,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 24.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4041,
+        "little": 0.3449
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7498,
+      "contact_balance_score": 0.3438,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 24.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.407,
+        "little": 0.3476
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7509,
+      "contact_balance_score": 0.3466,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 25.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.41,
+        "little": 0.3504
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7521,
+      "contact_balance_score": 0.3495,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 25.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.9957,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4132,
+        "little": 0.3534
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7525,
+      "contact_balance_score": 0.3525,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 25.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.9917,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4168,
+        "little": 0.3567
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.753,
+      "contact_balance_score": 0.3558,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 25.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.989,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4208,
+        "little": 0.3604
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.754,
+      "contact_balance_score": 0.3595,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 25.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.9881,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4257,
+        "little": 0.3648
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7557,
+      "contact_balance_score": 0.3639,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 25.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.9894,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4314,
+        "little": 0.37
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7582,
+      "contact_balance_score": 0.369,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 26.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.9926,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4379,
+        "little": 0.3759
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7613,
+      "contact_balance_score": 0.3748,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 26.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 0.9971,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.445,
+        "little": 0.3823
+      },
+      "active_fingers": 3,
+      "mean_contact": 0.7649,
+      "contact_balance_score": 0.3811,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 26.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4524,
+        "little": 0.3889
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7683,
+      "contact_balance_score": 0.3876,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 26.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.46,
+        "little": 0.3958
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7712,
+      "contact_balance_score": 0.3944,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 26.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4678,
+        "little": 0.4027
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7741,
+      "contact_balance_score": 0.4011,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 26.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4755,
+        "little": 0.4097
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.777,
+      "contact_balance_score": 0.408,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 27.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4832,
+        "little": 0.4166
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.78,
+      "contact_balance_score": 0.4148,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 27.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4909,
+        "little": 0.4235
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7829,
+      "contact_balance_score": 0.4216,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 27.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.4985,
+        "little": 0.4304
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7858,
+      "contact_balance_score": 0.4283,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 27.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.506,
+        "little": 0.4371
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7886,
+      "contact_balance_score": 0.4349,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 27.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5133,
+        "little": 0.4437
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7914,
+      "contact_balance_score": 0.4414,
+      "slip_observer_mm": 0.0,
+      "event": "middle"
+    },
+    {
+      "time_s": 27.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5205,
+        "little": 0.4502
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.7941,
+      "contact_balance_score": 0.4478,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 28.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5275,
+        "little": 0.4565
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.7968,
+      "contact_balance_score": 0.454,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 28.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5344,
+        "little": 0.4627
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.7994,
+      "contact_balance_score": 0.4601,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 28.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.541,
+        "little": 0.4686
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8019,
+      "contact_balance_score": 0.466,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 28.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5474,
+        "little": 0.4745
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8044,
+      "contact_balance_score": 0.4718,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 28.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5537,
+        "little": 0.4801
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8068,
+      "contact_balance_score": 0.4774,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 28.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5597,
+        "little": 0.4855
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.809,
+      "contact_balance_score": 0.4827,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 29.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5654,
+        "little": 0.4907
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8112,
+      "contact_balance_score": 0.4879,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 29.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.571,
+        "little": 0.4958
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8134,
+      "contact_balance_score": 0.493,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 29.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5763,
+        "little": 0.5006
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8154,
+      "contact_balance_score": 0.4978,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 29.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5813,
+        "little": 0.5052
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8173,
+      "contact_balance_score": 0.5024,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 29.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5862,
+        "little": 0.5096
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8192,
+      "contact_balance_score": 0.5068,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 29.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5908,
+        "little": 0.5138
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8209,
+      "contact_balance_score": 0.511,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 30.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5951,
+        "little": 0.5178
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8226,
+      "contact_balance_score": 0.5151,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 30.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.5993,
+        "little": 0.5216
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8242,
+      "contact_balance_score": 0.5189,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 30.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6032,
+        "little": 0.5252
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8257,
+      "contact_balance_score": 0.5226,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 30.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6069,
+        "little": 0.5287
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8271,
+      "contact_balance_score": 0.5261,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 30.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6105,
+        "little": 0.5319
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8285,
+      "contact_balance_score": 0.5294,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 30.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6138,
+        "little": 0.535
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8298,
+      "contact_balance_score": 0.5326,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 31.0,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.617,
+        "little": 0.538
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.831,
+      "contact_balance_score": 0.5357,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 31.167,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.62,
+        "little": 0.5408
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8322,
+      "contact_balance_score": 0.5386,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 31.333,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.623,
+        "little": 0.5435
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8333,
+      "contact_balance_score": 0.5414,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 31.5,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6258,
+        "little": 0.5462
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8344,
+      "contact_balance_score": 0.5442,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 31.667,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6285,
+        "little": 0.5487
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8354,
+      "contact_balance_score": 0.5468,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 31.833,
+      "stage": "middle",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6312,
+        "little": 0.5513
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8365,
+      "contact_balance_score": 0.5495,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 32.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.634,
+        "little": 0.5538
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8376,
+      "contact_balance_score": 0.5521,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 32.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6368,
+        "little": 0.5565
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8387,
+      "contact_balance_score": 0.5549,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 32.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 0.9997,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6398,
+        "little": 0.5593
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8398,
+      "contact_balance_score": 0.5578,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 32.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 0.997,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6431,
+        "little": 0.5623
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8405,
+      "contact_balance_score": 0.5609,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 32.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 0.9954,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6468,
+        "little": 0.5657
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8416,
+      "contact_balance_score": 0.5644,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 32.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 0.9952,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6509,
+        "little": 0.5694
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8431,
+      "contact_balance_score": 0.5682,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 33.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 0.9964,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6555,
+        "little": 0.5736
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8451,
+      "contact_balance_score": 0.5724,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 33.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 0.999,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6606,
+        "little": 0.5782
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8476,
+      "contact_balance_score": 0.577,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 33.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.666,
+        "little": 0.5831
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8498,
+      "contact_balance_score": 0.5819,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 33.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6716,
+        "little": 0.5881
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8519,
+      "contact_balance_score": 0.5869,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 33.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6774,
+        "little": 0.5933
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8541,
+      "contact_balance_score": 0.5921,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 33.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6832,
+        "little": 0.5985
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8563,
+      "contact_balance_score": 0.5972,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 34.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.689,
+        "little": 0.6037
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8585,
+      "contact_balance_score": 0.6024,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 34.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.6947,
+        "little": 0.6089
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8607,
+      "contact_balance_score": 0.6075,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 34.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7003,
+        "little": 0.6139
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8628,
+      "contact_balance_score": 0.6124,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 34.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7057,
+        "little": 0.6188
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8649,
+      "contact_balance_score": 0.6173,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 34.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7109,
+        "little": 0.6235
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8669,
+      "contact_balance_score": 0.6219,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 34.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.716,
+        "little": 0.628
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8688,
+      "contact_balance_score": 0.6263,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 35.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7208,
+        "little": 0.6323
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8706,
+      "contact_balance_score": 0.6306,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 35.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7254,
+        "little": 0.6365
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8724,
+      "contact_balance_score": 0.6347,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 35.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7297,
+        "little": 0.6404
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.874,
+      "contact_balance_score": 0.6385,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 35.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7338,
+        "little": 0.6441
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8756,
+      "contact_balance_score": 0.6422,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 35.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7377,
+        "little": 0.6476
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8771,
+      "contact_balance_score": 0.6456,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 35.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7413,
+        "little": 0.6508
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8784,
+      "contact_balance_score": 0.6488,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 36.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7446,
+        "little": 0.6538
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8797,
+      "contact_balance_score": 0.6518,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 36.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7476,
+        "little": 0.6566
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8808,
+      "contact_balance_score": 0.6546,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 36.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7505,
+        "little": 0.6592
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8819,
+      "contact_balance_score": 0.6571,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 36.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.753,
+        "little": 0.6615
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8829,
+      "contact_balance_score": 0.6594,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 36.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7554,
+        "little": 0.6637
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8838,
+      "contact_balance_score": 0.6616,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 36.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7575,
+        "little": 0.6656
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8846,
+      "contact_balance_score": 0.6635,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 37.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7593,
+        "little": 0.6673
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8853,
+      "contact_balance_score": 0.6652,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 37.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.761,
+        "little": 0.6689
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.886,
+      "contact_balance_score": 0.6668,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 37.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7625,
+        "little": 0.6702
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8865,
+      "contact_balance_score": 0.6681,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 37.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7638,
+        "little": 0.6715
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8871,
+      "contact_balance_score": 0.6694,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 37.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.765,
+        "little": 0.6726
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8875,
+      "contact_balance_score": 0.6706,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 37.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7661,
+        "little": 0.6736
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8879,
+      "contact_balance_score": 0.6716,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 38.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7671,
+        "little": 0.6745
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8883,
+      "contact_balance_score": 0.6725,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 38.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.768,
+        "little": 0.6753
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8887,
+      "contact_balance_score": 0.6733,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 38.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7688,
+        "little": 0.6762
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.889,
+      "contact_balance_score": 0.6742,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 38.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7697,
+        "little": 0.677
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8893,
+      "contact_balance_score": 0.675,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 38.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7706,
+        "little": 0.6778
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8897,
+      "contact_balance_score": 0.6758,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 38.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7715,
+        "little": 0.6786
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.89,
+      "contact_balance_score": 0.6766,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 39.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7725,
+        "little": 0.6795
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8904,
+      "contact_balance_score": 0.6775,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 39.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7735,
+        "little": 0.6804
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8908,
+      "contact_balance_score": 0.6784,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 39.333,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7746,
+        "little": 0.6814
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8912,
+      "contact_balance_score": 0.6793,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 39.5,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7757,
+        "little": 0.6824
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8916,
+      "contact_balance_score": 0.6803,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 39.667,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7768,
+        "little": 0.6834
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.892,
+      "contact_balance_score": 0.6813,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 39.833,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7779,
+        "little": 0.6844
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8925,
+      "contact_balance_score": 0.6823,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 40.0,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7789,
+        "little": 0.6853
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8928,
+      "contact_balance_score": 0.6831,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 40.167,
+      "stage": "exit",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7799,
+        "little": 0.6862
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8932,
+      "contact_balance_score": 0.684,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 40.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7808,
+        "little": 0.6869
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.6847,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 40.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7816,
+        "little": 0.6876
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8938,
+      "contact_balance_score": 0.6854,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 40.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7824,
+        "little": 0.6883
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8941,
+      "contact_balance_score": 0.686,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 40.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7832,
+        "little": 0.689
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8944,
+      "contact_balance_score": 0.6867,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 41.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7838,
+        "little": 0.6896
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8947,
+      "contact_balance_score": 0.6873,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 41.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7844,
+        "little": 0.6901
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8949,
+      "contact_balance_score": 0.6878,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 41.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.785,
+        "little": 0.6906
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8951,
+      "contact_balance_score": 0.6882,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 41.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7853,
+        "little": 0.6909
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8952,
+      "contact_balance_score": 0.6885,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 41.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7856,
+        "little": 0.6912
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8954,
+      "contact_balance_score": 0.6888,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 41.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7857,
+        "little": 0.6913
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8954,
+      "contact_balance_score": 0.6889,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 42.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7857,
+        "little": 0.6913
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8954,
+      "contact_balance_score": 0.689,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 42.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7856,
+        "little": 0.6911
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8953,
+      "contact_balance_score": 0.6888,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 42.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7853,
+        "little": 0.6909
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8952,
+      "contact_balance_score": 0.6886,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 42.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7849,
+        "little": 0.6905
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8951,
+      "contact_balance_score": 0.6882,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 42.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7843,
+        "little": 0.69
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8949,
+      "contact_balance_score": 0.6878,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 42.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7836,
+        "little": 0.6894
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8946,
+      "contact_balance_score": 0.6872,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 43.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7827,
+        "little": 0.6887
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8943,
+      "contact_balance_score": 0.6865,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 43.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7818,
+        "little": 0.6878
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8939,
+      "contact_balance_score": 0.6857,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 43.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7808,
+        "little": 0.6869
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.6849,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 43.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7797,
+        "little": 0.686
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8931,
+      "contact_balance_score": 0.684,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 43.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7785,
+        "little": 0.6849
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8927,
+      "contact_balance_score": 0.683,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 43.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7773,
+        "little": 0.6839
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8922,
+      "contact_balance_score": 0.682,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 44.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7761,
+        "little": 0.6828
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8918,
+      "contact_balance_score": 0.681,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 44.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7749,
+        "little": 0.6818
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8913,
+      "contact_balance_score": 0.6801,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 44.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7738,
+        "little": 0.6808
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8909,
+      "contact_balance_score": 0.6791,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 44.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7728,
+        "little": 0.68
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8906,
+      "contact_balance_score": 0.6784,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 44.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.772,
+        "little": 0.6793
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8903,
+      "contact_balance_score": 0.6777,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 44.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7714,
+        "little": 0.6787
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.89,
+      "contact_balance_score": 0.6771,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 45.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7711,
+        "little": 0.6784
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8899,
+      "contact_balance_score": 0.6769,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 45.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.771,
+        "little": 0.6783
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8899,
+      "contact_balance_score": 0.6768,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 45.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7711,
+        "little": 0.6785
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8899,
+      "contact_balance_score": 0.677,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 45.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7715,
+        "little": 0.6788
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8901,
+      "contact_balance_score": 0.6773,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 45.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7721,
+        "little": 0.6794
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8903,
+      "contact_balance_score": 0.6779,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 45.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7729,
+        "little": 0.68
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8906,
+      "contact_balance_score": 0.6785,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 46.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7738,
+        "little": 0.6808
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8909,
+      "contact_balance_score": 0.6792,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 46.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7747,
+        "little": 0.6817
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8913,
+      "contact_balance_score": 0.6801,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 46.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7757,
+        "little": 0.6825
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8916,
+      "contact_balance_score": 0.6809,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 46.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7767,
+        "little": 0.6833
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.892,
+      "contact_balance_score": 0.6817,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 46.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7776,
+        "little": 0.6841
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8923,
+      "contact_balance_score": 0.6824,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 46.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7784,
+        "little": 0.6849
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8927,
+      "contact_balance_score": 0.6832,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 47.0,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7792,
+        "little": 0.6855
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8929,
+      "contact_balance_score": 0.6838,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 47.167,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7798,
+        "little": 0.686
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8932,
+      "contact_balance_score": 0.6842,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 47.333,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7802,
+        "little": 0.6865
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8933,
+      "contact_balance_score": 0.6847,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 47.5,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7806,
+        "little": 0.6867
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.6849,
+      "slip_observer_mm": 0.012,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 47.667,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7807,
+        "little": 0.6869
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.6851,
+      "slip_observer_mm": 0.058,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 47.833,
+      "stage": "draw",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7807,
+        "little": 0.6869
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.6851,
+      "slip_observer_mm": 0.135,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 48.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7806,
+        "little": 0.6868
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.685,
+      "slip_observer_mm": 0.243,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 48.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7806,
+        "little": 0.6868
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8935,
+      "contact_balance_score": 0.6851,
+      "slip_observer_mm": 0.376,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 48.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7811,
+        "little": 0.6873
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8937,
+      "contact_balance_score": 0.6856,
+      "slip_observer_mm": 0.53,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 48.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7819,
+        "little": 0.688
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.894,
+      "contact_balance_score": 0.6863,
+      "slip_observer_mm": 0.698,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 48.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.783,
+        "little": 0.6891
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8944,
+      "contact_balance_score": 0.6875,
+      "slip_observer_mm": 0.869,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 48.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7844,
+        "little": 0.6903
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8949,
+      "contact_balance_score": 0.6888,
+      "slip_observer_mm": 1.034,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 49.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7859,
+        "little": 0.6918
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8955,
+      "contact_balance_score": 0.6904,
+      "slip_observer_mm": 1.181,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 49.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7877,
+        "little": 0.6935
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8962,
+      "contact_balance_score": 0.6922,
+      "slip_observer_mm": 1.3,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 49.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7898,
+        "little": 0.6954
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.897,
+      "contact_balance_score": 0.6942,
+      "slip_observer_mm": 1.38,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 49.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.792,
+        "little": 0.6976
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8979,
+      "contact_balance_score": 0.6965,
+      "slip_observer_mm": 1.411,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 49.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7945,
+        "little": 0.7
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8989,
+      "contact_balance_score": 0.699,
+      "slip_observer_mm": 1.384,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 49.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9951,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.7973,
+        "little": 0.7026
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.899,
+      "contact_balance_score": 0.7018,
+      "slip_observer_mm": 1.293,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 50.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.988,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8003,
+        "little": 0.7054
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8987,
+      "contact_balance_score": 0.7047,
+      "slip_observer_mm": 1.133,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 50.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9808,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8037,
+        "little": 0.7085
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8986,
+      "contact_balance_score": 0.708,
+      "slip_observer_mm": 0.906,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 50.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9742,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8075,
+        "little": 0.7121
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8988,
+      "contact_balance_score": 0.7117,
+      "slip_observer_mm": 0.64,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 50.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9703,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8128,
+        "little": 0.717
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9,
+      "contact_balance_score": 0.7167,
+      "slip_observer_mm": 0.473,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 50.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9733,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8211,
+        "little": 0.7244
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9038,
+      "contact_balance_score": 0.724,
+      "slip_observer_mm": 0.706,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 50.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9801,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8311,
+        "little": 0.7335
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9089,
+      "contact_balance_score": 0.733,
+      "slip_observer_mm": 1.229,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 51.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9877,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8417,
+        "little": 0.743
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9145,
+      "contact_balance_score": 0.7424,
+      "slip_observer_mm": 1.892,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 51.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 0.9956,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8525,
+        "little": 0.7527
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9202,
+      "contact_balance_score": 0.7519,
+      "slip_observer_mm": 2.652,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 51.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8635,
+        "little": 0.7627
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9252,
+      "contact_balance_score": 0.7618,
+      "slip_observer_mm": 3.496,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 51.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8746,
+        "little": 0.7726
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9294,
+      "contact_balance_score": 0.7715,
+      "slip_observer_mm": 4.41,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 51.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8858,
+        "little": 0.7826
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9337,
+      "contact_balance_score": 0.7814,
+      "slip_observer_mm": 5.383,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 51.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.8969,
+        "little": 0.7926
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9379,
+      "contact_balance_score": 0.7912,
+      "slip_observer_mm": 6.405,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 52.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9079,
+        "little": 0.8026
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9421,
+      "contact_balance_score": 0.801,
+      "slip_observer_mm": 7.462,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 52.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9188,
+        "little": 0.8124
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9462,
+      "contact_balance_score": 0.8107,
+      "slip_observer_mm": 8.542,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 52.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9295,
+        "little": 0.822
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9503,
+      "contact_balance_score": 0.8201,
+      "slip_observer_mm": 9.63,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 52.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.94,
+        "little": 0.8315
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9543,
+      "contact_balance_score": 0.8295,
+      "slip_observer_mm": 10.71,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 52.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9503,
+        "little": 0.8408
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9582,
+      "contact_balance_score": 0.8387,
+      "slip_observer_mm": 11.77,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 52.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9603,
+        "little": 0.8498
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.962,
+      "contact_balance_score": 0.8476,
+      "slip_observer_mm": 12.792,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 53.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9699,
+        "little": 0.8585
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9657,
+      "contact_balance_score": 0.8562,
+      "slip_observer_mm": 13.762,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 53.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9792,
+        "little": 0.8669
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9692,
+      "contact_balance_score": 0.8645,
+      "slip_observer_mm": 14.665,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 53.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9881,
+        "little": 0.8749
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9726,
+      "contact_balance_score": 0.8724,
+      "slip_observer_mm": 15.486,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 53.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9965,
+        "little": 0.8826
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9758,
+      "contact_balance_score": 0.8801,
+      "slip_observer_mm": 16.212,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 53.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.8898
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.978,
+      "contact_balance_score": 0.8872,
+      "slip_observer_mm": 16.83,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 53.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.8966
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9793,
+      "contact_balance_score": 0.894,
+      "slip_observer_mm": 17.326,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 54.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9029
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9806,
+      "contact_balance_score": 0.9003,
+      "slip_observer_mm": 17.692,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 54.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9088
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9818,
+      "contact_balance_score": 0.9062,
+      "slip_observer_mm": 17.926,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 54.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9142
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9828,
+      "contact_balance_score": 0.9116,
+      "slip_observer_mm": 18.082,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 54.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9193
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9839,
+      "contact_balance_score": 0.9167,
+      "slip_observer_mm": 18.168,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 54.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.924
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9848,
+      "contact_balance_score": 0.9214,
+      "slip_observer_mm": 18.186,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 54.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9283
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9857,
+      "contact_balance_score": 0.9257,
+      "slip_observer_mm": 18.137,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 55.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9322
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9864,
+      "contact_balance_score": 0.9296,
+      "slip_observer_mm": 18.023,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 55.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9357
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9871,
+      "contact_balance_score": 0.9332,
+      "slip_observer_mm": 17.861,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 55.333,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9387
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9877,
+      "contact_balance_score": 0.9362,
+      "slip_observer_mm": 17.69,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 55.5,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9412
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9882,
+      "contact_balance_score": 0.9387,
+      "slip_observer_mm": 17.514,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 55.667,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9432
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9886,
+      "contact_balance_score": 0.9407,
+      "slip_observer_mm": 17.337,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 55.833,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9448
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.989,
+      "contact_balance_score": 0.9423,
+      "slip_observer_mm": 17.16,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 56.0,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9458
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9892,
+      "contact_balance_score": 0.9433,
+      "slip_observer_mm": 16.988,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 56.167,
+      "stage": "knot",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.946
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9892,
+      "contact_balance_score": 0.9436,
+      "slip_observer_mm": 16.72,
+      "event": "slip_recovery"
+    },
+    {
+      "time_s": 56.333,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9453
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9891,
+      "contact_balance_score": 0.9429,
+      "slip_observer_mm": 16.268,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 56.5,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.944
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9888,
+      "contact_balance_score": 0.9417,
+      "slip_observer_mm": 15.656,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 56.667,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9423
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9885,
+      "contact_balance_score": 0.9401,
+      "slip_observer_mm": 14.903,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 56.833,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9404
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9881,
+      "contact_balance_score": 0.9384,
+      "slip_observer_mm": 14.032,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 57.0,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9383
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9877,
+      "contact_balance_score": 0.9364,
+      "slip_observer_mm": 13.059,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 57.167,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9361
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9872,
+      "contact_balance_score": 0.9343,
+      "slip_observer_mm": 11.941,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 57.333,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9337
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9867,
+      "contact_balance_score": 0.9321,
+      "slip_observer_mm": 10.697,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 57.5,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9312
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9862,
+      "contact_balance_score": 0.9298,
+      "slip_observer_mm": 9.378,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 57.667,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9286
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9857,
+      "contact_balance_score": 0.9273,
+      "slip_observer_mm": 8.035,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 57.833,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9256
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9851,
+      "contact_balance_score": 0.9245,
+      "slip_observer_mm": 6.713,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 58.0,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 1.0,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9222
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9844,
+      "contact_balance_score": 0.9213,
+      "slip_observer_mm": 5.451,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 58.167,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.9946,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9184
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9826,
+      "contact_balance_score": 0.9176,
+      "slip_observer_mm": 4.283,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 58.333,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.9881,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9142
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9805,
+      "contact_balance_score": 0.9136,
+      "slip_observer_mm": 3.235,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 58.5,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.9821,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9098
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9784,
+      "contact_balance_score": 0.9093,
+      "slip_observer_mm": 2.327,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 58.667,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.9767,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9052
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9764,
+      "contact_balance_score": 0.9049,
+      "slip_observer_mm": 1.572,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 58.833,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.972,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.9006
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9745,
+      "contact_balance_score": 0.9004,
+      "slip_observer_mm": 0.972,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 59.0,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.9521,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.8959
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9696,
+      "contact_balance_score": 0.8958,
+      "slip_observer_mm": 0.527,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 59.167,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.9128,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 1.0,
+        "little": 0.8912
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9608,
+      "contact_balance_score": 0.8911,
+      "slip_observer_mm": 0.227,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 59.333,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.8736,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9958,
+        "little": 0.8867
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9512,
+      "contact_balance_score": 0.8736,
+      "slip_observer_mm": 0.058,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 59.5,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.8351,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.9904,
+        "little": 0.8823
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9416,
+      "contact_balance_score": 0.8351,
+      "slip_observer_mm": 0.001,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 59.667,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.7966,
+        "index": 1.0,
+        "middle": 1.0,
+        "ring": 0.985,
+        "little": 0.878
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9319,
+      "contact_balance_score": 0.7966,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 59.833,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.7568,
+        "index": 0.9705,
+        "middle": 0.9731,
+        "ring": 0.9795,
+        "little": 0.8736
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.9107,
+      "contact_balance_score": 0.7773,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 60.0,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.7159,
+        "index": 0.9342,
+        "middle": 0.9357,
+        "ring": 0.9738,
+        "little": 0.8691
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8857,
+      "contact_balance_score": 0.7421,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 60.167,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.6741,
+        "index": 0.8972,
+        "middle": 0.8975,
+        "ring": 0.9681,
+        "little": 0.8644
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8603,
+      "contact_balance_score": 0.706,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 60.333,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.6318,
+        "index": 0.8597,
+        "middle": 0.8588,
+        "ring": 0.9622,
+        "little": 0.8598
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8345,
+      "contact_balance_score": 0.6696,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 60.5,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.5892,
+        "index": 0.822,
+        "middle": 0.82,
+        "ring": 0.9563,
+        "little": 0.855
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.8085,
+      "contact_balance_score": 0.6329,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 60.667,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.5467,
+        "index": 0.7844,
+        "middle": 0.7811,
+        "ring": 0.9504,
+        "little": 0.8503
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.7826,
+      "contact_balance_score": 0.5963,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 60.833,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.5045,
+        "index": 0.747,
+        "middle": 0.7425,
+        "ring": 0.9445,
+        "little": 0.8456
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.7568,
+      "contact_balance_score": 0.56,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 61.0,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.4629,
+        "index": 0.7101,
+        "middle": 0.7045,
+        "ring": 0.9388,
+        "little": 0.841
+      },
+      "active_fingers": 5,
+      "mean_contact": 0.7315,
+      "contact_balance_score": 0.5241,
+      "slip_observer_mm": 0.0,
+      "event": "stable_five_finger_hold"
+    },
+    {
+      "time_s": 61.167,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.4222,
+        "index": 0.674,
+        "middle": 0.6673,
+        "ring": 0.9331,
+        "little": 0.8365
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.7066,
+      "contact_balance_score": 0.4891,
+      "slip_observer_mm": 0.0,
+      "event": "verify"
+    },
+    {
+      "time_s": 61.333,
+      "stage": "verify",
+      "contacts": {
+        "thumb": 0.3827,
+        "index": 0.639,
+        "middle": 0.6312,
+        "ring": 0.9277,
+        "little": 0.8321
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.6825,
+      "contact_balance_score": 0.455,
+      "slip_observer_mm": 0.0,
+      "event": "verify"
+    },
+    {
+      "time_s": 61.5,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.3446,
+        "index": 0.6053,
+        "middle": 0.5964,
+        "ring": 0.9224,
+        "little": 0.8279
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.6593,
+      "contact_balance_score": 0.4222,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 61.667,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.3083,
+        "index": 0.5731,
+        "middle": 0.5632,
+        "ring": 0.9174,
+        "little": 0.8239
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.6372,
+      "contact_balance_score": 0.3909,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 61.833,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.274,
+        "index": 0.5427,
+        "middle": 0.5319,
+        "ring": 0.9126,
+        "little": 0.8201
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.6163,
+      "contact_balance_score": 0.3614,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 62.0,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.242,
+        "index": 0.5144,
+        "middle": 0.5026,
+        "ring": 0.9082,
+        "little": 0.8165
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.5967,
+      "contact_balance_score": 0.3338,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 62.167,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.2127,
+        "index": 0.4884,
+        "middle": 0.4758,
+        "ring": 0.9041,
+        "little": 0.8133
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.5789,
+      "contact_balance_score": 0.3086,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 62.333,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1862,
+        "index": 0.4649,
+        "middle": 0.4516,
+        "ring": 0.9004,
+        "little": 0.8103
+      },
+      "active_fingers": 4,
+      "mean_contact": 0.5627,
+      "contact_balance_score": 0.2858,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 62.5,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1629,
+        "index": 0.4442,
+        "middle": 0.4303,
+        "ring": 0.8972,
+        "little": 0.8078
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5485,
+      "contact_balance_score": 0.2657,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 62.667,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.143,
+        "index": 0.4266,
+        "middle": 0.4121,
+        "ring": 0.8944,
+        "little": 0.8055
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5363,
+      "contact_balance_score": 0.2486,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 62.833,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1269,
+        "index": 0.4124,
+        "middle": 0.3974,
+        "ring": 0.8922,
+        "little": 0.8038
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5265,
+      "contact_balance_score": 0.2347,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.0,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1148,
+        "index": 0.4016,
+        "middle": 0.3864,
+        "ring": 0.8905,
+        "little": 0.8024
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5191,
+      "contact_balance_score": 0.2243,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.167,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.107,
+        "index": 0.3947,
+        "middle": 0.3792,
+        "ring": 0.8894,
+        "little": 0.8016
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5144,
+      "contact_balance_score": 0.2176,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.333,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1038,
+        "index": 0.3919,
+        "middle": 0.3763,
+        "ring": 0.889,
+        "little": 0.8012
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5124,
+      "contact_balance_score": 0.2148,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.5,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1038,
+        "index": 0.3919,
+        "middle": 0.3763,
+        "ring": 0.889,
+        "little": 0.8012
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5124,
+      "contact_balance_score": 0.2148,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.667,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1038,
+        "index": 0.3919,
+        "middle": 0.3763,
+        "ring": 0.889,
+        "little": 0.8012
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5124,
+      "contact_balance_score": 0.2148,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.833,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1038,
+        "index": 0.3919,
+        "middle": 0.3763,
+        "ring": 0.889,
+        "little": 0.8012
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5124,
+      "contact_balance_score": 0.2148,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    },
+    {
+      "time_s": 63.944,
+      "stage": "export",
+      "contacts": {
+        "thumb": 0.1038,
+        "index": 0.3919,
+        "middle": 0.3763,
+        "ring": 0.889,
+        "little": 0.8012
+      },
+      "active_fingers": 2,
+      "mean_contact": 0.5124,
+      "contact_balance_score": 0.2148,
+      "slip_observer_mm": 0.0,
+      "event": "export"
+    }
+  ]
+}

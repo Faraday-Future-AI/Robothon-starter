@@ -1,0 +1,621 @@
+{
+  "project": "Micro Suture Lab v2",
+  "description": "Fixed-seed robustness sweep over pose noise, tissue shift, thread drag, and hoop clearance. Open loop follows only the stage prior; residual policy uses servo, contact, and slip feedback.",
+  "summary": {
+    "rollouts": 40,
+    "open_loop_success_rate": 0.175,
+    "residual_policy_success_rate": 1.0,
+    "median_open_loop_error_mm": 53.053,
+    "median_residual_error_mm": 8.216,
+    "demo_closed_loop_metrics": {
+      "median_raw_servo_error_m": 0.01176,
+      "median_closed_loop_servo_error_m": 0.0039,
+      "servo_error_reduction_pct": 66.84,
+      "mean_policy_confidence": 0.7465,
+      "max_grip_residual": 0.1155,
+      "peak_slip_observer_mm": 18.186
+    }
+  },
+  "rollouts": [
+    {
+      "seed": 0,
+      "pose_noise_m": [
+        0.00405,
+        -0.02426,
+        -0.00775
+      ],
+      "tissue_shift_mm": 12.794,
+      "thread_drag": 0.7539,
+      "hoop_clearance_mm": 6.418,
+      "open_loop_error_mm": 61.225,
+      "residual_policy_error_mm": 9.645,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 1,
+      "pose_noise_m": [
+        0.0028,
+        0.01122,
+        -0.0065
+      ],
+      "tissue_shift_mm": 14.026,
+      "thread_drag": 0.5268,
+      "hoop_clearance_mm": 6.536,
+      "open_loop_error_mm": 47.56,
+      "residual_policy_error_mm": 7.26,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 2,
+      "pose_noise_m": [
+        -0.02086,
+        0.00864,
+        -0.00839
+      ],
+      "tissue_shift_mm": 5.918,
+      "thread_drag": 0.8078,
+      "hoop_clearance_mm": 3.451,
+      "open_loop_error_mm": 56.498,
+      "residual_policy_error_mm": 9.263,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 3,
+      "pose_noise_m": [
+        0.01152,
+        -0.00348,
+        -0.00633
+      ],
+      "tissue_shift_mm": 10.347,
+      "thread_drag": 0.0484,
+      "hoop_clearance_mm": 6.481,
+      "open_loop_error_mm": 43.256,
+      "residual_policy_error_mm": 6.636,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 4,
+      "pose_noise_m": [
+        0.00827,
+        0.00346,
+        0.00033
+      ],
+      "tissue_shift_mm": 11.159,
+      "thread_drag": 0.4826,
+      "hoop_clearance_mm": 3.761,
+      "open_loop_error_mm": 41.489,
+      "residual_policy_error_mm": 6.578,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 5,
+      "pose_noise_m": [
+        -0.00865,
+        -0.02513,
+        -0.01114
+      ],
+      "tissue_shift_mm": 10.916,
+      "thread_drag": 0.7201,
+      "hoop_clearance_mm": 3.464,
+      "open_loop_error_mm": 63.244,
+      "residual_policy_error_mm": 10.384,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 6,
+      "pose_noise_m": [
+        0.00272,
+        0.00524,
+        0.00456
+      ],
+      "tissue_shift_mm": 6.84,
+      "thread_drag": 0.2728,
+      "hoop_clearance_mm": 4.69,
+      "open_loop_error_mm": 36.606,
+      "residual_policy_error_mm": 5.705,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 7,
+      "pose_noise_m": [
+        -0.01677,
+        -0.02294,
+        -0.0161
+      ],
+      "tissue_shift_mm": 7.995,
+      "thread_drag": 0.4659,
+      "hoop_clearance_mm": 5.261,
+      "open_loop_error_mm": 64.272,
+      "residual_policy_error_mm": 10.426,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 8,
+      "pose_noise_m": [
+        -0.00249,
+        -0.0059,
+        0.00161
+      ],
+      "tissue_shift_mm": 17.302,
+      "thread_drag": 0.0147,
+      "hoop_clearance_mm": 6.667,
+      "open_loop_error_mm": 39.191,
+      "residual_policy_error_mm": 5.812,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 9,
+      "pose_noise_m": [
+        -0.00462,
+        -0.00332,
+        0.0007
+      ],
+      "tissue_shift_mm": 17.725,
+      "thread_drag": 0.136,
+      "hoop_clearance_mm": 8.571,
+      "open_loop_error_mm": 39.224,
+      "residual_policy_error_mm": 5.566,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 10,
+      "pose_noise_m": [
+        -0.01567,
+        -0.00922,
+        0.01193
+      ],
+      "tissue_shift_mm": 15.443,
+      "thread_drag": 0.6838,
+      "hoop_clearance_mm": 5.011,
+      "open_loop_error_mm": 57.912,
+      "residual_policy_error_mm": 9.209,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 11,
+      "pose_noise_m": [
+        0.01029,
+        -0.00837,
+        0.00401
+      ],
+      "tissue_shift_mm": 16.588,
+      "thread_drag": 0.5809,
+      "hoop_clearance_mm": 6.524,
+      "open_loop_error_mm": 49.719,
+      "residual_policy_error_mm": 7.595,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 12,
+      "pose_noise_m": [
+        0.01926,
+        0.01235,
+        0.00902
+      ],
+      "tissue_shift_mm": 13.684,
+      "thread_drag": 0.9677,
+      "hoop_clearance_mm": 8.09,
+      "open_loop_error_mm": 61.708,
+      "residual_policy_error_mm": 9.485,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 13,
+      "pose_noise_m": [
+        0.007,
+        -0.0151,
+        0.00939
+      ],
+      "tissue_shift_mm": 12.792,
+      "thread_drag": 0.5867,
+      "hoop_clearance_mm": 6.855,
+      "open_loop_error_mm": 53.346,
+      "residual_policy_error_mm": 8.241,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 14,
+      "pose_noise_m": [
+        0.0147,
+        -0.00905,
+        -0.00105
+      ],
+      "tissue_shift_mm": 1.928,
+      "thread_drag": 0.2939,
+      "hoop_clearance_mm": 5.856,
+      "open_loop_error_mm": 44.499,
+      "residual_policy_error_mm": 7.009,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 15,
+      "pose_noise_m": [
+        -0.01499,
+        -0.01243,
+        -0.00387
+      ],
+      "tissue_shift_mm": 8.334,
+      "thread_drag": 0.6649,
+      "hoop_clearance_mm": 6.842,
+      "open_loop_error_mm": 52.436,
+      "residual_policy_error_mm": 8.134,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 16,
+      "pose_noise_m": [
+        -0.01314,
+        0.00884,
+        0.00695
+      ],
+      "tissue_shift_mm": 8.457,
+      "thread_drag": 0.006,
+      "hoop_clearance_mm": 7.285,
+      "open_loop_error_mm": 45.907,
+      "residual_policy_error_mm": 7.036,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 17,
+      "pose_noise_m": [
+        0.0243,
+        -0.01407,
+        -0.01154
+      ],
+      "tissue_shift_mm": 0.679,
+      "thread_drag": 0.3828,
+      "hoop_clearance_mm": 6.898,
+      "open_loop_error_mm": 57.893,
+      "residual_policy_error_mm": 9.229,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 18,
+      "pose_noise_m": [
+        0.01702,
+        0.01764,
+        0.00432
+      ],
+      "tissue_shift_mm": 0.351,
+      "thread_drag": 0.4923,
+      "hoop_clearance_mm": 8.124,
+      "open_loop_error_mm": 52.76,
+      "residual_policy_error_mm": 8.173,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 19,
+      "pose_noise_m": [
+        0.02351,
+        -0.01467,
+        0.01145
+      ],
+      "tissue_shift_mm": 0.8,
+      "thread_drag": 0.606,
+      "hoop_clearance_mm": 6.329,
+      "open_loop_error_mm": 58.904,
+      "residual_policy_error_mm": 9.439,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 20,
+      "pose_noise_m": [
+        0.01392,
+        -0.01391,
+        -0.00797
+      ],
+      "tissue_shift_mm": 4.882,
+      "thread_drag": 0.3601,
+      "hoop_clearance_mm": 6.278,
+      "open_loop_error_mm": 50.372,
+      "residual_policy_error_mm": 7.934,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 21,
+      "pose_noise_m": [
+        -0.01023,
+        0.02463,
+        -0.00143
+      ],
+      "tissue_shift_mm": 16.318,
+      "thread_drag": 0.9761,
+      "hoop_clearance_mm": 8.023,
+      "open_loop_error_mm": 65.198,
+      "residual_policy_error_mm": 10.065,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 22,
+      "pose_noise_m": [
+        -0.00529,
+        0.01906,
+        -0.00532
+      ],
+      "tissue_shift_mm": 10.237,
+      "thread_drag": 0.7115,
+      "hoop_clearance_mm": 8.685,
+      "open_loop_error_mm": 54.285,
+      "residual_policy_error_mm": 8.202,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 23,
+      "pose_noise_m": [
+        -0.01878,
+        0.01205,
+        -0.00354
+      ],
+      "tissue_shift_mm": 6.162,
+      "thread_drag": 0.8344,
+      "hoop_clearance_mm": 6.094,
+      "open_loop_error_mm": 55.234,
+      "residual_policy_error_mm": 8.717,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 24,
+      "pose_noise_m": [
+        0.00913,
+        -0.02353,
+        -0.00528
+      ],
+      "tissue_shift_mm": 8.305,
+      "thread_drag": 0.0119,
+      "hoop_clearance_mm": 6.678,
+      "open_loop_error_mm": 54.621,
+      "residual_policy_error_mm": 8.633,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 25,
+      "pose_noise_m": [
+        0.00877,
+        0.00089,
+        -0.00441
+      ],
+      "tissue_shift_mm": 5.406,
+      "thread_drag": 0.3811,
+      "hoop_clearance_mm": 8.219,
+      "open_loop_error_mm": 39.035,
+      "residual_policy_error_mm": 5.71,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 26,
+      "pose_noise_m": [
+        -0.01186,
+        0.01609,
+        0.00067
+      ],
+      "tissue_shift_mm": 7.447,
+      "thread_drag": 0.9048,
+      "hoop_clearance_mm": 7.551,
+      "open_loop_error_mm": 53.604,
+      "residual_policy_error_mm": 8.23,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 27,
+      "pose_noise_m": [
+        -0.02915,
+        -0.01142,
+        -0.002
+      ],
+      "tissue_shift_mm": 2.529,
+      "thread_drag": 0.461,
+      "hoop_clearance_mm": 3.446,
+      "open_loop_error_mm": 60.296,
+      "residual_policy_error_mm": 10.026,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 28,
+      "pose_noise_m": [
+        0.00307,
+        0.00441,
+        0.00342
+      ],
+      "tissue_shift_mm": 10.423,
+      "thread_drag": 0.5753,
+      "hoop_clearance_mm": 4.711,
+      "open_loop_error_mm": 39.018,
+      "residual_policy_error_mm": 6.029,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 29,
+      "pose_noise_m": [
+        -0.00259,
+        0.01339,
+        -0.00389
+      ],
+      "tissue_shift_mm": 5.912,
+      "thread_drag": 0.0288,
+      "hoop_clearance_mm": 6.136,
+      "open_loop_error_mm": 41.621,
+      "residual_policy_error_mm": 6.457,
+      "open_loop_success": true,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 30,
+      "pose_noise_m": [
+        0.00089,
+        0.0235,
+        -0.02306
+      ],
+      "tissue_shift_mm": 4.648,
+      "thread_drag": 0.678,
+      "hoop_clearance_mm": 4.374,
+      "open_loop_error_mm": 64.223,
+      "residual_policy_error_mm": 10.539,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 31,
+      "pose_noise_m": [
+        -0.00493,
+        -0.01326,
+        0.01276
+      ],
+      "tissue_shift_mm": 10.058,
+      "thread_drag": 0.1874,
+      "hoop_clearance_mm": 3.71,
+      "open_loop_error_mm": 49.58,
+      "residual_policy_error_mm": 8.058,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 32,
+      "pose_noise_m": [
+        0.01156,
+        -0.00643,
+        -0.01958
+      ],
+      "tissue_shift_mm": 14.778,
+      "thread_drag": 0.649,
+      "hoop_clearance_mm": 4.486,
+      "open_loop_error_mm": 59.328,
+      "residual_policy_error_mm": 9.534,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 33,
+      "pose_noise_m": [
+        0.00144,
+        -0.00829,
+        -0.01414
+      ],
+      "tissue_shift_mm": 17.695,
+      "thread_drag": 0.8287,
+      "hoop_clearance_mm": 3.162,
+      "open_loop_error_mm": 54.409,
+      "residual_policy_error_mm": 8.766,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 34,
+      "pose_noise_m": [
+        0.00323,
+        0.00333,
+        0.01177
+      ],
+      "tissue_shift_mm": 17.71,
+      "thread_drag": 0.1156,
+      "hoop_clearance_mm": 7.948,
+      "open_loop_error_mm": 46.224,
+      "residual_policy_error_mm": 6.867,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 35,
+      "pose_noise_m": [
+        0.00639,
+        0.00467,
+        0.00564
+      ],
+      "tissue_shift_mm": 10.979,
+      "thread_drag": 0.9892,
+      "hoop_clearance_mm": 4.241,
+      "open_loop_error_mm": 45.218,
+      "residual_policy_error_mm": 7.1,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 36,
+      "pose_noise_m": [
+        -0.0259,
+        -0.00529,
+        0.00503
+      ],
+      "tissue_shift_mm": 5.337,
+      "thread_drag": 0.2822,
+      "hoop_clearance_mm": 4.49,
+      "open_loop_error_mm": 55.966,
+      "residual_policy_error_mm": 9.132,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 37,
+      "pose_noise_m": [
+        -0.01648,
+        0.00957,
+        -0.00449
+      ],
+      "tissue_shift_mm": 8.803,
+      "thread_drag": 0.1836,
+      "hoop_clearance_mm": 4.097,
+      "open_loop_error_mm": 49.492,
+      "residual_policy_error_mm": 8.014,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 38,
+      "pose_noise_m": [
+        -0.00609,
+        0.01913,
+        0.01148
+      ],
+      "tissue_shift_mm": 15.515,
+      "thread_drag": 0.6144,
+      "hoop_clearance_mm": 3.771,
+      "open_loop_error_mm": 58.956,
+      "residual_policy_error_mm": 9.55,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    },
+    {
+      "seed": 39,
+      "pose_noise_m": [
+        0.01357,
+        -0.01581,
+        -0.00047
+      ],
+      "tissue_shift_mm": 3.555,
+      "thread_drag": 0.9148,
+      "hoop_clearance_mm": 5.213,
+      "open_loop_error_mm": 52.664,
+      "residual_policy_error_mm": 8.398,
+      "open_loop_success": false,
+      "residual_policy_success": true
+    }
+  ]
+}
