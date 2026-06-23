@@ -89,16 +89,22 @@ class Robot:
         return float(self.d.qpos[adr[0]] + self.d.qpos[adr[1]])
 
     def grip_to_force(self, obj_body, target_N, gain=12.0, tol=0.12, settle_ticks=8,
-                      max_ticks=140, max_step=7.0, approach_step=16.0, open_loop=False):
+                      max_ticks=140, max_step=7.0, approach_step=16.0, open_loop=False,
+                      force_noise=None):
         """Closed-loop grip-FORCE regulator: modulate the gripper tendon ctrl so the
         MEASURED contact force on `obj_body` (mj_contactForce) tracks `target_N`.
         Grip force rises as ctrl falls, so ctrl -= gain * (target - measured); the per-tick
         change is rate-limited to `max_step` so the jaws close gently and don't overshoot
         (a slam spikes the transient force well past the target and would crack a fragile part).
         `open_loop` = the ablation arm: slam fully closed (max squeeze), no feedback.
+        `force_noise` = (sigma_N, rng): Gaussian noise added ONLY to the value the CONTROLLER
+        reads for its error term (a noisy force sensor); the returned peak and the contact gate
+        use the TRUE force, so a noisier sensor degrades regulation honestly (the textbook
+        noisy-estimate-vs-true-plant setup used for the domain-randomization robustness sweep).
         Returns the measured final/peak force, settle time, and tracking RMSE."""
         from . import measure as M
         dt = self.substeps * self.m.opt.timestep
+        sigma, rng = force_noise if force_noise else (0.0, None)
         if open_loop:
             self.d.ctrl[self.grip_act] = scene.GRIPPER_CLOSE       # blind maximum squeeze
             peak = 0.0
@@ -112,10 +118,11 @@ class Robot:
         settled_at = None
         consec = 0
         for tick in range(max_ticks):
-            f = M.grasp_force(self.m, self.d, obj_body)
-            peak = max(peak, f)
+            f_true = M.grasp_force(self.m, self.d, obj_body)
+            peak = max(peak, f_true)                  # peak/crack always on the TRUE plant force
+            f = f_true + (rng.normal(0.0, sigma) if sigma else 0.0)   # noisy value the loop regulates on
             err = target_N - f
-            if f < 0.1:
+            if f_true < 0.1:
                 step = approach_step                 # not in contact yet: close gently to find it
             else:
                 step = float(np.clip(gain * err, -max_step, max_step))   # in contact: rate-limited
@@ -123,7 +130,7 @@ class Robot:
             self.d.ctrl[self.grip_act] = float(
                 np.clip(self.d.ctrl[self.grip_act] - step, 0.0, scene.GRIPPER_OPEN))
             self.step(1)
-            if f >= 0.1 and abs(err) < tol:          # only count "settled" once gripping
+            if f_true >= 0.1 and abs(err) < tol:     # only count "settled" once gripping
                 consec += 1
                 if consec >= settle_ticks and settled_at is None:
                     settled_at = tick

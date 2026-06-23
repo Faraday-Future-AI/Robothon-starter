@@ -34,6 +34,10 @@ Stepped-setpoint grip-force tracking (tracking_plot.png): whole-schedule RMSE in
 per-segment settle in tenths of a second. NOT a claim to out-precise a 16-DOF hand - this is regulation
 quality on a parallel jaw, shown end-to-end.
 
+## Robustness under domain randomization (robustness.json, 204 committed trials; dr_robustness.png)
+Placement + mass/friction randomization: closed-loop crush-avoidance 100% (open-loop 0%) at +/-20 mm, degrading gracefully to 58% by +/-50 mm; force-sensor noise rejected up to sigma=1.0 N.
+Plus a closed loop on stroke energy (stroke_calibration.png): commanded->achieved roll RMSE 20 mm.
+
 ## Honesty (audited; see manifest.json honesty_audit)
 - Direct prop-state writes (qpos/xpos) in any game or in the arm during a task: **0** (props move only under mj_step).
 - Vendored Panda XML byte-identical to mujoco_menagerie (sha256 in manifest.json).

@@ -1,6 +1,6 @@
 {
   "note": "A conservative self-assessment for the panel to VERIFY against the cited files, not a final score. Dexterity is honestly capped by the rigid ~2 N parallel jaw.",
-  "overall_self_estimate_0_100": 86,
+  "overall_self_estimate_0_100": 87,
   "dimensions": {
     "Reproducibility": {
       "self_score_0_10": 9,
@@ -15,8 +15,8 @@
       "evidence": "5 distinct physics phenomena, one arm: benchmark.json summary.per_game"
     },
     "Control": {
-      "self_score_0_10": 8,
-      "evidence": "closed-vs-open ablation on 4 games (eggcrane 1.0/0.0, minigolf/stacking/bowling) with committed per-seed open-loop trials in ablation.json; stepped-setpoint tracking_plot.png"
+      "self_score_0_10": 8.5,
+      "evidence": "closed-vs-open ablation on 4 games (eggcrane 1.0/0.0, minigolf/stacking/bowling) with committed per-seed trials; domain-randomization robustness curve (robustness.json, 204 trials, dr_robustness.png); stepped-setpoint tracking 0.15N (tracking_plot.png); stroke-energy loop 20mm (stroke_calibration.png)"
     },
     "Dexterity": {
       "self_score_0_10": 6,

@@ -40,20 +40,22 @@
 
 ## TL;DR (every number measured from physics — none hard-coded)
 
-| Metric               | Result                                                                                                                 |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Games on one arm     | **5** — Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking, Don't Crush It                                 |
-| Benchmark            | **50 trials** (5 games × 10 deterministic seeds), per-seed mean ± std                                                  |
-| Overall arcade score | **94.0 / 100** mean · **90 %** overall success                                                                         |
-| Domino Topple        | **95.2 ± 9.6** pts · 8/10 clean cascades (a leaned pile is honestly penalised, not scored 100)                         |
-| Ten-Pin Bowling      | **94.0 ± 9.2** pts · mean **9.4/10** pins, 6/10 strikes (aimed at the measured pin centroid)                           |
-| Mini-Golf Putt       | **91.8 ± 12.5** pts · 7/10 sunk, mean **22 mm** from the cup                                                           |
-| Block Stacking       | **100.0 ± 0.0** pts · 4/4 tiles every seed; measured placement RMSE varies **2–14 mm** seed-to-seed                    |
-| Don't Crush It       | **89.2 ± 1.2** pts · 10/10 handled intact, regulated grip peak **2.2 N** (< 3.0 N budget)                              |
-| Closed-vs-open       | committed per-seed ablation on 4 games: crush **100%→0%**, putt **70%→40%**, stack **100%→80%**, bowl **9.4→8.2** pins |
-| Force tracking       | stepped setpoint (1.0→1.5→2.0→1.2 N): whole-schedule RMSE **0.15 N**, settle 0.2–0.6 s                                 |
-| Quality gates        | `tests/` 6/6 · `validate_submission.py` honesty audit · `results/evidence/` pack                                       |
-| Runtime              | full benchmark + ablation on a CPU; no GPU                                                                             |
+| Metric               | Result                                                                                                                                                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Games on one arm     | **5** — Domino Topple, Ten-Pin Bowling, Mini-Golf Putt, Block Stacking, Don't Crush It                                                                                                                                  |
+| Benchmark            | **50 trials** (5 games × 10 deterministic seeds), per-seed mean ± std                                                                                                                                                   |
+| Overall arcade score | **94.0 / 100** mean · **90 %** overall success                                                                                                                                                                          |
+| Domino Topple        | **95.2 ± 9.6** pts · 8/10 clean cascades (a leaned pile is honestly penalised, not scored 100)                                                                                                                          |
+| Ten-Pin Bowling      | **94.0 ± 9.2** pts · mean **9.4/10** pins, 6/10 strikes (aimed at the measured pin centroid)                                                                                                                            |
+| Mini-Golf Putt       | **91.8 ± 12.5** pts · 7/10 sunk, mean **22 mm** from the cup                                                                                                                                                            |
+| Block Stacking       | **100.0 ± 0.0** pts · 4/4 tiles every seed; measured placement RMSE varies **2–14 mm** seed-to-seed                                                                                                                     |
+| Don't Crush It       | **89.2 ± 1.2** pts · 10/10 handled intact, regulated grip peak **2.2 N** (< 3.0 N budget)                                                                                                                               |
+| Closed-vs-open       | committed per-seed ablation on 4 games: crush **100%→0%**, putt **70%→40%**, stack **100%→80%**, bowl **9.4→8.2** pins                                                                                                  |
+| Force tracking       | stepped setpoint (1.0→1.5→2.0→1.2 N): whole-schedule RMSE **0.15 N**, settle 0.2–0.6 s                                                                                                                                  |
+| Robustness (DR)      | under domain randomization: crush-avoidance **100 % → 58 %** across **±20–50 mm** placement + ±15 % mass/friction (open-loop **0 %** throughout); robust to force-sensor noise up to **σ=1.0 N** — 204 committed trials |
+| Stroke control       | closed the loop on stroke energy: commanded→achieved roll **RMSE 20 mm** (predicted-vs-measured, rolling-friction fit)                                                                                                  |
+| Quality gates        | `tests/` 6/6 · `validate_submission.py` honesty audit · `results/evidence/` pack                                                                                                                                        |
+| Runtime              | full benchmark + ablation on a CPU; no GPU                                                                                                                                                                              |
 
 Reproduce: `pip install -r requirements.txt && python run.py && python validate_submission.py`
 
@@ -95,6 +97,33 @@ tilt, then release) ensures consistent tipping, but the cascade is robust to _ho
 tipped, so a closed-vs-open gap there would be manufactured — we state that honestly rather than
 invent one. (The full per-game closed-vs-open figure is in `results/evidence/ablation.json`.)
 
+## Robustness under domain randomization (the feedback earns its keep)
+
+A single fixed-seed closed-vs-open trial is not enough — the strongest entries vary the _world_ and
+report a robustness gain. So does RoboPlay (`python run.py --robustness` → `results/robustness.json`,
+**204 committed per-seed trials**):
+
+![robustness under domain randomization](results/dr_robustness.png)
+
+- **Placement + object randomization** (left): jitter the block's spawn placement and its mass/friction,
+  closed-loop (force-regulated) vs open-loop (blind slam). Closed-loop holds **100 % crush-avoidance up
+  to ±25 mm** placement + ±15 % mass/friction, then **degrades gracefully to 58 % by ±50 mm** — while
+  open-loop is **0 %** throughout. The graceful-degradation slope is the apples-to-apples robustness
+  number (the 0 % open-loop floor would inflate the absolute pp gap).
+- **Force-sensor noise** (right): Gaussian noise is added to the value the controller _reads_ (the true
+  `mj_contactForce` and the crush test are unchanged). The rate-limited loop **rejects sensor noise up to
+  σ = 1.0 N** (5× the hold target) with no loss of crush-avoidance — a genuine robustness envelope.
+
+## Closing the loop on stroke energy
+
+The one variable the striking games left open was stroke _strength_. `robot.swipe()` already returns the
+measured TCP impact speed, so we close the loop on it: sweep the stroke, fit roll-distance to impact
+speed (rolling friction makes it quadratic), then **invert the fit to hit commanded roll distances**.
+Predicted-vs-measured **RMSE 20 mm** over a 120–240 mm range — coarse (a position-servo putter), but a
+genuine measured closed loop, not a calibrated constant (`python scripts/make_stroke_calibration.py`).
+
+![stroke-energy calibration](results/stroke_calibration.png)
+
 ## Game 5 — Don't Crush It: closed-loop grip-FORCE control
 
 One game is scored on **force**, not position. `Robot.grip_to_force(obj, target_N)` closes a loop on
@@ -133,16 +162,16 @@ by the **wrist force/torque sensor** while the loop tightens (within budget) to 
 
 ## How this maps to the rubric
 
-| Rubric dimension        | Where it shows up                                                                                                                                                                                                                                                                       |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Reproducibility**     | `pip install -r requirements.txt && python run.py`; pure CPU; deterministic seeds; vendored model hash-checked; `tests/` 6/6 + `validate_submission.py` + `results/evidence/`.                                                                                                          |
-| **Depth of MuJoCo use** | MjSpec build, free joints, tuned contacts, `mj_jacSite` IK, `mj_objectVelocity`, **fingertip touch + wrist force/torque sensors**, `mj_contactForce` **closed-loop force control**, `xfrc_applied` disturbance, offscreen video — across 5 distinct scenes (counts in `manifest.json`). |
-| **Task design**         | Five clear win conditions over five distinct physics phenomena on one arm — fun, a real manipulation suite, and a K-12 teaching hook.                                                                                                                                                   |
-| **Control**             | Closed-vs-open ablation on **four** games with **committed per-seed open-loop trials** + a stepped-setpoint force-tracking result + `(state,action)` data collection (`run.py --collect`).                                                                                              |
-| **Dexterity**           | Closed-loop grip-**force** regulation (0.15 N stepped-setpoint RMSE), a same-object **crush ablation** (2.18 vs 3.67 N), wrist-F/T disturbance rejection — honestly a parallel jaw, not in-hand re-orientation.                                                                         |
-| **Engineering quality** | Small typed modules (one file per game + scene/robot/engine/measure/benchmark), one entry point, a `tests/` suite, a honesty self-audit, and a derived evidence pack.                                                                                                                   |
-| **Presentation**        | A consolidated **report-card hero figure**, a crush-vs-save comparison, force-vs-time + stepped-setpoint plots, a 5-game montage and a GIF — **all embedded** so the panel sees the result without running anything.                                                                    |
-| **Innovation**          | A physics arcade a robot **scores itself at**, reframed as one control law demonstrated across five distinct observables — memorable, visual, classroom-ready.                                                                                                                          |
+| Rubric dimension        | Where it shows up                                                                                                                                                                                                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reproducibility**     | `pip install -r requirements.txt && python run.py`; pure CPU; deterministic seeds; vendored model hash-checked; `tests/` 6/6 + `validate_submission.py` + `results/evidence/`.                                                                                                                                                           |
+| **Depth of MuJoCo use** | MjSpec build, free joints, tuned contacts, `mj_jacSite` IK, `mj_objectVelocity`, **fingertip touch + wrist force/torque sensors**, `mj_contactForce` **closed-loop force control**, `xfrc_applied` disturbance, offscreen video — across 5 distinct scenes (counts in `manifest.json`).                                                  |
+| **Task design**         | Five clear win conditions over five distinct physics phenomena on one arm — fun, a real manipulation suite, and a K-12 teaching hook.                                                                                                                                                                                                    |
+| **Control**             | Closed-vs-open ablation on **four** games with **committed per-seed open-loop trials**; a **domain-randomization robustness curve** (100 %→58 % over ±20–50 mm, open-loop 0 %; noise-robust to σ=1.0 N, 204 trials); stepped-setpoint force tracking (0.15 N); a closed loop on stroke energy (20 mm); `(state,action)` data collection. |
+| **Dexterity**           | Closed-loop grip-**force** regulation (0.15 N stepped-setpoint RMSE), a same-object **crush ablation** (2.18 vs 3.67 N), wrist-F/T disturbance rejection — honestly a parallel jaw, not in-hand re-orientation.                                                                                                                          |
+| **Engineering quality** | Small typed modules (one file per game + scene/robot/engine/measure/benchmark), one entry point, a `tests/` suite, a honesty self-audit, and a derived evidence pack.                                                                                                                                                                    |
+| **Presentation**        | A consolidated **report-card hero figure**, a crush-vs-save comparison, force-vs-time + stepped-setpoint plots, a 5-game montage and a GIF — **all embedded** so the panel sees the result without running anything.                                                                                                                     |
+| **Innovation**          | A physics arcade a robot **scores itself at**, reframed as one control law demonstrated across five distinct observables — memorable, visual, classroom-ready.                                                                                                                                                                           |
 
 ## Honesty (audited — see `results/evidence/manifest.json`)
 
@@ -163,11 +192,13 @@ python run.py --quick          # fast (3 seeds)
 python run.py --game eggcrane  # one game
 python run.py --collect        # (state, action) trajectories -> results/trajectories/
 python run.py --demo           # arcade demo video -> results/demo.mp4
+python run.py --robustness     # domain-randomization study -> results/robustness.json + dr_robustness.png
 
-python -m pytest tests/                     # force-control + integrity tests (6/6)
-python validate_submission.py               # honesty / reproducibility self-audit
-python scripts/make_report_card.py          # regenerate the hero figure from benchmark.json
-python scripts/make_evidence.py             # regenerate the judge evidence pack
+python -m pytest tests/                       # force-control + integrity tests (6/6)
+python validate_submission.py                 # honesty / reproducibility self-audit
+python scripts/make_report_card.py            # regenerate the hero figure from benchmark.json
+python scripts/make_evidence.py               # regenerate the judge evidence pack
+python scripts/make_stroke_calibration.py     # stroke-energy -> roll-distance calibration figure
 ```
 
 No GPU. Outputs are committed under `results/`, so judges can inspect everything without running.

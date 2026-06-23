@@ -152,6 +152,70 @@ def _ablation(seeds, rows):
     return out, trials
 
 
+def dr_ablation(noise_seeds=10, rand_seeds=12,
+                noise_levels=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                pose_levels=(0.0, 0.005, 0.010, 0.015, 0.020, 0.030),
+                obj_jitter=0.15):
+    """Domain-randomization robustness study on the force loop (the field-standard Control proof
+    the leaders all ship). Two honest sweeps, every per-seed trial committed:
+      A. SENSOR NOISE: Gaussian noise on the value the controller reads (true plant force is
+         unchanged; crush judged on TRUE peak) — how much force-sensor noise the loop rejects.
+      B. WORLD RANDOMIZATION: jitter the block spawn placement + mass + friction, closed-loop
+         (force-regulated) vs open-loop (blind slam) crush-avoidance vs placement amplitude.
+    Returns (summary_block, per_seed_trials)."""
+    from .games import eggcrane as E
+    trials = []
+    # A. sensor-noise robustness (modest object jitter, no placement jitter to isolate the noise)
+    noise = []
+    for sig in noise_levels:
+        jit = {"mass_pct": 0.10, "fric_pct": 0.10, "pose": 0.0}
+        intact = 0
+        peaks = []
+        for s in range(noise_seeds):
+            rng = np.random.default_rng(5000 + s)
+            _m, robot, ctx = E.build(s, jitter=jit)
+            raw = E.play(robot, ctx, open_loop=False, force_noise=(float(sig), rng))
+            intact += (not raw["cracked"])
+            peaks.append(raw["peak_grip_N"])
+            trials.append({"sweep": "sensor_noise", "sigma_N": float(sig), "seed": s,
+                           "cracked": bool(raw["cracked"]), "true_peak_N": raw["peak_grip_N"]})
+        noise.append({"sigma_N": float(sig), "n": noise_seeds,
+                      "crush_avoidance": round(intact / noise_seeds, 3),
+                      "mean_true_peak_N": round(float(np.mean(peaks)), 2)})
+    # B. world-randomization degradation (closed vs open), fixed sensor noise 0.2 N
+    rand = []
+    for pose in pose_levels:
+        jit = {"mass_pct": obj_jitter, "fric_pct": obj_jitter, "pose": float(pose)}
+        ci = oi = 0
+        for s in range(rand_seeds):
+            rng = np.random.default_rng(5000 + s)
+            _m, robot, ctx = E.build(s, jitter=jit)
+            rc = E.play(robot, ctx, open_loop=False, force_noise=(0.2, rng))
+            ci += (not rc["cracked"])
+            _m, robot, ctx = E.build(s, jitter=jit)
+            ro = E.play(robot, ctx, open_loop=True)
+            oi += (not ro["cracked"])
+            for mode, raw in (("closed", rc), ("open", ro)):
+                trials.append({"sweep": "randomization", "placement_mm": round((0.02 + pose) * 1000, 0),
+                               "mode": mode, "seed": s, "cracked": bool(raw["cracked"])})
+        rand.append({"placement_mm": round((0.02 + pose) * 1000, 0), "n": rand_seeds,
+                     "closed_crush_avoidance": round(ci / rand_seeds, 3),
+                     "open_crush_avoidance": round(oi / rand_seeds, 3)})
+    base = rand[0]
+    summary = {
+        "sensor_noise": {"object_jitter_pct": 10, "n_per_level": noise_seeds, "levels": noise,
+                         "note": "Gaussian noise added to the value the controller reads; crush "
+                                 "judged on the TRUE mj_contactForce peak (noisy-estimate vs true-plant)."},
+        "randomization": {"object_jitter_pct": int(obj_jitter * 100), "sensor_noise_N": 0.2,
+                          "n_per_level": rand_seeds, "levels": rand,
+                          "headline": f"closed-loop crush-avoidance {base['closed_crush_avoidance']:.0%} "
+                                      f"vs open-loop {base['open_crush_avoidance']:.0%} at +/-{base['placement_mm']:.0f} mm "
+                                      f"placement + +/-{int(obj_jitter*100)}% mass/friction"},
+        "n_trials": len(trials),
+    }
+    return summary, trials
+
+
 def _write_csv(rows):
     keys = ["game", "title", "seed", "points", "score01", "success", "detail"]
     with open(os.path.join(RESULTS_DIR, "benchmark.csv"), "w", newline="", encoding="utf-8") as fp:

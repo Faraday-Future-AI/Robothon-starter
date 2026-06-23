@@ -59,7 +59,9 @@ def check_artifacts():
                 "results/demo.gif", "results/report_card.png", "results/crush_vs_save.png",
                 "results/fragile_plot.png", "results/tracking_plot.png",
                 "results/evidence/JUDGE_BRIEF.md", "results/evidence/rubric_scorecard.json",
-                "results/evidence/ablation.json", "results/evidence/manifest.json"):
+                "results/evidence/ablation.json", "results/evidence/manifest.json",
+                "results/robustness.json", "results/dr_robustness.png",
+                "results/stroke_calibration.json", "results/stroke_calibration.png"):
         ok(f"{rel} exists", os.path.exists(os.path.join(ROOT, rel)))
 
 
@@ -138,6 +140,28 @@ def check_ablation_direction():
        "; ".join(bad) if bad else "no inversion - the feedback helps (or ties) everywhere it is cited")
 
 
+def check_robustness_backed():
+    """The domain-randomization headline must be backed by committed per-seed trials."""
+    p = os.path.join(ROOT, "results", "robustness.json")
+    if not os.path.exists(p):
+        return ok("robustness.json present", False)
+    rob = json.loads(_read(p))
+    summ, trials = rob["summary"], rob["trials"]
+    bad = []
+    for lvl in summ["randomization"]["levels"]:
+        for mode in ("closed", "open"):
+            got = sum(1 for t in trials if t["sweep"] == "randomization"
+                      and t["placement_mm"] == lvl["placement_mm"] and t["mode"] == mode)
+            if got != lvl["n"]:
+                bad.append(f"rand {lvl['placement_mm']}mm/{mode}: {got}!={lvl['n']}")
+    for lvl in summ["sensor_noise"]["levels"]:
+        got = sum(1 for t in trials if t["sweep"] == "sensor_noise" and t["sigma_N"] == lvl["sigma_N"])
+        if got != lvl["n"]:
+            bad.append(f"noise sigma {lvl['sigma_N']}: {got}!={lvl['n']}")
+    ok("robustness levels backed by committed per-seed trials", not bad,
+       "; ".join(bad) if bad else f"{len(trials)} trials back every randomization/noise level")
+
+
 def check_no_degenerate_wins():
     """A leaned-pile domino row cannot score 100; a cracked egg cannot be a success."""
     b = _bench()
@@ -191,6 +215,7 @@ def main():
     check_no_teleport()
     check_ablation_backed()
     check_ablation_direction()
+    check_robustness_backed()
     check_no_degenerate_wins()
     check_games_run()
     check_readme_matches_benchmark()

@@ -6,7 +6,12 @@ Registration UUID: `ef1f045d-03ae-4a86-bcc6-be32560cf7ce`
 
 > The same UUID is in `submissions/roboplay-arcade/registration.json`.
 
-> **This PR supersedes #183 (same UUID).** v4 re-centres the entry on its unique thesis — **one Franka
+> **This PR supersedes #183 (same UUID).** v5 adds the field-standard Control proof the entry was
+> missing — a **domain-randomization robustness study** (`python run.py --robustness`, 204 committed
+> per-seed trials): closed-loop crush-avoidance holds **100 % to ±25 mm** placement + ±15 % mass/friction
+> and **degrades gracefully to 58 % by ±50 mm** while open-loop is **0 %** throughout, and the loop rejects
+> force-sensor noise up to **σ=1.0 N** — plus a **closed loop on stroke energy** (commanded→achieved roll
+> RMSE 20 mm). v4 re-centred the entry on its unique thesis — **one Franka
 > Panda closing a measured-feedback loop across five DIFFERENT physics phenomena, and scoring itself at
 > each** — and backs it with rigour: a **committed per-seed closed-vs-open ablation** on four games
 > (every `X/N` is countable in `benchmark.json['ablation_trials']`), a **stepped-setpoint grip-force

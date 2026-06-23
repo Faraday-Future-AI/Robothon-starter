@@ -8,6 +8,7 @@ Examples:
   python run.py --game bowling  # benchmark a single game
   python run.py --collect       # export per-step (state, action) trajectories
   python run.py --demo          # render the arcade demo video -> results/demo.mp4
+  python run.py --robustness    # domain-randomization study -> results/robustness.json + dr_robustness.png
 """
 from __future__ import annotations
 import argparse
@@ -22,10 +23,17 @@ def main():
     ap.add_argument("--collect", action="store_true",
                     help="export per-step trajectories -> results/trajectories/*.json")
     ap.add_argument("--demo", action="store_true", help="render the demo video")
+    ap.add_argument("--robustness", action="store_true",
+                    help="domain-randomization robustness study -> results/robustness.json + figure")
     args = ap.parse_args()
 
     from roboplay import engine
     games = [args.game] if args.game else engine.GAMES
+
+    if args.robustness:
+        from scripts import make_robustness
+        make_robustness.main()
+        return
 
     if args.demo:
         from roboplay.record_demo import record

@@ -45,14 +45,20 @@ HOOK_GAIN = 5.0                          # gentle per-tick hold gain (no slam, n
 HOOK_STEP = 2.5
 
 
-def build(seed: int):
+def build(seed: int, jitter=None):
+    """`jitter` (for the domain-randomization sweep) widens the spawn pose and randomizes the
+    block's mass + friction within +/- a percentage, via the normal MjSpec prop params only
+    (no XML edit, no qpos write) so the honesty audit stays green."""
     rng = np.random.default_rng(seed)
     spec = scene.base_spec()
-    bx = float(0.46 + rng.uniform(-0.02, 0.02))
-    by = float(rng.uniform(-0.05, 0.05))
+    j = jitter or {}
+    bx = float(0.46 + rng.uniform(-0.02 - j.get("pose", 0.0), 0.02 + j.get("pose", 0.0)))
+    by = float(rng.uniform(-0.05 - j.get("pose", 0.0), 0.05 + j.get("pose", 0.0)))
+    mass = BLK_MASS * (1.0 + rng.uniform(-1, 1) * j.get("mass_pct", 0.0))
+    mu = 1.7 * (1.0 + rng.uniform(-1, 1) * j.get("fric_pct", 0.0))
     scene.add_box_body(spec, "glass", (bx, by, scene.TABLE_H + BLK_HALF[2]), BLK_HALF,
-                       rgba=(0.55, 0.85, 0.95, 0.55), mass=BLK_MASS,
-                       friction=(1.7, 0.05, 0.003))
+                       rgba=(0.55, 0.85, 0.95, 0.55), mass=mass,
+                       friction=(mu, 0.05, 0.003))
     # A coloured cradle pad marks where the block lives and must be returned.
     scene.add_static_box(spec, "cradle", (bx, by, scene.TABLE_H + 0.003),
                          (0.045, 0.040, 0.003), rgba=(0.55, 0.27, 0.10, 1))
@@ -64,25 +70,29 @@ def build(seed: int):
     return model, robot, ctx
 
 
-def _hold_hook(robot, obj, state, open_loop, prev_hook):
+def _hold_hook(robot, obj, state, open_loop, prev_hook, force_noise=None):
     """Per-tick force controller: holds the MEASURED grip force at state['tgt'] (or stays
     slammed shut in the open-loop ablation), tracks the running peak, then chains the
-    demo recorder's hook so frames are still captured."""
+    demo recorder's hook so frames are still captured. `force_noise`=(sigma, rng) perturbs ONLY
+    the value the controller regulates on; the tracked peak stays on the TRUE force."""
+    sigma, rng = force_noise if force_noise else (0.0, None)
+
     def hook(r):
-        f = M.grasp_force(r.m, r.d, obj)
-        state["peak"] = max(state["peak"], f)
+        f_true = M.grasp_force(r.m, r.d, obj)
+        state["peak"] = max(state["peak"], f_true)
         if open_loop:
             r.d.ctrl[r.grip_act] = scene.GRIPPER_CLOSE
         else:
+            f = f_true + (rng.normal(0.0, sigma) if sigma else 0.0)
             err = state["tgt"] - f
-            stp = 16.0 if f < 0.1 else float(np.clip(HOOK_GAIN * err, -HOOK_STEP, HOOK_STEP))
+            stp = 16.0 if f_true < 0.1 else float(np.clip(HOOK_GAIN * err, -HOOK_STEP, HOOK_STEP))
             r.d.ctrl[r.grip_act] = float(np.clip(r.d.ctrl[r.grip_act] - stp, 0.0, scene.GRIPPER_OPEN))
         if prev_hook is not None:
             prev_hook(r)
     return hook
 
 
-def play(robot: Robot, ctx, open_loop=False) -> dict:
+def play(robot: Robot, ctx, open_loop=False, force_noise=None) -> dict:
     m, d = robot.m, robot.d
     obj = ctx["obj"]
     hx, hy = ctx["home"]
@@ -101,12 +111,13 @@ def play(robot: Robot, ctx, open_loop=False) -> dict:
     # 2. Force-controlled grasp (closed loop) OR blind maximum squeeze (open-loop ablation).
     #    Closed loop closes gently (approach_step 12) so first contact never slams — the brief
     #    impact of a blind close is exactly what spikes the force past the budget.
-    g = robot.grip_to_force(obj, HOLD_N, approach_step=12, max_ticks=200, open_loop=open_loop)
+    g = robot.grip_to_force(obj, HOLD_N, approach_step=12, max_ticks=200, open_loop=open_loop,
+                            force_noise=force_noise)
     grasp_settle_s = g["settle_s"]
     state["peak"] = max(state["peak"], float(g["peak_N"]))
 
     # From here the grip force is held closed-loop on every tick.
-    robot.on_step = _hold_hook(robot, obj, state, open_loop, prev_hook)
+    robot.on_step = _hold_hook(robot, obj, state, open_loop, prev_hook, force_noise=force_noise)
 
     # 3. Slow lift clear of the table (small increments keep the lateral force low so the
     #    gentle grip does not slip).
