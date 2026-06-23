@@ -184,5 +184,125 @@
     ],
     "gate": "every sub-gate passes",
     "passed": true
+  },
+  {
+    "task": "T14",
+    "name": "Socket part extraction + lift + hold (HERO)",
+    "family": "dexterity",
+    "grasp_force_N": 7.198,
+    "lift_rise_mm": 79.21,
+    "hold_drift_mm": 0.093,
+    "min_grip_N": 4.58,
+    "gate": "part lifted >50 mm clear of the socket and held (drift < 12 mm)",
+    "passed": true
+  },
+  {
+    "task": "T15",
+    "name": "Heavy-part slip recovery (fast tactile reflex)",
+    "family": "dexterity",
+    "part_mass_kg": 0.095,
+    "lift_rise_mm": 71.58,
+    "recovery_tightenings": 58,
+    "min_grip_N": 1.789,
+    "min_cone_margin_N": 0.0034,
+    "reflex_latency_ms": 2.0,
+    "gate": "heavy part held only after closed-loop grip recovery fires (>0 tightenings)",
+    "passed": true
+  },
+  {
+    "task": "T16",
+    "name": "Grasp under domain randomization",
+    "family": "dexterity",
+    "trials": [
+      {
+        "mass_kg": 0.0529,
+        "fric": 1.67,
+        "rise_mm": 77.5,
+        "held": true
+      },
+      {
+        "mass_kg": 0.0454,
+        "fric": 1.04,
+        "rise_mm": 77.8,
+        "held": true
+      },
+      {
+        "mass_kg": 0.0334,
+        "fric": 1.16,
+        "rise_mm": 79.3,
+        "held": true
+      },
+      {
+        "mass_kg": 0.0426,
+        "fric": 0.75,
+        "rise_mm": 78.7,
+        "held": true
+      }
+    ],
+    "gate": "every randomized (mass, friction) part lifted + held",
+    "passed": true
+  },
+  {
+    "task": "T17",
+    "name": "Release-drop honesty (un-actuated part falls)",
+    "family": "dexterity/honesty",
+    "lifted_mm": 78.32,
+    "dropped_on_release_mm": 95.18,
+    "interpretation": "the held part is un-actuated; releasing the grip drops it",
+    "gate": "part lifted, then falls > 40 mm when the hand opens",
+    "passed": true
+  },
+  {
+    "task": "T18",
+    "name": "Controlled place-down + release",
+    "family": "dexterity",
+    "placed_z_mm": 15.66,
+    "gate": "part lowered and released to rest (grip released)",
+    "passed": true
+  },
+  {
+    "task": "T19",
+    "name": "Full pick-lift-hold-place sequence",
+    "family": "dexterity/composition",
+    "subtasks": [
+      {
+        "step": "grasp",
+        "passed": true
+      },
+      {
+        "step": "lift",
+        "passed": true
+      },
+      {
+        "step": "hold",
+        "passed": true
+      },
+      {
+        "step": "place",
+        "passed": true
+      }
+    ],
+    "gate": "grasp + lift + steady hold + place all pass",
+    "passed": true
+  },
+  {
+    "task": "T20",
+    "name": "In-hand cap-twist re-indexing (HERO)",
+    "family": "dexterity",
+    "achieved_twist_deg": 41.6,
+    "xy_drift_mm": 8.84,
+    "still_held": true,
+    "gate": "part re-indexed >30 deg in-hand and stays gripped + seated (xy drift < 14 mm)",
+    "passed": true
+  },
+  {
+    "task": "T21",
+    "name": "Friction-cone tactile margin",
+    "family": "dexterity",
+    "contacts": 5,
+    "min_cone_margin_N": 0.2357,
+    "grip_force_N": 1.807,
+    "gate": "grip margin mu*fn-|ft| measured on >=3 real contacts, at/above the cone boundary",
+    "passed": true
   }
 ]
