@@ -1,10 +1,10 @@
-## Micro Suture Lab v4
+## Micro Suture Lab
 
 **Registration UUID:** `d4d194e1-f169-424e-ad86-ec2dc1953d52`
 
 ### Project Summary
 
-Micro Suture Lab v4 is a self-contained MuJoCo dexterity submission for FFAI Robothon 2026. A five-finger wrist/gantry hand grasps a surgical needle, passes it through three tissue hoops, draws the suture tail, cinches a knot while recovering from a deterministic slip disturbance, presses a verification button, and exports video and structured controller evidence.
+Micro Suture Lab is a self-contained MuJoCo dexterity submission for FFAI Robothon 2026. A five-finger wrist/gantry hand grasps a surgical needle, passes it through three tissue hoops, draws the suture tail, cinches a knot while recovering from a deterministic slip disturbance, presses a verification button, and exports video and structured controller evidence.
 
 ### Key Innovations
 
