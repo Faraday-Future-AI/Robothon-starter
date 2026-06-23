@@ -195,14 +195,14 @@ No GPU required; a full benchmark runs in well under a minute on a laptop CPU.
 
 ## Demo video
 
-`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~22 s, snappy cut, cinematic camera that
-dollies and orbits each shot), with a matching `results/dexfab_narration.srt` subtitle track. It opens on a
+`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~33 s, cinematic camera that dollies
+and orbits each shot), with a matching `results/dexfab_narration.srt` subtitle track. It opens on a
 **dramatic cold open** — _a fragile glass vial; crush limit 6 N; squeeze too hard and it shatters_ —
 then the **ablation drama**: the same vial crushed by an open-loop fixed grip (peak 6.5 N, red
 peak-hold bars over the 6 N crush line) versus saved by the closed-loop tactile controller (held at
 3.6 N). It then moves through **force regulation** → **independent per-finger targets (3 / 5 / 8 N)** →
 the hero **wrist reorientation of the held vial ±30° while holding force** (orbiting camera) →
-**tactile slip recovery** (recovery time **measured live in ms**), closing on a
+**setpoint tracking** → **tactile slip recovery** (recovery time **measured live in ms**), closing on a
 scorecard of the real numbers. Every on-screen number is read live from the simulation.
 
 ## Current limitations (honest)

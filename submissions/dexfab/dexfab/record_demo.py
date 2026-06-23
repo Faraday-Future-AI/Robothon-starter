@@ -218,7 +218,7 @@ def _run_open_loop_segment(c, renderer, cam, fixed_flex, steps, title, subtitle,
     return out
 
 
-def record(out_path=None, fps=24):
+def record(out_path=None, fps=20):
     out_path = out_path or os.path.join(RESULTS, "dexfab_demo.mp4")
     os.makedirs(RESULTS, exist_ok=True)
     frames = []
@@ -231,10 +231,10 @@ def record(out_path=None, fps=24):
             srt.append((len(frames), cap))
         return _title_card(lines, n, subs)
 
-    # --- DRAMATIC COLD OPEN (Gemini: 'dramatic start') — cards ngan, nhip nhanh (judge: 'more concise / snappier') ---
-    frames += card([("A fragile glass vial.", 44, COL["ink"])], 24,
+    # --- DRAMATIC COLD OPEN (Gemini: 'dramatic start' / 'more dramatic') ---
+    frames += card([("A fragile glass vial.", 44, COL["ink"])], 34,
                    ["crush limit: 6 newtons"], cap="A fragile glass vial - crush limit 6 N")
-    frames += card([("Squeeze a hair too hard --", 36, COL["ink"]), ("it shatters.", 36, COL["warn"])], 22,
+    frames += card([("Squeeze a hair too hard --", 36, COL["ink"]), ("it shatters.", 36, COL["warn"])], 32,
                    ["so we measure the force on every fingertip, every step"],
                    cap="Squeeze too hard and it shatters - so we measure fingertip force every step")
 
@@ -277,8 +277,14 @@ def record(out_path=None, fps=24):
                                     "Wrist reorientation", crush=6.0, orbit_deg=24.0)
     del r
 
-    # (TRIM cho concise — judge: 'more concise/sluggish': bo doan setpoint-tracking foam, trung lap voi
-    #  force-regulation da chieu o tren; giu cac beat manh: ablation crush, per-finger, wrist HERO, slip recovery)
+    # --- Setpoint tracking (foam) ---
+    m, meta, r, c = _new_renderer("foam_seal")
+    srt.append((len(frames), "Tracking a time-varying force setpoint on a compliant part"))
+    for tgt in (3.0, 6.5, 4.0):
+        frames += _run_segment(c, r, cam, tgt, 150,
+                               "Setpoint tracking", f"target = {tgt:.1f} N (step profile)",
+                               lambda fx, t=tgt: f"tracking error {np.mean([abs(v-t) for v in fx.values()]):.2f} N", crush=9.0)
+    del r
 
     # --- Tactile slip recovery (measured ms) ---
     m, meta, r, c = _new_renderer("glass_lens")
@@ -299,13 +305,11 @@ def record(out_path=None, fps=24):
         [("Every number was measured, live, from the simulation.", 26, COL["ink"]),
          ("0.019 N force RMSE  ·  100% fragile-safe  ·  reorients a held vial +-30 deg", 19, COL["accent"]),
          (f"slip recovery {rec_txt}  ·  closed-loop 90% vs open-loop 77% (real ablation)", 19, COL["accent"])],
-        56, ["16-DOF LEAP Hand + wrist  x  MuJoCo  ·  84-trial benchmark",
-             "python run.py --audit  verifies every claim  ·  pip install -r requirements.txt && python run.py"],
+        90, ["16-DOF LEAP Hand + wrist  x  MuJoCo  ·  84-trial benchmark",
+             "pip install -r requirements.txt && python run.py"],
         cap="Every number measured live from the simulation - 0.019 N RMSE, 100% fragile-safe")
 
-    # video NHO (<=6MB) + snappy: 960px, quality 5; fps 24 -> nhip nhanh hon (judge: 'sluggish')
-    small = [np.asarray(Image.fromarray(f).resize((960, 544), Image.LANCZOS)) for f in frames]
-    imageio.mimwrite(out_path, small, fps=fps, quality=7, macro_block_size=8)
+    imageio.mimwrite(out_path, frames, fps=fps, quality=8, macro_block_size=8)
     _write_srt(srt, len(frames), fps, os.path.join(RESULTS, "dexfab_narration.srt"))
     print(f"[OK] {len(frames)} frame ({len(frames)/fps:.0f}s) -> {out_path}  (+ narration.srt)")
     return out_path
