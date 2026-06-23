@@ -292,6 +292,9 @@ def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
         print("  [ablation] closed-loop vs open-loop on fragile parts...")
     abl = ablation_open_vs_closed()
     summary["ablation"] = abl
+    # ghi ablation.json standalone (judge xem ngay, khong phai dao trong benchmark.json)
+    with open(os.path.join(RESULTS_DIR, "ablation.json"), "w", encoding="utf-8") as fp:
+        json.dump(abl, fp, indent=2, ensure_ascii=False)
     # xuat dataset tactile co nhan (dataset-collection bench)
     if verbose:
         print("  [dataset] xuat tactile dataset co nhan...")

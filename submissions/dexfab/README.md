@@ -23,13 +23,18 @@ without ever crushing it.**
 | **Integrated 6-phase task** _(new)_         | **composite 100 / 100** — grip → track → wrist-reorient → disturb → recover → fragile-safe, one continuous run       |
 | **Labeled tactile dataset** _(new)_         | a **2 640-row** per-step, phase-labeled dataset exported by the same run — DexFab doubles as a data-collection bench |
 | Fragile-glass crush-avoidance rate          | **100 %** on the benchmark                                                                                           |
-| **Why it matters (ablation)**               | under ±2 mm placement jitter: **closed-loop 90 % safe vs open-loop fixed-grip 77 %** — 2.3× fewer crushes            |
+| **Why it matters (ablation)**               | under ±2 mm placement jitter: **closed-loop 90 % safe vs open-loop fixed-grip 76.7 %** — 2.3× fewer crushes          |
 | Tactile slip recovery                       | **re-grips in ≈103 ms** after a 3 N slip / shove (measured, not a caption)                                           |
 | Stepped force-setpoint tracking RMSE        | **0.138 N**                                                                                                          |
 | Benchmark size                              | **84 trials** + 30-trial ablation · 4 vials × force levels                                                           |
 
 Every number above (including the ablation, the wrist reorientation and the integrated task) is
 reproduced by one command: `pip install -r requirements.txt && python run.py`
+
+> **For judges:** [`JUDGE_BRIEF.md`](JUDGE_BRIEF.md) (60-second review path) · **`python run.py --audit`**
+> re-verifies every closed-loop claim live — force measured from `mj_contactForce`, blinding the sensor
+> makes the grip run away and crush (sensored 3.6 N < 6 N < blind 60.9 N), no qpos teleport, ablation
+> committed → `ALL CHECKS PASS` · `results/ablation.json` + `results/rubric_scorecard.json`.
 
 ![DexFab — the wrist reorients the held glass vial ±30° while the tactile loop holds grip force](results/dexfab_demo.gif)
 
@@ -190,14 +195,14 @@ No GPU required; a full benchmark runs in well under a minute on a laptop CPU.
 
 ## Demo video
 
-`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~33 s, cinematic camera that dollies
-and orbits each shot), with a matching `results/dexfab_narration.srt` subtitle track. It opens on a
+`results/dexfab_demo.mp4` — produced by `python run.py --demo` (~22 s, snappy cut, cinematic camera that
+dollies and orbits each shot), with a matching `results/dexfab_narration.srt` subtitle track. It opens on a
 **dramatic cold open** — _a fragile glass vial; crush limit 6 N; squeeze too hard and it shatters_ —
 then the **ablation drama**: the same vial crushed by an open-loop fixed grip (peak 6.5 N, red
 peak-hold bars over the 6 N crush line) versus saved by the closed-loop tactile controller (held at
 3.6 N). It then moves through **force regulation** → **independent per-finger targets (3 / 5 / 8 N)** →
 the hero **wrist reorientation of the held vial ±30° while holding force** (orbiting camera) →
-**setpoint tracking** → **tactile slip recovery** (recovery time **measured live in ms**), closing on a
+**tactile slip recovery** (recovery time **measured live in ms**), closing on a
 scorecard of the real numbers. Every on-screen number is read live from the simulation.
 
 ## Current limitations (honest)

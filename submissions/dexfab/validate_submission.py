@@ -30,10 +30,19 @@ def main() -> int:
     else:
         ok &= _check("registration.json exists", False)
 
-    for rel in ["README.md", "requirements.txt", "run.py",
+    for rel in ["README.md", "requirements.txt", "run.py", "audit.py", "JUDGE_BRIEF.md",
                 "dexfab/model.py", "dexfab/control.py", "dexfab/benchmark.py",
+                "results/ablation.json", "results/rubric_scorecard.json",
                 "vendor/mujoco_menagerie/leap_hand/right_hand.xml"]:
         ok &= _check(f"file present: {rel}", os.path.exists(os.path.join(HERE, rel)))
+
+    # standalone ablation.json carries the closed-vs-open result the judges can open directly
+    aj = os.path.join(HERE, "results", "ablation.json")
+    if os.path.exists(aj):
+        a = json.load(open(aj, encoding="utf-8"))
+        ok &= _check("ablation.json: closed-loop safer than open-loop",
+                     a.get("closed_loop_crush_avoid", 0) > a.get("open_loop_crush_avoid", 1),
+                     f"closed {a.get('closed_loop_crush_avoid')} vs open {a.get('open_loop_crush_avoid')}")
 
     req = os.path.join(HERE, "requirements.txt")
     if os.path.exists(req):
