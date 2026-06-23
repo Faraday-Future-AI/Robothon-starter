@@ -13,6 +13,8 @@
     "reorient_mean_angle_deg": 29.367,
     "reorient_crush_avoid_rate": 1.0,
     "integration_composite_score": 100.0,
+    "control_step_ms": 10.0,
+    "reflex_response_ms": 70.0,
     "ablation": {
       "trials": 30,
       "jitter_mm": 2.0,

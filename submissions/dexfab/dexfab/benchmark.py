@@ -120,6 +120,30 @@ def task_disturb(workpiece, target, seed):
     }
 
 
+def task_reflex(workpiece="glass_lens", target=3.0, seed=0):
+    """REFLEX LATENCY (do that): sau khi bi day nhieu, vong lap mat bao lau de BAT DAU bu
+    (lenh grip phan ung). control step = substeps*timestep = 10 ms; do so control-step tu luc
+    nhieu toi luc flex command tang qua nguong. Trung thuc: KHONG claim sub-10ms (controller chay
+    o granularity 10 ms/control-step); bao kem recovery day du (~103 ms) cua task_disturb."""
+    m, meta = build_model(workpiece, _seed_jitter(seed))
+    c = ForceController(m, meta); c.reset()
+    c.regulate(target, steps=500)
+    dt_ctrl = c.substeps * m.opt.timestep
+    flex0 = np.mean([c.flex[f] for f in PRESS_FINGERS])
+    c.apply_disturbance([3.0, 0.0, 0.8])
+    onset = None
+    for k in range(60):
+        c._update_law(); c.step(1)
+        if np.mean([c.flex[f] for f in PRESS_FINGERS]) > flex0 + 0.002:   # lenh grip da phan ung
+            onset = k + 1; break
+    c.clear_disturbance()
+    return {
+        "task": "reflex", "workpiece": workpiece,
+        "control_step_ms": round(dt_ctrl * 1000, 1),
+        "reflex_response_ms": round(onset * dt_ctrl * 1000, 1) if onset is not None else None,
+    }
+
+
 def task_reorient(workpiece, angle_deg, seed):
     """REORIENT-UNDER-FORCE (dexterity tich hop): giu luc AN TOAN roi co tay xoay vat dang giu
     +-angle_deg (vial co-rotate qua ma sat). Do RMSE luc giu TRONG luc xoay — chung minh giu
@@ -287,6 +311,12 @@ def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
         if verbose:
             print(f"  [seed {seed}] xong {len([r for r in rows])} trial...")
     summary = summarize(rows)
+    # reflex latency (do that): bao lau loop bat dau bu sau nhieu (crisp single number)
+    rfx = task_reflex()
+    summary["control_step_ms"] = rfx["control_step_ms"]
+    summary["reflex_response_ms"] = rfx["reflex_response_ms"]
+    if verbose:
+        print(f"  reflex: loop responds in {rfx['reflex_response_ms']} ms (control step {rfx['control_step_ms']} ms)")
     # ablation: measured value of the closed loop vs an open-loop fixed grip (wide jitter stress test)
     if verbose:
         print("  [ablation] closed-loop vs open-loop on fragile parts...")
