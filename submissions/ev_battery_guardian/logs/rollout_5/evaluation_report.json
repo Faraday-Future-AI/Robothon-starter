@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "uuid": "6ac73abc-62a5-40fc-8033-01fb9ee6b4a1",
+  "project_name": "EV-Battery Guardian",
+  "seed": 47,
+  "rollout_index": 5,
+  "hot_cell_idx": 0,
+  "detected_cell_idx": 0,
+  "task_success": true,
+  "success_gates": {
+    "thermal_scan_correct": true,
+    "approach_hot_cell": true,
+    "contact_gated_grasp": true,
+    "force_limited_lift": true,
+    "quarantine_placement": true,
+    "service_latch_opened": true,
+    "replacement_connector_inserted": true,
+    "self_test_pressed": true
+  },
+  "gate_evidence": {
+    "thermal_scan_correct": {
+      "visited_count": 6,
+      "visited_cells": [
+        0,
+        1,
+        2,
+        5,
+        4,
+        3
+      ],
+      "detected_cell_idx": 0,
+      "hot_cell_idx": 0,
+      "hot_temp_norm": 0.973261,
+      "measured": true
+    },
+    "approach_hot_cell": {
+      "xy_error_m": 3.45475001730298e-05,
+      "z_error_m": 0.0019758589447458064,
+      "tip_xyz": [
+        -0.15778299973106677,
+        -0.181291452499828,
+        0.07197585894474581
+      ],
+      "measured": true
+    },
+    "contact_gated_grasp": {
+      "left_touch_n": 3.088782972862428,
+      "right_touch_n": 3.088783410078672,
+      "weld_active": true,
+      "assist": "live-relative-pose weld",
+      "measured": true
+    },
+    "force_limited_lift": {
+      "cell_height_m": 0.2215963563854205,
+      "max_grip_force_n": 3.088783410078672,
+      "force_limit_n": 8.0,
+      "measured": true
+    },
+    "quarantine_placement": {
+      "inside": true,
+      "speed_m_s": 0.00019974663464154566,
+      "cell_xyz": [
+        0.40000014312051574,
+        -0.32001455719703437,
+        0.056886813627447026
+      ],
+      "measured": true
+    },
+    "service_latch_opened": {
+      "latch_angle_rad": 0.705066124397423,
+      "interaction": "gantry-engaged; powered hinge assist",
+      "measured": true
+    },
+    "replacement_connector_inserted": {
+      "seat_xy_error_m": 1.3272956479151259e-05,
+      "seat_z_error_m": 0.0018901372929130411,
+      "speed_m_s": 7.72010598780983e-05,
+      "connector_xyz": [
+        0.4599896740068253,
+        -0.02000833937879297,
+        0.05689013729291304
+      ],
+      "measured": true
+    },
+    "self_test_pressed": {
+      "button_depth_m": 0.002527839093996661,
+      "button_touch_n": 1.0170777689549368,
+      "interaction": "physical nub press",
+      "measured": true
+    }
+  },
+  "metrics": {
+    "max_force_n": 3.088783,
+    "latch_angle_rad": 0.705066,
+    "button_depth_m": 0.002528,
+    "connector_seat_error_m": 1.3e-05,
+    "duration_s": 27.638,
+    "sim_steps": 13819,
+    "final_state": "REPORT_SUCCESS",
+    "fail_reason": ""
+  },
+  "physics": {
+    "engine": "MuJoCo",
+    "timestep_s": 0.002
+  },
+  "notes": [
+    "Cell and connector transport use weld assist only after simultaneous dual-touch contact.",
+    "Weld relative poses are captured live; latch and button remain pure contact interactions.",
+    "Every success gate is revalidated from measured evidence during finalization."
+  ],
+  "randomization": {
+    "hot_cell_idx": 0,
+    "temperatures_norm": [
+      0.973261,
+      0.189949,
+      0.071495,
+      0.347569,
+      0.155014,
+      0.111714
+    ],
+    "cell_xy_jitter_m": [
+      [
+        0.002217,
+        -0.001326
+      ],
+      [
+        -0.003793,
+        0.004289
+      ],
+      [
+        0.008043,
+        -0.006128
+      ],
+      [
+        0.002204,
+        -0.00877
+      ],
+      [
+        0.001021,
+        -0.007751
+      ],
+      [
+        0.005112,
+        0.009085
+      ]
+    ],
+    "connector_xy_jitter_m": [
+      0.004451,
+      0.002207
+    ]
+  }
+}

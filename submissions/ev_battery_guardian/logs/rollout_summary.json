@@ -1,0 +1,154 @@
+{
+  "base_seed": 42,
+  "num_rollouts": 10,
+  "seeds_used": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "success_count": 10,
+  "success_rate": 1.0,
+  "per_gate_pass_rate": {
+    "thermal_scan_correct": 1.0,
+    "approach_hot_cell": 1.0,
+    "contact_gated_grasp": 1.0,
+    "force_limited_lift": 1.0,
+    "quarantine_placement": 1.0,
+    "service_latch_opened": 1.0,
+    "replacement_connector_inserted": 1.0,
+    "self_test_pressed": 1.0
+  },
+  "force": {
+    "mean_max_force_n": 3.089959,
+    "max_max_force_n": 3.094109,
+    "force_limit_n": 8.0,
+    "any_exceeded_limit": false
+  },
+  "duration": {
+    "mean_s": 27.5912,
+    "min_s": 27.484,
+    "max_s": 27.642
+  },
+  "connector_seat_error": {
+    "mean_m": 1.3e-05,
+    "max_m": 1.3e-05
+  },
+  "latch_angle": {
+    "mean_rad": 0.705066,
+    "min_rad": 0.705066
+  },
+  "button_depth": {
+    "mean_m": 0.002528,
+    "min_m": 0.002528
+  },
+  "per_rollout": [
+    {
+      "rollout_index": 0,
+      "seed": 42,
+      "hot_cell_idx": 0,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.088886,
+      "duration_s": 27.634,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 1,
+      "seed": 43,
+      "hot_cell_idx": 3,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.088783,
+      "duration_s": 27.484,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 2,
+      "seed": 44,
+      "hot_cell_idx": 4,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.089674,
+      "duration_s": 27.588,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 3,
+      "seed": 45,
+      "hot_cell_idx": 5,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.093092,
+      "duration_s": 27.614,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 4,
+      "seed": 46,
+      "hot_cell_idx": 3,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.088783,
+      "duration_s": 27.494,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 5,
+      "seed": 47,
+      "hot_cell_idx": 0,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.088783,
+      "duration_s": 27.638,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 6,
+      "seed": 48,
+      "hot_cell_idx": 0,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.088835,
+      "duration_s": 27.642,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 7,
+      "seed": 49,
+      "hot_cell_idx": 0,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.08881,
+      "duration_s": 27.63,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 8,
+      "seed": 50,
+      "hot_cell_idx": 4,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.089832,
+      "duration_s": 27.588,
+      "fail_reason": ""
+    },
+    {
+      "rollout_index": 9,
+      "seed": 51,
+      "hot_cell_idx": 2,
+      "task_success": true,
+      "gates_passed": 8,
+      "max_force_n": 3.094109,
+      "duration_s": 27.6,
+      "fail_reason": ""
+    }
+  ],
+  "notes": "Deterministic seeds; rates are computed from physically revalidated gate evidence."
+}
