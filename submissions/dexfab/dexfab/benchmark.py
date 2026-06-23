@@ -168,6 +168,25 @@ def task_reorient(workpiece, angle_deg, seed):
     }
 
 
+def task_uncap(workpiece="glass_lens", seed=0):
+    """UNCAP (true-integration OUTCOME): giu NAP o luc an toan roi wrist cuon THAO NAP ~200+ deg trong
+    khi vong lap giu luc grip duoi crush. cap_twist do TRUC TIEP tu d.qpos[cap_spin] (de co dinh -> goc
+    tuong doi THAT, khong phai lenh). pass iff cap>180 deg AND peak luc < crush."""
+    crush = WORKPIECES[workpiece].crush_force
+    target = round(min(3.0, 0.5 * crush), 2)
+    m, meta = build_model(workpiece, _seed_jitter(seed), uncap=True)
+    c = ForceController(m, meta, use_thumb=True); c.reset()
+    c.regulate(round(0.66 * target, 2), 240); c.regulate(target, 260)
+    r = c.uncap_twist(3.8, target, 1400)
+    return {
+        "task": "uncap", "workpiece": workpiece, "seed": seed,
+        "cap_twist_deg": round(r["cap_twist_deg"], 1), "peak_N": round(r["peak_N"], 2),
+        "held_rmse_N": round(r["held_rmse_N"], 3), "crush_N": crush,
+        "crush_ok": bool(r["peak_N"] < crush),
+        "pass": bool(r["cap_twist_deg"] > 180 and r["peak_N"] < crush),
+    }
+
+
 def task_integration(seed):
     """TICH HOP (true integration): 1 chuoi LIEN TUC 6 pha tren glass vial mong, cham diem composite.
     grip -> bam setpoint -> REORIENT giu luc -> slip -> recover -> fragile-safe hold. Tat ca giu
@@ -317,6 +336,17 @@ def run_all(seeds=(0, 1, 2), targets=(3.0, 5.0, 8.0), verbose=True):
     summary["reflex_response_ms"] = rfx["reflex_response_ms"]
     if verbose:
         print(f"  reflex: loop responds in {rfx['reflex_response_ms']} ms (control step {rfx['control_step_ms']} ms)")
+    # UNCAP (true-integration outcome): wrist thao nap ~200+ deg, giu luc < crush (standalone, KHONG vao composite)
+    if verbose:
+        print("  [uncap] wrist unscrews the cap while holding grip < crush...")
+    uncap_rows = [task_uncap("glass_lens", s) for s in (seeds if len(seeds) <= 3 else seeds[:3])]
+    rows.extend(uncap_rows)
+    summary["uncap_mean_cap_twist_deg"] = round(float(np.mean([u["cap_twist_deg"] for u in uncap_rows])), 1)
+    summary["uncap_crush_avoid_rate"] = round(sum(u["crush_ok"] for u in uncap_rows) / max(1, len(uncap_rows)), 3)
+    summary["uncap_mean_held_rmse_N"] = round(float(np.mean([u["held_rmse_N"] for u in uncap_rows])), 3)
+    if verbose:
+        print(f"  uncap: cap twisted {summary['uncap_mean_cap_twist_deg']} deg, "
+              f"{summary['uncap_crush_avoid_rate']*100:.0f}% crush-safe, held {summary['uncap_mean_held_rmse_N']} N RMSE")
     # ablation: measured value of the closed loop vs an open-loop fixed grip (wide jitter stress test)
     if verbose:
         print("  [ablation] closed-loop vs open-loop on fragile parts...")

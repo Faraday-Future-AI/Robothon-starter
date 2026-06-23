@@ -136,11 +136,35 @@ def _run_segment(c, renderer, cam, target, steps, title, subtitle, metric_fn, cr
     return out
 
 
-def _new_renderer(workpiece, jit=(0.0, 0.0, 0.0), reorient=False, use_thumb=False):
-    m, meta = build_model(workpiece, jit, reorient=reorient)
+def _new_renderer(workpiece, jit=(0.0, 0.0, 0.0), reorient=False, use_thumb=False, uncap=False):
+    m, meta = build_model(workpiece, jit, reorient=reorient, uncap=uncap)
     r = mujoco.Renderer(m, H, W - PANEL_W)
     c = ForceController(m, meta, use_thumb=use_thumb); c.reset()
     return m, meta, r, c
+
+
+def _run_uncap_segment(c, renderer, cam, cap_target_rad, target, steps, title, crush, frame_every=6,
+                       orbit_deg=18.0):
+    """Render UNCAP: wrist cuon don dieu thao NAP ~200+ deg trong khi force-loop giu grip < crush.
+    On-frame hien cap-twist (do that tu d.qpos[cap_spin]) + grip N. Camera orbit nhe (xem nap xoay)."""
+    c.target = {f: float(target) for f in c.fingers}
+    base_az = cam.azimuth
+    out = []
+    for i in range(steps):
+        s = i / max(1, steps - 1)
+        c.wrist_target = float(cap_target_rad * s)
+        c._update_law(); c.step(1)
+        if i % frame_every == 0:
+            cam.azimuth = base_az + orbit_deg * np.sin(np.pi * i / steps)
+            renderer.update_scene(c.d, cam)
+            forces = {f: c.force(f) for f in c.fingers}
+            deg = np.degrees(c.meta.cap_angle(c.d))
+            mean = np.mean(list(forces.values()))
+            metric = f"cap twist {deg:+.0f} deg  ·  grip {mean:.1f} N < {crush:.0f} N crush"
+            out.append(_overlay(renderer.render(), forces, c.target, crush, title,
+                                f"the hand unscrews the cap  {deg:+.0f} deg", metric))
+    cam.azimuth = base_az
+    return out
 
 
 def _run_reorient_segment(c, renderer, cam, angle_rad, target, steps, title, crush, frame_every=6, orbit_deg=0.0):
@@ -277,6 +301,13 @@ def record(out_path=None, fps=20):
                                     "Wrist reorientation", crush=6.0, orbit_deg=24.0)
     del r
 
+    # --- UNCAP HERO: the hand UNSCREWS the cap ~200+ deg (true-integration OUTCOME) ---
+    m, meta, r, c = _new_renderer("glass_lens", uncap=True, use_thumb=True)
+    srt.append((len(frames), "Now the hand UNSCREWS the cap 200+ deg - a real outcome - while the grip stays below the 6 N crush limit"))
+    c.regulate(round(0.66 * 3.0, 2), 200); c.regulate(3.0, 200)
+    frames += _run_uncap_segment(c, r, cam, 3.8, 3.0, 900, "Uncap", crush=6.0)
+    del r
+
     # --- Setpoint tracking (foam) ---
     m, meta, r, c = _new_renderer("foam_seal")
     srt.append((len(frames), "Tracking a time-varying force setpoint on a compliant part"))
@@ -309,7 +340,9 @@ def record(out_path=None, fps=20):
              "pip install -r requirements.txt && python run.py"],
         cap="Every number measured live from the simulation - 0.019 N RMSE, 100% fragile-safe")
 
-    imageio.mimwrite(out_path, frames, fps=fps, quality=8, macro_block_size=8)
+    # giam res 1024x576 (giu NGUYEN moi frame/drama + uncap, chi nho file) -> <=6MB
+    small = [np.asarray(Image.fromarray(f).resize((1024, 576), Image.LANCZOS)) for f in frames]
+    imageio.mimwrite(out_path, small, fps=fps, quality=7, macro_block_size=8)
     _write_srt(srt, len(frames), fps, os.path.join(RESULTS, "dexfab_narration.srt"))
     print(f"[OK] {len(frames)} frame ({len(frames)/fps:.0f}s) -> {out_path}  (+ narration.srt)")
     return out_path

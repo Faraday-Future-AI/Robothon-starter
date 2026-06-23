@@ -4,10 +4,12 @@
 
 **LEAP Hand (+ wrist) × MuJoCo · a 16-DOF dexterous hand that grips a real glass vial with
 per-finger contact-force feedback and chains every skill into ONE continuous, closed-loop
-manipulation — _grip → track → reorient the held vial with the wrist → disturb → recover → fragile-safe_
+manipulation — *grip → track → reorient the held vial with the wrist → disturb → recover → fragile-safe*
 — scored as a single 6-phase composite. This is true closed-loop integration, not six disconnected demos:
 regulating grip force, reorienting the held vial while holding force, recovering from slip, and handling
-fragile glass without ever crushing it.**
+fragile glass without ever crushing it. It even **unscrews a screw-cap ≈219° with the wrist while the
+fingers hold the grip below the crush limit** — a real manipulation OUTCOME, the cap angle measured live
+from `d.qpos`.**
 
 `mujoco>=3.9` · pure-CPU · one-command run · 84-trial reproducible benchmark
 
@@ -17,18 +19,19 @@ fragile glass without ever crushing it.**
 
 ## TL;DR (headline numbers — all measured from simulation, none hard-coded)
 
-| Metric                                       | Result                                                                                                                                        |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Object handled                               | **a real vial / cylindrical component** (not a flat block)                                                                                    |
-| Per-finger force-regulation RMSE             | **0.019 N** (target range 3–8 N)                                                                                                              |
-| **Wrist reorientation under force** _(new)_  | **reorients the held vial ±30° while holding grip force to 0.135 N RMSE — 100 % crush-safe**                                                  |
-| **True closed-loop integration** _(6-phase)_ | **composite 100 / 100** — grip → track → wrist-reorient → disturb → recover → fragile-safe as ONE continuous run (not six disconnected demos) |
-| **Labeled tactile dataset** _(new)_          | a **2 640-row** per-step, phase-labeled dataset exported by the same run — DexFab doubles as a data-collection bench                          |
-| Fragile-glass crush-avoidance rate           | **100 %** on the benchmark                                                                                                                    |
-| **Why it matters (ablation)**                | under ±2 mm placement jitter: **closed-loop 90 % safe vs open-loop fixed-grip 76.7 %** — 2.3× fewer crushes                                   |
-| Tactile reflex / slip recovery               | loop **reacts in ≈70 ms** (one 10 ms control step is the loop granularity) and **re-grips in ≈103 ms** after a 3 N shove (measured)           |
-| Stepped force-setpoint tracking RMSE         | **0.138 N**                                                                                                                                   |
-| Benchmark size                               | **84 trials** + 30-trial ablation · 4 vials × force levels                                                                                    |
+| Metric                                       | Result                                                                                                                                           |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Object handled                               | **a real vial / cylindrical component** (not a flat block)                                                                                       |
+| Per-finger force-regulation RMSE             | **0.019 N** (target range 3–8 N)                                                                                                                 |
+| **Wrist reorientation under force** _(new)_  | **reorients the held vial ±30° while holding grip force to 0.135 N RMSE — 100 % crush-safe**                                                     |
+| **Uncap / cap-twist OUTCOME** _(new)_        | the hand **unscrews the screw-cap ≈219° while holding grip below the 6 N crush limit** (0.027 N RMSE) — measured from `d.qpos`, 100 % crush-safe |
+| **True closed-loop integration** _(6-phase)_ | **composite 100 / 100** — grip → track → wrist-reorient → disturb → recover → fragile-safe as ONE continuous run (not six disconnected demos)    |
+| **Labeled tactile dataset** _(new)_          | a **2 640-row** per-step, phase-labeled dataset exported by the same run — DexFab doubles as a data-collection bench                             |
+| Fragile-glass crush-avoidance rate           | **100 %** on the benchmark                                                                                                                       |
+| **Why it matters (ablation)**                | under ±2 mm placement jitter: **closed-loop 90 % safe vs open-loop fixed-grip 76.7 %** — 2.3× fewer crushes                                      |
+| Tactile reflex / slip recovery               | loop **reacts in ≈70 ms** (one 10 ms control step is the loop granularity) and **re-grips in ≈103 ms** after a 3 N shove (measured)              |
+| Stepped force-setpoint tracking RMSE         | **0.138 N**                                                                                                                                      |
+| Benchmark size                               | **84 trials** + 30-trial ablation · 4 vials × force levels                                                                                       |
 
 Every number above (including the ablation, the wrist reorientation and the integrated task) is
 reproduced by one command: `pip install -r requirements.txt && python run.py`

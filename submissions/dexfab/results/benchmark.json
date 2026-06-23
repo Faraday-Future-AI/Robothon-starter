@@ -15,6 +15,9 @@
     "integration_composite_score": 100.0,
     "control_step_ms": 10.0,
     "reflex_response_ms": 70.0,
+    "uncap_mean_cap_twist_deg": 218.8,
+    "uncap_crush_avoid_rate": 1.0,
+    "uncap_mean_held_rmse_N": 0.027,
     "ablation": {
       "trials": 30,
       "jitter_mm": 2.0,
@@ -1165,6 +1168,39 @@
           "metric_N": 4.46
         }
       ]
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 0,
+      "cap_twist_deg": 216.8,
+      "peak_N": 5.2,
+      "held_rmse_N": 0.007,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 1,
+      "cap_twist_deg": 218.5,
+      "peak_N": 5.31,
+      "held_rmse_N": 0.019,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 2,
+      "cap_twist_deg": 221.2,
+      "peak_N": 4.71,
+      "held_rmse_N": 0.055,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
     }
   ]
 }

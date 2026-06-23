@@ -155,6 +155,27 @@ class ForceController:
         self.wrist_target = 0.0
         return {"max_dev_N": max_dev, "report": self.report()}
 
+    def uncap_twist(self, cap_target_rad: float, hold_targets, steps: int):
+        """UNCAP (tich hop dexterity, OUTCOME that): giu luc grip tren NAP (hold_targets) trong khi wrist
+        cuon DON DIEU toi cap_target_rad -> ma sat ngon keo nap XOAY RA (thang frictionloss = ren). Vong
+        lap luc van chay moi buoc. CHI ghi ctrl (wrist + grip), KHONG qpos. Tra cap_twist_deg do TRUC TIEP
+        tu d.qpos[cap_spin] (de co dinh = goc tuong doi THAT, khong phai lenh) + peak luc + rmse luc giu."""
+        if np.isscalar(hold_targets):
+            self.target = {f: float(hold_targets) for f in self.fingers}
+        else:
+            self.target = {f: float(hold_targets.get(f, 0.0)) for f in self.fingers}
+        peak = 0.0; held = []
+        for i in range(steps):
+            s = i / max(1, steps - 1)
+            self.wrist_target = float(cap_target_rad * s)
+            self._update_law(); self.step(1)
+            fs = [self.force(f) for f in PRESS_FINGERS]
+            peak = max(peak, max(fs)); held.append(float(np.mean(fs)))
+        tgt = list(self.target.values())[0]
+        rmse = float(np.sqrt(np.mean([(h - tgt) ** 2 for h in held[-200:]]))) if held else 0.0
+        return {"cap_twist_deg": float(np.degrees(self.meta.cap_angle(self.d))),
+                "peak_N": peak, "held_rmse_N": rmse}
+
     def open_loop_grip(self, fixed_flex: float, steps: int):
         """BASELINE khong feedback (ablation): dong ngon den flex CO DINH da hieu chinh cho
         1 part danh dinh, ap MU cho moi part + jitter vi tri. Khong co tactile feedback ->

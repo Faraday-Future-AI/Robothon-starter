@@ -3,7 +3,8 @@
 **One-line:** a 16-DOF LEAP Hand (+ wrist) that chains every skill into ONE continuous **true
 closed-loop integration** (grip → track → reorient → disturb → recover → fragile-safe, composite **100/100**):
 per-finger **tactile force control** (`mj_contactForce`), **reorients the held glass vial ±30° with the wrist
-while holding grip force**, reacts in **≈70 ms** and re-grips in **≈103 ms** after a slip, and never crushes
+while holding grip force**, **unscrews the screw-cap ≈219° (a real OUTCOME, cap angle from `d.qpos`) while
+holding grip < crush**, reacts in **≈70 ms** and re-grips in **≈103 ms** after a slip, and never crushes
 the glass — every number measured live.
 
 ## Inspect first (one command each)

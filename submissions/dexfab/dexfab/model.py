@@ -37,6 +37,8 @@ WORKPIECE_POS = (0.052, 0.030, 0.160)
 # Wrist roll: hinge gan vao palm, truc TRUNG truc dai cua vial (world +y), pivot DAT TAI tam vial
 # -> xoay co tay = ca ban tay quay QUANH vial dang giu (ban kinh ngon ko doi -> giu tiep xuc).
 WRIST_RANGE = (-0.52, 0.52)   # rad (~+-30 do)
+UNCAP_WRIST_RANGE = (-0.2, 4.2)   # rad (~240 do) — du de xoay nap ra (uncap), wrist cuon quanh truc vial
+CAP_FRICTIONLOSS = 0.02       # khang xoay hinge nap (mo phong ren) — wrist torque phai thang nguong nay
 
 
 def _palm_local(world_pt):
@@ -60,10 +62,13 @@ def _apply_workpiece_geom(g, wp):
 
 
 def build_spec(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0),
-               reorient: bool = False) -> "mujoco.MjSpec":
+               reorient: bool = False, uncap: bool = False) -> "mujoco.MjSpec":
     """reorient=False: model goc (palm CO DINH, vial geom CO DINH) — task luc co ban, so lieu KHONG doi.
     reorient=True: them WRIST ROLL (palm hinge) + vial thanh BODY-HINGE quay quanh truc rieng
-    -> tay xoay, ma sat keo vial co-rotate -> reorient vat dang giu MA giu nguyen luc (true integration)."""
+    -> tay xoay, ma sat keo vial co-rotate -> reorient vat dang giu MA giu nguyen luc (true integration).
+    uncap=True: wrist roll (range rong) + vial = NAP hinge (geom 'workpiece', fingers an) tren 1 DE CO DINH
+    -> tay xoay -> ma sat ngon keo NAP xoay TUONG DOI so voi de (thang frictionloss=ren) = thao nap THAT
+    (cap_twist do tu d.qpos[cap_spin], khong phai lenh). Gate rieng — reorient/base KHONG doi."""
     wp = WORKPIECES[workpiece]
     spec = mujoco.MjSpec.from_file(_HAND_XML)
     spec.visual.global_.offwidth = 1920
@@ -73,22 +78,23 @@ def build_spec(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0),
     palm.pos = list(PALM_POS)
     palm.quat = list(PALM_QUAT)
 
-    if reorient:
+    if reorient or uncap:
         # WRIST ROLL: hinge gan vao palm (palm vs world), pivot tai TAM VIAL, truc theo truc dai vial.
+        wrange = UNCAP_WRIST_RANGE if uncap else WRIST_RANGE
         anchor = _palm_local(WORKPIECE_POS)
         axis = _palm_local(np.array(WORKPIECE_POS) + np.array([0, 1, 0])) - anchor
         jw = palm.add_joint()
         jw.name = "wrist_roll"; jw.type = mujoco.mjtJoint.mjJNT_HINGE
         jw.pos = anchor.tolist()
         jw.axis = (axis / np.linalg.norm(axis)).tolist()
-        jw.range = list(WRIST_RANGE)
+        jw.range = list(wrange)
         a = spec.add_actuator()
         a.name = "wrist_act"; a.target = "wrist_roll"; a.trntype = mujoco.mjtTrn.mjTRN_JOINT
         a.gaintype = mujoco.mjtGain.mjGAIN_FIXED
         _gp = np.zeros(10); _gp[0] = 60.0; a.gainprm = _gp                 # kp firm -> giu ~0 duoi grip + dat duoc goc
         a.biastype = mujoco.mjtBias.mjBIAS_AFFINE
         _bp = np.zeros(10); _bp[1] = -60.0; _bp[2] = -4.0; a.biasprm = _bp  # -kp, -kv
-        a.ctrlrange = list(WRIST_RANGE)
+        a.ctrlrange = list(wrange)
 
     wb = spec.worldbody
 
@@ -100,7 +106,19 @@ def build_spec(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0),
     t.size = [0.25, 0.25, 0.01]; t.pos = [0.05, 0.0, -0.01]; t.rgba = [0.42, 0.45, 0.50, 1]
 
     px, py, pz = (np.array(WORKPIECE_POS) + np.array(pos_jitter)).tolist()
-    if reorient:
+    if uncap:
+        # NAP = body hinge 'cap_spin' (geom 'workpiece', fingers an) co frictionloss (ren) tren 1 DE co dinh.
+        # Tay cuon -> ma sat ngon keo NAP xoay tuong doi so voi de (thang frictionloss) = thao nap THAT.
+        cbody = wb.add_body(); cbody.name = "vial_cap"; cbody.pos = [px, py, pz]
+        cj = cbody.add_joint(); cj.name = "cap_spin"; cj.type = mujoco.mjtJoint.mjJNT_HINGE
+        cj.pos = [0, 0, 0]; cj.axis = [0, 1, 0]; cj.frictionloss = CAP_FRICTIONLOSS
+        body = cbody.add_geom(); body.pos = [0, 0, 0]
+        _apply_workpiece_geom(body, wp)                       # geom 'workpiece' (fingers an, doc luc nhu cu)
+        base = wb.add_geom(); base.name = "vial_base"; base.type = mujoco.mjtGeom.mjGEOM_CYLINDER
+        base.size = [0.026, 0.012, 0]; base.pos = [px, py + 0.062, pz]
+        base.quat = [0.70710678, 0.70710678, 0, 0]; base.rgba = [0.30, 0.32, 0.36, 1]
+        base.contype = 0; base.conaffinity = 0                # tham chieu co dinh (visual), khong cham ngon
+    elif reorient:
         # vial = BODY co hinge quanh truc dai rieng (world +y). CoM tren truc -> trong luc khong tao moment
         # (khong sag, khong eject — chi 1 DOF xoay). Tay xoay -> ma sat keo vial co-rotate cung goc.
         vbody = wb.add_body(); vbody.name = "vial_body"; vbody.pos = [px, py, pz]
@@ -130,8 +148,9 @@ def build_spec(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0),
     return spec
 
 
-def build_model(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0), reorient: bool = False):
-    spec = build_spec(workpiece, pos_jitter, reorient)
+def build_model(workpiece: str = "rigid_block", pos_jitter=(0.0, 0.0, 0.0), reorient: bool = False,
+                uncap: bool = False):
+    spec = build_spec(workpiece, pos_jitter, reorient, uncap)
     model = spec.compile()
     return model, ModelMeta(model, WORKPIECES[workpiece])
 
@@ -155,6 +174,7 @@ class ModelMeta:
         # wrist roll (co tay) — co the vang mat o model cu, guard None
         self.wrist_act = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, "wrist_act")
         self.wrist_jid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "wrist_roll")
+        self.cap_jid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "cap_spin")   # uncap (guard <0)
         # body distal moi ngon (de ap nhieu ngoai luc len ngon)
         self.distal_bid = {f: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f + "_ds") for f in FINGERS}
         # map geom-id -> finger (dot distal + medial moi ngon)
@@ -172,6 +192,12 @@ class ModelMeta:
         if self.wrist_jid < 0:
             return 0.0
         return float(d.qpos[self.m.jnt_qposadr[self.wrist_jid]])
+
+    def cap_angle(self, d) -> float:
+        """Goc xoay cua NAP (cap_spin) — do THAT tu d.qpos (de co dinh = 0 -> day la goc tuong doi)."""
+        if self.cap_jid < 0:
+            return 0.0
+        return float(d.qpos[self.m.jnt_qposadr[self.cap_jid]])
 
     def touch_force(self, d, f) -> float:
         return float(d.sensordata[self.m.sensor_adr[self.touch[f]]])
