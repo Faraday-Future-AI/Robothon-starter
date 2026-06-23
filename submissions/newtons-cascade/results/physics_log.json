@@ -1,0 +1,605 @@
+{
+  "description": "predicted-vs-measured physics per seed (analytic vs MuJoCo)",
+  "seeds": [
+    {
+      "seed": 0,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.862,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.997,
+          "abs_err_mm": 1.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.856,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.998,
+          "abs_err_mm": 0.3,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.639,
+          "energy_lost_to_friction_pct": 76.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.4,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.997,
+          "abs_err_mm": 0.9,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.841,
+          "energy_lost_to_friction_pct": 58.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.2,
+          "max_swing_deg": 28.0,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.998,
+          "abs_err_mm": 0.3,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.872,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.6,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.998,
+          "abs_err_mm": 0.4,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.866,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.995,
+          "abs_err_mm": 3.2,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.857,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.997,
+          "abs_err_mm": 1.1,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.862,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.996,
+          "abs_err_mm": 2.0,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.644,
+          "energy_lost_to_friction_pct": 75.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.999,
+          "abs_err_mm": 1.1,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.871,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.997,
+          "abs_err_mm": 1.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.815,
+          "energy_lost_to_friction_pct": 60.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.0,
+          "max_swing_deg": 27.5,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.994,
+          "abs_err_mm": 3.8,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.636,
+          "energy_lost_to_friction_pct": 76.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.4,
+          "max_swing_deg": 28.2,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.999,
+          "measured": 0.999,
+          "abs_err_mm": 0.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.639,
+          "energy_lost_to_friction_pct": 76.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.4,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 1.0,
+          "abs_err_mm": 2.0,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.871,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.995,
+          "abs_err_mm": 3.2,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.866,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.6,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.998,
+          "abs_err_mm": 0.1,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.863,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.995,
+          "abs_err_mm": 3.2,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.857,
+          "energy_lost_to_friction_pct": 56.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.3,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.999,
+          "measured": 0.995,
+          "abs_err_mm": 4.2,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.867,
+          "energy_lost_to_friction_pct": 55.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.6,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.999,
+          "measured": 0.998,
+          "abs_err_mm": 0.6,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.645,
+          "energy_lost_to_friction_pct": 75.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 0.995,
+          "abs_err_mm": 2.8,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "rows": [
+        {
+          "stage": 1,
+          "quantity": "marble exit speed (m/s)",
+          "ideal_frictionless": 1.297,
+          "measured": 0.645,
+          "energy_lost_to_friction_pct": 75.0
+        },
+        {
+          "stage": 2,
+          "quantity": "pendulum period (s)",
+          "predicted_period_s_finite_amplitude": 0.644,
+          "predicted_period_s_small_angle": 0.634,
+          "measured": 0.618,
+          "abs_err_ms": 26.5,
+          "max_swing_deg": 28.4,
+          "note": "ideal simple-pendulum law T=2*pi*sqrt(L/g) with finite-amplitude correction (1+theta^2/16); period is seed-invariant (L fixed)"
+        },
+        {
+          "stage": 4,
+          "quantity": "projectile landing x (m)",
+          "predicted": 0.998,
+          "measured": 1.0,
+          "abs_err_mm": 1.3,
+          "note": "analytic parabola from measured launch velocity vs MuJoCo (no air friction)"
+        }
+      ]
+    }
+  ]
+}

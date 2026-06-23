@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+scripts/_*
+.venv/
+.DS_Store
+# NOTE: results/ is committed (benchmark.json/csv, physics_log.json, demo.mp4,
+# trajectories/) so judges can inspect every output without running anything.
