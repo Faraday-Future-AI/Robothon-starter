@@ -1,0 +1,51 @@
+game,title,seed,points,score01,success,detail
+dominoes,Domino Topple,0,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,1,100,1.0,True,8/8 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,2,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,3,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,4,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,5,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,6,78,0.775,False,"8/8 toppled, but 6 leaned into a pile (not a clean cascade)"
+dominoes,Domino Topple,7,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,8,100,1.0,True,9/9 dominoes toppled in a clean cascade (100%)
+dominoes,Domino Topple,9,74,0.737,False,"8/8 toppled, but 7 leaned into a pile (not a clean cascade)"
+bowling,Ten-Pin Bowling,0,100,1.0,True,STRIKE! down
+bowling,Ten-Pin Bowling,1,90,0.9,True,9/10 pins down
+bowling,Ten-Pin Bowling,2,100,1.0,True,STRIKE! down
+bowling,Ten-Pin Bowling,3,100,1.0,True,STRIKE! down
+bowling,Ten-Pin Bowling,4,70,0.7,True,7/10 pins down
+bowling,Ten-Pin Bowling,5,100,1.0,True,STRIKE! down
+bowling,Ten-Pin Bowling,6,100,1.0,True,STRIKE! down
+bowling,Ten-Pin Bowling,7,90,0.9,True,9/10 pins down
+bowling,Ten-Pin Bowling,8,90,0.9,True,9/10 pins down
+bowling,Ten-Pin Bowling,9,100,1.0,True,STRIKE! down
+minigolf,Mini-Golf Putt,0,72,0.718,False,stopped 34 mm from the cup
+minigolf,Mini-Golf Putt,1,100,1.0,True,SANK IT!  (22 mm from cup)
+minigolf,Mini-Golf Putt,2,100,1.0,True,SANK IT!  (23 mm from cup)
+minigolf,Mini-Golf Putt,3,74,0.744,False,stopped 31 mm from the cup
+minigolf,Mini-Golf Putt,4,72,0.716,False,stopped 34 mm from the cup
+minigolf,Mini-Golf Putt,5,100,1.0,True,SANK IT!  (12 mm from cup)
+minigolf,Mini-Golf Putt,6,100,1.0,True,SANK IT!  (11 mm from cup)
+minigolf,Mini-Golf Putt,7,100,1.0,True,SANK IT!  (21 mm from cup)
+minigolf,Mini-Golf Putt,8,100,1.0,True,SANK IT!  (16 mm from cup)
+minigolf,Mini-Golf Putt,9,100,1.0,True,SANK IT!  (18 mm from cup)
+stacking,Block Stacking,0,100,1.0,True,"tower 4/4 tiles high (85 mm, placement RMSE 14.1 mm)"
+stacking,Block Stacking,1,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 4.5 mm)"
+stacking,Block Stacking,2,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 6.7 mm)"
+stacking,Block Stacking,3,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 4.1 mm)"
+stacking,Block Stacking,4,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 3.1 mm)"
+stacking,Block Stacking,5,100,1.0,True,"tower 4/4 tiles high (85 mm, placement RMSE 10.5 mm)"
+stacking,Block Stacking,6,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 8.2 mm)"
+stacking,Block Stacking,7,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 4.2 mm)"
+stacking,Block Stacking,8,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 2.4 mm)"
+stacking,Block Stacking,9,100,1.0,True,"tower 4/4 tiles high (86 mm, placement RMSE 6.5 mm)"
+eggcrane,Don't Crush It,0,91,0.906,True,handled INTACT: peak 1.88 N (1.12 N under tolerance)
+eggcrane,Don't Crush It,1,89,0.889,True,handled INTACT: peak 2.21 N (0.79 N under tolerance)
+eggcrane,Don't Crush It,2,90,0.895,True,handled INTACT: peak 2.09 N (0.91 N under tolerance)
+eggcrane,Don't Crush It,3,88,0.877,True,handled INTACT: peak 2.46 N (0.54 N under tolerance)
+eggcrane,Don't Crush It,4,88,0.881,True,handled INTACT: peak 2.37 N (0.63 N under tolerance)
+eggcrane,Don't Crush It,5,91,0.911,True,handled INTACT: peak 1.78 N (1.22 N under tolerance)
+eggcrane,Don't Crush It,6,88,0.877,True,handled INTACT: peak 2.45 N (0.55 N under tolerance)
+eggcrane,Don't Crush It,7,90,0.901,True,handled INTACT: peak 1.97 N (1.03 N under tolerance)
+eggcrane,Don't Crush It,8,89,0.89,True,handled INTACT: peak 2.2 N (0.8 N under tolerance)
+eggcrane,Don't Crush It,9,88,0.878,True,handled INTACT: peak 2.43 N (0.57 N under tolerance)

@@ -1,0 +1,75 @@
+{
+  "fit": {
+    "roll_eq": "roll = k * impact_speed^2",
+    "k": 80.8906,
+    "follow_to_speed": [
+      0.215,
+      0.0
+    ]
+  },
+  "calibration": [
+    {
+      "follow": 0.1,
+      "impact_speed": 0.013,
+      "roll_m": 0.092
+    },
+    {
+      "follow": 0.126,
+      "impact_speed": 0.03,
+      "roll_m": 0.101
+    },
+    {
+      "follow": 0.151,
+      "impact_speed": 0.035,
+      "roll_m": 0.108
+    },
+    {
+      "follow": 0.177,
+      "impact_speed": 0.044,
+      "roll_m": 0.151
+    },
+    {
+      "follow": 0.203,
+      "impact_speed": 0.047,
+      "roll_m": 0.171
+    },
+    {
+      "follow": 0.229,
+      "impact_speed": 0.047,
+      "roll_m": 0.211
+    },
+    {
+      "follow": 0.254,
+      "impact_speed": 0.052,
+      "roll_m": 0.23
+    },
+    {
+      "follow": 0.28,
+      "impact_speed": 0.059,
+      "roll_m": 0.247
+    }
+  ],
+  "predicted_vs_measured": [
+    {
+      "target_m": 0.12,
+      "follow": 0.178,
+      "achieved_m": 0.151
+    },
+    {
+      "target_m": 0.16,
+      "follow": 0.206,
+      "achieved_m": 0.169
+    },
+    {
+      "target_m": 0.2,
+      "follow": 0.23,
+      "achieved_m": 0.206
+    },
+    {
+      "target_m": 0.24,
+      "follow": 0.252,
+      "achieved_m": 0.217
+    }
+  ],
+  "rmse_mm": 20.0
+}

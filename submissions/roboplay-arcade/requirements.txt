@@ -1,0 +1,6 @@
+# RoboPlay Arcade — dependencies (CPU only, no GPU required)
+mujoco>=3.9,<4
+numpy>=1.26
+imageio>=2.34
+imageio-ffmpeg>=0.5      # encode the demo video (.mp4)
+pillow>=10.1           # scoreboard overlay on the demo video (scalable load_default fallback)

@@ -1,0 +1,655 @@
+{
+  "ablation": {
+    "eggcrane": {
+      "feedback_type": "contact force",
+      "headline_metric": "success",
+      "metric_key": "peak_grip_N",
+      "n": 10,
+      "closed_loop_success": 1.0,
+      "open_loop_success": 0.0,
+      "closed_mean_metric": 2.18,
+      "open_mean_metric": 3.67,
+      "per_seed": [
+        {
+          "seed": 0,
+          "closed_success": true,
+          "closed_metric": 1.88,
+          "open_success": false,
+          "open_metric": 3.71
+        },
+        {
+          "seed": 1,
+          "closed_success": true,
+          "closed_metric": 2.21,
+          "open_success": false,
+          "open_metric": 3.63
+        },
+        {
+          "seed": 2,
+          "closed_success": true,
+          "closed_metric": 2.09,
+          "open_success": false,
+          "open_metric": 3.71
+        },
+        {
+          "seed": 3,
+          "closed_success": true,
+          "closed_metric": 2.46,
+          "open_success": false,
+          "open_metric": 3.68
+        },
+        {
+          "seed": 4,
+          "closed_success": true,
+          "closed_metric": 2.37,
+          "open_success": false,
+          "open_metric": 3.7
+        },
+        {
+          "seed": 5,
+          "closed_success": true,
+          "closed_metric": 1.78,
+          "open_success": false,
+          "open_metric": 3.65
+        },
+        {
+          "seed": 6,
+          "closed_success": true,
+          "closed_metric": 2.45,
+          "open_success": false,
+          "open_metric": 3.69
+        },
+        {
+          "seed": 7,
+          "closed_success": true,
+          "closed_metric": 1.97,
+          "open_success": false,
+          "open_metric": 3.64
+        },
+        {
+          "seed": 8,
+          "closed_success": true,
+          "closed_metric": 2.2,
+          "open_success": false,
+          "open_metric": 3.57
+        },
+        {
+          "seed": 9,
+          "closed_success": true,
+          "closed_metric": 2.43,
+          "open_success": false,
+          "open_metric": 3.69
+        }
+      ]
+    },
+    "minigolf": {
+      "feedback_type": "ball->cup aim",
+      "headline_metric": "success",
+      "metric_key": "dist_to_cup_mm",
+      "n": 10,
+      "closed_loop_success": 0.7,
+      "open_loop_success": 0.4,
+      "closed_mean_metric": 22.28,
+      "open_mean_metric": 27.61,
+      "per_seed": [
+        {
+          "seed": 0,
+          "closed_success": false,
+          "closed_metric": 33.9,
+          "open_success": false,
+          "open_metric": 48.9
+        },
+        {
+          "seed": 1,
+          "closed_success": true,
+          "closed_metric": 21.7,
+          "open_success": false,
+          "open_metric": 30.5
+        },
+        {
+          "seed": 2,
+          "closed_success": true,
+          "closed_metric": 22.9,
+          "open_success": false,
+          "open_metric": 28.1
+        },
+        {
+          "seed": 3,
+          "closed_success": false,
+          "closed_metric": 30.7,
+          "open_success": false,
+          "open_metric": 29.3
+        },
+        {
+          "seed": 4,
+          "closed_success": false,
+          "closed_metric": 34.1,
+          "open_success": false,
+          "open_metric": 47.2
+        },
+        {
+          "seed": 5,
+          "closed_success": true,
+          "closed_metric": 12.3,
+          "open_success": true,
+          "open_metric": 10.1
+        },
+        {
+          "seed": 6,
+          "closed_success": true,
+          "closed_metric": 11.0,
+          "open_success": true,
+          "open_metric": 20.9
+        },
+        {
+          "seed": 7,
+          "closed_success": true,
+          "closed_metric": 21.3,
+          "open_success": false,
+          "open_metric": 37.8
+        },
+        {
+          "seed": 8,
+          "closed_success": true,
+          "closed_metric": 16.4,
+          "open_success": true,
+          "open_metric": 12.9
+        },
+        {
+          "seed": 9,
+          "closed_success": true,
+          "closed_metric": 18.5,
+          "open_success": true,
+          "open_metric": 10.4
+        }
+      ]
+    },
+    "stacking": {
+      "feedback_type": "visual-servo placement",
+      "headline_metric": "success",
+      "metric_key": "tower_tiers",
+      "n": 10,
+      "closed_loop_success": 1.0,
+      "open_loop_success": 0.8,
+      "closed_mean_metric": 4.0,
+      "open_mean_metric": 3.5,
+      "per_seed": [
+        {
+          "seed": 0,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": false,
+          "open_metric": 1
+        },
+        {
+          "seed": 1,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 2,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 3,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 4,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 5,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 6,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 7,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 8,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": true,
+          "open_metric": 4
+        },
+        {
+          "seed": 9,
+          "closed_success": true,
+          "closed_metric": 4,
+          "open_success": false,
+          "open_metric": 2
+        }
+      ]
+    },
+    "bowling": {
+      "feedback_type": "pin-centroid aim",
+      "headline_metric": "mean_metric",
+      "metric_key": "pins_down",
+      "n": 10,
+      "closed_loop_success": 1.0,
+      "open_loop_success": 1.0,
+      "closed_mean_metric": 9.4,
+      "open_mean_metric": 8.2,
+      "per_seed": [
+        {
+          "seed": 0,
+          "closed_success": true,
+          "closed_metric": 10,
+          "open_success": true,
+          "open_metric": 8
+        },
+        {
+          "seed": 1,
+          "closed_success": true,
+          "closed_metric": 9,
+          "open_success": true,
+          "open_metric": 7
+        },
+        {
+          "seed": 2,
+          "closed_success": true,
+          "closed_metric": 10,
+          "open_success": true,
+          "open_metric": 8
+        },
+        {
+          "seed": 3,
+          "closed_success": true,
+          "closed_metric": 10,
+          "open_success": true,
+          "open_metric": 8
+        },
+        {
+          "seed": 4,
+          "closed_success": true,
+          "closed_metric": 7,
+          "open_success": true,
+          "open_metric": 7
+        },
+        {
+          "seed": 5,
+          "closed_success": true,
+          "closed_metric": 10,
+          "open_success": true,
+          "open_metric": 10
+        },
+        {
+          "seed": 6,
+          "closed_success": true,
+          "closed_metric": 10,
+          "open_success": true,
+          "open_metric": 10
+        },
+        {
+          "seed": 7,
+          "closed_success": true,
+          "closed_metric": 9,
+          "open_success": true,
+          "open_metric": 8
+        },
+        {
+          "seed": 8,
+          "closed_success": true,
+          "closed_metric": 9,
+          "open_success": true,
+          "open_metric": 8
+        },
+        {
+          "seed": 9,
+          "closed_success": true,
+          "closed_metric": 10,
+          "open_success": true,
+          "open_metric": 8
+        }
+      ]
+    },
+    "note": "closed-loop = the game's measured-feedback controller; open-loop = the same task with that feedback removed (blind), same seeds. Feedback closed on: eggcrane=contact FORCE, minigolf/bowling=AIM, stacking=visual-servo PLACEMENT. Headline metric is success-rate except bowling (mean pins). Every per-seed open-loop trial is committed in benchmark.json['ablation_trials']."
+  },
+  "ablation_trials": [
+    {
+      "game": "eggcrane",
+      "seed": 0,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.71
+    },
+    {
+      "game": "eggcrane",
+      "seed": 1,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.63
+    },
+    {
+      "game": "eggcrane",
+      "seed": 2,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.71
+    },
+    {
+      "game": "eggcrane",
+      "seed": 3,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.68
+    },
+    {
+      "game": "eggcrane",
+      "seed": 4,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.7
+    },
+    {
+      "game": "eggcrane",
+      "seed": 5,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.65
+    },
+    {
+      "game": "eggcrane",
+      "seed": 6,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.69
+    },
+    {
+      "game": "eggcrane",
+      "seed": 7,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.64
+    },
+    {
+      "game": "eggcrane",
+      "seed": 8,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.57
+    },
+    {
+      "game": "eggcrane",
+      "seed": 9,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.4,
+      "peak_grip_N": 3.69
+    },
+    {
+      "game": "minigolf",
+      "seed": 0,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.593,
+      "dist_to_cup_mm": 48.9
+    },
+    {
+      "game": "minigolf",
+      "seed": 1,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.746,
+      "dist_to_cup_mm": 30.5
+    },
+    {
+      "game": "minigolf",
+      "seed": 2,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.766,
+      "dist_to_cup_mm": 28.1
+    },
+    {
+      "game": "minigolf",
+      "seed": 3,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.756,
+      "dist_to_cup_mm": 29.3
+    },
+    {
+      "game": "minigolf",
+      "seed": 4,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.607,
+      "dist_to_cup_mm": 47.2
+    },
+    {
+      "game": "minigolf",
+      "seed": 5,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "dist_to_cup_mm": 10.1
+    },
+    {
+      "game": "minigolf",
+      "seed": 6,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "dist_to_cup_mm": 20.9
+    },
+    {
+      "game": "minigolf",
+      "seed": 7,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.685,
+      "dist_to_cup_mm": 37.8
+    },
+    {
+      "game": "minigolf",
+      "seed": 8,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "dist_to_cup_mm": 12.9
+    },
+    {
+      "game": "minigolf",
+      "seed": 9,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "dist_to_cup_mm": 10.4
+    },
+    {
+      "game": "stacking",
+      "seed": 0,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.25,
+      "tower_tiers": 1
+    },
+    {
+      "game": "stacking",
+      "seed": 1,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 2,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 3,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 4,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 5,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 6,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 7,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 8,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "tower_tiers": 4
+    },
+    {
+      "game": "stacking",
+      "seed": 9,
+      "mode": "open_loop",
+      "success": false,
+      "score01": 0.5,
+      "tower_tiers": 2
+    },
+    {
+      "game": "bowling",
+      "seed": 0,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.8,
+      "pins_down": 8
+    },
+    {
+      "game": "bowling",
+      "seed": 1,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.7,
+      "pins_down": 7
+    },
+    {
+      "game": "bowling",
+      "seed": 2,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.8,
+      "pins_down": 8
+    },
+    {
+      "game": "bowling",
+      "seed": 3,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.8,
+      "pins_down": 8
+    },
+    {
+      "game": "bowling",
+      "seed": 4,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.7,
+      "pins_down": 7
+    },
+    {
+      "game": "bowling",
+      "seed": 5,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "pins_down": 10
+    },
+    {
+      "game": "bowling",
+      "seed": 6,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 1.0,
+      "pins_down": 10
+    },
+    {
+      "game": "bowling",
+      "seed": 7,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.8,
+      "pins_down": 8
+    },
+    {
+      "game": "bowling",
+      "seed": 8,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.8,
+      "pins_down": 8
+    },
+    {
+      "game": "bowling",
+      "seed": 9,
+      "mode": "open_loop",
+      "success": true,
+      "score01": 0.8,
+      "pins_down": 8
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "project": "RoboPlay Arcade",
+  "uuid": "ef1f045d-03ae-4a86-bcc6-be32560cf7ce",
+  "mujoco_version": "3.9.0",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "games": [
+    "dominoes",
+    "bowling",
+    "minigolf",
+    "stacking",
+    "eggcrane"
+  ],
+  "sha256": {
+    "panda.xml": "c5a92e6ff47e7282ea303ffe13530ffe150248a22bb4b349a9369881e52facf0",
+    "benchmark.json": "95638e8e9fee3effb24a3809a50ecfa06a3392f207bd5e020893561b6aa2ce1f"
+  },
+  "mujoco_footprint": {
+    "note": "sensor-modality breadth across five distinct scenes (not a raw-size claim)",
+    "sensor_modalities": [
+      "per-fingertip touch (x2)",
+      "wrist 6-axis force/torque",
+      "mj_contactForce grasp read-out",
+      "mj_objectVelocity"
+    ],
+    "api_surface": [
+      "MjSpec programmatic model build",
+      "mj_jacSite damped-least-squares IK",
+      "xfrc_applied disturbance",
+      "offscreen Renderer video"
+    ],
+    "control_modalities": [
+      "scripted autonomy",
+      "closed-loop force/visual/aim servo",
+      "(state,action) data collection (run.py --collect)"
+    ],
+    "per_game_model": {
+      "dominoes": {
+        "nq": 72,
+        "nv": 63,
+        "nu": 8,
+        "nsensor": 4,
+        "ngeom": 95,
+        "nbody": 21,
+        "sensors": [
+          "touch_l",
+          "touch_r",
+          "wrist_force",
+          "wrist_torque"
+        ]
+      },
+      "bowling": {
+        "nq": 86,
+        "nv": 75,
+        "nu": 8,
+        "nsensor": 4,
+        "ngeom": 97,
+        "nbody": 23,
+        "sensors": [
+          "touch_l",
+          "touch_r",
+          "wrist_force",
+          "wrist_torque"
+        ]
+      },
+      "minigolf": {
+        "nq": 16,
+        "nv": 15,
+        "nu": 8,
+        "nsensor": 4,
+        "ngeom": 90,
+        "nbody": 13,
+        "sensors": [
+          "touch_l",
+          "touch_r",
+          "wrist_force",
+          "wrist_torque"
+        ]
+      },
+      "stacking": {
+        "nq": 37,
+        "nv": 33,
+        "nu": 8,
+        "nsensor": 4,
+        "ngeom": 90,
+        "nbody": 16,
+        "sensors": [
+          "touch_l",
+          "touch_r",
+          "wrist_force",
+          "wrist_torque"
+        ]
+      },
+      "eggcrane": {
+        "nq": 16,
+        "nv": 15,
+        "nu": 8,
+        "nsensor": 4,
+        "ngeom": 88,
+        "nbody": 13,
+        "sensors": [
+          "touch_l",
+          "touch_r",
+          "wrist_force",
+          "wrist_torque"
+        ]
+      }
+    }
+  },
+  "honesty_audit": {
+    "prop_state_writes_in_play_or_robot": 0,
+    "offending_lines": [],
+    "state_channels_written_by_games": [
+      "ctrl (actuators)",
+      "xfrc_applied (disturbance wrench)"
+    ]
+  },
+  "artefacts": [
+    "benchmark.csv",
+    "benchmark.json",
+    "crush_vs_save.gif",
+    "crush_vs_save.png",
+    "demo.gif",
+    "demo.mp4",
+    "dr_robustness.png",
+    "evidence",
+    "fragile_plot.png",
+    "gameplay.png",
+    "report_card.png",
+    "robustness.json",
+    "scoreboard.png",
+    "stroke_calibration.json",
+    "stroke_calibration.png",
+    "tracking_plot.png",
+    "trajectories"
+  ]
+}
