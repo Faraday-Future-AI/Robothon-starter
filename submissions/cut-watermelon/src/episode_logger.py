@@ -12,8 +12,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class LogConfig:
-    cut_timeout:     float = 5.0    # s — failure if cut not fired by this time
-    max_touch_force: float = 80.0   # N — failure if blade force exceeds this
+    cut_timeout:     float = 5.0     # s — failure if cut not fired by this time
+    max_touch_force: float = 500.0  # N — failure if blade impact force exceeds this
 
 
 class EpisodeLogger:

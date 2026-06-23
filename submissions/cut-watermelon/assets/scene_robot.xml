@@ -373,30 +373,129 @@
                             Each capsule straddles y=0 (handle centre) so both sides of
                             the grip are filled with skin geometry.
                         -->
-                        <!-- Palm pad: thin box fills the palm between knuckle bases -->
+                        <!-- Palm pad: static, no DOF -->
                         <geom name="f_palm" type="box" size="0.022 0.005 0.019"
                               pos="0 0.028 0"
                               material="skin_mat" mass="0" contype="0" conaffinity="0"/>
-                        <!-- Index: lateral side, closest to guard -->
-                        <geom name="f_index"  type="capsule" size="0.0065 0.022"
-                              pos=" 0.016  0.018 -0.015" euler="-1.45 0  0.28"
-                              material="skin_mat" mass="0" contype="0" conaffinity="0"/>
-                        <!-- Middle: longest, centred -->
-                        <geom name="f_middle" type="capsule" size="0.0070 0.025"
-                              pos=" 0.004  0.022 -0.007" euler="-1.50 0  0.05"
-                              material="skin_mat" mass="0" contype="0" conaffinity="0"/>
-                        <!-- Ring -->
-                        <geom name="f_ring"   type="capsule" size="0.0065 0.022"
-                              pos="-0.009  0.020 -0.002" euler="-1.48 0 -0.12"
-                              material="skin_mat" mass="0" contype="0" conaffinity="0"/>
-                        <!-- Pinky: smallest, medial end -->
-                        <geom name="f_pinky"  type="capsule" size="0.0055 0.018"
-                              pos="-0.021  0.015  0.007" euler="-1.42 0 -0.28"
-                              material="skin_mat" mass="0" contype="0" conaffinity="0"/>
-                        <!-- Thumb: opposing grip on −y side; tip crosses handle centre -->
-                        <geom name="f_thumb"  type="capsule" size="0.0090 0.025"
-                              pos=" 0.010 -0.020  0.000" euler=" 1.48 0  0.20"
-                              material="skin_mat" mass="0" contype="0" conaffinity="0"/>
+
+                        <!--
+                          Active fingers — 3 hinge DOF each (MCP + PIP + DIP joints).
+                          Prox body at knuckle (y=0), mid at tip of prox phalanx,
+                          dist at tip of mid phalanx.
+                          axis="1 0 0": 0 = gripped, positive = open (4 fingers);
+                                        0 = gripped, negative = open (thumb).
+                          MCP range ~1.0 rad; PIP range ~0.6–0.7 rad; DIP range ~0.4–0.5 rad.
+                        -->
+                        <!-- Index: 3-joint (MCP + PIP + DIP) -->
+                        <body name="finger_index_prox" pos="0.016 0 -0.015">
+                          <joint name="j_mcp_index" type="hinge" axis="1 0 0"
+                                 range="0 1.0" damping="0.04" armature="0.0004" frictionloss="0"/>
+                          <geom name="f_index_prox" type="capsule" size="0.0065 0.012"
+                                pos="0 0.010 0" euler="-1.45 0 0.28"
+                                material="skin_mat" mass="0.003" contype="0" conaffinity="0"/>
+                          <body name="finger_index_mid" pos="0 0.020 0">
+                            <joint name="j_pip_index" type="hinge" axis="1 0 0"
+                                   range="0 0.7" damping="0.03" armature="0.0003" frictionloss="0"/>
+                            <geom name="f_index_mid" type="capsule" size="0.0050 0.007"
+                                  pos="0 0.006 0" euler="-1.45 0 0.28"
+                                  material="skin_mat" mass="0.002" contype="0" conaffinity="0"/>
+                            <body name="finger_index_dist" pos="0 0.012 0">
+                              <joint name="j_dip_index" type="hinge" axis="1 0 0"
+                                     range="0 0.5" damping="0.05" armature="0.001" frictionloss="0"/>
+                              <geom name="f_index_dist" type="capsule" size="0.0045 0.005"
+                                    pos="0 0.004 0" euler="-1.45 0 0.28"
+                                    material="skin_mat" mass="0.001" contype="0" conaffinity="0"/>
+                            </body>
+                          </body>
+                        </body>
+                        <!-- Middle: 3-joint (MCP + PIP + DIP) -->
+                        <body name="finger_middle_prox" pos="0.004 0 -0.007">
+                          <joint name="j_mcp_middle" type="hinge" axis="1 0 0"
+                                 range="0 1.0" damping="0.04" armature="0.0004" frictionloss="0"/>
+                          <geom name="f_middle_prox" type="capsule" size="0.0070 0.013"
+                                pos="0 0.012 0" euler="-1.50 0 0.05"
+                                material="skin_mat" mass="0.004" contype="0" conaffinity="0"/>
+                          <body name="finger_middle_mid" pos="0 0.024 0">
+                            <joint name="j_pip_middle" type="hinge" axis="1 0 0"
+                                   range="0 0.7" damping="0.03" armature="0.0003" frictionloss="0"/>
+                            <geom name="f_middle_mid" type="capsule" size="0.0055 0.009"
+                                  pos="0 0.008 0" euler="-1.50 0 0.05"
+                                  material="skin_mat" mass="0.003" contype="0" conaffinity="0"/>
+                            <body name="finger_middle_dist" pos="0 0.016 0">
+                              <joint name="j_dip_middle" type="hinge" axis="1 0 0"
+                                     range="0 0.5" damping="0.05" armature="0.001" frictionloss="0"/>
+                              <geom name="f_middle_dist" type="capsule" size="0.0050 0.006"
+                                    pos="0 0.005 0" euler="-1.50 0 0.05"
+                                    material="skin_mat" mass="0.001" contype="0" conaffinity="0"/>
+                            </body>
+                          </body>
+                        </body>
+                        <!-- Ring: 3-joint (MCP + PIP + DIP) -->
+                        <body name="finger_ring_prox" pos="-0.009 0 -0.002">
+                          <joint name="j_mcp_ring" type="hinge" axis="1 0 0"
+                                 range="0 1.0" damping="0.04" armature="0.0004" frictionloss="0"/>
+                          <geom name="f_ring_prox" type="capsule" size="0.0065 0.012"
+                                pos="0 0.010 0" euler="-1.48 0 -0.12"
+                                material="skin_mat" mass="0.003" contype="0" conaffinity="0"/>
+                          <body name="finger_ring_mid" pos="0 0.020 0">
+                            <joint name="j_pip_ring" type="hinge" axis="1 0 0"
+                                   range="0 0.7" damping="0.03" armature="0.0003" frictionloss="0"/>
+                            <geom name="f_ring_mid" type="capsule" size="0.0050 0.007"
+                                  pos="0 0.006 0" euler="-1.48 0 -0.12"
+                                  material="skin_mat" mass="0.002" contype="0" conaffinity="0"/>
+                            <body name="finger_ring_dist" pos="0 0.012 0">
+                              <joint name="j_dip_ring" type="hinge" axis="1 0 0"
+                                     range="0 0.5" damping="0.05" armature="0.001" frictionloss="0"/>
+                              <geom name="f_ring_dist" type="capsule" size="0.0045 0.005"
+                                    pos="0 0.004 0" euler="-1.48 0 -0.12"
+                                    material="skin_mat" mass="0.001" contype="0" conaffinity="0"/>
+                            </body>
+                          </body>
+                        </body>
+                        <!-- Pinky: 3-joint (MCP + PIP + DIP) -->
+                        <body name="finger_pinky_prox" pos="-0.021 0 0.007">
+                          <joint name="j_mcp_pinky" type="hinge" axis="1 0 0"
+                                 range="0 1.0" damping="0.04" armature="0.0004" frictionloss="0"/>
+                          <geom name="f_pinky_prox" type="capsule" size="0.0055 0.010"
+                                pos="0 0.008 0" euler="-1.42 0 -0.28"
+                                material="skin_mat" mass="0.002" contype="0" conaffinity="0"/>
+                          <body name="finger_pinky_mid" pos="0 0.016 0">
+                            <joint name="j_pip_pinky" type="hinge" axis="1 0 0"
+                                   range="0 0.6" damping="0.02" armature="0.0002" frictionloss="0"/>
+                            <geom name="f_pinky_mid" type="capsule" size="0.0040 0.006"
+                                  pos="0 0.005 0" euler="-1.42 0 -0.28"
+                                  material="skin_mat" mass="0.001" contype="0" conaffinity="0"/>
+                            <body name="finger_pinky_dist" pos="0 0.010 0">
+                              <joint name="j_dip_pinky" type="hinge" axis="1 0 0"
+                                     range="0 0.4" damping="0.04" armature="0.0008" frictionloss="0"/>
+                              <geom name="f_pinky_dist" type="capsule" size="0.0035 0.004"
+                                    pos="0 0.003 0" euler="-1.42 0 -0.28"
+                                    material="skin_mat" mass="0.001" contype="0" conaffinity="0"/>
+                            </body>
+                          </body>
+                        </body>
+                        <!-- Thumb: 3-joint (MCP + IP + DIP), opposing side (-Y) -->
+                        <body name="finger_thumb_prox" pos="0.010 0 0.000">
+                          <joint name="j_mcp_thumb" type="hinge" axis="1 0 0"
+                                 range="-1.0 0" damping="0.05" armature="0.0005" frictionloss="0"/>
+                          <geom name="f_thumb_prox" type="capsule" size="0.0085 0.013"
+                                pos="0 -0.012 0" euler="1.48 0 0.20"
+                                material="skin_mat" mass="0.004" contype="0" conaffinity="0"/>
+                          <body name="finger_thumb_mid" pos="0 -0.024 0">
+                            <joint name="j_ip_thumb" type="hinge" axis="1 0 0"
+                                   range="-0.7 0" damping="0.04" armature="0.0004" frictionloss="0"/>
+                            <geom name="f_thumb_mid" type="capsule" size="0.0065 0.009"
+                                  pos="0 -0.008 0" euler="1.48 0 0.20"
+                                  material="skin_mat" mass="0.003" contype="0" conaffinity="0"/>
+                            <body name="finger_thumb_dist" pos="0 -0.016 0">
+                              <joint name="j_dip_thumb" type="hinge" axis="1 0 0"
+                                     range="-0.5 0" damping="0.05" armature="0.001" frictionloss="0"/>
+                              <geom name="f_thumb_dist" type="capsule" size="0.0055 0.006"
+                                    pos="0 -0.005 0" euler="1.48 0 0.20"
+                                    material="skin_mat" mass="0.002" contype="0" conaffinity="0"/>
+                            </body>
+                          </body>
+                        </body>
 
                         <!-- knife_body: handle grip mid-point at grasp_frame origin.
                              pos z=+0.0625 shifts knife so grip centre (z=−0.0625 in knife)
@@ -565,6 +664,97 @@
             pos="-0.063  0.008 -0.030" euler="0  0.25 -0.40" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
     </body>
 
+    <!-- Quarter A — second cut, separates +Y -->
+    <!--
+      Face 1 (+X) uses identical positions to the left-half face (0.050–0.061) so the
+      outermost layers protrude past the dome edge and are visible, exactly as the half is.
+      Face 2 (-Y) mirrors that geometry in the Y axis — the 2nd-cut surface.
+    -->
+    <body name="wm_quarter_A" pos="0.01 -0.30 -5.0">
+      <freejoint name="wm_qA_free"/>
+      <geom name="wm_qA_col" type="sphere" size="0.065"
+            mass="0.38" friction="0.90 0.08 0.03"
+            solref="0.04 1.4" solimp="0.8 0.95 0.001 0.5 2"
+            rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_skin" type="ellipsoid" size="0.060 0.090 0.090"
+            material="wm_skin_mat" rgba="1 1 1 0" mass="0" contype="0" conaffinity="0"/>
+      <!-- Face 1: +X, same layer positions as left half -->
+      <geom name="wm_qA_face1_green" type="cylinder" size="0.090 0.003"
+            pos="0.050 0 0" euler="0 1.5708 0"
+            rgba="0.10 0.42 0.08 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_face1_pith" type="cylinder" size="0.083 0.004"
+            pos="0.053 0 0" euler="0 1.5708 0"
+            rgba="0.94 0.91 0.82 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_face1_flesh" type="cylinder" size="0.070 0.006"
+            pos="0.057 0 0" euler="0 1.5708 0"
+            rgba="0.88 0.10 0.10 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_face1_core" type="cylinder" size="0.033 0.004"
+            pos="0.061 0 0" euler="0 1.5708 0"
+            rgba="0.96 0.44 0.34 0" mass="0" contype="0" conaffinity="0"/>
+      <!-- Face 2: -Y, mirrors face 1 in Y direction (2nd cut surface facing Quarter B) -->
+      <geom name="wm_qA_face2_green" type="cylinder" size="0.090 0.003"
+            pos="0 -0.050 0" euler="1.5708 0 0"
+            rgba="0.10 0.42 0.08 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_face2_pith" type="cylinder" size="0.083 0.004"
+            pos="0 -0.053 0" euler="1.5708 0 0"
+            rgba="0.94 0.91 0.82 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_face2_flesh" type="cylinder" size="0.070 0.006"
+            pos="0 -0.057 0" euler="1.5708 0 0"
+            rgba="0.88 0.10 0.10 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_face2_core" type="cylinder" size="0.033 0.004"
+            pos="0 -0.061 0" euler="1.5708 0 0"
+            rgba="0.96 0.44 0.34 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_seed1" type="ellipsoid" size="0.003 0.011 0.006"
+            pos="0.063  0.028  0.038" euler="0  0.30  0.80" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_seed2" type="ellipsoid" size="0.003 0.010 0.006"
+            pos="0.063 -0.032  0.025" euler="0 -0.25 -0.60" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qA_seed3" type="ellipsoid" size="0.003 0.011 0.006"
+            pos="0.063  0.048 -0.018" euler="0  0.20 -0.50" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Quarter B — second cut, separates -Y -->
+    <body name="wm_quarter_B" pos="0.15 -0.30 -5.0">
+      <freejoint name="wm_qB_free"/>
+      <geom name="wm_qB_col" type="sphere" size="0.065"
+            mass="0.38" friction="0.90 0.08 0.03"
+            solref="0.04 1.4" solimp="0.8 0.95 0.001 0.5 2"
+            rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_skin" type="ellipsoid" size="0.060 0.090 0.090"
+            material="wm_skin_mat" rgba="1 1 1 0" mass="0" contype="0" conaffinity="0"/>
+      <!-- Face 1: +X, identical to Quarter A -->
+      <geom name="wm_qB_face1_green" type="cylinder" size="0.090 0.003"
+            pos="0.050 0 0" euler="0 1.5708 0"
+            rgba="0.10 0.42 0.08 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_face1_pith" type="cylinder" size="0.083 0.004"
+            pos="0.053 0 0" euler="0 1.5708 0"
+            rgba="0.94 0.91 0.82 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_face1_flesh" type="cylinder" size="0.070 0.006"
+            pos="0.057 0 0" euler="0 1.5708 0"
+            rgba="0.88 0.10 0.10 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_face1_core" type="cylinder" size="0.033 0.004"
+            pos="0.061 0 0" euler="0 1.5708 0"
+            rgba="0.96 0.44 0.34 0" mass="0" contype="0" conaffinity="0"/>
+      <!-- Face 2: +Y, facing Quarter A (2nd cut surface) -->
+      <geom name="wm_qB_face2_green" type="cylinder" size="0.090 0.003"
+            pos="0 0.050 0" euler="1.5708 0 0"
+            rgba="0.10 0.42 0.08 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_face2_pith" type="cylinder" size="0.083 0.004"
+            pos="0 0.053 0" euler="1.5708 0 0"
+            rgba="0.94 0.91 0.82 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_face2_flesh" type="cylinder" size="0.070 0.006"
+            pos="0 0.057 0" euler="1.5708 0 0"
+            rgba="0.88 0.10 0.10 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_face2_core" type="cylinder" size="0.033 0.004"
+            pos="0 0.061 0" euler="1.5708 0 0"
+            rgba="0.96 0.44 0.34 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_seed1" type="ellipsoid" size="0.003 0.011 0.006"
+            pos="0.063  0.028  0.038" euler="0  0.30  0.80" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_seed2" type="ellipsoid" size="0.003 0.010 0.006"
+            pos="0.063 -0.032  0.025" euler="0 -0.25 -0.60" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
+      <geom name="wm_qB_seed3" type="ellipsoid" size="0.003 0.011 0.006"
+            pos="0.063  0.048 -0.018" euler="0  0.20 -0.50" rgba="0.10 0.06 0.03 0" mass="0" contype="0" conaffinity="0"/>
+    </body>
+
   </worldbody>
 
   <!-- ═══════════════════════════════════════════════════════════════════
@@ -577,6 +767,8 @@
     <weld name="wm_weld"     body1="world" body2="watermelon"/>
     <weld name="wm_L_weld"   body1="world" body2="wm_half_L"/>
     <weld name="wm_R_weld"   body1="world" body2="wm_half_R"/>
+    <weld name="wm_qA_weld"  body1="world" body2="wm_quarter_A"/>
+    <weld name="wm_qB_weld"  body1="world" body2="wm_quarter_B"/>
   </equality>
 
   <sensor>
@@ -630,6 +822,37 @@
               kp="200" kv="15" ctrllimited="true" ctrlrange="-2.3556 0"/>
     <position name="act_lw"  joint="left_wrist_yaw_joint"
               kp="100" kv="8"  ctrllimited="true" ctrlrange="-2.556 2.556"/>
+    <!-- Right-hand fingers: ctrl[15..29]  (0=gripped; MCP=base, PIP=mid, DIP=distal joint) -->
+    <position name="act_mcp_index"  joint="j_mcp_index"  kp="3.0" kv="0.30"
+              ctrllimited="true" ctrlrange="0    1.0"/>
+    <position name="act_pip_index"  joint="j_pip_index"  kp="2.0" kv="0.20"
+              ctrllimited="true" ctrlrange="0    0.7"/>
+    <position name="act_dip_index"  joint="j_dip_index"  kp="1.5" kv="0.40"
+              ctrllimited="true" ctrlrange="0    0.5"/>
+    <position name="act_mcp_middle" joint="j_mcp_middle" kp="3.0" kv="0.30"
+              ctrllimited="true" ctrlrange="0    1.0"/>
+    <position name="act_pip_middle" joint="j_pip_middle" kp="2.0" kv="0.20"
+              ctrllimited="true" ctrlrange="0    0.7"/>
+    <position name="act_dip_middle" joint="j_dip_middle" kp="1.5" kv="0.40"
+              ctrllimited="true" ctrlrange="0    0.5"/>
+    <position name="act_mcp_ring"   joint="j_mcp_ring"   kp="3.0" kv="0.30"
+              ctrllimited="true" ctrlrange="0    1.0"/>
+    <position name="act_pip_ring"   joint="j_pip_ring"   kp="2.0" kv="0.20"
+              ctrllimited="true" ctrlrange="0    0.7"/>
+    <position name="act_dip_ring"   joint="j_dip_ring"   kp="1.5" kv="0.40"
+              ctrllimited="true" ctrlrange="0    0.5"/>
+    <position name="act_mcp_pinky"  joint="j_mcp_pinky"  kp="2.5" kv="0.25"
+              ctrllimited="true" ctrlrange="0    1.0"/>
+    <position name="act_pip_pinky"  joint="j_pip_pinky"  kp="1.5" kv="0.15"
+              ctrllimited="true" ctrlrange="0    0.6"/>
+    <position name="act_dip_pinky"  joint="j_dip_pinky"  kp="1.2" kv="0.30"
+              ctrllimited="true" ctrlrange="0    0.4"/>
+    <position name="act_mcp_thumb"  joint="j_mcp_thumb"  kp="3.5" kv="0.35"
+              ctrllimited="true" ctrlrange="-1.0 0"/>
+    <position name="act_ip_thumb"   joint="j_ip_thumb"   kp="2.5" kv="0.25"
+              ctrllimited="true" ctrlrange="-0.7 0"/>
+    <position name="act_dip_thumb"  joint="j_dip_thumb"  kp="1.5" kv="0.40"
+              ctrllimited="true" ctrlrange="-0.5 0"/>
   </actuator>
 
   <!--
@@ -650,6 +873,24 @@
     Knife tip at this pose: world (~0.25, -0.22, 0.82) → well above watermelon
     Knife tip at STRIKE (sp=0.35, el=-0.1): world (~0.0, -0.28, 0.60) → below wm
   -->
+  <!--
+    qpos layout (70 values with 15 finger joints — MCP+PIP+DIP interleaved depth-first):
+      [0:7]   pelvis freejoint
+      [7:13]  left  leg 6 joints
+      [13:19] right leg 6 joints
+      [19:22] waist 3 joints
+      [22:24] head  2 joints
+      [24:29] left  arm 5 joints
+      [29:34] right arm 5 joints
+      [34] j_mcp_index   [35] j_pip_index   [36] j_dip_index
+      [37] j_mcp_middle  [38] j_pip_middle  [39] j_dip_middle
+      [40] j_mcp_ring    [41] j_pip_ring    [42] j_dip_ring
+      [43] j_mcp_pinky   [44] j_pip_pinky   [45] j_dip_pinky
+      [46] j_mcp_thumb   [47] j_ip_thumb    [48] j_dip_thumb
+      [49:56] watermelon freejoint
+      [56:63] wm_half_L freejoint
+      [63:70] wm_half_R freejoint
+  -->
   <keyframe>
     <key name="home"
          qpos="0 0 0.68  1 0 0 0
@@ -659,9 +900,12 @@
                0 0
                0 0 0 0 0
                -1.2 0 0 -1.0 0
+               0.9 0.5 0.3  0.9 0.5 0.3  0.9 0.5 0.3  0.9 0.4 0.2  -0.9 -0.5 -0.3
                0.44 -0.30 0.64  1 0 0 0
                0.01 -0.30 100.0  1 0 0 0
-               0.15 -0.30 100.0  1 0 0 0"/>
+               0.15 -0.30 100.0  1 0 0 0
+               0.01 -0.30 -5.0   1 0 0 0
+               0.15 -0.30 -5.0   1 0 0 0"/>
   </keyframe>
 
 </mujoco>
