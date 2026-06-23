@@ -12,7 +12,7 @@ import mujoco
 import numpy as np
 
 
-EXPECTED_UUID = "a7f8714d-dc6e-4da1-8adb-aa2cd4f21456"
+EXPECTED_UUID = "6ac73abc-62a5-40fc-8033-01fb9ee6b4a1"
 SUCCESS_GATES = (
     "thermal_scan_correct",
     "approach_hot_cell",

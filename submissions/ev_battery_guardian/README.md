@@ -10,7 +10,7 @@ success is asserted from a timer.
 
 | | |
 |---|---|
-| Registration UUID | `a7f8714d-dc6e-4da1-8adb-aa2cd4f21456` |
+| Registration UUID | `6ac73abc-62a5-40fc-8033-01fb9ee6b4a1` |
 | Robot platform | 3-axis Cartesian gantry + parallel 2-finger gripper + push nub (primitive MJCF geoms only) |
 | Render | 1280Ã—720 MP4 with a live physical-evidence HUD |
 | Determinism | fully seeded; `--seed 42` reproduces the demo bit-for-bit |

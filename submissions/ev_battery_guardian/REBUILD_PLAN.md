@@ -2,7 +2,7 @@
 
 **Project:** EV-Battery Guardian â€” Closed-Loop Thermal Triage & Connector Repair
 **Platform:** MuJoCo (Robothon 2026), Cartesian gantry service robot, primitive geoms only
-**Contest UUID:** `a7f8714d-dc6e-4da1-8adb-aa2cd4f21456`
+**Contest UUID:** `6ac73abc-62a5-40fc-8033-01fb9ee6b4a1`
 **Goal:** A clean, judge-friendly submission whose demo video clearly communicates:
 thermal scan â†’ hot cell detection â†’ contact-gated grasp â†’ force-limited lift â†’ quarantine placement â†’ service latch opening â†’ connector insertion â†’ self-test â†’ task success.
 
@@ -210,7 +210,7 @@ Run from the submission dir; exits non-zero with a clear message on any failure.
 
 1. All required source/doc files exist.
 2. `requirements.txt` lists `mujoco, numpy, imageio[ffmpeg]`, **and** `pillow` if `render_video.py` imports PIL.
-3. `registration.json` UUID == `a7f8714d-dc6e-4da1-8adb-aa2cd4f21456` and `project_name` present.
+3. `registration.json` UUID == `6ac73abc-62a5-40fc-8033-01fb9ee6b4a1` and `project_name` present.
 4. `mujoco.MjModel.from_xml_path("models/scene.xml")` loads.
 5. **Name-contract check:** `mj_name2id != -1` for every joint / actuator / body / geom / site / sensor / equality / camera the modules index (collect all misses into one message).
 6. **Kinematic sanity:** at home qpos, assert finger-tip world z â‰ˆ **0.22** (and `attachment_site` â‰ˆ 0.34) within 0.01 â€” **NOT 0.50**; print the measured value.
