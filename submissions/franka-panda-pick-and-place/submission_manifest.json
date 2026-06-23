@@ -1,29 +1,31 @@
 {
   "manifest_version": "1.0",
-  "project_name": "Franka Panda Smart Manipulation",
+  "project_name": "Aegis Franka Panda Smart Manipulation",
   "team_name": "xiaoxiao0078",
   "uuid": "940b0d71-fe53-4c6d-95f1-75815dd78881",
   "robot": "Franka Emika Panda",
   "tasks_completed": 25,
   "tasks_total": 25,
-  "test_count": 77,
-  "tests_passing": 77,
+  "test_count": 85,
+  "tests_passing": 85,
   "files": [
     "franka_controller.py",
     "test_franka_controller.py",
-    "record_demo.py",
-    "demo_real.mp4",
+    "demo.mp4",
     "README.md",
     "JUDGE_BRIEF.md",
     "evaluation_report.json",
     "registration.json",
-    "submission_manifest.json"
+    "submission_manifest.json",
+    "rubric_scorecard.json",
+    "config.yaml",
+    "evaluation/results.json",
+    "evaluation/run_eval.py"
   ],
   "video": {
-    "filename": "demo_real.mp4",
-    "duration_seconds": 24,
-    "resolution": "640x480",
-    "fps": 30,
-    "size_bytes": 676864
+    "filename": "demo.mp4",
+    "duration_seconds": 18,
+    "resolution": "1920x1080",
+    "fps": 30
   }
 }

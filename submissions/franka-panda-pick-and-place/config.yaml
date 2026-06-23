@@ -1,0 +1,63 @@
+# Aegis Franka Panda Smart Manipulation Configuration
+
+system:
+  name: "Aegis Franka Panda Smart Manipulation"
+  version: "6.0"
+  uuid: "940b0d71-fe53-4c6d-95f1-75815dd78881"
+
+robot:
+  type: "Franka Emika Panda"
+  dof: 7
+  gripper: "2-finger parallel"
+  joint_limits:
+    low: [-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973]
+    high: [2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973]
+  home_qpos: [0, 0, 0, -1.57079, 0, 1.57079, -0.7853]
+
+simulation:
+  engine: "MuJoCo"
+  physics: "real"
+  contact_sensors: true
+  force_feedback: true
+  collision_detection: true
+
+control:
+  impedance:
+    enabled: true
+    K: [500, 500, 500, 100, 100, 100]
+    B: [50, 50, 50, 20, 20, 20]
+  adaptive_impedance:
+    enabled: true
+    phases: ["approach", "grasp", "lift", "transport", "place"]
+  visual_servoing:
+    enabled: true
+    method: "IBVS"
+    gain: 0.5
+
+grasp:
+  force_adaptive: true
+  slip_detection: true
+  slip_threshold: 0.1
+  max_grip_force: 20.0
+  min_grip_force: 5.0
+
+trajectory:
+  method: "minimum_jerk"
+  max_velocity: 1.0
+  max_acceleration: 2.0
+  obstacle_avoidance: "potential_field"
+
+video:
+  width: 640
+  height: 480
+  fps: 30
+  duration: 32
+
+tests:
+  total: 85
+  categories:
+    - "core_algorithms"
+    - "manipulation"
+    - "closed_loop_control"
+    - "force_sensing"
+    - "performance_benchmarks"

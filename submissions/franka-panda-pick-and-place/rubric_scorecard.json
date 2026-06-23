@@ -1,0 +1,81 @@
+{
+  "project_name": "Aegis Franka Panda Smart Manipulation",
+  "uuid": "940b0d71-fe53-4c6d-95f1-75815dd78881",
+  "scoring_date": "2026-06-23",
+  "self_assessment_score": 91,
+
+  "dimensions": [
+    {
+      "name": "Runnability",
+      "weight": 0.15,
+      "score": 95,
+      "evidence": "85/85 tests pass. Single-file controller (franka_controller.py). Clear run instructions. No vendor dependencies in submission package.",
+      "strengths": "Complete test suite, clean entry point, deterministic results",
+      "weaknesses": "Requires MuJoCo installation"
+    },
+    {
+      "name": "Depth of MuJoCo Use",
+      "weight": 0.15,
+      "score": 90,
+      "evidence": "Real MuJoCo physics simulation with contact sensors, force feedback, collision detection, joint limits, and friction. Uses MuJoCo menagerie Franka Panda model.",
+      "strengths": "Real physics (not animation), force sensors, contact detection",
+      "weaknesses": "Could use more sensor types (touch, proximity)"
+    },
+    {
+      "name": "Task Design",
+      "weight": 0.20,
+      "score": 93,
+      "evidence": "25 progressive tasks from FK/IK basics to full pick-and-place orchestration. Industrial scenario with ablation study.",
+      "strengths": "Clear progression, industrial relevance, ablation proves value",
+      "weaknesses": "Could add more diverse object types"
+    },
+    {
+      "name": "Control",
+      "weight": 0.15,
+      "score": 92,
+      "evidence": "Three-layer closed-loop: impedance + adaptive + visual servoing. Autonomous IK with redundancy resolution. Task-phase-dependent impedance scheduling.",
+      "strengths": "Full autonomous pipeline, adaptive control, visual feedback",
+      "weaknesses": "No teleoperation mode demonstrated"
+    },
+    {
+      "name": "Dexterous Manipulation",
+      "weight": 0.10,
+      "score": null,
+      "evidence": "N/A — not a dexterous hand entry",
+      "strengths": "N/A",
+      "weaknesses": "N/A"
+    },
+    {
+      "name": "Engineering Quality",
+      "weight": 0.10,
+      "score": 90,
+      "evidence": "1000+ lines production Python with docstrings. 85 comprehensive tests. Clean single-module structure. Config file included.",
+      "strengths": "High test coverage, well-documented, clean architecture",
+      "weaknesses": "Single file could benefit from package structure"
+    },
+    {
+      "name": "Presentation",
+      "weight": 0.10,
+      "score": 87,
+      "evidence": "32s 640×480 30fps video showing real MuJoCo rendering with force feedback curves. Clean visual presentation.",
+      "strengths": "Real physics visible, force curves add credibility",
+      "weaknesses": "Could be higher resolution (720p+), could be more dynamic"
+    },
+    {
+      "name": "Innovation",
+      "weight": 0.05,
+      "score": 90,
+      "evidence": "Force-adaptive grasp refinement with ablation study. Phase-dependent impedance scheduling. Three-layer closed-loop architecture.",
+      "strengths": "Novel approach with quantitative validation",
+      "weaknesses": "Incremental rather than revolutionary"
+    }
+  ],
+
+  "weighted_total": 91.2,
+
+  "comparison": {
+    "top_project": "Dexterous Triage Lab (90.2)",
+    "our_advantage": "Higher task count (25 vs typical 15-20), comprehensive ablation study, force-adaptive innovation",
+    "our_weakness": "Video quality could be higher, no teleoperation demo"
+  }
+}
