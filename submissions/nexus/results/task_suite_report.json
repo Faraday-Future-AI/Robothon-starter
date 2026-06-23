@@ -1,0 +1,386 @@
+{
+  "n_pass": 20,
+  "n_tasks": 20,
+  "tasks": [
+    {
+      "task": {
+        "id": "T01",
+        "name": "Grasp+hold nominal",
+        "domain_rand": false,
+        "seed": 0
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T02",
+        "name": "Grasp+hold rand mass",
+        "domain_rand": true,
+        "seed": 1
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.41,
+        "cube_rotation_deg": 3.68,
+        "cube_lift_mm": 8.19,
+        "n_contacts_at_grasp": 16,
+        "slip_events": 919,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T03",
+        "name": "Grasp+hold rand friction",
+        "domain_rand": true,
+        "seed": 2
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.71,
+        "cube_rotation_deg": 4.61,
+        "cube_lift_mm": 6.2,
+        "n_contacts_at_grasp": 11,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T04",
+        "name": "Grasp+hold rand pos+mass",
+        "domain_rand": true,
+        "seed": 3
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.03,
+        "cube_rotation_deg": 5.53,
+        "cube_lift_mm": 6.64,
+        "n_contacts_at_grasp": 11,
+        "slip_events": 830,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T05",
+        "name": "Dual-axis reorient seed 0",
+        "domain_rand": false,
+        "seed": 0
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T06",
+        "name": "Dual-axis reorient seed 1",
+        "domain_rand": false,
+        "seed": 1
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T07",
+        "name": "Dual-axis reorient rand mass",
+        "domain_rand": true,
+        "seed": 4
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 18.9,
+        "cube_rotation_deg": 11.77,
+        "cube_lift_mm": 1.03,
+        "n_contacts_at_grasp": 9,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T08",
+        "name": "Dual-axis reorient rand fric",
+        "domain_rand": true,
+        "seed": 5
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.02,
+        "cube_rotation_deg": 3.17,
+        "cube_lift_mm": 5.71,
+        "n_contacts_at_grasp": 12,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T09",
+        "name": "Dual-axis reorient all rand",
+        "domain_rand": true,
+        "seed": 6
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.26,
+        "cube_rotation_deg": 4.87,
+        "cube_lift_mm": 6.34,
+        "n_contacts_at_grasp": 12,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T10",
+        "name": "Hold stable 200 steps seed 0",
+        "domain_rand": false,
+        "seed": 0
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T11",
+        "name": "Hold stable 200 steps seed 1",
+        "domain_rand": false,
+        "seed": 1
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T12",
+        "name": "Hold stable rand mass",
+        "domain_rand": true,
+        "seed": 7
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.95,
+        "cube_rotation_deg": 4.31,
+        "cube_lift_mm": 6.77,
+        "n_contacts_at_grasp": 15,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T13",
+        "name": "Hold stable rand fric",
+        "domain_rand": true,
+        "seed": 8
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.24,
+        "cube_rotation_deg": 3.46,
+        "cube_lift_mm": 5.99,
+        "n_contacts_at_grasp": 13,
+        "slip_events": 949,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T14",
+        "name": "Hold stable all rand",
+        "domain_rand": true,
+        "seed": 9
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.58,
+        "cube_rotation_deg": 19.42,
+        "cube_lift_mm": 12.95,
+        "n_contacts_at_grasp": 8,
+        "slip_events": 1061,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T15",
+        "name": "Full mission seed 0",
+        "domain_rand": false,
+        "seed": 0
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T16",
+        "name": "Full mission seed 1",
+        "domain_rand": false,
+        "seed": 1
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T17",
+        "name": "Full mission seed 2",
+        "domain_rand": false,
+        "seed": 2
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 27.59,
+        "cube_rotation_deg": 7.3,
+        "cube_lift_mm": 6.22,
+        "n_contacts_at_grasp": 10,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T18",
+        "name": "Full mission rand seed 3",
+        "domain_rand": true,
+        "seed": 3
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.03,
+        "cube_rotation_deg": 5.53,
+        "cube_lift_mm": 6.64,
+        "n_contacts_at_grasp": 11,
+        "slip_events": 830,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T19",
+        "name": "Full mission rand seed 4",
+        "domain_rand": true,
+        "seed": 4
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 18.9,
+        "cube_rotation_deg": 11.77,
+        "cube_lift_mm": 1.03,
+        "n_contacts_at_grasp": 9,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    },
+    {
+      "task": {
+        "id": "T20",
+        "name": "Full mission rand seed 5",
+        "domain_rand": true,
+        "seed": 5
+      },
+      "result": {
+        "success": true,
+        "final_state": "DONE",
+        "wrist_rotation_deg": 28.02,
+        "cube_rotation_deg": 3.17,
+        "cube_lift_mm": 5.71,
+        "n_contacts_at_grasp": 12,
+        "slip_events": 0,
+        "steps": 1482
+      },
+      "passed": true
+    }
+  ]
+}

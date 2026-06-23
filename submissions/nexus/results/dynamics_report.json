@@ -1,0 +1,60 @@
+{
+  "mjd_transitionFD": {
+    "A_shape": [
+      60,
+      60
+    ],
+    "B_shape": [
+      60,
+      20
+    ],
+    "A_norm": 6187498.8734
+  },
+  "mj_fullM": {
+    "shape": [
+      30,
+      30
+    ],
+    "trace": 0.2651
+  },
+  "mj_mulM": {
+    "out_norm": 0.1394
+  },
+  "mj_differentiatePos": {
+    "dq_norm": 0.01
+  },
+  "mj_jacBody": {
+    "jacp_norm": 1.7321
+  },
+  "mj_angmomMat": {
+    "H_norm": 0.0218
+  },
+  "mj_geomDistance": {
+    "ff_cube_dist": 0.0258
+  },
+  "mj_contactForce": {
+    "n_contacts": 15,
+    "force_norms": [
+      173.817,
+      128.6364,
+      0.0,
+      0.0,
+      1373.0838,
+      1257.4319,
+      1200.4978,
+      2946.4343,
+      3766.3263,
+      1987.3667,
+      1961.2341,
+      2041.0144,
+      1964.1224,
+      4309.9133,
+      3255.0715
+    ]
+  },
+  "energy": {
+    "initial": 0.796451,
+    "final": 0.838008,
+    "error_pct": 5.2178
+  }
+}
