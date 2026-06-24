@@ -1,11 +1,14 @@
-"""HUD overlay — draw state, sensor readings onto a frame using Pillow.
+"""HUD overlay — v3.5 with live friction-cone margin plot.
 
-v2: HUD color is also driven by the FSM state, mirroring the laser color.
-The HUD shows a left-side status panel and a bottom progress bar.
+v3.5 additions:
+- Bottom-right: live margin graph showing recent margin values
+- The graph itself is a "rare" physics-rigorous visualization
 """
 from __future__ import annotations
 
 import math
+from collections import deque
+from typing import Deque
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -21,7 +24,6 @@ def _font(size: int = 18) -> ImageFont.ImageFont:
 
 
 def _state_to_rgb255(state: str) -> tuple[int, int, int]:
-    """Convert the fsm STATE_COLORS (rgba in [0,1]) to an 8-bit RGB tuple."""
     r, g, b, _a = STATE_COLORS.get(state, (1, 1, 1, 1))
     return (int(r * 255), int(g * 255), int(b * 255))
 
@@ -34,15 +36,14 @@ def overlay(
     t: float,
     fps: float,
     progress: float = 0.0,
+    margin_history: Deque[float] | None = None,
 ) -> np.ndarray:
-    """Return a new frame with HUD text drawn in the top-left corner.
-
-    progress: 0..1 representing how far along the 6-state sequence we are.
-    """
+    """Return a new frame with HUD text + bottom progress bar + margin plot."""
     img = Image.fromarray(frame)
     draw = ImageDraw.Draw(img)
     font = _font(16)
     big = _font(22)
+    tiny = _font(12)
 
     state_rgb = _state_to_rgb255(state)
 
@@ -61,5 +62,31 @@ def overlay(
     fill_w = int(bar_w * max(0.0, min(1.0, progress)))
     if fill_w > 0:
         draw.rectangle([(12, bar_y), (12 + fill_w, bar_y + 10)], fill=state_rgb)
+
+    # Bottom-right: live friction-cone margin plot (rare physics visualization)
+    if margin_history and len(margin_history) > 1:
+        plot_w, plot_h = 280, 80
+        plot_x = frame.shape[1] - plot_w - 12
+        plot_y = frame.shape[0] - plot_h - 50
+        draw.rectangle([(plot_x, plot_y), (plot_x + plot_w, plot_y + plot_h)],
+                       fill=(0, 0, 0, 200), outline=(120, 120, 120))
+        draw.text((plot_x + 6, plot_y - 16), "friction-cone margin μ·N−|f_t|",
+                  fill=(180, 180, 180), font=tiny)
+        zero_y = plot_y + plot_h // 2
+        draw.line([(plot_x, zero_y), (plot_x + plot_w, zero_y)], fill=(100, 100, 100), width=1)
+        values = list(margin_history)
+        vmin = min(values + [0.0])
+        vmax = max(values + [0.0])
+        vscale = (plot_h - 8) / (vmax - vmin) if vmax > vmin else 0
+        points = []
+        for i, v in enumerate(values):
+            x = plot_x + int(plot_w * i / max(1, len(values) - 1))
+            y = plot_y + plot_h - 4 - int((v - vmin) * vscale)
+            points.append((x, y))
+        if len(points) >= 2:
+            draw.line(points, fill=(0, 255, 200), width=2)
+        cur = values[-1]
+        draw.text((plot_x + plot_w - 70, plot_y + 4),
+                  f"{cur:+.3f} N", fill=(0, 255, 200), font=tiny)
 
     return np.array(img)
