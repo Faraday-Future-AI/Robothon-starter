@@ -66,6 +66,11 @@ class SlipReflex:
         This is called once per control tick. In v3 we run at 500 Hz, so
         a single call is 2 ms. Two back-to-back calls = 4 ms total reflex
         time, which is what the SlipZero submission was praised for.
+
+        Bug fix v3.5: c.geom1/c.geom2 are GEOM ids, not body ids. We must
+        look up model.geom_bodyid[c.geomN] to compare against the target
+        body id, otherwise the comparison always fails and the reflex
+        never fires.
         """
         ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, target_body)
         if ball_id < 0:
@@ -73,7 +78,10 @@ class SlipReflex:
 
         for i in range(data.ncon):
             c = data.contact[i]
-            if c.geom1 != ball_id and c.geom2 != ball_id:
+            # Compare BODY ids (resolve from geom ids)
+            g1_body = model.geom_bodyid[c.geom1]
+            g2_body = model.geom_bodyid[c.geom2] if c.geom2 >= 0 else -1
+            if ball_id not in (g1_body, g2_body):
                 continue
 
             force6 = np.zeros(6)

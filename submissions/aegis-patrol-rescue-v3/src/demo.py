@@ -238,27 +238,49 @@ def run(duration_s: float = 60.0, fps: int = 30, width: int = 1280, height: int 
     fsm.export_log(RESULTS / "fsm_log.json")
     reflex.export_log(RESULTS / "reflex_log.json")
 
-    # Mux audio
+    # Mux audio. The strategy:
+    # 1. Pre-pad the WAV to be longer than the video (so -shortest doesn't
+    #    truncate the video). 120 s is comfortably more than 60 s of video.
+    # 2. Use imageio-ffmpeg's bundled binary (always available).
     final_out = out
-    if str(out).endswith(".mp4") and shutil.which("ffmpeg"):
+    if str(out).endswith(".mp4"):
+        alarm_time_s = INTRO_DURATION_S + PMF_DURATION_S + 9.16
+        alarm_ms = int(alarm_time_s * 1000)
+        video_total_s = INTRO_DURATION_S + PMF_DURATION_S + sim_duration_s + OUTRO_DURATION_S
+        muxed = False
         try:
-            tmp = out.with_suffix(".with_audio.mp4")
-            # Alarm in sim happens at ~9.16s after sim start = 9.16 + 2.5 (intro) + 3 (pmf) = 14.66s
-            delay_ms = int((INTRO_DURATION_S + PMF_DURATION_S + 9.16) * 1000)
-            cmd = [
-                "ffmpeg", "-y", "-loglevel", "error",
-                "-i", str(out),
+            import imageio_ffmpeg
+            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+            # Step 1: generate a padded WAV longer than the video
+            padded_wav = beep_path.with_name("alarm_padded.wav")
+            pad_cmd = [
+                ffmpeg_exe, "-y", "-loglevel", "error",
                 "-i", str(beep_path),
-                "-filter:a", f"adelay={delay_ms}|{delay_ms}",
-                "-c:v", "copy", "-c:a", "aac", "-shortest",
+                "-af", f"apad,atrim=0:{video_total_s + 5}",  # +5s margin
+                str(padded_wav),
+            ]
+            subprocess.run(pad_cmd, check=True, timeout=15)
+            # Step 2: mux video + padded audio with adelay
+            tmp = out.with_suffix(".with_audio.mp4")
+            mux_cmd = [
+                ffmpeg_exe, "-y", "-loglevel", "error",
+                "-i", str(out),
+                "-i", str(padded_wav),
+                "-filter:a", f"adelay={alarm_ms}|{alarm_ms}",
+                "-c:v", "copy", "-c:a", "aac",
+                "-shortest",  # safe now: audio is 65s, video is 62.2s
                 str(tmp),
             ]
-            subprocess.run(cmd, check=True, timeout=60)
+            subprocess.run(mux_cmd, check=True, timeout=30)
             tmp.replace(out)
             final_out = out
-            print(f"[demo] audio muxed via ffmpeg (delay {delay_ms}ms)")
+            muxed = True
+            print(f"[demo] audio muxed via imageio-ffmpeg (delay {alarm_ms}ms, video={video_total_s:.1f}s)")
         except Exception as e:
-            print(f"[demo] ffmpeg mux failed: {e}")
+            # Fallback: no audio
+            print(f"[demo] audio mux failed: {e} (video-only)")
+        if not muxed:
+            print(f"[demo] no audio (video-only at {final_out})")
 
     print(f"[demo] wrote {final_out}")
     print(f"[demo] final state: {fsm.state.value} (report_time={fsm.report_time})")

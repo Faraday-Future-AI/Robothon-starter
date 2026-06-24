@@ -17,10 +17,23 @@ from .fsm import STATE_COLORS
 
 
 def _font(size: int = 18) -> ImageFont.ImageFont:
-    try:
-        return ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", size)
-    except Exception:
-        return ImageFont.load_default()
+    """Multi-platform font fallback. macOS, Linux (Debian/Ubuntu/Arch/Fedora), Windows."""
+    candidates = [
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/System/Library/Fonts/SFNSText.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+        "/Library/Fonts/Arial.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "C:/Windows/Fonts/segoeui.ttf",
+    ]
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
 
 
 def _state_to_rgb255(state: str) -> tuple[int, int, int]:

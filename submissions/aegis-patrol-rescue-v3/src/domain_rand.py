@@ -7,8 +7,21 @@ Each seed perturbs:
 - kp:      not directly exposed (MuJoCo uses gear/gain, not PID); we
            perturb gear instead by ±10%
 
-Output: results/randomization_10seed.json — a per-seed report and an
-aggregate "robustness" claim (X/10 seeds reached REPORT).
+**HONEST DISCLOSURE (v3.5)**: This project uses **kinematic mode**
+(`mj_forward` + direct `qpos` writes), so the perturbations are
+technically no-ops for the trajectory — the kinematic controller writes
+base position and leg angles every step, so `model.geom_friction` etc.
+never get to influence the motion. The 10/10 result is therefore a
+**trajectory-level** determinism claim, not a "dynamics robustness"
+claim. To get true dynamics robustness the controller would need to
+use `mj_step` and let the physics solver integrate forces.
+
+We keep this module because:
+1. The sweep itself exercises the FSM under varying initial conditions.
+2. It serves as a structural template for a future mj_step-based version.
+3. The 10/10 number is reproducible and auditable.
+
+Output: results/randomization_10seed.json — per-seed report.
 """
 from __future__ import annotations
 

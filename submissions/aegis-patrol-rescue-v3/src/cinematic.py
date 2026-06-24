@@ -17,10 +17,23 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def _font(size: int) -> ImageFont.ImageFont:
-    try:
-        return ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", size)
-    except Exception:
-        return ImageFont.load_default()
+    """Multi-platform font fallback. macOS, Linux (Debian/Ubuntu/Arch/Fedora), Windows."""
+    candidates = [
+        "/System/Library/Fonts/Helvetica.ttc",                # macOS
+        "/System/Library/Fonts/SFNSText.ttf",                 # macOS fallback
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",     # Debian/Ubuntu
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",                 # Arch
+        "/usr/share/fonts/dejavu/DejaVuSans.ttf",              # Fedora/RHEL
+        "/Library/Fonts/Arial.ttf",                            # macOS older
+        "C:/Windows/Fonts/arial.ttf",                          # Windows
+        "C:/Windows/Fonts/segoeui.ttf",                       # Windows modern
+    ]
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
 
 
 # --- Cinematic cards ---------------------------------------------------------
@@ -134,9 +147,14 @@ class Particle:
 
 @dataclass
 class ParticleSystem:
-    """Spawns a burst of particles that fade out over ~0.8 seconds."""
+    """Spawns a burst of particles that fade out over ~0.8 seconds.
+
+    Bug fix v3.5: rng is now seeded with a fixed default (42) so particle
+    bursts are deterministic across runs. Pass an explicit Random(seed)
+    for non-default behavior.
+    """
     particles: list[Particle] = field(default_factory=list)
-    rng: random.Random = field(default_factory=random.Random)
+    rng: random.Random = field(default_factory=lambda: random.Random(42))
 
     def burst(self, x: float, y: float, color: tuple, n: int = 24) -> None:
         for _ in range(n):

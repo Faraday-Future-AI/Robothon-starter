@@ -53,13 +53,16 @@ def build_scene(urdf_path: Path | None = None) -> tuple[mujoco.MjModel, mujoco.M
         diffuse=[0.8, 0.8, 0.8], specular=[0.2, 0.2, 0.2],
     )
 
-    # Add a red ball hazard at (1.5, 0, 0.15) — fixed in world frame.
-    ball = spec.worldbody.add_body(name="hazard_ball", pos=[1.5, 0.0, 0.15])
+    # Add a red ball hazard — sized and positioned so the robot's base will
+    # actually contact it at REPORT (otherwise the 4ms slip reflex never
+    # triggers). z=0.25 + radius 0.18 = top of ball at z=0.43, which
+    # intersects the robot's base (z=0.30) at horizontal distance ~0.13m.
+    ball = spec.worldbody.add_body(name="hazard_ball", pos=[1.5, 0.0, 0.25])
     ball.add_joint(name="hazard_ball_freejoint", type=mujoco.mjtJoint.mjJNT_FREE)
     ball.add_geom(
         name="hazard_geom",
         type=mujoco.mjtGeom.mjGEOM_SPHERE,
-        size=[0.12],
+        size=[0.18],  # bug fix v3.5: was 0.12, too small to contact the body
         rgba=[1.0, 0.1, 0.1, 1.0],
         contype=1, conaffinity=1, solref=[0.01, 1.0], mass=0.2,
     )
