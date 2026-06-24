@@ -1,0 +1,175 @@
+{
+  "trials": 20,
+  "secs": 10.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "randomization": {
+    "mass_jitter": 0.12,
+    "yaw_jitter": 0.05,
+    "friction_jitter": 0.2
+  },
+  "versions": {
+    "mujoco": "3.10.0",
+    "numpy": "2.4.6"
+  },
+  "upright_rate": 1.0,
+  "upright_ci": [
+    0.8388698745050667,
+    1.0
+  ],
+  "distance_m": {
+    "mean": 2.9457562046396157,
+    "ci95": 0.22811059854956625,
+    "min": 2.1853018894991774,
+    "max": 3.554930111189441
+  },
+  "speed_mps": {
+    "mean": 0.2945756204639616,
+    "ci95": 0.02281105985495663
+  },
+  "drift_m": {
+    "mean": 0.1514789254194556,
+    "ci95": 0.07854910221333114
+  },
+  "trunk_pitch_deg": {
+    "mean": 5.7684509829559865,
+    "ci95": 0.3194122091401175
+  },
+  "ablation_terrain_feedback": {
+    "trials": 20,
+    "off": {
+      "upright": 1.0,
+      "pitch_mean": 6.482970177619199,
+      "pitch_peak": 24.228242554775836,
+      "min_upright": 0.8423536196529362
+    },
+    "on": {
+      "upright": 1.0,
+      "pitch_mean": 5.7684509829559865,
+      "pitch_peak": 19.268819514115158,
+      "min_upright": 0.8783967545160156
+    },
+    "paired_pitch_reduction_deg": {
+      "mean": 0.7145191946632128,
+      "ci95": 0.3355058454280163
+    }
+  },
+  "push_recovery": [
+    {
+      "impulse_N": 80.0,
+      "survive": 1.0,
+      "survive_ci": [
+        0.6096569663469354,
+        0.9999999999999999
+      ],
+      "peak_roll_deg": 14.143405580638877,
+      "recover_s": 0.03566666666666666
+    },
+    {
+      "impulse_N": 160.0,
+      "survive": 1.0,
+      "survive_ci": [
+        0.6096569663469354,
+        0.9999999999999999
+      ],
+      "peak_roll_deg": 29.238936285865933,
+      "recover_s": 1.5296666666666667
+    },
+    {
+      "impulse_N": 240.0,
+      "survive": 0.0,
+      "survive_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "peak_roll_deg": 137.4613221006593,
+      "recover_s": null
+    },
+    {
+      "impulse_N": 320.0,
+      "survive": 0.16666666666666666,
+      "survive_ci": [
+        0.03005258587173032,
+        0.563509436563646
+      ],
+      "peak_roll_deg": 174.5612229884755,
+      "recover_s": null
+    }
+  ],
+  "payload_delivery": {
+    "trials": 10,
+    "delivered_rate": 1.0,
+    "delivered_ci": [
+      0.7224598312333834,
+      1.0
+    ],
+    "max_slip_m": 0.07594622871694409,
+    "laden_min_up_on": 0.895044501186273,
+    "laden_min_up_off": 0.8405226423795449
+  },
+  "speed_setpoint_tracking": [
+    {
+      "target": 0.2,
+      "achieved_mps": 0.1980823047282517,
+      "achieved_ci95": 4.317746826421498e-05,
+      "min_upright": 0.9779608884049009
+    },
+    {
+      "target": 0.35,
+      "achieved_mps": 0.3475427497032604,
+      "achieved_ci95": 9.681479535044227e-05,
+      "min_upright": 0.9686629986824767
+    },
+    {
+      "target": 0.5,
+      "achieved_mps": 0.49891510858097216,
+      "achieved_ci95": 0.000598425662358629,
+      "min_upright": 0.9643651983604272
+    }
+  ],
+  "noise_robustness": {
+    "trials": 12,
+    "noise_scale": 1.5,
+    "upright_noisy": 1.0,
+    "upright_ci": [
+      0.7574992425007574,
+      1.0
+    ],
+    "drift_clean_m": 0.1540874743579748,
+    "drift_noisy_m": 0.12450933530887846
+  },
+  "goto_mission": {
+    "trials": 10,
+    "waypoints": 3,
+    "mission_complete_rate": 1.0,
+    "complete_ci": [
+      0.7224598312333834,
+      1.0
+    ],
+    "waypoints_reached": 30,
+    "arrival_precision_m": {
+      "mean": 0.24984728685489674,
+      "ci95": 3.389932646794336e-05
+    }
+  }
+}
