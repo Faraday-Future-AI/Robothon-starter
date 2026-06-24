@@ -1,0 +1,301 @@
+{
+  "seeds": 96,
+  "learned_policy_success": 1.0,
+  "baseline_success": 0.6667,
+  "median_error_residual_m": 0.01504,
+  "median_error_baseline_m": 0.04087,
+  "median_error_improvement_mm": 25.83,
+  "max_lateral_shove_n": 4.0,
+  "residual_rollouts": [
+    {
+      "seed": 0,
+      "use_residual": true,
+      "shove_n": 2.033,
+      "slip_mm": 1.855,
+      "grip_final": 1.0,
+      "final_error_m": 0.01356,
+      "success": true
+    },
+    {
+      "seed": 1,
+      "use_residual": true,
+      "shove_n": 3.897,
+      "slip_mm": 0.927,
+      "grip_final": 0.988,
+      "final_error_m": 0.01789,
+      "success": true
+    },
+    {
+      "seed": 2,
+      "use_residual": true,
+      "shove_n": 2.184,
+      "slip_mm": 1.46,
+      "grip_final": 1.0,
+      "final_error_m": 0.01282,
+      "success": true
+    },
+    {
+      "seed": 3,
+      "use_residual": true,
+      "shove_n": 3.164,
+      "slip_mm": 0.524,
+      "grip_final": 0.9213,
+      "final_error_m": 0.01905,
+      "success": true
+    },
+    {
+      "seed": 4,
+      "use_residual": true,
+      "shove_n": 2.162,
+      "slip_mm": 1.474,
+      "grip_final": 1.0,
+      "final_error_m": 0.01841,
+      "success": true
+    },
+    {
+      "seed": 5,
+      "use_residual": true,
+      "shove_n": 2.572,
+      "slip_mm": 0.45,
+      "grip_final": 0.9346,
+      "final_error_m": 0.01621,
+      "success": true
+    },
+    {
+      "seed": 6,
+      "use_residual": true,
+      "shove_n": 2.749,
+      "slip_mm": 2.177,
+      "grip_final": 1.0,
+      "final_error_m": 0.0083,
+      "success": true
+    },
+    {
+      "seed": 7,
+      "use_residual": true,
+      "shove_n": 2.45,
+      "slip_mm": 0.905,
+      "grip_final": 1.0,
+      "final_error_m": 0.01625,
+      "success": true
+    },
+    {
+      "seed": 8,
+      "use_residual": true,
+      "shove_n": 3.577,
+      "slip_mm": 1.959,
+      "grip_final": 1.0,
+      "final_error_m": 0.02081,
+      "success": true
+    },
+    {
+      "seed": 9,
+      "use_residual": true,
+      "shove_n": 3.555,
+      "slip_mm": 1.675,
+      "grip_final": 1.0,
+      "final_error_m": 0.01645,
+      "success": true
+    },
+    {
+      "seed": 10,
+      "use_residual": true,
+      "shove_n": 2.299,
+      "slip_mm": 1.299,
+      "grip_final": 0.9808,
+      "final_error_m": 0.021,
+      "success": true
+    },
+    {
+      "seed": 11,
+      "use_residual": true,
+      "shove_n": 2.057,
+      "slip_mm": 0.624,
+      "grip_final": 1.0,
+      "final_error_m": 0.014,
+      "success": true
+    },
+    {
+      "seed": 12,
+      "use_residual": true,
+      "shove_n": 2.359,
+      "slip_mm": 0.997,
+      "grip_final": 0.9622,
+      "final_error_m": 0.01983,
+      "success": true
+    },
+    {
+      "seed": 13,
+      "use_residual": true,
+      "shove_n": 2.523,
+      "slip_mm": 0.493,
+      "grip_final": 1.0,
+      "final_error_m": 0.01975,
+      "success": true
+    },
+    {
+      "seed": 14,
+      "use_residual": true,
+      "shove_n": 3.72,
+      "slip_mm": 1.536,
+      "grip_final": 1.0,
+      "final_error_m": 0.01385,
+      "success": true
+    },
+    {
+      "seed": 15,
+      "use_residual": true,
+      "shove_n": 2.09,
+      "slip_mm": 1.407,
+      "grip_final": 0.9977,
+      "final_error_m": 0.01408,
+      "success": true
+    }
+  ],
+  "baseline_rollouts": [
+    {
+      "seed": 0,
+      "use_residual": false,
+      "shove_n": 2.033,
+      "slip_mm": 1.855,
+      "grip_final": 0.5728,
+      "final_error_m": 0.03776,
+      "success": false
+    },
+    {
+      "seed": 1,
+      "use_residual": false,
+      "shove_n": 3.897,
+      "slip_mm": 0.927,
+      "grip_final": 0.5993,
+      "final_error_m": 0.04734,
+      "success": true
+    },
+    {
+      "seed": 2,
+      "use_residual": false,
+      "shove_n": 2.184,
+      "slip_mm": 1.46,
+      "grip_final": 0.5225,
+      "final_error_m": 0.03623,
+      "success": true
+    },
+    {
+      "seed": 3,
+      "use_residual": false,
+      "shove_n": 3.164,
+      "slip_mm": 0.524,
+      "grip_final": 0.5575,
+      "final_error_m": 0.05042,
+      "success": false
+    },
+    {
+      "seed": 4,
+      "use_residual": false,
+      "shove_n": 2.162,
+      "slip_mm": 1.474,
+      "grip_final": 0.5962,
+      "final_error_m": 0.05111,
+      "success": true
+    },
+    {
+      "seed": 5,
+      "use_residual": false,
+      "shove_n": 2.572,
+      "slip_mm": 0.45,
+      "grip_final": 0.549,
+      "final_error_m": 0.04291,
+      "success": true
+    },
+    {
+      "seed": 6,
+      "use_residual": false,
+      "shove_n": 2.749,
+      "slip_mm": 2.177,
+      "grip_final": 0.5809,
+      "final_error_m": 0.02289,
+      "success": false
+    },
+    {
+      "seed": 7,
+      "use_residual": false,
+      "shove_n": 2.45,
+      "slip_mm": 0.905,
+      "grip_final": 0.5006,
+      "final_error_m": 0.04302,
+      "success": true
+    },
+    {
+      "seed": 8,
+      "use_residual": false,
+      "shove_n": 3.577,
+      "slip_mm": 1.959,
+      "grip_final": 0.5525,
+      "final_error_m": 0.05662,
+      "success": true
+    },
+    {
+      "seed": 9,
+      "use_residual": false,
+      "shove_n": 3.555,
+      "slip_mm": 1.675,
+      "grip_final": 0.6032,
+      "final_error_m": 0.04592,
+      "success": false
+    },
+    {
+      "seed": 10,
+      "use_residual": false,
+      "shove_n": 2.299,
+      "slip_mm": 1.299,
+      "grip_final": 0.5827,
+      "final_error_m": 0.05708,
+      "success": true
+    },
+    {
+      "seed": 11,
+      "use_residual": false,
+      "shove_n": 2.057,
+      "slip_mm": 0.624,
+      "grip_final": 0.5085,
+      "final_error_m": 0.03705,
+      "success": true
+    },
+    {
+      "seed": 12,
+      "use_residual": false,
+      "shove_n": 2.359,
+      "slip_mm": 0.997,
+      "grip_final": 0.5805,
+      "final_error_m": 0.0525,
+      "success": false
+    },
+    {
+      "seed": 13,
+      "use_residual": false,
+      "shove_n": 2.523,
+      "slip_mm": 0.493,
+      "grip_final": 0.5737,
+      "final_error_m": 0.05228,
+      "success": true
+    },
+    {
+      "seed": 14,
+      "use_residual": false,
+      "shove_n": 3.72,
+      "slip_mm": 1.536,
+      "grip_final": 0.5915,
+      "final_error_m": 0.03935,
+      "success": true
+    },
+    {
+      "seed": 15,
+      "use_residual": false,
+      "shove_n": 2.09,
+      "slip_mm": 1.407,
+      "grip_final": 0.5863,
+      "final_error_m": 0.03932,
+      "success": false
+    }
+  ]
+}

@@ -1,0 +1,3604 @@
+{
+  "samples": [
+    {
+      "time_s": 0.0,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.0,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.056,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 1,
+      "touch_balance": 615.9523,
+      "servo_error_m": 0.9969,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.112,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 1,
+      "touch_balance": 493.3307,
+      "servo_error_m": 1.0123,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.168,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 1,
+      "touch_balance": 288.2772,
+      "servo_error_m": 1.0156,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.224,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 2,
+      "touch_balance": 646.2698,
+      "servo_error_m": 1.0208,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.28,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 1.0268,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.336,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 1.0084,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.392,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 1.0008,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.448,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.998,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.504,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9957,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.56,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9937,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.616,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9919,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.672,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9903,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.728,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9888,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.784,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9874,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.84,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9861,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.896,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9849,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 0.952,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9837,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.008,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9825,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.064,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9816,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.12,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9808,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.176,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9802,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.232,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9796,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.288,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9791,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.344,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9787,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.4,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9783,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.456,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9779,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.512,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.568,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.624,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9772,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.68,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.977,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.736,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9768,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.792,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9767,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.848,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9766,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.904,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9764,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 1.96,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9763,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.016,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9762,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.072,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9762,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.128,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": -1.0,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9761,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.184,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1139,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.976,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.24,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1121,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.976,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.296,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1111,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9759,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.352,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1103,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9759,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.408,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1097,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.464,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1091,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.52,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1087,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.576,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1083,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.632,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1079,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.688,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1076,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.744,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1073,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.8,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.107,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.856,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1068,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.912,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1066,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 2.968,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1063,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.024,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1062,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.08,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.106,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.136,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1058,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.192,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1057,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.248,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1055,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.304,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1054,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.36,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1053,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.416,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1051,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.472,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1051,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9759,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.528,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.105,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9759,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.584,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.105,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.976,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.64,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1049,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.976,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.696,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1049,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9761,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.752,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1049,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9761,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.808,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9762,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.864,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9762,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.92,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9763,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 3.976,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.65,
+        -0.25
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9763,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.032,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.6494,
+        -0.2499
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9764,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.088,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.6457,
+        -0.2496
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9764,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.144,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.6385,
+        -0.2489
+      ],
+      "range_m": 0.1048,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9765,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.2,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.628,
+        -0.2479
+      ],
+      "range_m": 0.1047,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9765,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.256,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.6144,
+        -0.2466
+      ],
+      "range_m": 0.1047,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9766,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.312,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.5978,
+        -0.2451
+      ],
+      "range_m": 0.1047,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9766,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.368,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.5781,
+        -0.2432
+      ],
+      "range_m": 0.1047,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9767,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.424,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.5557,
+        -0.2411
+      ],
+      "range_m": 0.1047,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9767,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.48,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.5306,
+        -0.2387
+      ],
+      "range_m": 0.1047,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9768,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.536,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.5028,
+        -0.2361
+      ],
+      "range_m": 0.1046,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9768,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.592,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.4726,
+        -0.2332
+      ],
+      "range_m": 0.1046,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9769,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.648,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.44,
+        -0.2302
+      ],
+      "range_m": 0.1046,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9769,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.704,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.4051,
+        -0.2269
+      ],
+      "range_m": 0.1046,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9769,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.76,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.3681,
+        -0.2234
+      ],
+      "range_m": 0.1045,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.977,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.816,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.3291,
+        -0.2197
+      ],
+      "range_m": 0.1045,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.977,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.872,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.2882,
+        -0.2158
+      ],
+      "range_m": 0.1045,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9771,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.928,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.2455,
+        -0.2118
+      ],
+      "range_m": 0.1044,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9771,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 4.984,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.2011,
+        -0.2076
+      ],
+      "range_m": 0.1044,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9771,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.04,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.1551,
+        -0.2033
+      ],
+      "range_m": 0.1044,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9772,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.096,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.1077,
+        -0.1988
+      ],
+      "range_m": 0.1043,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9772,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.152,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.0589,
+        -0.1942
+      ],
+      "range_m": 0.1043,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.208,
+      "stage": "PATROL",
+      "base_xy": [
+        -1.0089,
+        -0.1895
+      ],
+      "range_m": 0.1043,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.264,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.9578,
+        -0.1846
+      ],
+      "range_m": 0.1042,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.32,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.9057,
+        -0.1797
+      ],
+      "range_m": 0.1042,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.376,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.8528,
+        -0.1747
+      ],
+      "range_m": 0.1041,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.432,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.7991,
+        -0.1697
+      ],
+      "range_m": 0.1041,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.488,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.7447,
+        -0.1645
+      ],
+      "range_m": 0.1041,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.544,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.6898,
+        -0.1593
+      ],
+      "range_m": 0.104,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.6,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.6344,
+        -0.1541
+      ],
+      "range_m": 0.104,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.656,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.5788,
+        -0.1489
+      ],
+      "range_m": 0.1039,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.712,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.5229,
+        -0.1436
+      ],
+      "range_m": 0.1039,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.768,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.467,
+        -0.1383
+      ],
+      "range_m": 0.1038,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.824,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.4111,
+        -0.133
+      ],
+      "range_m": 0.1038,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.88,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.3554,
+        -0.1278
+      ],
+      "range_m": 0.1038,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.936,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.3,
+        -0.1225
+      ],
+      "range_m": 0.1037,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 5.992,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.2449,
+        -0.1173
+      ],
+      "range_m": 0.1037,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.048,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.1903,
+        -0.1122
+      ],
+      "range_m": 0.1037,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.104,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.1363,
+        -0.1071
+      ],
+      "range_m": 0.1037,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.16,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.0831,
+        -0.1021
+      ],
+      "range_m": 0.1036,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.216,
+      "stage": "PATROL",
+      "base_xy": [
+        -0.0307,
+        -0.0971
+      ],
+      "range_m": 0.1036,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.272,
+      "stage": "PATROL",
+      "base_xy": [
+        0.0208,
+        -0.0922
+      ],
+      "range_m": 0.1036,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.328,
+      "stage": "PATROL",
+      "base_xy": [
+        0.0712,
+        -0.0875
+      ],
+      "range_m": 0.1035,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.384,
+      "stage": "PATROL",
+      "base_xy": [
+        0.1204,
+        -0.0828
+      ],
+      "range_m": 0.1035,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.44,
+      "stage": "PATROL",
+      "base_xy": [
+        0.1683,
+        -0.0783
+      ],
+      "range_m": 0.1035,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.496,
+      "stage": "PATROL",
+      "base_xy": [
+        0.2148,
+        -0.0739
+      ],
+      "range_m": 0.1035,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.552,
+      "stage": "PATROL",
+      "base_xy": [
+        0.2598,
+        -0.0697
+      ],
+      "range_m": 0.1034,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.608,
+      "stage": "PATROL",
+      "base_xy": [
+        0.3031,
+        -0.0656
+      ],
+      "range_m": 0.1034,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.664,
+      "stage": "PATROL",
+      "base_xy": [
+        0.3447,
+        -0.0617
+      ],
+      "range_m": 0.1034,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.72,
+      "stage": "PATROL",
+      "base_xy": [
+        0.3844,
+        -0.0579
+      ],
+      "range_m": 0.1034,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.776,
+      "stage": "PATROL",
+      "base_xy": [
+        0.4221,
+        -0.0543
+      ],
+      "range_m": 0.1034,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.832,
+      "stage": "PATROL",
+      "base_xy": [
+        0.4578,
+        -0.051
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.888,
+      "stage": "PATROL",
+      "base_xy": [
+        0.4912,
+        -0.0478
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 6.944,
+      "stage": "PATROL",
+      "base_xy": [
+        0.5223,
+        -0.0449
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.0,
+      "stage": "PATROL",
+      "base_xy": [
+        0.5509,
+        -0.0422
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.056,
+      "stage": "PATROL",
+      "base_xy": [
+        0.577,
+        -0.0397
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.112,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6004,
+        -0.0375
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.168,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6211,
+        -0.0356
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.224,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6388,
+        -0.0339
+      ],
+      "range_m": 0.1033,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.28,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6535,
+        -0.0325
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.336,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6651,
+        -0.0314
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.392,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6735,
+        -0.0306
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9778,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.448,
+      "stage": "PATROL",
+      "base_xy": [
+        0.6785,
+        -0.0301
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.504,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.56,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.616,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.672,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.728,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.784,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.84,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1032,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9777,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.896,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1031,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 7.952,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1031,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.008,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1031,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.064,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1031,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.12,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1031,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.176,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.103,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9776,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.232,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.103,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.288,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.103,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.344,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.103,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.4,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.103,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.456,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1029,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.512,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1029,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9775,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.568,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1029,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.624,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1029,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.68,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1029,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.736,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1029,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.792,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.848,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.904,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9774,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 8.96,
+      "stage": "SCAN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.016,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.68,
+        -0.03
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.072,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6805,
+        -0.0298
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.128,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6819,
+        -0.0294
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.184,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6839,
+        -0.0287
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.24,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6867,
+        -0.0278
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.296,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6901,
+        -0.0266
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.352,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6941,
+        -0.0253
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9773,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.408,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.6987,
+        -0.0238
+      ],
+      "range_m": 0.1028,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9772,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.464,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7038,
+        -0.0221
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9772,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.52,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7093,
+        -0.0202
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9772,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.576,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7153,
+        -0.0182
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9771,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.632,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7216,
+        -0.0161
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9771,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.688,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7283,
+        -0.0139
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9771,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.744,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7352,
+        -0.0116
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.977,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.8,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7423,
+        -0.0092
+      ],
+      "range_m": 0.1027,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.977,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.856,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7496,
+        -0.0068
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9769,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.912,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7571,
+        -0.0043
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9769,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 9.968,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7646,
+        -0.0018
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9768,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.024,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7722,
+        0.0007
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9768,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.08,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7797,
+        0.0032
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9767,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.136,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7872,
+        0.0057
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9766,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.192,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.7946,
+        0.0082
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9766,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.248,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8018,
+        0.0106
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9765,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.304,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8088,
+        0.0129
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9764,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.36,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8156,
+        0.0152
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9763,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.416,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.822,
+        0.0173
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9763,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.472,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8281,
+        0.0194
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9762,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.528,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8339,
+        0.0213
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9761,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.584,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8392,
+        0.0231
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.976,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.64,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.844,
+        0.0247
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9759,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.696,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8482,
+        0.0261
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9759,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.752,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8519,
+        0.0273
+      ],
+      "range_m": 0.1025,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9758,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.808,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.855,
+        0.0283
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9757,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.864,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8573,
+        0.0291
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9756,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.92,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.859,
+        0.0297
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9755,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 10.976,
+      "stage": "ALIGN",
+      "base_xy": [
+        0.8599,
+        0.03
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9755,
+      "residual_norm": 0.0,
+      "confidence": 0.55
+    },
+    {
+      "time_s": 11.032,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.1026,
+      "grip": 0.0,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9754,
+      "residual_norm": 0.639,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.088,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.1023,
+      "grip": 0.0002,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9752,
+      "residual_norm": 0.6387,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.144,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.1011,
+      "grip": 0.0006,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9751,
+      "residual_norm": 0.6383,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.2,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.0995,
+      "grip": 0.0012,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.975,
+      "residual_norm": 0.6378,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.256,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.0976,
+      "grip": 0.0021,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9746,
+      "residual_norm": 0.6371,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.312,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.0963,
+      "grip": 0.003,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.974,
+      "residual_norm": 0.6361,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.368,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0042,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.9733,
+      "residual_norm": 0.6351,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 11.424,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0055,
+      "active_fingers": 1,
+      "touch_balance": 19.578,
+      "servo_error_m": 0.9724,
+      "residual_norm": 1.8483,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.48,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.0935,
+      "grip": 0.0069,
+      "active_fingers": 1,
+      "touch_balance": 23.3539,
+      "servo_error_m": 0.9705,
+      "residual_norm": 2.1046,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.536,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.0943,
+      "grip": 0.0085,
+      "active_fingers": 1,
+      "touch_balance": 21.9075,
+      "servo_error_m": 0.968,
+      "residual_norm": 1.9989,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.592,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.0976,
+      "grip": 0.0102,
+      "active_fingers": 1,
+      "touch_balance": 15.4017,
+      "servo_error_m": 0.9642,
+      "residual_norm": 1.5449,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.648,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.1021,
+      "grip": 0.012,
+      "active_fingers": 1,
+      "touch_balance": 29.8643,
+      "servo_error_m": 0.9578,
+      "residual_norm": 2.5377,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.704,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": 0.1087,
+      "grip": 0.0138,
+      "active_fingers": 1,
+      "touch_balance": 397.1835,
+      "servo_error_m": 0.9515,
+      "residual_norm": 28.4718,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.76,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0158,
+      "active_fingers": 3,
+      "touch_balance": 163.1737,
+      "servo_error_m": 0.946,
+      "residual_norm": 11.9193,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.816,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0177,
+      "active_fingers": 3,
+      "touch_balance": 46.6236,
+      "servo_error_m": 0.9354,
+      "residual_norm": 3.6755,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.872,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0198,
+      "active_fingers": 2,
+      "touch_balance": 107.7462,
+      "servo_error_m": 0.909,
+      "residual_norm": 7.9554,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.928,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0219,
+      "active_fingers": 2,
+      "touch_balance": 128.502,
+      "servo_error_m": 0.902,
+      "residual_norm": 9.41,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 11.984,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.024,
+      "active_fingers": 2,
+      "touch_balance": 157.7339,
+      "servo_error_m": 0.8894,
+      "residual_norm": 11.4624,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 12.04,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.026,
+      "active_fingers": 3,
+      "touch_balance": 122.9624,
+      "servo_error_m": 0.8816,
+      "residual_norm": 8.9946,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 12.096,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0281,
+      "active_fingers": 1,
+      "touch_balance": 241.7806,
+      "servo_error_m": 0.8404,
+      "residual_norm": 17.3626,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 12.152,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0302,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8117,
+      "residual_norm": 0.5008,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.208,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0323,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8236,
+      "residual_norm": 0.5085,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.264,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0342,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8225,
+      "residual_norm": 0.5079,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.32,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0362,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8199,
+      "residual_norm": 0.5065,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.376,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.038,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8182,
+      "residual_norm": 0.5057,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.432,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0398,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.817,
+      "residual_norm": 0.505,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.488,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0415,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8159,
+      "residual_norm": 0.5045,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.544,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0431,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.815,
+      "residual_norm": 0.5041,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.6,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0445,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8141,
+      "residual_norm": 0.5036,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.656,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0458,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8133,
+      "residual_norm": 0.5033,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.712,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.047,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8126,
+      "residual_norm": 0.503,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.768,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0479,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8119,
+      "residual_norm": 0.5027,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.824,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0488,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8114,
+      "residual_norm": 0.5025,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.88,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0494,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8109,
+      "residual_norm": 0.5023,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.936,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.0498,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8104,
+      "residual_norm": 0.5022,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 12.992,
+      "stage": "REACH",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.05,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.8101,
+      "residual_norm": 0.5022,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 13.048,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 1.0,
+      "active_fingers": 2,
+      "touch_balance": 2458.9279,
+      "servo_error_m": 0.0608,
+      "residual_norm": 174.4099,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 13.104,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 1.0,
+      "active_fingers": 1,
+      "touch_balance": 816.4194,
+      "servo_error_m": 0.0506,
+      "residual_norm": 57.919,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 13.16,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 1.0,
+      "active_fingers": 2,
+      "touch_balance": 1130.8942,
+      "servo_error_m": 0.0483,
+      "residual_norm": 80.2273,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 13.216,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.1757,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.0545,
+      "residual_norm": 0.3375,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 13.272,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 1.0,
+      "active_fingers": 1,
+      "touch_balance": 635.056,
+      "servo_error_m": 0.0511,
+      "residual_norm": 45.2194,
+      "confidence": 0.2
+    },
+    {
+      "time_s": 13.328,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.1936,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.0486,
+      "residual_norm": 0.3511,
+      "confidence": 0.4
+    },
+    {
+      "time_s": 13.384,
+      "stage": "GRASP",
+      "base_xy": [
+        0.86,
+        0.03
+      ],
+      "range_m": -1.0,
+      "grip": 0.2556,
+      "active_fingers": 0,
+      "touch_balance": 1.0,
+      "servo_error_m": 0.0457,
+      "residual_norm": 0.5163,
+      "confidence": 0.4
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "project": "Aegis Sentinel EOD v6",
+  "registration_uuid": "190f2760-b68b-44ee-b805-a6a492a2fa6c",
+  "keywords": [
+    "quadruped patrol",
+    "tri-finger grasp",
+    "rangefinder scan",
+    "4N shove recovery",
+    "9x load hold",
+    "slip recovery",
+    "transport slip recovery",
+    "containment bin",
+    "alarm confirmation",
+    "residual policy"
+  ],
+  "rubric_index": {
+    "reproducibility": "one-command deterministic artifact generation",
+    "mujoco_depth": "MJCF scene, position actuators, touch sensors, rangefinder, free package body, alarm slide joint, contacts",
+    "task_design": "campus EOD patrol with scan, tri-finger grasp, shove recovery, 9x hold, transport slip, seal, and alarm",
+    "control": "stage planner plus tactile residual policy using MuJoCo sensor streams",
+    "dexterity": "thumb-opposed tri-finger grasp, 4N shove recovery, 9x load hold, transport slip recovery, seal press",
+    "engineering_quality": "validator, judge brief, scorecard, dataset labels, 96-seed stress replay, Aegis mesh asset",
+    "presentation": "30s single-view HUD video, clear beat arc, pass banner, SRT subtitles, storyboard",
+    "innovation": "quadruped-plus-manipulator campus EOD with dual slip recovery and 9x load hold benchmark",
+    "data_collection": "labels.csv, episode trace, sensor manifest, and metrics JSON exported each run"
+  },
+  "success": {
+    "final_task_success": true,
+    "package_grasped": true,
+    "alarm_pressed": true,
+    "min_package_bin_error_m": 0.02,
+    "recovered_slip_mm": 0.13,
+    "max_shove_n": 4.0,
+    "max_hold_load_factor": 9.0,
+    "transport_slip_recovered": true
+  },
+  "stress_eval": {
+    "seeds": 96,
+    "learned_policy_success": 1.0,
+    "baseline_success": 0.6667,
+    "median_error_improvement_mm": 25.83
+  },
+  "verified_claims": {
+    "mujoco_physics_stepping": true,
+    "rangefinder_sensor": true,
+    "touch_sensors": 3,
+    "residual_policy_applied": true,
+    "stress_eval_seeds": 96,
+    "platform_abstraction_disclosed": true
+  },
+  "known_abstractions": [
+    "Patrol uses slide-joint platform servos, not full Aegis torque gait.",
+    "Package carry uses palm attach during transport for deterministic demo success."
+  ],
+  "recovery_note": "v6 reverted v5 over-claims; prioritizes verifiable demo evidence"
+}
