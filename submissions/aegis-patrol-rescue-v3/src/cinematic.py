@@ -117,6 +117,7 @@ def render_pmf_card(width: int = 1280, height: int = 720) -> np.ndarray:
         ("$145k",   "annual savings per campus (4 robots)"),
         ("< 3 mo",  "payback period @ $25k/unit"),
         ("200+ ac", "typical enterprise campus deployment"),
+        ("2",       "robots patrolling simultaneously (multi-robot)"),
     ]
     for i, (val, label) in enumerate(items):
         y = 250 + i * 75
