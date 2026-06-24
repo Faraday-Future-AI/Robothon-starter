@@ -177,11 +177,11 @@ def _run(label: str, duration_s: float, use_fsm: bool, use_sensor: bool,
         ctrl.apply_stand_pose(data)
         mujoco.mj_forward(model, data)
 
-        # Track the closest the robot ever got to the ball.
-        ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_ball")
+        # Track the closest the robot ever got to the primary target (red ball).
+        target_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_red_ball")
         base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "BASE_LINK")
-        if ball_id >= 0 and base_id >= 0:
-            d = float(np.linalg.norm(data.xpos[ball_id] - data.xpos[base_id]))
+        if target_id >= 0 and base_id >= 0:
+            d = float(np.linalg.norm(data.xpos[target_id] - data.xpos[base_id]))
             if d < min_dist:
                 min_dist = d
 

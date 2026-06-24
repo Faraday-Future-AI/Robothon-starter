@@ -94,7 +94,7 @@ def run_one_seed(seed: int, duration_s: float = 25.0) -> SeedResult:
     dt = 1.0 / sim_hz
 
     # Track minimum distance to ball
-    ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_ball")
+    ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_red_ball")
     base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "BASE_LINK")
     min_dist = float("inf")
 

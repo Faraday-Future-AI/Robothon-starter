@@ -1,0 +1,32 @@
+{
+  "duration_s": 40.0,
+  "visits": [
+    {
+      "t": 7.212,
+      "hazard": "hazard_yellow_box",
+      "x": -1.243,
+      "y": 0.857
+    },
+    {
+      "t": 15.83,
+      "hazard": "hazard_blue_cyl",
+      "x": -1.204,
+      "y": -0.82
+    },
+    {
+      "t": 26.796,
+      "hazard": "hazard_red_ball",
+      "x": 1.372,
+      "y": -0.039
+    },
+    {
+      "t": 35.018,
+      "hazard": "hazard_green_cyl",
+      "x": 1.218,
+      "y": 1.251
+    }
+  ],
+  "n_visited": 4,
+  "n_hazards_total": 4,
+  "claim": "visited 4/4 hazards via closest-first selection"
+}

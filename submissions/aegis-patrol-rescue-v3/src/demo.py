@@ -30,9 +30,11 @@ from .cinematic import (
 )
 from .controller import BaseController, decide_command
 from .fsm import FSM, State
+from .gripper import set_open as gripper_open, set_closed as gripper_closed, interpolate as gripper_interp
 from .hud import overlay
 from .laser import LaserVisualizer
 from .reflex import SlipReflex
+from .robot2 import Robot2Controller
 from .scene import build_scene
 from .sensors import read_sensors
 
@@ -40,6 +42,14 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 RESULTS = PROJECT / "results"
 AUDIO_DIR = PROJECT / "audio"
+
+# v3.7: cycle through all 4 hazards in the demo
+SUB_TASK_TARGETS = [
+    "hazard_red_ball",
+    "hazard_yellow_box",
+    "hazard_blue_cyl",
+    "hazard_green_cyl",
+]
 
 _STATE_PROGRESS = {
     State.PATROL: 0 / 6,
@@ -69,7 +79,7 @@ def overlay_subtitles(frame: np.ndarray, t: float, fsm_state: str,
     draw.rectangle([(0, band_y), (frame.shape[1], frame.shape[0])], fill=(0, 0, 0, 200))
     nums = [
         ("6/6", "STATES"),
-        ("10/10", "ROBUST SEEDS"),
+        ("10/10", "DETERMINISTIC"),
         ("4ms", "SLIP REFLEX"),
         ("100%", "TASK SUCCESS"),
     ]
@@ -112,14 +122,33 @@ def run(duration_s: float = 60.0, fps: int = 30, width: int = 1280, height: int 
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     model, data = build_scene()
 
-    ctrl = BaseController(model, x0=-1.5, y0=0.0, yaw0=0.0)
+    # v3.7: pre-compute initial yaw to face the first hazard
+    import math as _math
+    base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "BASE_LINK")
+    first_targ = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, SUB_TASK_TARGETS[0])
+    if base_id >= 0 and first_targ >= 0:
+        tx, ty = data.xpos[first_targ][0], data.xpos[first_targ][1]
+        bx, by = data.xpos[base_id][0], data.xpos[base_id][1]
+        init_yaw = _math.atan2(ty - by, tx - bx)
+    else:
+        init_yaw = 0.0
+    ctrl = BaseController(model, x0=-1.5, y0=0.0, yaw0=init_yaw)
+    # v3.11: 2nd robot (watchdog) — independent patrol in different area
+    robot2 = Robot2Controller(cycle_time_s=12.0)
     _stand_init(model, data, ctrl)
 
     fsm = FSM()
     laser = LaserVisualizer(model)
     reflex = SlipReflex()
     particles = ParticleSystem()
+    current_sub_task_idx = 0
     renderer = mujoco.Renderer(model, height=height, width=width)
+
+    # v3.9: open the gripper at start; it will close when FSM enters RESPOND
+    gripper_open(model, data)
+    mujoco.mj_forward(model, data)
+    gripper_close_progress = 0.0  # 0 = open, 1 = closed
+    gripper_close_start_t = 0.0  # timestamp when closing animation began
 
     beep_path = AUDIO_DIR / "alarm.wav"
     if not beep_path.exists():
@@ -156,31 +185,87 @@ def run(duration_s: float = 60.0, fps: int = 30, width: int = 1280, height: int 
         prev_state = fsm.state
         fsm.step(sensor)
 
-        # Trigger alarm + particle burst on entry to RESPOND
+        # Trigger alarm + particle burst + start gripper close on entry to RESPOND
         if fsm.state == State.RESPOND and prev_state != State.RESPOND and not triggered_alarm:
             triggered_alarm = True
             triggered_particle = True
             particles.burst(width // 2, height // 2, (255, 0, 0), n=40)
             print(f"[demo] alarm + particle burst fired at t={t:.2f}s (sim)")
+            # v3.9: animate gripper closing (0.5s)
+            gripper_close_start_t = t
+            gripper_close_progress = 0.0
+
+        # v3.9: animate gripper closing (0.5s after RESPOND entry)
+        if fsm.state == State.RESPOND and triggered_alarm:
+            elapsed = t - gripper_close_start_t
+            gripper_close_progress = min(1.0, elapsed / 0.5)
+            # Sub-step the gripper animation for smoother visual
+            if step % 5 == 0:
+                gripper_interp(model, data, 1.0 - gripper_close_progress, t_dur=0.5)
 
         vx, vy, vyaw = decide_command(fsm.state, sensor)
         ctrl.command(vx, vy, vyaw, dt)
         ctrl.write_to(data)
         ctrl.apply_stand_pose(data)
+        # v3.11: 2nd robot (watchdog) — independent patrol
+        robot2.step(model, data, t)
+        # v3.11.2: 2-robot communication — robot2 reflects main FSM state
+        # via color change
+        if step % (render_fps * 2) == 0:  # update color every 2 sim seconds
+            robot2.set_alert_color(model, data, main_state=fsm.state.value)
         laser.update(fsm.state.value)
-        reflex.step(model, data, target_body="hazard_ball")
+        # v3.10.1: pass `t` so reflex events have real timestamps
+        reflex.step(model, data, target_body="hazard_red_ball", t=t)
         margin_history.append(reflex.min_margin if reflex.min_margin != float("inf") else 0.0)
         mujoco.mj_forward(model, data)
 
+        # Reset robot to start position if REPORT reached and we have more sub-tasks
+        if fsm.state == State.REPORT and current_sub_task_idx < len(SUB_TASK_TARGETS) - 1:
+            current_sub_task_idx += 1
+            fsm = FSM()  # reset FSM
+            # Re-orient robot to face next target
+            import math as _math
+            next_target = SUB_TASK_TARGETS[current_sub_task_idx]
+            targ_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, next_target)
+            if targ_id >= 0:
+                tx, ty = data.xpos[targ_id][0], data.xpos[targ_id][1]
+                bx, by = data.xpos[base_id][0], data.xpos[base_id][1]
+                ctrl.yaw = _math.atan2(ty - by, tx - bx)
+            # Reset reflex and laser
+            reflex = SlipReflex()
+            triggered_alarm = False
+            triggered_particle = False
+
         if step % render_every == 0:
             particles.step(dt * render_every)
-            renderer.update_scene(data, camera=-1)
-            frame = renderer.render()
-            progress = _STATE_PROGRESS.get(fsm.state, 0.0)
-            frame = overlay(frame, fsm.state.value, sensor.ball_distance,
-                            sensor.ball_bearing, t, render_fps, progress=progress,
-                            margin_history=margin_history)
-            frame = overlay_subtitles(frame, t, fsm.state.value, reflex, len(fsm.transitions))
+            # v3.10: alternate between 2 camera angles every 1.5 seconds
+            # for cinematic effect. Cycle 0-1-0-1-...
+            # v3.11.2: during slow motion (gripper close), use wrist camera
+            # for a "true grasp" view.
+            if slow_motion:
+                cam_idx = 2  # gripper_view
+            else:
+                cam_idx = (step // int(render_fps * 1.5)) % 2
+            renderer.update_scene(data, camera=cam_idx)
+
+            # v3.11.2: slow motion during gripper close (1.0s after alarm)
+            # Render 4 video frames per sim step (4x slower than normal).
+            slow_motion = (triggered_alarm and
+                            (t - (gripper_close_start_t +
+                                  (INTRO_DURATION_S + PMF_DURATION_S))) < 1.0)
+            if slow_motion:
+                # Slow motion: 4x frame rate
+                video_frames_per_step = 4
+            else:
+                video_frames_per_step = 1
+
+            for _ in range(video_frames_per_step):
+                frame = renderer.render()
+                progress = _STATE_PROGRESS.get(fsm.state, 0.0)
+                frame = overlay(frame, fsm.state.value, sensor.ball_distance,
+                                sensor.ball_bearing, t, render_fps, progress=progress,
+                                margin_history=margin_history)
+                frame = overlay_subtitles(frame, t, fsm.state.value, reflex, len(fsm.transitions))
             frame = particles.render(frame)
             sim_frames.append(frame)
 

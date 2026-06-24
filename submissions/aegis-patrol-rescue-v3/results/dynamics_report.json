@@ -10,12 +10,12 @@
   "fsm_summary": {
     "final_state": "REPORT",
     "n_transitions": 5,
-    "report_time": 11.366000000000465
+    "report_time": 11.280000000000436
   },
   "slip_reflex": {
-    "n_force_calls": 15231,
-    "n_reflex_events": 1270,
-    "min_margin_observed": 0.0
+    "n_force_calls": 5150,
+    "n_reflex_events": 3654,
+    "min_margin_observed": -111.27269737898101
   },
   "manipulability": {
     "n_valid": 75,
@@ -28,38 +28,38 @@
     "mean_norm": null
   },
   "ball_clearance": {
-    "n_valid": 0,
-    "min_separation": null
+    "n_valid": 75,
+    "min_separation": -0.027003791628834692
   },
   "samples_first_5": [
     {
       "t": 0.002,
-      "n_con": 16,
+      "n_con": 19,
       "fsm_state": "PATROL",
       "contact_force": {
         "contact_0": {
-          "normal_n": 108.46880987905723,
-          "tangential_n": 108.46880987905723
+          "normal_n": 108.46880987905705,
+          "tangential_n": 108.46880987905705
         },
         "contact_1": {
-          "normal_n": 188.49912802885478,
-          "tangential_n": 188.49912802885478
+          "normal_n": 188.4991280288545,
+          "tangential_n": 188.4991280288545
         },
         "contact_2": {
-          "normal_n": 59.893184049963345,
-          "tangential_n": 59.893184049963345
+          "normal_n": 59.8931840499637,
+          "tangential_n": 59.8931840499637
         },
         "contact_3": {
-          "normal_n": 116.70241075742437,
-          "tangential_n": 116.70241075742437
+          "normal_n": 116.7024107574237,
+          "tangential_n": 116.7024107574237
         },
         "contact_4": {
-          "normal_n": 74.6717684186923,
-          "tangential_n": 74.6717684186923
+          "normal_n": 74.67176841869231,
+          "tangential_n": 74.67176841869231
         },
         "contact_5": {
-          "normal_n": 116.15725735819278,
-          "tangential_n": 116.15725735819278
+          "normal_n": 116.15725735819346,
+          "tangential_n": 116.15725735819346
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -74,23 +74,23 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.89133968515873,
-          "tangential_n": 60.89133968515873
+          "normal_n": 60.89133968515881,
+          "tangential_n": 60.89133968515881
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.72895508604681,
-          "tangential_n": 41.72895508604681
+          "normal_n": 41.72895508604674,
+          "tangential_n": 41.72895508604674
         },
         "contact_12": {
-          "normal_n": 5893.263790059572,
-          "tangential_n": 2318.9518775090005
+          "normal_n": 5893.263790059571,
+          "tangential_n": 2318.951877509001
         },
         "contact_13": {
-          "normal_n": 4968.5270788434955,
+          "normal_n": 4968.527078843496,
           "tangential_n": 2151.364379874436
         },
         "contact_14": {
@@ -100,40 +100,52 @@
         "contact_15": {
           "normal_n": 17118.395482866847,
           "tangential_n": 887.1783223792222
+        },
+        "contact_16": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_17": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_18": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": 2.6180552768900163
     },
     {
       "t": 0.202,
-      "n_con": 16,
+      "n_con": 19,
       "fsm_state": "PATROL",
       "contact_force": {
         "contact_0": {
-          "normal_n": 108.46880987905709,
-          "tangential_n": 108.46880987905709
+          "normal_n": 108.4688098790571,
+          "tangential_n": 108.4688098790571
         },
         "contact_1": {
-          "normal_n": 188.49912802885478,
-          "tangential_n": 188.49912802885478
+          "normal_n": 188.49912802885493,
+          "tangential_n": 188.49912802885493
         },
         "contact_2": {
-          "normal_n": 59.8931840499635,
-          "tangential_n": 59.8931840499635
+          "normal_n": 59.89318404996332,
+          "tangential_n": 59.89318404996332
         },
         "contact_3": {
-          "normal_n": 116.7024107574238,
-          "tangential_n": 116.7024107574238
+          "normal_n": 116.70241075742425,
+          "tangential_n": 116.70241075742425
         },
         "contact_4": {
-          "normal_n": 74.6717684186921,
-          "tangential_n": 74.6717684186921
+          "normal_n": 74.67176841869197,
+          "tangential_n": 74.67176841869197
         },
         "contact_5": {
-          "normal_n": 116.15725735819332,
-          "tangential_n": 116.15725735819332
+          "normal_n": 116.157257358193,
+          "tangential_n": 116.157257358193
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -148,66 +160,78 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.891339685154335,
-          "tangential_n": 60.891339685154335
+          "normal_n": 60.891339685154286,
+          "tangential_n": 60.891339685154286
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.72895508604316,
-          "tangential_n": 41.72895508604316
+          "normal_n": 41.72895508604327,
+          "tangential_n": 41.72895508604327
         },
         "contact_12": {
-          "normal_n": 5893.263790059574,
-          "tangential_n": 2318.9518775090023
+          "normal_n": 5893.263790059573,
+          "tangential_n": 2318.951877509002
         },
         "contact_13": {
           "normal_n": 4968.527078843486,
-          "tangential_n": 2151.364379874416
+          "tangential_n": 2151.364379874417
         },
         "contact_14": {
-          "normal_n": 19183.062252251268,
-          "tangential_n": 609.2210196836485
+          "normal_n": 19183.06225225127,
+          "tangential_n": 609.2210196836473
         },
         "contact_15": {
           "normal_n": 17118.395482866737,
-          "tangential_n": 887.1783223792313
+          "tangential_n": 887.1783223792305
+        },
+        "contact_16": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_17": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_18": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": 2.508111877912459
     },
     {
       "t": 0.402,
-      "n_con": 16,
+      "n_con": 19,
       "fsm_state": "PATROL",
       "contact_force": {
         "contact_0": {
-          "normal_n": 108.46880987905676,
-          "tangential_n": 108.46880987905676
+          "normal_n": 108.46880987905725,
+          "tangential_n": 108.46880987905725
         },
         "contact_1": {
-          "normal_n": 188.49912802885507,
-          "tangential_n": 188.49912802885507
+          "normal_n": 188.4991280288547,
+          "tangential_n": 188.4991280288547
         },
         "contact_2": {
-          "normal_n": 59.89318404996337,
-          "tangential_n": 59.89318404996337
+          "normal_n": 59.893184049963146,
+          "tangential_n": 59.893184049963146
         },
         "contact_3": {
-          "normal_n": 116.7024107574236,
-          "tangential_n": 116.7024107574236
+          "normal_n": 116.70241075742362,
+          "tangential_n": 116.70241075742362
         },
         "contact_4": {
-          "normal_n": 74.67176841869235,
-          "tangential_n": 74.67176841869235
+          "normal_n": 74.67176841869248,
+          "tangential_n": 74.67176841869248
         },
         "contact_5": {
-          "normal_n": 116.15725735819336,
-          "tangential_n": 116.15725735819336
+          "normal_n": 116.15725735819322,
+          "tangential_n": 116.15725735819322
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -222,66 +246,78 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.89133968515882,
-          "tangential_n": 60.89133968515882
+          "normal_n": 60.891339685158925,
+          "tangential_n": 60.891339685158925
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.72895508604682,
-          "tangential_n": 41.72895508604682
+          "normal_n": 41.72895508604655,
+          "tangential_n": 41.72895508604655
         },
         "contact_12": {
-          "normal_n": 5893.26379005957,
+          "normal_n": 5893.263790059569,
           "tangential_n": 2318.9518775090005
         },
         "contact_13": {
-          "normal_n": 4968.527078843488,
-          "tangential_n": 2151.364379874414
+          "normal_n": 4968.527078843487,
+          "tangential_n": 2151.364379874415
         },
         "contact_14": {
-          "normal_n": 19183.062252251268,
-          "tangential_n": 609.2210196836454
+          "normal_n": 19183.06225225127,
+          "tangential_n": 609.2210196836451
         },
         "contact_15": {
           "normal_n": 17118.395482866847,
-          "tangential_n": 887.178322379221
+          "tangential_n": 887.1783223792205
+        },
+        "contact_16": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_17": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_18": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": 2.398173462189215
     },
     {
       "t": 0.602,
-      "n_con": 16,
+      "n_con": 19,
       "fsm_state": "PATROL",
       "contact_force": {
         "contact_0": {
-          "normal_n": 108.46880987905662,
-          "tangential_n": 108.46880987905662
+          "normal_n": 108.4688098790564,
+          "tangential_n": 108.4688098790564
         },
         "contact_1": {
-          "normal_n": 188.49912802885396,
-          "tangential_n": 188.49912802885396
+          "normal_n": 188.49912802885402,
+          "tangential_n": 188.49912802885402
         },
         "contact_2": {
-          "normal_n": 59.89318404996288,
-          "tangential_n": 59.89318404996288
+          "normal_n": 59.89318404996302,
+          "tangential_n": 59.89318404996302
         },
         "contact_3": {
-          "normal_n": 116.70241075742383,
-          "tangential_n": 116.70241075742383
+          "normal_n": 116.70241075742398,
+          "tangential_n": 116.70241075742398
         },
         "contact_4": {
-          "normal_n": 74.6717684186923,
-          "tangential_n": 74.6717684186923
+          "normal_n": 74.67176841869203,
+          "tangential_n": 74.67176841869203
         },
         "contact_5": {
-          "normal_n": 116.15725735819291,
-          "tangential_n": 116.15725735819291
+          "normal_n": 116.15725735819295,
+          "tangential_n": 116.15725735819295
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -296,19 +332,19 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.89133968515868,
-          "tangential_n": 60.89133968515868
+          "normal_n": 60.891339685159075,
+          "tangential_n": 60.891339685159075
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.72895508604687,
-          "tangential_n": 41.72895508604687
+          "normal_n": 41.72895508604669,
+          "tangential_n": 41.72895508604669
         },
         "contact_12": {
-          "normal_n": 5893.263790059548,
+          "normal_n": 5893.263790059547,
           "tangential_n": 2318.9518775090055
         },
         "contact_13": {
@@ -317,45 +353,57 @@
         },
         "contact_14": {
           "normal_n": 19183.06225225128,
-          "tangential_n": 609.2210196836438
+          "tangential_n": 609.221019683643
         },
         "contact_15": {
           "normal_n": 17118.39548286684,
-          "tangential_n": 887.178322379224
+          "tangential_n": 887.1783223792236
+        },
+        "contact_16": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_17": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_18": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": 2.2882407179061426
     },
     {
       "t": 0.802,
-      "n_con": 16,
+      "n_con": 19,
       "fsm_state": "PATROL",
       "contact_force": {
         "contact_0": {
-          "normal_n": 108.46880987905567,
-          "tangential_n": 108.46880987905567
+          "normal_n": 108.46880987905577,
+          "tangential_n": 108.46880987905577
         },
         "contact_1": {
-          "normal_n": 188.4991280288534,
-          "tangential_n": 188.4991280288534
+          "normal_n": 188.4991280288535,
+          "tangential_n": 188.4991280288535
         },
         "contact_2": {
-          "normal_n": 59.89318404996468,
-          "tangential_n": 59.89318404996468
+          "normal_n": 59.89318404996457,
+          "tangential_n": 59.89318404996457
         },
         "contact_3": {
-          "normal_n": 116.70241075742128,
-          "tangential_n": 116.70241075742128
+          "normal_n": 116.70241075742163,
+          "tangential_n": 116.70241075742163
         },
         "contact_4": {
-          "normal_n": 74.67176841869268,
-          "tangential_n": 74.67176841869268
+          "normal_n": 74.67176841869272,
+          "tangential_n": 74.67176841869272
         },
         "contact_5": {
-          "normal_n": 116.15725735819527,
-          "tangential_n": 116.15725735819527
+          "normal_n": 116.15725735819498,
+          "tangential_n": 116.15725735819498
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -370,68 +418,80 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.891339685158854,
-          "tangential_n": 60.891339685158854
+          "normal_n": 60.89133968515839,
+          "tangential_n": 60.89133968515839
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.72895508604687,
-          "tangential_n": 41.72895508604687
+          "normal_n": 41.72895508604694,
+          "tangential_n": 41.72895508604694
         },
         "contact_12": {
           "normal_n": 5893.26379005955,
           "tangential_n": 2318.951877509005
         },
         "contact_13": {
-          "normal_n": 4968.527078843488,
-          "tangential_n": 2151.36437987444
+          "normal_n": 4968.527078843489,
+          "tangential_n": 2151.364379874441
         },
         "contact_14": {
-          "normal_n": 19183.06225225128,
-          "tangential_n": 609.2210196836431
+          "normal_n": 19183.062252251275,
+          "tangential_n": 609.2210196836439
         },
         "contact_15": {
-          "normal_n": 17118.395482866836,
-          "tangential_n": 887.178322379224
+          "normal_n": 17118.39548286684,
+          "tangential_n": 887.1783223792236
+        },
+        "contact_16": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_17": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_18": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": 2.1783144660347595
     }
   ],
   "samples_last_5": [
     {
       "t": 14.002,
-      "n_con": 21,
+      "n_con": 24,
       "fsm_state": "REPORT",
       "contact_force": {
         "contact_0": {
-          "normal_n": 111.12615110641626,
-          "tangential_n": 111.12615110641626
+          "normal_n": 106.93464602639868,
+          "tangential_n": 106.93464602639868
         },
         "contact_1": {
-          "normal_n": 192.06090180811356,
-          "tangential_n": 192.06090180811356
+          "normal_n": 186.0326489605533,
+          "tangential_n": 186.0326489605533
         },
         "contact_2": {
-          "normal_n": 61.778480780766316,
-          "tangential_n": 61.778480780766316
+          "normal_n": 59.016338199038074,
+          "tangential_n": 59.016338199038074
         },
         "contact_3": {
-          "normal_n": 120.59458749962687,
-          "tangential_n": 120.59458749962687
+          "normal_n": 114.94572610749078,
+          "tangential_n": 114.94572610749078
         },
         "contact_4": {
-          "normal_n": 77.68799873458376,
-          "tangential_n": 77.68799873458376
+          "normal_n": 73.57308281326,
+          "tangential_n": 73.57308281326
         },
         "contact_5": {
-          "normal_n": 120.04031530150573,
-          "tangential_n": 120.04031530150573
+          "normal_n": 114.40812272505177,
+          "tangential_n": 114.40812272505177
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -446,86 +506,98 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.467501524997154,
-          "tangential_n": 60.467501524997154
+          "normal_n": 60.616683717167255,
+          "tangential_n": 60.616683717167255
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.49051915063091,
-          "tangential_n": 41.49051915063091
+          "normal_n": 41.559381447722195,
+          "tangential_n": 41.559381447722195
         },
         "contact_12": {
-          "normal_n": 5728.884574271961,
-          "tangential_n": 2312.567441354859
+          "normal_n": 6101.961254288974,
+          "tangential_n": 2290.907236253966
         },
         "contact_13": {
-          "normal_n": 4730.318197935609,
-          "tangential_n": 2158.828074120749
+          "normal_n": 5178.729982327365,
+          "tangential_n": 2122.449948095929
         },
         "contact_14": {
-          "normal_n": 19193.083846241025,
-          "tangential_n": 606.4436569892512
+          "normal_n": 19185.884199592077,
+          "tangential_n": 608.9714415060997
         },
         "contact_15": {
-          "normal_n": 17128.94331644581,
-          "tangential_n": 884.1217764168221
+          "normal_n": 17122.727440272778,
+          "tangential_n": 886.0007138415881
         },
         "contact_16": {
-          "normal_n": 17.49851186026678,
-          "tangential_n": 17.49851186026678
+          "normal_n": 12.191633568003134,
+          "tangential_n": 12.191633568003134
         },
         "contact_17": {
-          "normal_n": 1784.299938689521,
-          "tangential_n": 998.8313406675329
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_18": {
-          "normal_n": 623.0174026183042,
-          "tangential_n": 497.35616165450466
+          "normal_n": 170.5765757553991,
+          "tangential_n": 170.5765757553991
         },
         "contact_19": {
-          "normal_n": 1829.1101863167137,
-          "tangential_n": 1034.1023547780062
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_20": {
-          "normal_n": 569.6950134944577,
-          "tangential_n": 466.3921269349914
+          "normal_n": 169.1031879041645,
+          "tangential_n": 169.1031879041645
+        },
+        "contact_21": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_22": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_23": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": -0.027003791628834692
     },
     {
       "t": 14.202,
-      "n_con": 21,
+      "n_con": 24,
       "fsm_state": "REPORT",
       "contact_force": {
         "contact_0": {
-          "normal_n": 111.12615110641626,
-          "tangential_n": 111.12615110641626
+          "normal_n": 106.93464602639868,
+          "tangential_n": 106.93464602639868
         },
         "contact_1": {
-          "normal_n": 192.06090180811356,
-          "tangential_n": 192.06090180811356
+          "normal_n": 186.0326489605533,
+          "tangential_n": 186.0326489605533
         },
         "contact_2": {
-          "normal_n": 61.778480780766316,
-          "tangential_n": 61.778480780766316
+          "normal_n": 59.016338199038074,
+          "tangential_n": 59.016338199038074
         },
         "contact_3": {
-          "normal_n": 120.59458749962687,
-          "tangential_n": 120.59458749962687
+          "normal_n": 114.94572610749078,
+          "tangential_n": 114.94572610749078
         },
         "contact_4": {
-          "normal_n": 77.68799873458376,
-          "tangential_n": 77.68799873458376
+          "normal_n": 73.57308281326,
+          "tangential_n": 73.57308281326
         },
         "contact_5": {
-          "normal_n": 120.04031530150573,
-          "tangential_n": 120.04031530150573
+          "normal_n": 114.40812272505177,
+          "tangential_n": 114.40812272505177
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -540,86 +612,98 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.467501524997154,
-          "tangential_n": 60.467501524997154
+          "normal_n": 60.616683717167255,
+          "tangential_n": 60.616683717167255
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.49051915063091,
-          "tangential_n": 41.49051915063091
+          "normal_n": 41.559381447722195,
+          "tangential_n": 41.559381447722195
         },
         "contact_12": {
-          "normal_n": 5728.884574271961,
-          "tangential_n": 2312.567441354859
+          "normal_n": 6101.961254288974,
+          "tangential_n": 2290.907236253966
         },
         "contact_13": {
-          "normal_n": 4730.318197935609,
-          "tangential_n": 2158.828074120749
+          "normal_n": 5178.729982327365,
+          "tangential_n": 2122.449948095929
         },
         "contact_14": {
-          "normal_n": 19193.083846241025,
-          "tangential_n": 606.4436569892512
+          "normal_n": 19185.884199592077,
+          "tangential_n": 608.9714415060997
         },
         "contact_15": {
-          "normal_n": 17128.94331644581,
-          "tangential_n": 884.1217764168221
+          "normal_n": 17122.727440272778,
+          "tangential_n": 886.0007138415881
         },
         "contact_16": {
-          "normal_n": 17.49851186026678,
-          "tangential_n": 17.49851186026678
+          "normal_n": 12.191633568003134,
+          "tangential_n": 12.191633568003134
         },
         "contact_17": {
-          "normal_n": 1784.299938689521,
-          "tangential_n": 998.8313406675329
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_18": {
-          "normal_n": 623.0174026183042,
-          "tangential_n": 497.35616165450466
+          "normal_n": 170.5765757553991,
+          "tangential_n": 170.5765757553991
         },
         "contact_19": {
-          "normal_n": 1829.1101863167137,
-          "tangential_n": 1034.1023547780062
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_20": {
-          "normal_n": 569.6950134944577,
-          "tangential_n": 466.3921269349914
+          "normal_n": 169.1031879041645,
+          "tangential_n": 169.1031879041645
+        },
+        "contact_21": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_22": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_23": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": -0.027003791628834692
     },
     {
       "t": 14.402,
-      "n_con": 21,
+      "n_con": 24,
       "fsm_state": "REPORT",
       "contact_force": {
         "contact_0": {
-          "normal_n": 111.12615110641626,
-          "tangential_n": 111.12615110641626
+          "normal_n": 106.93464602639868,
+          "tangential_n": 106.93464602639868
         },
         "contact_1": {
-          "normal_n": 192.06090180811356,
-          "tangential_n": 192.06090180811356
+          "normal_n": 186.0326489605533,
+          "tangential_n": 186.0326489605533
         },
         "contact_2": {
-          "normal_n": 61.778480780766316,
-          "tangential_n": 61.778480780766316
+          "normal_n": 59.016338199038074,
+          "tangential_n": 59.016338199038074
         },
         "contact_3": {
-          "normal_n": 120.59458749962687,
-          "tangential_n": 120.59458749962687
+          "normal_n": 114.94572610749078,
+          "tangential_n": 114.94572610749078
         },
         "contact_4": {
-          "normal_n": 77.68799873458376,
-          "tangential_n": 77.68799873458376
+          "normal_n": 73.57308281326,
+          "tangential_n": 73.57308281326
         },
         "contact_5": {
-          "normal_n": 120.04031530150573,
-          "tangential_n": 120.04031530150573
+          "normal_n": 114.40812272505177,
+          "tangential_n": 114.40812272505177
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -634,86 +718,98 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.467501524997154,
-          "tangential_n": 60.467501524997154
+          "normal_n": 60.616683717167255,
+          "tangential_n": 60.616683717167255
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.49051915063091,
-          "tangential_n": 41.49051915063091
+          "normal_n": 41.559381447722195,
+          "tangential_n": 41.559381447722195
         },
         "contact_12": {
-          "normal_n": 5728.884574271961,
-          "tangential_n": 2312.567441354859
+          "normal_n": 6101.961254288974,
+          "tangential_n": 2290.907236253966
         },
         "contact_13": {
-          "normal_n": 4730.318197935609,
-          "tangential_n": 2158.828074120749
+          "normal_n": 5178.729982327365,
+          "tangential_n": 2122.449948095929
         },
         "contact_14": {
-          "normal_n": 19193.083846241025,
-          "tangential_n": 606.4436569892512
+          "normal_n": 19185.884199592077,
+          "tangential_n": 608.9714415060997
         },
         "contact_15": {
-          "normal_n": 17128.94331644581,
-          "tangential_n": 884.1217764168221
+          "normal_n": 17122.727440272778,
+          "tangential_n": 886.0007138415881
         },
         "contact_16": {
-          "normal_n": 17.49851186026678,
-          "tangential_n": 17.49851186026678
+          "normal_n": 12.191633568003134,
+          "tangential_n": 12.191633568003134
         },
         "contact_17": {
-          "normal_n": 1784.299938689521,
-          "tangential_n": 998.8313406675329
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_18": {
-          "normal_n": 623.0174026183042,
-          "tangential_n": 497.35616165450466
+          "normal_n": 170.5765757553991,
+          "tangential_n": 170.5765757553991
         },
         "contact_19": {
-          "normal_n": 1829.1101863167137,
-          "tangential_n": 1034.1023547780062
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_20": {
-          "normal_n": 569.6950134944577,
-          "tangential_n": 466.3921269349914
+          "normal_n": 169.1031879041645,
+          "tangential_n": 169.1031879041645
+        },
+        "contact_21": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_22": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_23": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": -0.027003791628834692
     },
     {
       "t": 14.602,
-      "n_con": 21,
+      "n_con": 24,
       "fsm_state": "REPORT",
       "contact_force": {
         "contact_0": {
-          "normal_n": 111.12615110641626,
-          "tangential_n": 111.12615110641626
+          "normal_n": 106.93464602639868,
+          "tangential_n": 106.93464602639868
         },
         "contact_1": {
-          "normal_n": 192.06090180811356,
-          "tangential_n": 192.06090180811356
+          "normal_n": 186.0326489605533,
+          "tangential_n": 186.0326489605533
         },
         "contact_2": {
-          "normal_n": 61.778480780766316,
-          "tangential_n": 61.778480780766316
+          "normal_n": 59.016338199038074,
+          "tangential_n": 59.016338199038074
         },
         "contact_3": {
-          "normal_n": 120.59458749962687,
-          "tangential_n": 120.59458749962687
+          "normal_n": 114.94572610749078,
+          "tangential_n": 114.94572610749078
         },
         "contact_4": {
-          "normal_n": 77.68799873458376,
-          "tangential_n": 77.68799873458376
+          "normal_n": 73.57308281326,
+          "tangential_n": 73.57308281326
         },
         "contact_5": {
-          "normal_n": 120.04031530150573,
-          "tangential_n": 120.04031530150573
+          "normal_n": 114.40812272505177,
+          "tangential_n": 114.40812272505177
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -728,86 +824,98 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.467501524997154,
-          "tangential_n": 60.467501524997154
+          "normal_n": 60.616683717167255,
+          "tangential_n": 60.616683717167255
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.49051915063091,
-          "tangential_n": 41.49051915063091
+          "normal_n": 41.559381447722195,
+          "tangential_n": 41.559381447722195
         },
         "contact_12": {
-          "normal_n": 5728.884574271961,
-          "tangential_n": 2312.567441354859
+          "normal_n": 6101.961254288974,
+          "tangential_n": 2290.907236253966
         },
         "contact_13": {
-          "normal_n": 4730.318197935609,
-          "tangential_n": 2158.828074120749
+          "normal_n": 5178.729982327365,
+          "tangential_n": 2122.449948095929
         },
         "contact_14": {
-          "normal_n": 19193.083846241025,
-          "tangential_n": 606.4436569892512
+          "normal_n": 19185.884199592077,
+          "tangential_n": 608.9714415060997
         },
         "contact_15": {
-          "normal_n": 17128.94331644581,
-          "tangential_n": 884.1217764168221
+          "normal_n": 17122.727440272778,
+          "tangential_n": 886.0007138415881
         },
         "contact_16": {
-          "normal_n": 17.49851186026678,
-          "tangential_n": 17.49851186026678
+          "normal_n": 12.191633568003134,
+          "tangential_n": 12.191633568003134
         },
         "contact_17": {
-          "normal_n": 1784.299938689521,
-          "tangential_n": 998.8313406675329
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_18": {
-          "normal_n": 623.0174026183042,
-          "tangential_n": 497.35616165450466
+          "normal_n": 170.5765757553991,
+          "tangential_n": 170.5765757553991
         },
         "contact_19": {
-          "normal_n": 1829.1101863167137,
-          "tangential_n": 1034.1023547780062
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_20": {
-          "normal_n": 569.6950134944577,
-          "tangential_n": 466.3921269349914
+          "normal_n": 169.1031879041645,
+          "tangential_n": 169.1031879041645
+        },
+        "contact_21": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_22": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_23": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": -0.027003791628834692
     },
     {
       "t": 14.802,
-      "n_con": 21,
+      "n_con": 24,
       "fsm_state": "REPORT",
       "contact_force": {
         "contact_0": {
-          "normal_n": 111.12615110641626,
-          "tangential_n": 111.12615110641626
+          "normal_n": 106.93464602639868,
+          "tangential_n": 106.93464602639868
         },
         "contact_1": {
-          "normal_n": 192.06090180811356,
-          "tangential_n": 192.06090180811356
+          "normal_n": 186.0326489605533,
+          "tangential_n": 186.0326489605533
         },
         "contact_2": {
-          "normal_n": 61.778480780766316,
-          "tangential_n": 61.778480780766316
+          "normal_n": 59.016338199038074,
+          "tangential_n": 59.016338199038074
         },
         "contact_3": {
-          "normal_n": 120.59458749962687,
-          "tangential_n": 120.59458749962687
+          "normal_n": 114.94572610749078,
+          "tangential_n": 114.94572610749078
         },
         "contact_4": {
-          "normal_n": 77.68799873458376,
-          "tangential_n": 77.68799873458376
+          "normal_n": 73.57308281326,
+          "tangential_n": 73.57308281326
         },
         "contact_5": {
-          "normal_n": 120.04031530150573,
-          "tangential_n": 120.04031530150573
+          "normal_n": 114.40812272505177,
+          "tangential_n": 114.40812272505177
         },
         "contact_6": {
           "normal_n": 0.0,
@@ -822,57 +930,69 @@
           "tangential_n": 0.0
         },
         "contact_9": {
-          "normal_n": 60.467501524997154,
-          "tangential_n": 60.467501524997154
+          "normal_n": 60.616683717167255,
+          "tangential_n": 60.616683717167255
         },
         "contact_10": {
           "normal_n": 0.0,
           "tangential_n": 0.0
         },
         "contact_11": {
-          "normal_n": 41.49051915063091,
-          "tangential_n": 41.49051915063091
+          "normal_n": 41.559381447722195,
+          "tangential_n": 41.559381447722195
         },
         "contact_12": {
-          "normal_n": 5728.884574271961,
-          "tangential_n": 2312.567441354859
+          "normal_n": 6101.961254288974,
+          "tangential_n": 2290.907236253966
         },
         "contact_13": {
-          "normal_n": 4730.318197935609,
-          "tangential_n": 2158.828074120749
+          "normal_n": 5178.729982327365,
+          "tangential_n": 2122.449948095929
         },
         "contact_14": {
-          "normal_n": 19193.083846241025,
-          "tangential_n": 606.4436569892512
+          "normal_n": 19185.884199592077,
+          "tangential_n": 608.9714415060997
         },
         "contact_15": {
-          "normal_n": 17128.94331644581,
-          "tangential_n": 884.1217764168221
+          "normal_n": 17122.727440272778,
+          "tangential_n": 886.0007138415881
         },
         "contact_16": {
-          "normal_n": 17.49851186026678,
-          "tangential_n": 17.49851186026678
+          "normal_n": 12.191633568003134,
+          "tangential_n": 12.191633568003134
         },
         "contact_17": {
-          "normal_n": 1784.299938689521,
-          "tangential_n": 998.8313406675329
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_18": {
-          "normal_n": 623.0174026183042,
-          "tangential_n": 497.35616165450466
+          "normal_n": 170.5765757553991,
+          "tangential_n": 170.5765757553991
         },
         "contact_19": {
-          "normal_n": 1829.1101863167137,
-          "tangential_n": 1034.1023547780062
+          "normal_n": 0.0,
+          "tangential_n": 0.0
         },
         "contact_20": {
-          "normal_n": 569.6950134944577,
-          "tangential_n": 466.3921269349914
+          "normal_n": 169.1031879041645,
+          "tangential_n": 169.1031879041645
+        },
+        "contact_21": {
+          "normal_n": 8.40346088501736,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_22": {
+          "normal_n": 8.403460885017367,
+          "tangential_n": 3.4417278091234684
+        },
+        "contact_23": {
+          "normal_n": 0.4551309767179118,
+          "tangential_n": 1.1102230246251565e-15
         }
       },
       "manipulability": 1.0,
       "angmom_norm": null,
-      "ball_clearance": null
+      "ball_clearance": -0.027003791628834692
     }
   ]
 }

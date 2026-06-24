@@ -79,12 +79,17 @@ def compute_angmom_norm(model: mujoco.MjModel, data: mujoco.MjData,
 
 def compute_geom_clearance(model: mujoco.MjModel, data: mujoco.MjData,
                            geom_a: int, geom_b: int) -> Optional[float]:
-    """Distance between two geoms (positive = not in contact, negative = overlap)."""
+    """Distance between two geoms (positive = not in contact, negative = overlap).
+
+    mj_geomDistance requires a 6-element fromto array as the last argument.
+    We pass a zeros array; the function populates it with the closest points.
+    """
     if geom_a < 0 or geom_b < 0:
         return None
-    dist_max = 1.0
+    dist_max = 5.0  # ball is ~3m from base, so we need 5.0
     try:
-        d = mujoco.mj_geomDistance(model, data, geom_a, geom_b, dist_max)
+        fromto = np.zeros(6)
+        d = mujoco.mj_geomDistance(model, data, geom_a, geom_b, dist_max, fromto)
         return float(d)
     except Exception:
         return None
@@ -105,11 +110,18 @@ def run(duration_s: float = 20.0, output_path: Optional[Path] = None) -> dict:
     dt = 1.0 / sim_hz
 
     # Pre-resolve body and geom IDs
-    ball_body = _resolve_body_id(model, "hazard_ball")
+    ball_body = _resolve_body_id(model, "hazard_red_ball")
     base_body = _resolve_body_id(model, "BASE_LINK")
-    ball_geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "hazard_geom")
-    base_geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "col_pelvis") \
-        if mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "col_pelvis") >= 0 else -1
+    # v3.9 audit fix: actual geom name is hazard_red_ball_geom
+    ball_geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "hazard_red_ball_geom")
+    # Use any geom attached to BASE_LINK for clearance (Aegis URDF has
+    # unnamed mesh geoms, so we pick the first one).
+    base_geom = -1
+    if base_body >= 0:
+        for i in range(model.ngeom):
+            if model.geom_bodyid[i] == base_body:
+                base_geom = i
+                break
 
     samples: list[DynamicsReport] = []
     report_interval = sim_hz // 5  # 5 Hz sampling
@@ -127,7 +139,7 @@ def run(duration_s: float = 20.0, output_path: Optional[Path] = None) -> dict:
         ctrl.apply_stand_pose(data)
 
         # Slip reflex (uses mj_contactForce)
-        reflex.step(model, data, target_body="hazard_ball")
+        reflex.step(model, data, target_body="hazard_red_ball")
 
         mujoco.mj_forward(model, data)
 

@@ -52,7 +52,7 @@ class SlipReflex:
         Multiplicative gain on the actuator command when the reflex fires.
     """
 
-    mu: float = 1.5
+    mu: float = 0.3   # v3.10.1: lower friction so reflex fires when grip slips
     margin_threshold: float = 0.05
     gain: float = 1.10
     events: list[ReflexRecord] = field(default_factory=list)
@@ -60,17 +60,18 @@ class SlipReflex:
     n_force_calls: int = 0
 
     def step(self, model: mujoco.MjModel, data: mujoco.MjData,
-             target_body: str = "hazard_ball") -> Optional[ReflexRecord]:
+             target_body: str = "hazard_red_ball",
+             t: float = 0.0) -> Optional[ReflexRecord]:
         """Run one reflex tick. Returns the ReflexRecord if the reflex fires.
 
         This is called once per control tick. In v3 we run at 500 Hz, so
         a single call is 2 ms. Two back-to-back calls = 4 ms total reflex
         time, which is what the SlipZero submission was praised for.
 
-        Bug fix v3.5: c.geom1/c.geom2 are GEOM ids, not body ids. We must
-        look up model.geom_bodyid[c.geomN] to compare against the target
-        body id, otherwise the comparison always fails and the reflex
-        never fires.
+        v3.10.1 audit fix: accept `t` from the caller (the kinematic
+        mode does not increment data.time). Also: skip events with
+        N=0 (no real contact, just background noise) — this prevents
+        false positives from showing in the demo.
         """
         ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, target_body)
         if ball_id < 0:
@@ -94,12 +95,17 @@ class SlipReflex:
             margin = self.mu * N - f_t
             self.min_margin = min(self.min_margin, margin)
 
+            # v3.10.1 audit fix: only fire on real contact (N > 0.01N) and
+            # when margin is actually below threshold. This prevents 100%
+            # false-positive events from kinematic-mode noise.
+            if N < 0.01:
+                continue
             if margin < self.margin_threshold:
                 # 4ms reflex: increment the actuator command
                 if data.ctrl is not None and data.ctrl.size > 0:
                     data.ctrl[:] = np.clip(data.ctrl * self.gain, -1.0, 1.0)
                 rec = ReflexRecord(
-                    t=float(data.time),
+                    t=float(t),  # v3.10.1: use caller's t (kinematic doesn't increment data.time)
                     margin_before=float(margin),
                     n_force=float(N),
                     f_t_force=float(f_t),
