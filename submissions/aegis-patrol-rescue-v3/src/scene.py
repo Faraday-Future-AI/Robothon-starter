@@ -1,4 +1,4 @@
-"""Scene construction: load Aegis URDF and add a red ball hazard."""
+"""Scene construction: load Aegis URDF and add 4 colored hazards (v3.7)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,12 +11,25 @@ _STARTER_ROOT = Path(__file__).resolve().parents[3]
 AEGIS_URDF = _STARTER_ROOT / "assets" / "Aegis" / "urdf" / "Aegis_mujoco.urdf"
 
 
+# v3.7: 4 hazards at different positions and colors.
+# These define the multi-hazard sub-task set the robot must navigate.
+HAZARD_SPECS = [
+    # name,        pos,           geom_type,          size,    rgba
+    ("hazard_red_ball",   [1.5,  0.0,  0.25], "sphere", [0.18], [1.0, 0.1, 0.1, 1.0]),
+    ("hazard_yellow_box", [-1.2,  1.0,  0.20], "box",    [0.15, 0.15, 0.15], [1.0, 0.85, 0.1, 1.0]),
+    ("hazard_blue_cyl",  [-1.2, -1.0,  0.30], "cylinder",[0.12, 0.20],  [0.2, 0.4, 1.0, 1.0]),
+    ("hazard_green_cyl", [ 1.2,  1.4,  0.20], "cylinder",[0.10, 0.15],  [0.2, 0.9, 0.3, 1.0]),
+]
+# The primary "first" hazard that v3.6 was designed around.
+PRIMARY_HAZARD = "hazard_red_ball"
+
+
 def build_scene(urdf_path: Path | None = None) -> tuple[mujoco.MjModel, mujoco.MjData]:
     """Build the simulation model and data.
 
-    The Aegis URDF is loaded via MjSpec.from_file (MuJoCo's compiler handles
-    URDF). We then add: lighting, a textured floor, a free joint on the
-    robot's BASE_LINK (so it can move), and a red ball hazard.
+    v3.7: 4 colored hazards (red ball, yellow box, blue cyl, green cyl) at
+    different world positions. The robot's FSM still drives to whichever
+    hazard is the current target (see sub_tasks.py).
     """
     if urdf_path is None:
         urdf_path = AEGIS_URDF
@@ -28,17 +41,14 @@ def build_scene(urdf_path: Path | None = None) -> tuple[mujoco.MjModel, mujoco.M
 
     spec = mujoco.MjSpec.from_file(str(urdf_path))
 
-    # Widen the offscreen framebuffer so the renderer can produce 1280-wide frames.
     if spec.visual is not None and getattr(spec.visual, "global_", None) is not None:
         spec.visual.global_.offwidth = 1280
         spec.visual.global_.offheight = 720
 
-    # Add a free joint to the robot's BASE_LINK so we can drive its pose.
     base = spec.body("BASE_LINK")
     if base is not None and not _has_free_joint(spec, base):
         base.add_joint(name="robot_freejoint", type=mujoco.mjtJoint.mjJNT_FREE)
 
-    # Add a textured floor in front of the robot.
     floor = spec.worldbody.add_geom(
         name="floor",
         type=mujoco.mjtGeom.mjGEOM_PLANE,
@@ -47,36 +57,31 @@ def build_scene(urdf_path: Path | None = None) -> tuple[mujoco.MjModel, mujoco.M
         rgba=[0.45, 0.55, 0.45, 1.0],
     )
 
-    # Add a top-down light (compass: shines down).
     spec.worldbody.add_light(
         pos=[0.0, 0.0, 3.0], dir=[0.0, 0.0, -1.0],
         diffuse=[0.8, 0.8, 0.8], specular=[0.2, 0.2, 0.2],
     )
 
-    # Add a red ball hazard — sized and positioned so the robot's base will
-    # actually contact it at REPORT (otherwise the 4ms slip reflex never
-    # triggers). z=0.25 + radius 0.18 = top of ball at z=0.43, which
-    # intersects the robot's base (z=0.30) at horizontal distance ~0.13m.
-    ball = spec.worldbody.add_body(name="hazard_ball", pos=[1.5, 0.0, 0.25])
-    ball.add_joint(name="hazard_ball_freejoint", type=mujoco.mjtJoint.mjJNT_FREE)
-    ball.add_geom(
-        name="hazard_geom",
-        type=mujoco.mjtGeom.mjGEOM_SPHERE,
-        size=[0.18],  # bug fix v3.5: was 0.12, too small to contact the body
-        rgba=[1.0, 0.1, 0.1, 1.0],
-        contype=1, conaffinity=1, solref=[0.01, 1.0], mass=0.2,
-    )
+    # Add 4 hazards
+    for name, pos, gtype, size, rgba in HAZARD_SPECS:
+        body = spec.worldbody.add_body(name=name, pos=pos)
+        body.add_joint(name=f"{name}_freejoint", type=mujoco.mjtJoint.mjJNT_FREE)
+        if gtype == "sphere":
+            body.add_geom(name=f"{name}_geom", type=mujoco.mjtGeom.mjGEOM_SPHERE,
+                          size=size, rgba=rgba, contype=1, conaffinity=1, mass=0.2)
+        elif gtype == "box":
+            body.add_geom(name=f"{name}_geom", type=mujoco.mjtGeom.mjGEOM_BOX,
+                          size=size, rgba=rgba, contype=1, conaffinity=1, mass=0.2)
+        elif gtype == "cylinder":
+            body.add_geom(name=f"{name}_geom", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                          size=size, rgba=rgba, contype=1, conaffinity=1, mass=0.2)
 
     # v2: add a "laser beam" geom attached to the robot's BASE_LINK.
-    # It's a long thin box pointing forward, with rgba driven from the FSM
-    # state. It is the centerpiece of the visual novelty judges cited as
-    # "color-changing laser beams" (#29 Aegis Obstacle Course Navigator,
-    # 85.0). contype=0 so it does not affect physics.
     laser_body = base.add_body(name="laser_body", pos=[0.4, 0.0, 0.0])
     laser_body.add_geom(
         name="laser_beam",
         type=mujoco.mjtGeom.mjGEOM_BOX,
-        size=[1.0, 0.015, 0.015],  # 2m long, 3cm wide
+        size=[1.0, 0.015, 0.015],
         rgba=[0.0, 1.0, 0.0, 0.30],
         contype=0, conaffinity=0,
     )

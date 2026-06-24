@@ -105,7 +105,7 @@ def run(duration_s: float = 20.0, output_path: Optional[Path] = None) -> dict:
     dt = 1.0 / sim_hz
 
     # Pre-resolve body and geom IDs
-    ball_body = _resolve_body_id(model, "hazard_ball")
+    ball_body = _resolve_body_id(model, "hazard_red_ball")
     base_body = _resolve_body_id(model, "BASE_LINK")
     ball_geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "hazard_geom")
     base_geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "col_pelvis") \
@@ -127,7 +127,7 @@ def run(duration_s: float = 20.0, output_path: Optional[Path] = None) -> dict:
         ctrl.apply_stand_pose(data)
 
         # Slip reflex (uses mj_contactForce)
-        reflex.step(model, data, target_body="hazard_ball")
+        reflex.step(model, data, target_body="hazard_red_ball")
 
         mujoco.mj_forward(model, data)
 

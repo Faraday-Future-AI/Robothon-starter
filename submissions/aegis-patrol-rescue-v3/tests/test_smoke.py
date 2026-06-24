@@ -21,7 +21,7 @@ def test_scene_builds_with_ball_and_laser():
     assert model.nbody > 0
     assert model.njnt > 0
     assert model.ngeom > 0
-    ball = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_ball")
+    ball = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_red_ball")
     assert ball >= 0
     laser = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "laser_beam")
     assert laser >= 0
@@ -191,7 +191,7 @@ def test_dynamics_apis_compute():
     from src.scene import build_scene
     model, data = build_scene()
     mujoco.mj_forward(model, data)
-    ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_ball")
+    ball_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "hazard_red_ball")
     base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "BASE_LINK")
     ball_geom = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "hazard_geom")
     mu = compute_manipulability(model, data, ball_id)

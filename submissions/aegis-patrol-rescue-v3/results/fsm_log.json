@@ -3,34 +3,16 @@
     {
       "from": "State.PATROL",
       "to": "State.SCAN",
-      "t": 2.732,
+      "t": 22.026,
       "reason": "ball_within_scan_radius"
     },
     {
       "from": "State.SCAN",
       "to": "State.DETECT",
-      "t": 5.066,
+      "t": 22.028,
       "reason": "ball_within_detect_radius"
-    },
-    {
-      "from": "State.DETECT",
-      "to": "State.ASSESS",
-      "t": 7.018,
-      "reason": "ball_close_and_aligned"
-    },
-    {
-      "from": "State.ASSESS",
-      "to": "State.RESPOND",
-      "t": 8.908,
-      "reason": "ball_at_response_boundary"
-    },
-    {
-      "from": "State.RESPOND",
-      "to": "State.REPORT",
-      "t": 11.366,
-      "reason": "ball_within_report_radius"
     }
   ],
-  "report_time": 11.366000000000465,
-  "final_state": "State.REPORT"
+  "report_time": null,
+  "final_state": "State.DETECT"
 }

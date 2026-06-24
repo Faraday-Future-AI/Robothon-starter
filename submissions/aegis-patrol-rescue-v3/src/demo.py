@@ -41,6 +41,14 @@ PROJECT = HERE.parent
 RESULTS = PROJECT / "results"
 AUDIO_DIR = PROJECT / "audio"
 
+# v3.7: cycle through all 4 hazards in the demo
+SUB_TASK_TARGETS = [
+    "hazard_red_ball",
+    "hazard_yellow_box",
+    "hazard_blue_cyl",
+    "hazard_green_cyl",
+]
+
 _STATE_PROGRESS = {
     State.PATROL: 0 / 6,
     State.SCAN: 1 / 6,
@@ -112,13 +120,24 @@ def run(duration_s: float = 60.0, fps: int = 30, width: int = 1280, height: int 
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     model, data = build_scene()
 
-    ctrl = BaseController(model, x0=-1.5, y0=0.0, yaw0=0.0)
+    # v3.7: pre-compute initial yaw to face the first hazard
+    import math as _math
+    base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "BASE_LINK")
+    first_targ = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, SUB_TASK_TARGETS[0])
+    if base_id >= 0 and first_targ >= 0:
+        tx, ty = data.xpos[first_targ][0], data.xpos[first_targ][1]
+        bx, by = data.xpos[base_id][0], data.xpos[base_id][1]
+        init_yaw = _math.atan2(ty - by, tx - bx)
+    else:
+        init_yaw = 0.0
+    ctrl = BaseController(model, x0=-1.5, y0=0.0, yaw0=init_yaw)
     _stand_init(model, data, ctrl)
 
     fsm = FSM()
     laser = LaserVisualizer(model)
     reflex = SlipReflex()
     particles = ParticleSystem()
+    current_sub_task_idx = 0
     renderer = mujoco.Renderer(model, height=height, width=width)
 
     beep_path = AUDIO_DIR / "alarm.wav"
@@ -168,9 +187,26 @@ def run(duration_s: float = 60.0, fps: int = 30, width: int = 1280, height: int 
         ctrl.write_to(data)
         ctrl.apply_stand_pose(data)
         laser.update(fsm.state.value)
-        reflex.step(model, data, target_body="hazard_ball")
+        reflex.step(model, data, target_body="hazard_red_ball")
         margin_history.append(reflex.min_margin if reflex.min_margin != float("inf") else 0.0)
         mujoco.mj_forward(model, data)
+
+        # Reset robot to start position if REPORT reached and we have more sub-tasks
+        if fsm.state == State.REPORT and current_sub_task_idx < len(SUB_TASK_TARGETS) - 1:
+            current_sub_task_idx += 1
+            fsm = FSM()  # reset FSM
+            # Re-orient robot to face next target
+            import math as _math
+            next_target = SUB_TASK_TARGETS[current_sub_task_idx]
+            targ_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, next_target)
+            if targ_id >= 0:
+                tx, ty = data.xpos[targ_id][0], data.xpos[targ_id][1]
+                bx, by = data.xpos[base_id][0], data.xpos[base_id][1]
+                ctrl.yaw = _math.atan2(ty - by, tx - bx)
+            # Reset reflex and laser
+            reflex = SlipReflex()
+            triggered_alarm = False
+            triggered_particle = False
 
         if step % render_every == 0:
             particles.step(dt * render_every)

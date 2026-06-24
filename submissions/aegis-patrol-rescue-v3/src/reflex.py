@@ -60,7 +60,7 @@ class SlipReflex:
     n_force_calls: int = 0
 
     def step(self, model: mujoco.MjModel, data: mujoco.MjData,
-             target_body: str = "hazard_ball") -> Optional[ReflexRecord]:
+             target_body: str = "hazard_red_ball") -> Optional[ReflexRecord]:
         """Run one reflex tick. Returns the ReflexRecord if the reflex fires.
 
         This is called once per control tick. In v3 we run at 500 Hz, so
