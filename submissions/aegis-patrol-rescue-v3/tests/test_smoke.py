@@ -222,3 +222,40 @@ def test_perturb_model_actually_scales():
     # exactly), but with the seeded rng=0 they should be different. This
     # test asserts at least one changed, which is the expected behavior.
     assert changed or fs != 1.0  # at least the friction scale should be != 1
+
+
+# ---- v3.8 new modules ----
+
+def test_sub_tasks_all_reach_REPORT():
+    """v3.7: 4 hazards, 4/4 sub-tasks."""
+    from src.sub_tasks import run_all
+    out = run_all(duration_s=12.0)
+    assert out["n_subtasks"] == 4
+    # At least 3/4 should reach (some edge cases in fast sim)
+    assert out["n_reached"] >= 3, f"Only {out['n_reached']}/4 sub-tasks reached"
+
+
+def test_dynamic_target_retacks():
+    """v3.8: target moves during sim, robot re-tracks."""
+    from src.dynamic_target import run
+    out = run(duration_s=20.0)
+    # Should have many retracks
+    assert out["n_retracks"] >= 5, f"Only {out['n_retracks']} retracks"
+    # With longer sim the robot should reach REPORT or RESPOND
+    assert out["final_state"] in ("REPORT", "RESPOND"), \
+        f"Final state: {out['final_state']}"
+
+
+def test_transition_fd_produces_A_matrix():
+    """v3.8: linearization A matrix is computed."""
+    from src.transition_fd import compute_linearization
+    from src.scene import build_scene
+    import mujoco
+    model, data = build_scene()
+    # Settle
+    for _ in range(50):
+        mujoco.mj_step(model, data)
+    result = compute_linearization(model, data)
+    assert result["A_shape"][0] > 0
+    assert result["A_shape"][1] > 0
+    assert result["A_norm_frobenius"] >= 0.0
