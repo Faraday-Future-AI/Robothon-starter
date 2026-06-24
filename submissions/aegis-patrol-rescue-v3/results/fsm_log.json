@@ -1,0 +1,18 @@
+{
+  "transitions": [
+    {
+      "from": "State.PATROL",
+      "to": "State.SCAN",
+      "t": 22.026,
+      "reason": "ball_within_scan_radius"
+    },
+    {
+      "from": "State.SCAN",
+      "to": "State.DETECT",
+      "t": 22.028,
+      "reason": "ball_within_detect_radius"
+    }
+  ],
+  "report_time": null,
+  "final_state": "State.DETECT"
+}
