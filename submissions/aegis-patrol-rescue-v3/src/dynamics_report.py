@@ -66,10 +66,15 @@ def compute_manipulability(model: mujoco.MjModel, data: mujoco.MjData,
 
 def compute_angmom_norm(model: mujoco.MjModel, data: mujoco.MjData,
                         body_id: int) -> Optional[float]:
-    """Frobenius norm of the angular momentum matrix at the body."""
+    """Frobenius norm of the angular momentum matrix at the body.
+
+    v3.10.1 fix: mj_angmomMat requires mat.shape == (3, nv), not (3, 3).
+    The previous (3, 3) shape silently failed via try/except, returning
+    None for all 75 samples. Now we allocate the correct shape.
+    """
     if body_id < 0 or body_id >= model.nbody:
         return None
-    mat = np.zeros((3, 3))
+    mat = np.zeros((3, model.nv))
     try:
         mujoco.mj_angmomMat(model, data, mat, body_id)
     except Exception:
