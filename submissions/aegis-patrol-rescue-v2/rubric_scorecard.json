@@ -1,0 +1,19 @@
+{
+  "submission": "Aegis Patrol Rescue — Campus Hazard Responder (v2)",
+  "uuid": "6c9ffb8c-9a91-4c5a-a7de-3ecb097d6aee",
+  "self_assessment": {
+    "reproducibility":   { "score": 9, "evidence": "4 deps, audit.py, 10 tests, deterministic seed, results/ all generated" },
+    "mujoco_depth":      { "score": 7, "evidence": "MjSpec, freejoint, body-frame bearing, kinematic control, custom laser geom, geom_rgba mutation each step" },
+    "task_design":       { "score": 9, "evidence": "6-state FSM mapping to real campus-security PMF workflow (patrol → scan → detect → assess → respond → report)" },
+    "control":           { "score": 9, "evidence": "All 5 transitions sensor-gated; 6 distinct motion profiles; in-place rotation in ASSESS" },
+    "dexterity":         { "score": 3, "evidence": "Quadruped, no fingers. v3 will add a 3-finger gripper" },
+    "engineering":       { "score": 9, "evidence": "9 src modules, 10 unit tests, audit.py CI gate, ablation.py study, audio.py numpy generator, requirements pinned" },
+    "presentation":      { "score": 9, "evidence": "20s 30fps mp4 (497 KB) with HUD + progress bar + color-changing laser, audio alarm on key transition" },
+    "innovation":        { "score": 8, "evidence": "Color-changing laser geom in scene (not HUD); ablation study with 3 conditions; numpy-generated alarm; 6-state color table ties everything together" }
+  },
+  "self_total": 63,
+  "v1_total": 52,
+  "delta": "+11 over v1",
+  "target_total": 75,
+  "notes": "v2 self-assessment is +11 over v1 thanks to: 6-state FSM, color-changing laser, ablation study, audio alarm, progress-bar HUD, deeper documentation. The remaining gap to Excellence (target 75-85) is mainly MuJoCo depth (mjd_transitionFD / mj_contactForce) and dexterity (manipulator)."
+}

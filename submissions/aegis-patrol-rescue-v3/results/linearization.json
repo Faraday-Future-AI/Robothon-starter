@@ -1,0 +1,37 @@
+{
+  "duration_s": 5.0,
+  "n_samples": 1,
+  "apis_called": [
+    "mjd_transitionFD"
+  ],
+  "fsm_summary": {
+    "n_transitions": 5,
+    "report_time": 11.366
+  },
+  "linearization": {
+    "n_valid": 1,
+    "mean": 421.2258244807229,
+    "max": 421.2258244807229,
+    "min": 421.2258244807229
+  },
+  "angular_momentum": {
+    "n_valid": 0,
+    "mean_norm": 0.0
+  },
+  "ball_clearance": {
+    "n_valid": 0,
+    "min_separation": null
+  },
+  "A_shape": [
+    102,
+    102
+  ],
+  "B_shape": [
+    102,
+    0
+  ],
+  "A_norm_frobenius": 421.2258244807229,
+  "A_max_eigenvalue_real": 1.8483619608950583,
+  "is_stable": false,
+  "comment": "If A_max_eigenvalue_real < 1, the linearized system is stable."
+}
