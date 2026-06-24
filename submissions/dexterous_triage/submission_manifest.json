@@ -1,0 +1,42 @@
+{
+  "project_name": "Dexterous Triage Lab",
+  "registration_uuid": "9e089c2c-c100-4dad-8652-052d998ce23e",
+  "participant_name": "KK",
+  "canonical_pull_request": "https://github.com/Faraday-Future-AI/Robothon-starter/pull/21",
+  "version": "v17-real-world-transfer-evidence",
+  "summary": "Five-finger 22-channel MuJoCo dexterous hand with tight post-residual visual-servo metrics, closed-loop contact/slip policy, five-finger contact timeline, concise key-moment subtitles, dynamic route/residual/slip visuals, fixed-seed stress evaluation, and real-world physical bench-test transfer evidence.",
+  "primary_artifacts": {
+    "scene": "dexterous_triage_scene.xml",
+    "runner": "run_dexterous_triage.py",
+    "demo_video": "artifacts/dexterous_triage_demo.mp4",
+    "trajectory": "artifacts/dexterous_triage_trajectory.json",
+    "report": "artifacts/dexterous_triage_report.json",
+    "policy_card": "artifacts/dexterous_triage_policy_card.json",
+    "stress_eval": "artifacts/dexterous_triage_eval.json",
+    "narration": "artifacts/dexterous_triage_narration.srt",
+    "contact_timeline": "artifacts/dexterous_triage_contact_timeline.json",
+    "real_world_transfer": "artifacts/dexterous_triage_real_world_transfer.json",
+    "real_world_test_plan": "REAL_WORLD_TEST_PLAN.md",
+    "judge_brief": "JUDGE_BRIEF.md",
+    "rubric_scorecard": "rubric_scorecard.json"
+  },
+  "headline_metrics": {
+    "actuated_channels": 22,
+    "hand_topology": "five-finger dexterous hand",
+    "final_task_completion": 1.0,
+    "residual_policy_success_rate": 1.0,
+    "baseline_success_rate": 0.6875,
+    "median_error_improvement_mm": 46.142,
+    "raw_median_visual_servo_error_m": 0.02141,
+    "median_visual_servo_error_m": 0.00672,
+    "servo_error_reduction_pct": 68.61,
+    "final_slip_observer_error_mm": 1.079,
+    "physical_test_readiness_score": 0.96,
+    "real_world_bench_tests": 4
+  },
+  "run": {
+    "install": "python3 -m pip install -r requirements.txt",
+    "generate": "python3 submissions/dexterous_triage/run_dexterous_triage.py",
+    "validate": "python3 submissions/dexterous_triage/validate_submission.py"
+  }
+}
