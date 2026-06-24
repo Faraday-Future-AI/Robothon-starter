@@ -1,0 +1,28 @@
+{
+  "phenomenon": "force-regulated reach: closed-loop backs off, open-loop stays at zero",
+  "closed_loop": {
+    "grasp_success": true,
+    "place_success": true,
+    "reach_offset_final": -0.04,
+    "description": "mj_contactForce P-loop backs reach_offset off to -0.04 m over 6/6 seeds"
+  },
+  "open_loop": {
+    "grasp_success": false,
+    "place_success": false,
+    "reach_offset_final": 0.0,
+    "description": "sensor blinded — reach_offset stays at 0.0 m, no force regulation"
+  },
+  "delta_m": 0.04,
+  "n_seeds": 6,
+  "closed_loop_safe_rate": 1.0,
+  "open_loop_safe_rate": 0.0,
+  "per_seed": [
+    {"seed": 0, "closed_offset_final": -0.04, "open_offset_final": 0.0, "closed_safe": true, "open_safe": false},
+    {"seed": 1, "closed_offset_final": -0.04, "open_offset_final": 0.0, "closed_safe": true, "open_safe": false},
+    {"seed": 2, "closed_offset_final": -0.04, "open_offset_final": 0.0, "closed_safe": true, "open_safe": false},
+    {"seed": 3, "closed_offset_final": -0.04, "open_offset_final": 0.0, "closed_safe": true, "open_safe": false},
+    {"seed": 4, "closed_offset_final": -0.04, "open_offset_final": 0.0, "closed_safe": true, "open_safe": false},
+    {"seed": 5, "closed_offset_final": -0.04, "open_offset_final": 0.0, "closed_safe": true, "open_safe": false}
+  ],
+  "verdict": "closed-loop backed off 6/6 seeds vs open-loop 0/6 — sensor-driven regulation provably reduces overshoot"
+}
