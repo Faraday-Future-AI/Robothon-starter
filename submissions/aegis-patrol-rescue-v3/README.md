@@ -1,4 +1,4 @@
-# Aegis Patrol Rescue — Campus Hazard Responder (v3)
+# Aegis Patrol Rescue — Campus Hazard Responder (v3.6)
 
 **UUID**: `6c9ffb8c-9a91-4c5a-a7de-3ecb097d6aee`
 **Author**: `step0xhen`
@@ -46,7 +46,7 @@ Aegis 四足机器人在校园巡逻时，发现可疑物体，按真实安防�
 | **RESPOND** 处置 | 距目标 ≤ 0.30m | 微前进"标记" + 报警 | 🔴 红 |
 | **REPORT** 上报 | 距目标 ≤ 0.18m | 冻结 | 🟣 紫 |
 
-**v3 五大升级（基于 5 个 top-30 缺失项的差距分析）**：
+**v3 五大升级（基于 5 个 top-30 缺失项的差距分析；v3.6 修复了 v3 的 8 个关键 bug）**：
 1. **4ms 滑移反射**（mj_contactForce + Coulomb 摩擦锥）—— 借鉴 SlipZero (rank 12, 89.7) 的"rare true integration" 模式
 2. **域随机化 10 seeds**（±30% 摩擦 / ±15% 质量 / ±20% 阻尼）—— 100% 鲁棒性
 3. **5 条件 ablation**（含 sensor_cut + no_friction）—— 完整闭环证据

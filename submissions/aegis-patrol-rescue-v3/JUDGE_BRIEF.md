@@ -1,4 +1,4 @@
-# JUDGE_BRIEF.md — Rubric → Code Map (v3)
+# JUDGE_BRIEF.md — Rubric → Code Map (v3.6)
 
 > Maps each of the 8 official scoring criteria to specific files and line
 > numbers in this submission. The intent is to save the judges time and

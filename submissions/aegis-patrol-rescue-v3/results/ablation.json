@@ -4,8 +4,8 @@
       "label": "full_fsm",
       "final_state": "REPORT",
       "n_transitions": 5,
-      "report_time": 12.3680000000008,
-      "min_distance": 0.18,
+      "report_time": 11.366000000000465,
+      "min_distance": 0.1799,
       "ever_close": true
     },
     {
@@ -13,7 +13,7 @@
       "final_state": "PATROL",
       "n_transitions": 0,
       "report_time": null,
-      "min_distance": 0.15,
+      "min_distance": 0.05,
       "ever_close": true
     },
     {
@@ -21,7 +21,7 @@
       "final_state": "SCRIPTED",
       "n_transitions": 0,
       "report_time": null,
-      "min_distance": 3.0037,
+      "min_distance": 3.0004,
       "ever_close": false
     },
     {
@@ -29,15 +29,15 @@
       "final_state": "PATROL",
       "n_transitions": 0,
       "report_time": null,
-      "min_distance": 0.15,
+      "min_distance": 0.05,
       "ever_close": true
     },
     {
       "label": "no_friction",
       "final_state": "REPORT",
       "n_transitions": 5,
-      "report_time": 12.3680000000008,
-      "min_distance": 0.18,
+      "report_time": 11.366000000000465,
+      "min_distance": 0.1799,
       "ever_close": true
     }
   ],
