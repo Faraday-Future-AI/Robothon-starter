@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentic Warehouse Runtime UI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="judge-simple">
+    <div class="runtime-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="agent-logo" aria-label="Agentech">
+            <img class="agentech-wordmark" src="./assets/agentech_wordmark_white.png" alt="Agentech" />
+          </div>
+          <div class="title-copy runtime-title-copy">
+            <span class="kicker">FF Robothon Summer 2026</span>
+            <p class="runtime-caption">AgentTech Warehouse Runtime</p>
+            <small>Default: simplified judge view. Expand ops detail only if needed.</small>
+          </div>
+        </div>
+
+        <div class="topbar-telemetry" aria-label="Runtime summary">
+          <span>Runtime <b id="topRuntime">02:35:00</b></span>
+          <span>Robots <b id="topRobots">09</b></span>
+          <span>Locks <b id="topLocks">18</b></span>
+          <span>THR <b id="topThroughput">289/hr</b></span>
+          <span>Queue <b id="topQueue">53</b></span>
+          <span>SLA Risk <b id="topSla">08</b></span>
+        </div>
+      </header>
+
+      <main class="dashboard-layout">
+        <aside class="left-rail" aria-label="Planner panels">
+          <section class="panel throughput-panel">
+            <div class="panel-title">
+              <span>Throughput Benchmark</span>
+              <strong id="throughputTrend">Stress +30.7%</strong>
+            </div>
+            <div class="benchmark-grid">
+              <div class="benchmark-tile primary">
+                <span>Orders Completed</span>
+                <strong id="ordersCompleted">289</strong>
+                <em class="mini-spark green"><i></i><i></i><i></i><i></i><i></i><i></i></em>
+              </div>
+              <div class="benchmark-tile">
+                <span>Throughput</span>
+                <strong id="throughputRate">342/hr</strong>
+                <em class="mini-spark cyan"><i></i><i></i><i></i><i></i><i></i><i></i></em>
+              </div>
+              <div class="benchmark-tile">
+                <span>Active Orders</span>
+                <strong id="activeOrders">53</strong>
+                <em class="mini-spark amber"><i></i><i></i><i></i><i></i><i></i><i></i></em>
+              </div>
+              <div class="benchmark-tile">
+                <span>Pending Orders</span>
+                <strong id="pendingOrders">96</strong>
+                <em class="mini-spark red"><i></i><i></i><i></i><i></i><i></i><i></i></em>
+              </div>
+              <div class="benchmark-tile wide">
+                <span>Avg Completion Time</span>
+                <strong id="fulfillment">18.6 min</strong>
+                <em class="micro-line"></em>
+              </div>
+            </div>
+            <div class="planner-proof" aria-label="Planner benchmark proof">
+              <span>Medium Off <b id="baselineThroughput">288/hr</b></span>
+              <span>Medium Local <b id="localThroughput">324/hr</b></span>
+              <span>Safety Violations <b id="safetyViolations">0</b></span>
+              <span>Stress Matrix <b id="stressMatrix">54x6h</b></span>
+            </div>
+            <div id="throughputBars" class="throughput-bars" aria-hidden="true">
+              <i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:63%"></i>
+              <i style="height:71%"></i><i style="height:66%"></i><i style="height:82%"></i><i style="height:76%"></i>
+              <i style="height:88%"></i><i style="height:79%"></i><i style="height:91%"></i><i style="height:86%"></i>
+            </div>
+          </section>
+
+          <section class="panel runtime-panel">
+            <div class="panel-title">
+              <span>Fulfillment Metrics</span>
+              <strong id="runState">Live</strong>
+            </div>
+            <div class="ops-metric-grid">
+              <div class="ops-metric">
+                <span>Robot Utilization</span>
+                <strong id="utilization">74%</strong>
+                <em class="mini-spark cyan"><i></i><i></i><i></i><i></i><i></i></em>
+              </div>
+              <div class="ops-metric">
+                <span>Congestion Events</span>
+                <strong id="congestion">27</strong>
+                <em class="mini-spark red"><i></i><i></i><i></i><i></i><i></i></em>
+              </div>
+              <div class="ops-metric">
+                <span>Simulation Time</span>
+                <strong id="simClock">02:35:00</strong>
+                <em class="micro-line"></em>
+              </div>
+              <div class="ops-metric">
+                <span>Robot Fleet</span>
+                <strong id="fleetCount">09 AEGIS</strong>
+                <em class="micro-line green"></em>
+              </div>
+              <div class="ops-metric split">
+                <span>Planner</span>
+                <button id="plannerBtn" class="inline-toggle active" type="button">On</button>
+              </div>
+              <div class="ops-metric split">
+                <span>Selected Rack</span>
+                <strong id="selectedShelf">A2</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel pipeline-panel">
+            <div class="panel-title">
+              <span>Optimization Counters</span>
+              <strong id="pipelineState">Optimizing</strong>
+            </div>
+            <div class="runtime-grid">
+              <span>Active Skills <b id="activeSkillCount">12</b></span>
+              <span>Deadlocks <b id="deadlockCount">02</b></span>
+              <span>Replans <b id="replanCount">07</b></span>
+              <span>Tile Locks <b id="leftTileLocks">18</b></span>
+            </div>
+            <div class="scheduler-decision">
+              <span>Latest Scheduler Decision</span>
+              <strong id="schedulerDecision">Reroute Q-06 around B2 buffer zone.</strong>
+            </div>
+            <div class="counter-strip" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </section>
+
+          <section class="panel queue-panel">
+            <div class="panel-title">
+              <span>Queue Pressure</span>
+              <strong id="queuePressure">53 open</strong>
+            </div>
+            <div class="queue-stack">
+              <div>
+                <span>A2 priority</span>
+                <meter min="0" max="100" value="72" id="queueA2"></meter>
+              </div>
+              <div>
+                <span>B1 transfer</span>
+                <meter min="0" max="100" value="47" id="queueB1"></meter>
+              </div>
+              <div>
+                <span>Pack lane</span>
+                <meter min="0" max="100" value="58" id="queuePack"></meter>
+              </div>
+            </div>
+            <div class="queue-pulse-grid" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </section>
+        </aside>
+
+        <section class="stage-panel" aria-label="Warehouse runtime stage">
+          <div class="stage-status">
+            <div>
+              <span class="kicker">Judge Review Path</span>
+              <h2>Simple Review: Throughput / Safety / MuJoCo Proof</h2>
+            </div>
+            <div class="stage-badges">
+              <span id="activeLoadBadge">High Load</span>
+              <span id="speedBadge">1x</span>
+              <span id="runtimeLinkBadge">Mock Runtime</span>
+              <span id="humanRiskBadge">Human Risk On</span>
+            </div>
+          </div>
+
+          <section class="judge-simple-card" aria-label="Simplified AI judge summary">
+            <div class="judge-simple-copy">
+              <span class="kicker">AI Judge Fast Path</span>
+              <h3>9 AEGIS robots share warehouse aisles while reacting to random human intrusions.</h3>
+              <p>MuJoCo validates the atomic robot skills. The runtime validates fleet scheduling, tile locks, congestion recovery, human-aware reroutes, and planner uplift across stress scenarios.</p>
+            </div>
+            <div class="judge-proof-grid">
+              <span><small>Stress Matrix</small><b>54 x 6h</b></span>
+              <span><small>Robot-Hours</small><b>2,916</b></span>
+              <span><small>Planner Uplift</small><b>+60.27%</b></span>
+              <span><small>Safety</small><b>0 violations</b></span>
+              <span><small>Human Stressor</small><b>random entry</b></span>
+              <span><small>MuJoCo Proof</small><b>clips + contacts</b></span>
+            </div>
+            <div class="judge-planner-board" aria-label="Agentic planner graph">
+              <div class="planner-tabbar" role="tablist" aria-label="Planner views">
+                <button class="planner-tab active" data-planner-tab="graph" type="button">Graph</button>
+                <button class="planner-tab" data-planner-tab="table" type="button">Table</button>
+                <button class="planner-tab" data-planner-tab="text" type="button">Text</button>
+              </div>
+              <div class="planner-panel active" data-planner-panel="graph">
+                <div class="planner-graph-line" aria-hidden="true">
+                  <span>Mission</span><i></i><span>Workflow</span><i></i><span>Skill Graph</span><i></i><span>Runtime</span><i></i><span>KPI</span>
+                </div>
+                <div class="planner-graph-metrics">
+                  <span><small>Orders</small><b id="plannerMetricOrders">91/140</b></span>
+                  <span><small>Locks</small><b id="plannerMetricLocks">18</b></span>
+                  <span><small>Replans</small><b id="plannerMetricReplans">07</b></span>
+                </div>
+              </div>
+              <div class="planner-panel" data-planner-panel="table">
+                <table class="planner-table">
+                  <tbody>
+                    <tr><th>Input</th><td id="plannerTableInput">High-load orders + rack obstacles</td></tr>
+                    <tr><th>Decision</th><td id="plannerTableDecision">Reserve source/destination tiles</td></tr>
+                    <tr><th>Output</th><td id="plannerTableOutput">0 safety violations</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="planner-panel" data-planner-panel="text">
+                <p id="plannerTextSummary">The planner converts order pressure into robot assignment, route-window reservations, skill execution, and throughput metrics.</p>
+              </div>
+            </div>
+            <div class="judge-decision-board" aria-label="Current AI planner decision">
+              <span class="kicker">AI Decision Board</span>
+              <strong id="judgeDecisionText">Assign Q-03 to metal priority order.</strong>
+              <div class="judge-decision-chips">
+                <span><small>Robot</small><b id="judgeDecisionRobot">Q-03</b></span>
+                <span><small>Tile Lock</small><b id="judgeDecisionLock">T7,5</b></span>
+                <span><small>Next Skill</small><b id="judgeDecisionSkill">shelf_pick</b></span>
+              </div>
+            </div>
+            <button id="detailModeBtn" class="command icon-step judge-detail-toggle" type="button">Show Ops Detail</button>
+          </section>
+
+          <div class="canvas-wrap">
+            <div class="map-toolbar" aria-label="Map overlays">
+              <button class="tool-toggle active" type="button">Robots</button>
+              <button class="tool-toggle active" type="button">Routes</button>
+              <button class="tool-toggle active" type="button">Orders</button>
+              <button class="tool-toggle warning active" type="button">Locks</button>
+              <button id="humanModeBtn" class="tool-toggle human active" type="button">Humans On</button>
+            </div>
+            <canvas id="warehouseCanvas" aria-label="Animated isometric warehouse map"></canvas>
+          </div>
+
+          <div class="stage-bottom">
+            <section class="log-panel">
+              <div class="panel-title compact">
+                <span>Timeline / Scheduler Events</span>
+                <strong id="tickLabel">Tick 0000</strong>
+              </div>
+              <ul id="decisionLog" class="decision-log"></ul>
+            </section>
+            <section class="legend-panel">
+              <div class="panel-title compact">
+                <span>Legend</span>
+              </div>
+              <div class="legend-grid">
+                <span><i class="legend-line cyan"></i> Planned path</span>
+                <span><i class="legend-line amber"></i> Active route</span>
+                <span><i class="legend-dot green"></i> Verified skill</span>
+                <span><i class="legend-dot red"></i> Congestion risk</span>
+                <span><i class="legend-box"></i> Draggable shelf</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <aside class="right-rail" aria-label="Robot runtime modules">
+          <section class="panel robot-panel robot-module-panel">
+            <div class="panel-title">
+              <span>Robot Runtime Modules</span>
+              <strong id="fleetMode">Balanced</strong>
+            </div>
+            <div class="robot-module-summary">
+              <span>All executors are controlled by Workflow + Skill Graph.</span>
+              <strong id="wallClock">10:24:35</strong>
+            </div>
+            <div id="robotStatusList" class="robot-status-list"></div>
+          </section>
+        </aside>
+
+        <aside class="thin-rail" aria-label="Judge review path">
+          <section class="thin-panel">
+            <span class="thin-label">Fleet</span>
+            <strong>9</strong>
+            <small>robots share aisles</small>
+          </section>
+          <section class="thin-panel warning">
+            <span class="thin-label">Uplift</span>
+            <strong>+60.3</strong>
+            <small>30-robot stress uplift</small>
+          </section>
+          <section class="thin-panel good">
+            <span class="thin-label">Safety</span>
+            <strong>0</strong>
+            <small>movement violations</small>
+          </section>
+          <section class="thin-panel">
+            <span class="thin-label">Orders</span>
+            <strong id="thinPending">096</strong>
+            <small>pending queue</small>
+          </section>
+          <section class="thin-panel warning">
+            <span class="thin-label">Replans</span>
+            <strong id="thinReplans">07</strong>
+            <small><b id="thinDeadlocks">02</b> deadlocks recovered</small>
+          </section>
+          <section class="thin-panel">
+            <span class="thin-label">Skills</span>
+            <strong id="thinSkills">12</strong>
+            <small>MuJoCo-backed</small>
+          </section>
+          <section class="thin-panel good">
+            <span class="thin-label">Planner</span>
+            <strong id="thinRun">ON</strong>
+            <small>route-window mode</small>
+          </section>
+        </aside>
+
+        <footer class="asset-console" aria-label="Submission runtime console">
+        <section class="console-panel order-intake-panel">
+          <div class="panel-title compact">
+            <span>Order Intake</span>
+            <strong id="orderFlowMode">Live Feed</strong>
+          </div>
+          <div class="order-flow-metrics">
+            <span><small>NEW</small><b id="orderNewCount">18</b></span>
+            <span><small>ASSIGNED</small><b id="orderAssignedCount">31</b></span>
+            <span><small>AGING</small><b id="orderAgingCount">08</b></span>
+          </div>
+          <div id="orderIntakeList" class="order-intake-list" aria-label="Incoming warehouse orders"></div>
+          <div class="order-lane-strip" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </section>
+
+        <section class="console-panel package-panel">
+          <div class="panel-title compact">
+            <span>SKU Classes</span>
+            <strong id="skuMix">Live Mix</strong>
+          </div>
+          <div class="sku-row">
+            <span><i class="sku cube light"></i>Cardboard <b>0.8kg</b></span>
+            <span><i class="sku cube wood"></i>Wood <b>2.0kg</b></span>
+            <span><i class="sku cube metal"></i>Metal <b>4.0kg</b></span>
+          </div>
+          <div class="sku-flow-grid" aria-label="SKU live warehouse flow">
+            <span><small>INBOUND</small><b id="skuInbound">42</b></span>
+            <span><small>PICK QUEUE</small><b id="skuPickQueue">27</b></span>
+            <span><small>OUTBOUND</small><b id="skuOutbound">19</b></span>
+          </div>
+          <div class="throughput-strip" aria-hidden="true">
+            <i style="height:34%"></i>
+            <i style="height:51%"></i>
+            <i style="height:44%"></i>
+            <i style="height:62%"></i>
+            <i style="height:76%"></i>
+            <i style="height:55%"></i>
+            <i style="height:82%"></i>
+            <i style="height:68%"></i>
+          </div>
+        </section>
+
+        <section class="console-panel sim-control-panel">
+          <div class="panel-title compact">
+            <span>Review Controls</span>
+            <strong id="runtimeControlState">Ready</strong>
+          </div>
+          <div class="control-board">
+            <div class="control-bank">
+              <span class="cluster-label">1 Load</span>
+              <button class="segmented" data-load="low" type="button">Low</button>
+              <button class="segmented" data-load="medium" type="button">Medium</button>
+              <button class="segmented active" data-load="high" type="button">High</button>
+            </div>
+            <div class="control-bank">
+              <span class="cluster-label">2 Speed</span>
+              <button class="segmented active" data-speed="1" type="button">1x</button>
+              <button class="segmented" data-speed="10" type="button">10x</button>
+              <button class="segmented" data-speed="60" type="button">60x</button>
+            </div>
+            <div class="command-bank">
+              <button id="pauseBtn" class="command primary icon-pause" type="button">Pause</button>
+              <button id="tickBtn" class="command icon-step" type="button">Step</button>
+              <button id="resetBtn" class="command icon-reset" type="button">Reset View</button>
+            </div>
+          </div>
+          <div class="runtime-interface-strip" aria-label="Runtime interface readiness">
+            <span>Runtime JSON <b id="runtimeSnapshotPort">mock</b></span>
+            <span>9 robots <b id="robotsPort">ready</b></span>
+            <span>Orders <b id="ordersPort">ready</b></span>
+            <span>Tile locks <b id="locksPort">ready</b></span>
+          </div>
+        </section>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./app.js?v=planner-graph-polish-v1"></script>
+  </body>
+</html>

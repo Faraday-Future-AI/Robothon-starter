@@ -1,0 +1,640 @@
+{
+  "name": "six_dof_grasp_sweep_wood",
+  "kind": "six_dof_grasp_sweep",
+  "description": "6-DOF multi-angle shelf-to-basket grasp: wrist roll/tool yaw reorient a medium crate while both fingertip pads stay in contact.",
+  "video": "outputs/physics_evidence/six_dof_grasp_sweep_wood.mp4",
+  "scene_xml": "outputs/physics_evidence/generated_mjcf/six_dof_grasp_sweep_wood_scene.xml",
+  "duration_s": 3.0,
+  "fps": 18,
+  "payload": {
+    "key": "wood",
+    "label": "medium wood crate",
+    "mass_kg": 2.0,
+    "loading_time_s": 1.05,
+    "gait_speed_mps": 0.35,
+    "leg_compression_m": 0.05,
+    "grip_close_s": 0.32
+  },
+  "mujoco_depth": {
+    "quadruped_leg_joints": 12,
+    "arm_dof_per_robot": 6,
+    "six_dof_joint_names": [
+      "arm_base_yaw",
+      "arm_shoulder_pitch",
+      "arm_elbow_pitch",
+      "arm_wrist_pitch",
+      "arm_wrist_roll",
+      "arm_tool_yaw"
+    ],
+    "gripper_slide_joints_per_robot": 2,
+    "collision_pairs_tracked": [
+      "gripper_package",
+      "left_finger_package",
+      "right_finger_package",
+      "dual_finger_grasp_frames",
+      "package_basket",
+      "package_shelf",
+      "package_receiver_gripper",
+      "total_contacts"
+    ],
+    "sensors": [
+      "arm jointpos",
+      "gripper framepos",
+      "basket framepos",
+      "left/right finger touch",
+      "basket touch",
+      "package framepos"
+    ],
+    "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+    "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+  },
+  "contact_totals": {
+    "gripper_package": 592,
+    "left_finger_package": 207,
+    "right_finger_package": 233,
+    "dual_finger_grasp_frames": 34,
+    "package_basket": 0,
+    "package_shelf": 108,
+    "package_receiver_gripper": 0,
+    "total_contacts": 2458
+  },
+  "samples": [
+    {
+      "time_s": 0.0,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.335
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0,
+        "arm_tool_yaw": 0.0
+      },
+      "package": [
+        -0.52,
+        0.0,
+        0.495
+      ],
+      "contacts": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 34
+      }
+    },
+    {
+      "time_s": 0.167,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.338
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0424,
+        "arm_tool_yaw": 0.0424
+      },
+      "package": [
+        -0.52,
+        0.0,
+        0.495
+      ],
+      "contacts": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 41
+      }
+    },
+    {
+      "time_s": 0.333,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.339
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.52,
+        0.0,
+        0.495
+      ],
+      "contacts": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 40
+      }
+    },
+    {
+      "time_s": 0.5,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3374
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": 0.04,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.5321,
+        -0.0014,
+        0.4989
+      ],
+      "contacts": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 40
+      }
+    },
+    {
+      "time_s": 0.667,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3342
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": 0.04,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.587,
+        -0.008,
+        0.5159
+      ],
+      "contacts": {
+        "gripper_package": 3,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 44
+      }
+    },
+    {
+      "time_s": 0.833,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3315
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": 0.0397,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.8293,
+        -0.0366,
+        0.5891
+      ],
+      "contacts": {
+        "gripper_package": 17,
+        "left_finger_package": 6,
+        "right_finger_package": 7,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 3,
+        "package_receiver_gripper": 0,
+        "total_contacts": 46
+      }
+    },
+    {
+      "time_s": 1.0,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3312
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": 0.0117,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": 0.0142,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.8289,
+        -0.0009,
+        0.567
+      ],
+      "contacts": {
+        "gripper_package": 20,
+        "left_finger_package": 8,
+        "right_finger_package": 8,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 48
+      }
+    },
+    {
+      "time_s": 1.167,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3334
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0092,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": 0.0288,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.8281,
+        0.0143,
+        0.5625
+      ],
+      "contacts": {
+        "gripper_package": 19,
+        "left_finger_package": 7,
+        "right_finger_package": 7,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 47
+      }
+    },
+    {
+      "time_s": 1.333,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3366
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": 0.0288,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.827,
+        0.0419,
+        0.5657
+      ],
+      "contacts": {
+        "gripper_package": 19,
+        "left_finger_package": 7,
+        "right_finger_package": 7,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 47
+      }
+    },
+    {
+      "time_s": 1.5,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3388
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": 0.0288,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.827,
+        0.0419,
+        0.5679
+      ],
+      "contacts": {
+        "gripper_package": 19,
+        "left_finger_package": 7,
+        "right_finger_package": 7,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 47
+      }
+    },
+    {
+      "time_s": 1.667,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3385
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.829,
+        0.0419,
+        0.596
+      ],
+      "contacts": {
+        "gripper_package": 16,
+        "left_finger_package": 6,
+        "right_finger_package": 6,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 3,
+        "package_receiver_gripper": 0,
+        "total_contacts": 58
+      }
+    },
+    {
+      "time_s": 1.833,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3358
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.8297,
+        0.0268,
+        0.5934
+      ],
+      "contacts": {
+        "gripper_package": 18,
+        "left_finger_package": 7,
+        "right_finger_package": 7,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 55
+      }
+    },
+    {
+      "time_s": 2.0,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.3326
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.8297,
+        0.0268,
+        0.5902
+      ],
+      "contacts": {
+        "gripper_package": 13,
+        "left_finger_package": 4,
+        "right_finger_package": 6,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 42
+      }
+    },
+    {
+      "time_s": 2.167,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.331
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.8297,
+        0.0268,
+        0.5886
+      ],
+      "contacts": {
+        "gripper_package": 13,
+        "left_finger_package": 4,
+        "right_finger_package": 6,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 41
+      }
+    },
+    {
+      "time_s": 2.333,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.332
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": -0.0541,
+        "arm_tool_yaw": 0.0489
+      },
+      "package": [
+        -0.8297,
+        0.0268,
+        0.5896
+      ],
+      "contacts": {
+        "gripper_package": 12,
+        "left_finger_package": 4,
+        "right_finger_package": 6,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 2,
+        "package_receiver_gripper": 0,
+        "total_contacts": 40
+      }
+    },
+    {
+      "time_s": 2.5,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.335
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.829,
+        0.0419,
+        0.5925
+      ],
+      "contacts": {
+        "gripper_package": 22,
+        "left_finger_package": 9,
+        "right_finger_package": 8,
+        "dual_finger_grasp_frames": 1,
+        "package_basket": 0,
+        "package_shelf": 3,
+        "package_receiver_gripper": 0,
+        "total_contacts": 59
+      }
+    },
+    {
+      "time_s": 2.667,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.338
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.6165,
+        0.0329,
+        0.5857
+      ],
+      "contacts": {
+        "gripper_package": 5,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 3,
+        "package_receiver_gripper": 0,
+        "total_contacts": 53
+      }
+    },
+    {
+      "time_s": 2.833,
+      "robot_a": [
+        0.12,
+        0.0,
+        0.339
+      ],
+      "robot_a_arm_joints_rad": {
+        "arm_base_yaw": -0.0471,
+        "arm_shoulder_pitch": -0.0288,
+        "arm_elbow_pitch": -0.0323,
+        "arm_wrist_pitch": 0.0279,
+        "arm_wrist_roll": 0.0541,
+        "arm_tool_yaw": -0.0489
+      },
+      "package": [
+        -0.0215,
+        0.0077,
+        0.5593
+      ],
+      "contacts": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 40
+      }
+    }
+  ],
+  "six_dof_grasp_validation": {
+    "arm_joint_sequence": [
+      "arm_base_yaw",
+      "arm_shoulder_pitch",
+      "arm_elbow_pitch",
+      "arm_wrist_pitch",
+      "arm_wrist_roll",
+      "arm_tool_yaw"
+    ],
+    "package_orientation_axes": [
+      "roll",
+      "pitch",
+      "yaw"
+    ],
+    "dual_finger_grasp_frames": 34,
+    "left_finger_package_contacts": 207,
+    "right_finger_package_contacts": 233,
+    "claim": "The parcel follows the gripper through an overhead 6-DOF sweep while MuJoCo reports fingertip/package contacts."
+  }
+}

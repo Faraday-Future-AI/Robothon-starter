@@ -1,0 +1,1165 @@
+{
+  "tick": 900,
+  "sim_time_s": 900,
+  "load": "high",
+  "speed": 1,
+  "planner_enabled": true,
+  "orders": {
+    "created_per_hr": 560,
+    "completed_per_hr": 364,
+    "active": 49,
+    "pending": 40,
+    "sla_risk": 0,
+    "open": 49,
+    "avg_fulfillment_min": 1.7
+  },
+  "order_rows": [
+    {
+      "id": "ORD-000000080",
+      "priority": "P1",
+      "difficulty": "normal",
+      "weight_kg": 2.0,
+      "assigned_robot": "Q-08",
+      "age_s": 407.0,
+      "status": "navigating_to_rack"
+    },
+    {
+      "id": "ORD-000000138",
+      "priority": "P1",
+      "difficulty": "easy",
+      "weight_kg": 0.8,
+      "assigned_robot": "Q-07",
+      "age_s": 51.0,
+      "status": "navigating_to_conveyor"
+    },
+    {
+      "id": "ORD-000000123",
+      "priority": "P1",
+      "difficulty": "normal",
+      "weight_kg": 4.0,
+      "assigned_robot": "Q-02",
+      "age_s": 136.0,
+      "status": "unloading_at_conveyor"
+    },
+    {
+      "id": "ORD-000000128",
+      "priority": "P1",
+      "difficulty": "hard",
+      "weight_kg": 7.5,
+      "assigned_robot": "Q-09",
+      "age_s": 101.0,
+      "status": "unloading_at_conveyor"
+    },
+    {
+      "id": "ORD-000000086",
+      "priority": "P2",
+      "difficulty": "normal",
+      "weight_kg": 2.0,
+      "assigned_robot": "Q-03",
+      "age_s": 377.0,
+      "status": "navigating_to_conveyor"
+    },
+    {
+      "id": "ORD-000000108",
+      "priority": "P2",
+      "difficulty": "easy",
+      "weight_kg": 0.8,
+      "assigned_robot": "Q-01",
+      "age_s": 246.0,
+      "status": "navigating_to_rack"
+    },
+    {
+      "id": "ORD-000000113",
+      "priority": "P2",
+      "difficulty": "easy",
+      "weight_kg": 0.8,
+      "assigned_robot": "Q-05",
+      "age_s": 206.0,
+      "status": "navigating_to_rack"
+    },
+    {
+      "id": "ORD-000000077",
+      "priority": "P2",
+      "difficulty": "hard",
+      "weight_kg": 5.5,
+      "assigned_robot": "Q-04",
+      "age_s": 412.0,
+      "status": "navigating_to_conveyor"
+    },
+    {
+      "id": "ORD-000000125",
+      "priority": "P2",
+      "difficulty": "easy",
+      "weight_kg": 0.8,
+      "assigned_robot": "-",
+      "age_s": 132.0,
+      "status": "inventory_reserved"
+    },
+    {
+      "id": "ORD-000000085",
+      "priority": "P2",
+      "difficulty": "hard",
+      "weight_kg": 7.5,
+      "assigned_robot": "-",
+      "age_s": 381.0,
+      "status": "inventory_reserved"
+    },
+    {
+      "id": "ORD-000000114",
+      "priority": "P2",
+      "difficulty": "normal",
+      "weight_kg": 2.0,
+      "assigned_robot": "-",
+      "age_s": 203.0,
+      "status": "inventory_reserved"
+    },
+    {
+      "id": "ORD-000000089",
+      "priority": "P2",
+      "difficulty": "hard",
+      "weight_kg": 7.5,
+      "assigned_robot": "-",
+      "age_s": 349.0,
+      "status": "inventory_reserved"
+    }
+  ],
+  "robots": [
+    {
+      "id": "Q-01",
+      "x": 14.0,
+      "y": 11.0,
+      "tile_id": "T_14_11",
+      "heading": "W",
+      "status": "navigating_to_rack",
+      "battery": 92,
+      "carrying": false,
+      "current_order": "ORD-000000108",
+      "current_target": "T_10_12",
+      "next_target": "T_13_11",
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_14_11",
+        "T_13_11"
+      ],
+      "carried_sku": null,
+      "carried_weight_kg": null,
+      "route": [
+        [
+          14.0,
+          11.0
+        ],
+        [
+          13.0,
+          11.0
+        ],
+        [
+          12.0,
+          11.0
+        ],
+        [
+          12.0,
+          12.0
+        ],
+        [
+          11.0,
+          12.0
+        ],
+        [
+          10.0,
+          12.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "runner"
+    },
+    {
+      "id": "Q-02",
+      "x": 0.0,
+      "y": 6.0,
+      "tile_id": "T_00_06",
+      "heading": "W",
+      "status": "unloading",
+      "battery": 92,
+      "carrying": true,
+      "current_order": "ORD-000000123",
+      "current_target": "T_00_06",
+      "next_target": null,
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_00_06"
+      ],
+      "carried_sku": "SKU_BULK_FOAM",
+      "carried_weight_kg": 4.0,
+      "route": [
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "runner"
+    },
+    {
+      "id": "Q-03",
+      "x": 13.0,
+      "y": 5.0,
+      "tile_id": "T_13_05",
+      "heading": "S",
+      "status": "navigating_to_conveyor",
+      "battery": 92,
+      "carrying": true,
+      "current_order": "ORD-000000086",
+      "current_target": "T_19_11",
+      "next_target": "T_13_06",
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_13_05",
+        "T_13_06"
+      ],
+      "carried_sku": "SKU_WOOD_MED",
+      "carried_weight_kg": 2.0,
+      "route": [
+        [
+          13.0,
+          5.0
+        ],
+        [
+          13.0,
+          6.0
+        ],
+        [
+          13.0,
+          7.0
+        ],
+        [
+          13.0,
+          8.0
+        ],
+        [
+          13.0,
+          9.0
+        ],
+        [
+          13.0,
+          10.0
+        ],
+        [
+          13.0,
+          11.0
+        ],
+        [
+          14.0,
+          11.0
+        ],
+        [
+          14.0,
+          12.0
+        ],
+        [
+          14.0,
+          13.0
+        ],
+        [
+          15.0,
+          13.0
+        ],
+        [
+          16.0,
+          13.0
+        ],
+        [
+          16.0,
+          12.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "runner"
+    },
+    {
+      "id": "Q-04",
+      "x": 14.0,
+      "y": 12.0,
+      "tile_id": "T_14_12",
+      "heading": "E",
+      "status": "navigating_to_conveyor",
+      "battery": 92,
+      "carrying": true,
+      "current_order": "ORD-000000077",
+      "current_target": "T_15_12",
+      "next_target": "T_15_12",
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_14_12",
+        "T_15_12"
+      ],
+      "carried_sku": "SKU_TOOLKIT",
+      "carried_weight_kg": 5.5,
+      "route": [
+        [
+          14.0,
+          12.0
+        ],
+        [
+          15.0,
+          12.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "picker"
+    },
+    {
+      "id": "Q-05",
+      "x": 15.0,
+      "y": 12.0,
+      "tile_id": "T_15_12",
+      "heading": "S",
+      "status": "waiting_for_tile_lock",
+      "battery": 92,
+      "carrying": false,
+      "current_order": "ORD-000000113",
+      "current_target": "T_13_09",
+      "next_target": "T_15_11",
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_15_12",
+        "T_15_11"
+      ],
+      "carried_sku": null,
+      "carried_weight_kg": null,
+      "route": [
+        [
+          15.0,
+          12.0
+        ],
+        [
+          15.0,
+          11.0
+        ],
+        [
+          14.0,
+          11.0
+        ],
+        [
+          13.0,
+          11.0
+        ],
+        [
+          13.0,
+          10.0
+        ],
+        [
+          13.0,
+          9.0
+        ]
+      ],
+      "wait_ticks": 2,
+      "role": "picker"
+    },
+    {
+      "id": "Q-06",
+      "x": 0.0,
+      "y": 11.0,
+      "tile_id": "T_00_11",
+      "heading": "S",
+      "status": "navigating_to_rack",
+      "battery": 92,
+      "carrying": false,
+      "current_order": "ORD-000000121",
+      "current_target": "T_03_09",
+      "next_target": "T_00_10",
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_00_11",
+        "T_00_10"
+      ],
+      "carried_sku": null,
+      "carried_weight_kg": null,
+      "route": [
+        [
+          0.0,
+          11.0
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          9.0
+        ],
+        [
+          1.0,
+          9.0
+        ],
+        [
+          2.0,
+          9.0
+        ],
+        [
+          3.0,
+          9.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "runner"
+    },
+    {
+      "id": "Q-07",
+      "x": 15.0,
+      "y": 10.0,
+      "tile_id": "T_15_10",
+      "heading": "E",
+      "status": "navigating_to_conveyor",
+      "battery": 92,
+      "carrying": true,
+      "current_order": "ORD-000000138",
+      "current_target": "T_19_11",
+      "next_target": "T_16_10",
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_15_10",
+        "T_16_10"
+      ],
+      "carried_sku": "SKU_CARD_SMALL",
+      "carried_weight_kg": 0.8,
+      "route": [
+        [
+          15.0,
+          10.0
+        ],
+        [
+          16.0,
+          10.0
+        ],
+        [
+          17.0,
+          10.0
+        ],
+        [
+          18.0,
+          10.0
+        ],
+        [
+          19.0,
+          10.0
+        ],
+        [
+          19.0,
+          11.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "picker"
+    },
+    {
+      "id": "Q-08",
+      "x": 10.0,
+      "y": 0.0,
+      "tile_id": "T_10_00",
+      "heading": "W",
+      "status": "navigating_to_rack",
+      "battery": 94,
+      "carrying": false,
+      "current_order": "ORD-000000080",
+      "current_target": "T_10_00",
+      "next_target": null,
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_10_00"
+      ],
+      "carried_sku": null,
+      "carried_weight_kg": null,
+      "route": [
+        [
+          10.0,
+          0.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "runner"
+    },
+    {
+      "id": "Q-09",
+      "x": 16.0,
+      "y": 0.0,
+      "tile_id": "T_16_00",
+      "heading": "E",
+      "status": "unloading",
+      "battery": 92,
+      "carrying": true,
+      "current_order": "ORD-000000128",
+      "current_target": "T_16_00",
+      "next_target": null,
+      "movement_model": "four_direction_grid",
+      "route_closed": false,
+      "route_cardinal": true,
+      "lock_tiles": [
+        "T_16_00"
+      ],
+      "carried_sku": "SKU_METAL_HEAVY",
+      "carried_weight_kg": 7.5,
+      "route": [
+        [
+          16.0,
+          0.0
+        ]
+      ],
+      "wait_ticks": 0,
+      "role": "runner"
+    }
+  ],
+  "warehouse": {
+    "width_tiles": 20,
+    "height_tiles": 14,
+    "tile_size_m": 2.0,
+    "nominal_robot_speed_mps": 1.0,
+    "movement_model": "four_direction_grid",
+    "lock_model": "current_and_next_tile",
+    "blocked_tiles": [
+      "T_04_02",
+      "T_04_03",
+      "T_04_04",
+      "T_04_05",
+      "T_04_06",
+      "T_04_07",
+      "T_04_08",
+      "T_04_09",
+      "T_09_02",
+      "T_09_03",
+      "T_09_04",
+      "T_09_05",
+      "T_09_06",
+      "T_09_07",
+      "T_09_08",
+      "T_09_09",
+      "T_14_02",
+      "T_14_03",
+      "T_14_04",
+      "T_14_05",
+      "T_14_06",
+      "T_14_07",
+      "T_14_08",
+      "T_14_09"
+    ],
+    "rack_tiles": [
+      "T_04_02",
+      "T_04_03",
+      "T_04_04",
+      "T_04_05",
+      "T_04_06",
+      "T_04_07",
+      "T_04_08",
+      "T_04_09",
+      "T_09_02",
+      "T_09_03",
+      "T_09_04",
+      "T_09_05",
+      "T_09_06",
+      "T_09_07",
+      "T_09_08",
+      "T_09_09",
+      "T_14_02",
+      "T_14_03",
+      "T_14_04",
+      "T_14_05",
+      "T_14_06",
+      "T_14_07",
+      "T_14_08",
+      "T_14_09"
+    ],
+    "buffer_tiles": [
+      "T_05_00",
+      "T_05_12",
+      "T_06_00",
+      "T_10_00",
+      "T_10_12",
+      "T_11_00",
+      "T_15_00",
+      "T_15_12",
+      "T_17_00"
+    ],
+    "depot_tiles": [
+      "T_00_11",
+      "T_00_12",
+      "T_00_13",
+      "T_01_11",
+      "T_01_12",
+      "T_01_13",
+      "T_02_11",
+      "T_02_12",
+      "T_02_13"
+    ],
+    "drop_tiles": [
+      "T_00_06",
+      "T_16_00",
+      "T_16_13",
+      "T_19_11"
+    ],
+    "service_tiles": [
+      "T_00_06",
+      "T_03_02",
+      "T_03_03",
+      "T_03_04",
+      "T_03_05",
+      "T_03_06",
+      "T_03_07",
+      "T_03_08",
+      "T_03_09",
+      "T_08_02",
+      "T_08_03",
+      "T_08_04",
+      "T_08_05",
+      "T_08_06",
+      "T_08_07",
+      "T_08_08",
+      "T_08_09",
+      "T_13_02",
+      "T_13_03",
+      "T_13_04",
+      "T_13_05",
+      "T_13_06",
+      "T_13_07",
+      "T_13_08",
+      "T_13_09",
+      "T_16_00",
+      "T_16_13",
+      "T_19_11"
+    ],
+    "conveyors": [
+      {
+        "conveyor_id": "CONV_EAST_01",
+        "unload_tile_id": "T_19_11",
+        "door_tile_id": null,
+        "direction": "E",
+        "wall": "east",
+        "exterior_footprint": {
+          "x": 20,
+          "y": 11,
+          "w": 2,
+          "d": 1
+        },
+        "door_line": {
+          "x1": 22,
+          "y1": 11,
+          "x2": 22,
+          "y2": 12
+        },
+        "capacity_packages": 6
+      },
+      {
+        "conveyor_id": "CONV_SOUTH_01",
+        "unload_tile_id": "T_16_13",
+        "door_tile_id": null,
+        "direction": "S",
+        "wall": "south",
+        "exterior_footprint": {
+          "x": 16,
+          "y": 14,
+          "w": 1,
+          "d": 2
+        },
+        "door_line": {
+          "x1": 16,
+          "y1": 16,
+          "x2": 17,
+          "y2": 16
+        },
+        "capacity_packages": 6
+      },
+      {
+        "conveyor_id": "CONV_NORTH_01",
+        "unload_tile_id": "T_16_00",
+        "door_tile_id": null,
+        "direction": "N",
+        "wall": "north",
+        "exterior_footprint": {
+          "x": 16,
+          "y": -2,
+          "w": 1,
+          "d": 2
+        },
+        "door_line": {
+          "x1": 16,
+          "y1": -2,
+          "x2": 17,
+          "y2": -2
+        },
+        "capacity_packages": 6
+      },
+      {
+        "conveyor_id": "CONV_WEST_01",
+        "unload_tile_id": "T_00_06",
+        "door_tile_id": null,
+        "direction": "W",
+        "wall": "west",
+        "exterior_footprint": {
+          "x": -2,
+          "y": 6,
+          "w": 2,
+          "d": 1
+        },
+        "door_line": {
+          "x1": -2,
+          "y1": 6,
+          "x2": -2,
+          "y2": 7
+        },
+        "capacity_packages": 6
+      }
+    ],
+    "occupied_tiles": [
+      {
+        "tile_id": "T_00_06",
+        "robot_id": "Q-02"
+      },
+      {
+        "tile_id": "T_00_11",
+        "robot_id": "Q-06"
+      },
+      {
+        "tile_id": "T_10_00",
+        "robot_id": "Q-08"
+      },
+      {
+        "tile_id": "T_13_05",
+        "robot_id": "Q-03"
+      },
+      {
+        "tile_id": "T_14_11",
+        "robot_id": "Q-01"
+      },
+      {
+        "tile_id": "T_14_12",
+        "robot_id": "Q-04"
+      },
+      {
+        "tile_id": "T_15_10",
+        "robot_id": "Q-07"
+      },
+      {
+        "tile_id": "T_15_12",
+        "robot_id": "Q-05"
+      },
+      {
+        "tile_id": "T_16_00",
+        "robot_id": "Q-09"
+      }
+    ]
+  },
+  "movement_locks": {
+    "model": "source_and_destination_tile_atomic",
+    "occupied_tiles": [
+      {
+        "tile_id": "T_00_06",
+        "robot_id": "Q-02"
+      },
+      {
+        "tile_id": "T_00_11",
+        "robot_id": "Q-06"
+      },
+      {
+        "tile_id": "T_10_00",
+        "robot_id": "Q-08"
+      },
+      {
+        "tile_id": "T_13_05",
+        "robot_id": "Q-03"
+      },
+      {
+        "tile_id": "T_14_11",
+        "robot_id": "Q-01"
+      },
+      {
+        "tile_id": "T_14_12",
+        "robot_id": "Q-04"
+      },
+      {
+        "tile_id": "T_15_10",
+        "robot_id": "Q-07"
+      },
+      {
+        "tile_id": "T_15_12",
+        "robot_id": "Q-05"
+      },
+      {
+        "tile_id": "T_16_00",
+        "robot_id": "Q-09"
+      }
+    ],
+    "requested_moves": [
+      {
+        "tick": 900,
+        "robot_id": "Q-01",
+        "source_tile": "T_15_11",
+        "destination_tile": "T_14_11",
+        "lock_tiles": [
+          "T_15_11",
+          "T_14_11"
+        ],
+        "priority": 50
+      },
+      {
+        "tick": 900,
+        "robot_id": "Q-05",
+        "source_tile": "T_15_12",
+        "destination_tile": "T_15_11",
+        "lock_tiles": [
+          "T_15_12",
+          "T_15_11"
+        ],
+        "priority": 52
+      },
+      {
+        "tick": 900,
+        "robot_id": "Q-09",
+        "source_tile": "T_15_00",
+        "destination_tile": "T_16_00",
+        "lock_tiles": [
+          "T_15_00",
+          "T_16_00"
+        ],
+        "priority": 83
+      }
+    ],
+    "granted_moves": [
+      {
+        "tick": 900,
+        "robot_id": "Q-09",
+        "source_tile": "T_15_00",
+        "destination_tile": "T_16_00",
+        "lock_tiles": [
+          "T_15_00",
+          "T_16_00"
+        ]
+      },
+      {
+        "tick": 900,
+        "robot_id": "Q-01",
+        "source_tile": "T_15_11",
+        "destination_tile": "T_14_11",
+        "lock_tiles": [
+          "T_15_11",
+          "T_14_11"
+        ]
+      }
+    ],
+    "denied_moves": [
+      {
+        "tick": 900,
+        "robot_id": "Q-05",
+        "source_tile": "T_15_12",
+        "destination_tile": "T_15_11",
+        "lock_tiles": [
+          "T_15_12",
+          "T_15_11"
+        ],
+        "reason": "destination_occupied",
+        "blocker": "Q-01"
+      }
+    ],
+    "lock_overlap_violations": []
+  },
+  "shelves": [
+    {
+      "id": "A1",
+      "x": 4.0,
+      "y": 2.0,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.35,
+      "length": 3,
+      "direction": "ne",
+      "material": "cardboard",
+      "fill": "full",
+      "anchorX": 5,
+      "anchorY": 5,
+      "footprint_tiles": [
+        "T_04_02",
+        "T_04_03",
+        "T_04_04"
+      ],
+      "pick_tiles": [
+        "T_03_02",
+        "T_03_03",
+        "T_03_04"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "A2",
+      "x": 4.0,
+      "y": 5.0,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.35,
+      "length": 3,
+      "direction": "ne",
+      "material": "wood",
+      "fill": "half",
+      "anchorX": 5,
+      "anchorY": 8,
+      "footprint_tiles": [
+        "T_04_05",
+        "T_04_06",
+        "T_04_07"
+      ],
+      "pick_tiles": [
+        "T_03_05",
+        "T_03_06",
+        "T_03_07"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "A3",
+      "x": 4.0,
+      "y": 8.0,
+      "w": 1.0,
+      "d": 2.0,
+      "h": 1.35,
+      "length": 2,
+      "direction": "ne",
+      "material": "cardboard",
+      "fill": "full",
+      "anchorX": 5,
+      "anchorY": 10,
+      "footprint_tiles": [
+        "T_04_08",
+        "T_04_09"
+      ],
+      "pick_tiles": [
+        "T_03_08",
+        "T_03_09"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "B1",
+      "x": 9.0,
+      "y": 2.0,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.35,
+      "length": 3,
+      "direction": "ne",
+      "material": "metal",
+      "fill": "half",
+      "anchorX": 10,
+      "anchorY": 5,
+      "footprint_tiles": [
+        "T_09_02",
+        "T_09_03",
+        "T_09_04"
+      ],
+      "pick_tiles": [
+        "T_08_02",
+        "T_08_03",
+        "T_08_04"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "B2",
+      "x": 9.0,
+      "y": 5.0,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.35,
+      "length": 3,
+      "direction": "ne",
+      "material": "wood",
+      "fill": "full",
+      "anchorX": 10,
+      "anchorY": 8,
+      "footprint_tiles": [
+        "T_09_05",
+        "T_09_06",
+        "T_09_07"
+      ],
+      "pick_tiles": [
+        "T_08_05",
+        "T_08_06",
+        "T_08_07"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "B3",
+      "x": 9.0,
+      "y": 8.0,
+      "w": 1.0,
+      "d": 2.0,
+      "h": 1.35,
+      "length": 2,
+      "direction": "ne",
+      "material": "cardboard",
+      "fill": "almost_none",
+      "anchorX": 10,
+      "anchorY": 10,
+      "footprint_tiles": [
+        "T_09_08",
+        "T_09_09"
+      ],
+      "pick_tiles": [
+        "T_08_08",
+        "T_08_09"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "C1",
+      "x": 14.0,
+      "y": 2.0,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.35,
+      "length": 3,
+      "direction": "ne",
+      "material": "cardboard",
+      "fill": "full",
+      "anchorX": 15,
+      "anchorY": 5,
+      "footprint_tiles": [
+        "T_14_02",
+        "T_14_03",
+        "T_14_04"
+      ],
+      "pick_tiles": [
+        "T_13_02",
+        "T_13_03",
+        "T_13_04"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "C2",
+      "x": 14.0,
+      "y": 5.0,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.35,
+      "length": 3,
+      "direction": "ne",
+      "material": "metal",
+      "fill": "half",
+      "anchorX": 15,
+      "anchorY": 8,
+      "footprint_tiles": [
+        "T_14_05",
+        "T_14_06",
+        "T_14_07"
+      ],
+      "pick_tiles": [
+        "T_13_05",
+        "T_13_06",
+        "T_13_07"
+      ],
+      "blocks_robot": true
+    },
+    {
+      "id": "C3",
+      "x": 14.0,
+      "y": 8.0,
+      "w": 1.0,
+      "d": 2.0,
+      "h": 1.35,
+      "length": 2,
+      "direction": "ne",
+      "material": "wood",
+      "fill": "empty",
+      "anchorX": 15,
+      "anchorY": 10,
+      "footprint_tiles": [
+        "T_14_08",
+        "T_14_09"
+      ],
+      "pick_tiles": [
+        "T_13_08",
+        "T_13_09"
+      ],
+      "blocks_robot": true
+    }
+  ],
+  "events": [
+    "Q-07 moved T_14_10->T_15_10.",
+    "Q-03 moved T_13_04->T_13_05.",
+    "Q-04 moved T_13_12->T_14_12.",
+    "Q-06 moved T_00_10->T_00_11.",
+    "Q-05 waits for tile T_15_11 blocked by Q-01 (destination_occupied).",
+    "Assigned ORD-RUNTIME-000000121 to Q-06 for T_03_09.",
+    "Q-09 moved T_15_00->T_16_00.",
+    "Q-09 started unload for ORD-RUNTIME-000000128 (9s).",
+    "Q-01 moved T_15_11->T_14_11.",
+    "Q-05 waits for tile T_15_11 blocked by Q-01 (destination_occupied)."
+  ],
+  "runtime": {
+    "workflow": "Outbound Batch Fulfillment",
+    "active_skills": [
+      "deadlock_recovery",
+      "move_tile",
+      "route_plan",
+      "unload"
+    ],
+    "deadlocks": 24,
+    "replans": 76,
+    "latest_decision": "Local planner prioritizes deadlock recovery, buffer reroutes, and short route-window reservation.",
+    "planner_mode": "local",
+    "planner_source": "local",
+    "handoff_mode": false,
+    "ai_interval_s": 600,
+    "next_planner_check_s": 300,
+    "route_window_reservation": true,
+    "planner_movement_factor": 1.0,
+    "route_blocked_tile_violations": 0,
+    "route_cardinality_violations": 0,
+    "collision_violations": 0,
+    "lock_overlap_violations": 0
+  },
+  "human_intrusion": {
+    "enabled": false,
+    "model": "continuous_random_walk_projected_to_temporary_tile_risk",
+    "random_seed": 20260623,
+    "active_count": 0,
+    "peak_count": 0,
+    "total_agents": 0,
+    "risk_tiles": [],
+    "active_agents": [],
+    "agents": [],
+    "recent_events": [],
+    "metrics": {
+      "intrusion_events": 0,
+      "risk_hold_ticks": 0,
+      "human_reroutes": 0,
+      "peak_count": 0
+    },
+    "planner_contract": "Humans move in continuous coordinates; planner receives only temporary projected risk tiles and must hold or reroute robots."
+  },
+  "skill_evidence": {
+    "shelf_pick": {
+      "video": "../outputs/shelf_pick.mp4",
+      "trajectory": "../outputs/shelf_pick_trajectory.json",
+      "success": true
+    },
+    "handoff": {
+      "video": "../outputs/handoff.mp4",
+      "trajectory": "../outputs/handoff_trajectory.json",
+      "success": true
+    }
+  }
+}
