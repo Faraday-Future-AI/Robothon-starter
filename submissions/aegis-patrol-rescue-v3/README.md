@@ -1,4 +1,4 @@
-# Aegis Patrol Rescue — Campus Hazard Responder (v3.11.3)
+# Aegis Patrol Rescue — Campus Hazard Responder (v3.10.1)
 
 **UUID**: `6c9ffb8c-9a91-4c5a-a7de-3ecb097d6aee`
 **Author**: `step0xhen`
