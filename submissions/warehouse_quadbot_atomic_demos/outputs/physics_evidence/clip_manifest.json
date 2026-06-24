@@ -1,0 +1,874 @@
+{
+  "project": "Warehouse Quadbot MuJoCo Physics Evidence",
+  "purpose": "Short UI-ready clips showing robot state, 6-DOF arm/gripper collision evidence, basket contact, shelf pickup, handoff, payload-dependent gait, multi-angle fingertip grasp validation, a three-AEGIS fleet physics corridor, and a heterogeneous end-effector lab with dexterous hand, electromagnet, and slide rail contacts.",
+  "references": {
+    "arm_layout": "UR5e-style six-axis manipulator hierarchy: base yaw, shoulder pitch, elbow pitch, wrist pitch, wrist roll, tool yaw.",
+    "gripper_layout": "Panda/Robotiq-inspired two-finger gripper with fingertip collision pads and touch sites.",
+    "new_validation_clips": "six_dof_grasp_sweep_wood and six_dof_grasp_sweep_metal demonstrate overhead shelf-to-basket arcs, wrist roll/tool yaw, parcel orientation tracking, and dual-finger contact counters.",
+    "fleet_physics_corridor": "Three AEGIS robots in MuJoCo share a narrow corridor while one carries a 4.0kg metal parcel; the clip records gripper/package contacts, basket contacts, obstacle clearance, and zero obstacle contacts.",
+    "heterogeneous_effector_lab": "effector_mix_lab shows three AEGIS quadrupeds with different upper tools: dexterous hand for fragile cylindrical cargo, electromagnet for ferrous metal cargo, and a slide-rail tool for guided tote transfer. The trajectory JSON records separate dexterous_fragile, magnet_metal, and rail_tote contact counters."
+  },
+  "clips": [
+    {
+      "name": "rest_idle",
+      "kind": "rest",
+      "description": "Powered rest pose: folded arm, relaxed legs, no package.",
+      "video": "outputs/physics_evidence/rest_idle.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/rest_idle_scene.xml",
+      "duration_s": 1.6,
+      "fps": 18,
+      "payload": null,
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 696
+      }
+    },
+    {
+      "name": "empty_stance",
+      "kind": "stance",
+      "description": "Ready empty pose: arm online, legs neutral, basket empty.",
+      "video": "outputs/physics_evidence/empty_stance.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/empty_stance_scene.xml",
+      "duration_s": 1.6,
+      "fps": 18,
+      "payload": null,
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 696
+      }
+    },
+    {
+      "name": "empty_walk",
+      "kind": "walk",
+      "description": "Empty walking gait: fastest and least crouched.",
+      "video": "outputs/physics_evidence/empty_walk.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/empty_walk_scene.xml",
+      "duration_s": 1.8,
+      "fps": 18,
+      "payload": null,
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 0,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 768
+      }
+    },
+    {
+      "name": "loaded_walk_cardboard",
+      "kind": "loaded_walk",
+      "description": "Cardboard load gait: light basket load.",
+      "video": "outputs/physics_evidence/loaded_walk_cardboard.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/loaded_walk_cardboard_scene.xml",
+      "duration_s": 1.8,
+      "fps": 18,
+      "payload": {
+        "key": "cardboard",
+        "label": "light cardboard parcel",
+        "mass_kg": 0.8,
+        "loading_time_s": 0.8,
+        "gait_speed_mps": 0.46,
+        "leg_compression_m": 0.02,
+        "grip_close_s": 0.2
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 50,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 818
+      }
+    },
+    {
+      "name": "loaded_walk_wood",
+      "kind": "loaded_walk",
+      "description": "Wood load gait: medium crouch and slower stride.",
+      "video": "outputs/physics_evidence/loaded_walk_wood.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/loaded_walk_wood_scene.xml",
+      "duration_s": 1.8,
+      "fps": 18,
+      "payload": {
+        "key": "wood",
+        "label": "medium wood crate",
+        "mass_kg": 2.0,
+        "loading_time_s": 1.05,
+        "gait_speed_mps": 0.35,
+        "leg_compression_m": 0.05,
+        "grip_close_s": 0.32
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 50,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 818
+      }
+    },
+    {
+      "name": "loaded_walk_metal",
+      "kind": "loaded_walk",
+      "description": "Metal load gait: deepest crouch and slowest stride.",
+      "video": "outputs/physics_evidence/loaded_walk_metal.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/loaded_walk_metal_scene.xml",
+      "duration_s": 1.8,
+      "fps": 18,
+      "payload": {
+        "key": "metal",
+        "label": "heavy metal case",
+        "mass_kg": 4.0,
+        "loading_time_s": 1.35,
+        "gait_speed_mps": 0.25,
+        "leg_compression_m": 0.085,
+        "grip_close_s": 0.46
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 0,
+        "left_finger_package": 0,
+        "right_finger_package": 0,
+        "dual_finger_grasp_frames": 0,
+        "package_basket": 50,
+        "package_shelf": 0,
+        "package_receiver_gripper": 0,
+        "total_contacts": 818
+      }
+    },
+    {
+      "name": "shelf_pick_cardboard",
+      "kind": "shelf_pick",
+      "description": "Short shelf pickup: light package, fast loading.",
+      "video": "outputs/physics_evidence/shelf_pick_cardboard.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/shelf_pick_cardboard_scene.xml",
+      "duration_s": 1.8,
+      "fps": 18,
+      "payload": {
+        "key": "cardboard",
+        "label": "light cardboard parcel",
+        "mass_kg": 0.8,
+        "loading_time_s": 0.8,
+        "gait_speed_mps": 0.46,
+        "leg_compression_m": 0.02,
+        "grip_close_s": 0.2
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 253,
+        "left_finger_package": 96,
+        "right_finger_package": 98,
+        "dual_finger_grasp_frames": 17,
+        "package_basket": 4,
+        "package_shelf": 50,
+        "package_receiver_gripper": 0,
+        "total_contacts": 1724
+      }
+    },
+    {
+      "name": "shelf_pick_wood",
+      "kind": "shelf_pick",
+      "description": "Short shelf pickup: medium package, longer loading.",
+      "video": "outputs/physics_evidence/shelf_pick_wood.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/shelf_pick_wood_scene.xml",
+      "duration_s": 2.1,
+      "fps": 18,
+      "payload": {
+        "key": "wood",
+        "label": "medium wood crate",
+        "mass_kg": 2.0,
+        "loading_time_s": 1.05,
+        "gait_speed_mps": 0.35,
+        "leg_compression_m": 0.05,
+        "grip_close_s": 0.32
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 309,
+        "left_finger_package": 119,
+        "right_finger_package": 118,
+        "dual_finger_grasp_frames": 20,
+        "package_basket": 4,
+        "package_shelf": 84,
+        "package_receiver_gripper": 0,
+        "total_contacts": 1699
+      }
+    },
+    {
+      "name": "shelf_pick_metal",
+      "kind": "shelf_pick",
+      "description": "Short shelf pickup: heavy package, longest loading.",
+      "video": "outputs/physics_evidence/shelf_pick_metal.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/shelf_pick_metal_scene.xml",
+      "duration_s": 2.4,
+      "fps": 18,
+      "payload": {
+        "key": "metal",
+        "label": "heavy metal case",
+        "mass_kg": 4.0,
+        "loading_time_s": 1.35,
+        "gait_speed_mps": 0.25,
+        "leg_compression_m": 0.085,
+        "grip_close_s": 0.46
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 367,
+        "left_finger_package": 140,
+        "right_finger_package": 141,
+        "dual_finger_grasp_frames": 24,
+        "package_basket": 8,
+        "package_shelf": 62,
+        "package_receiver_gripper": 0,
+        "total_contacts": 1589
+      }
+    },
+    {
+      "name": "six_dof_grasp_sweep_wood",
+      "kind": "six_dof_grasp_sweep",
+      "description": "6-DOF multi-angle shelf-to-basket grasp: wrist roll/tool yaw reorient a medium crate while both fingertip pads stay in contact.",
+      "video": "outputs/physics_evidence/six_dof_grasp_sweep_wood.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/six_dof_grasp_sweep_wood_scene.xml",
+      "duration_s": 3.0,
+      "fps": 18,
+      "payload": {
+        "key": "wood",
+        "label": "medium wood crate",
+        "mass_kg": 2.0,
+        "loading_time_s": 1.05,
+        "gait_speed_mps": 0.35,
+        "leg_compression_m": 0.05,
+        "grip_close_s": 0.32
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 592,
+        "left_finger_package": 207,
+        "right_finger_package": 233,
+        "dual_finger_grasp_frames": 34,
+        "package_basket": 0,
+        "package_shelf": 108,
+        "package_receiver_gripper": 0,
+        "total_contacts": 2458
+      },
+      "six_dof_grasp_validation": {
+        "arm_joint_sequence": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "package_orientation_axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "dual_finger_grasp_frames": 34,
+        "left_finger_package_contacts": 207,
+        "right_finger_package_contacts": 233,
+        "claim": "The parcel follows the gripper through an overhead 6-DOF sweep while MuJoCo reports fingertip/package contacts."
+      }
+    },
+    {
+      "name": "six_dof_grasp_sweep_metal",
+      "kind": "six_dof_grasp_sweep",
+      "description": "6-DOF heavy-package grasp sweep: overhead arc, wrist roll, tool yaw, basket placement, and sustained dual-finger package contact.",
+      "video": "outputs/physics_evidence/six_dof_grasp_sweep_metal.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/six_dof_grasp_sweep_metal_scene.xml",
+      "duration_s": 3.2,
+      "fps": 18,
+      "payload": {
+        "key": "metal",
+        "label": "heavy metal case",
+        "mass_kg": 4.0,
+        "loading_time_s": 1.35,
+        "gait_speed_mps": 0.25,
+        "leg_compression_m": 0.085,
+        "grip_close_s": 0.46
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 12,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 630,
+        "left_finger_package": 220,
+        "right_finger_package": 250,
+        "dual_finger_grasp_frames": 36,
+        "package_basket": 7,
+        "package_shelf": 64,
+        "package_receiver_gripper": 0,
+        "total_contacts": 2224
+      },
+      "six_dof_grasp_validation": {
+        "arm_joint_sequence": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "package_orientation_axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "dual_finger_grasp_frames": 36,
+        "left_finger_package_contacts": 220,
+        "right_finger_package_contacts": 250,
+        "claim": "The parcel follows the gripper through an overhead 6-DOF sweep while MuJoCo reports fingertip/package contacts."
+      }
+    },
+    {
+      "name": "handoff_metal",
+      "kind": "handoff",
+      "description": "Robot-to-robot handoff with heavy package and receiver basket drop.",
+      "video": "outputs/physics_evidence/handoff_metal.mp4",
+      "scene_xml": "outputs/physics_evidence/generated_mjcf/handoff_metal_scene.xml",
+      "duration_s": 2.2,
+      "fps": 18,
+      "payload": {
+        "key": "metal",
+        "label": "heavy metal case",
+        "mass_kg": 4.0,
+        "loading_time_s": 1.35,
+        "gait_speed_mps": 0.25,
+        "leg_compression_m": 0.085,
+        "grip_close_s": 0.46
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 24,
+        "arm_dof_per_robot": 6,
+        "six_dof_joint_names": [
+          "arm_base_yaw",
+          "arm_shoulder_pitch",
+          "arm_elbow_pitch",
+          "arm_wrist_pitch",
+          "arm_wrist_roll",
+          "arm_tool_yaw"
+        ],
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_package",
+          "left_finger_package",
+          "right_finger_package",
+          "dual_finger_grasp_frames",
+          "package_basket",
+          "package_shelf",
+          "package_receiver_gripper",
+          "total_contacts"
+        ],
+        "sensors": [
+          "arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch",
+          "package framepos"
+        ],
+        "actuators": "position actuators on leg, arm, wrist, tool, and gripper joints",
+        "extra_physics_validation": "six-axis mounted arm, wrist roll/tool yaw reorientation, dual-finger package contact counters, and package roll/pitch/yaw pose tracking"
+      },
+      "contact_totals": {
+        "gripper_package": 577,
+        "left_finger_package": 202,
+        "right_finger_package": 241,
+        "dual_finger_grasp_frames": 27,
+        "package_basket": 29,
+        "package_shelf": 0,
+        "package_receiver_gripper": 279,
+        "total_contacts": 3213
+      }
+    },
+    {
+      "name": "fleet_physics_corridor",
+      "kind": "fleet_physics",
+      "description": "Three AEGIS robots in one MuJoCo corridor: loaded robot avoids an obstacle, another robot waits for the handoff window, and a traffic robot clears the lower lane.",
+      "video": "outputs/physics_evidence/fleet_physics_corridor.mp4",
+      "trajectory": "outputs/physics_evidence/fleet_physics_corridor_trajectory.json",
+      "duration_s": 3.2,
+      "fps": 30,
+      "payload": {
+        "key": "metal",
+        "label": "heavy metal parcel",
+        "mass_kg": 4.0,
+        "difficulty": "hard"
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 36,
+        "arm_dof_per_robot": 7,
+        "gripper_slide_joints_per_robot": 2,
+        "collision_pairs_tracked": [
+          "gripper_box",
+          "receiver_gripper_box",
+          "box_basket",
+          "robot_obstacle",
+          "box_obstacle",
+          "total_contacts"
+        ],
+        "sensors": [
+          "leg jointpos",
+          "Futurist right-arm jointpos",
+          "gripper framepos",
+          "basket framepos",
+          "left/right finger touch",
+          "basket touch"
+        ],
+        "actuators": "position actuators on three AEGIS leg sets, three mounted arms, and three grippers",
+        "extra_physics_validation": "multi-robot spacing, obstacle clearance, loaded package transfer, gripper contact, basket contact, and zero obstacle contacts"
+      },
+      "contact_totals": {
+        "gripper_box": 458,
+        "receiver_gripper_box": 192,
+        "box_basket": 190,
+        "robot_obstacle": 0,
+        "box_obstacle": 0,
+        "total_contacts": 8907
+      },
+      "fleet_physics_metrics": {
+        "min_robot_spacing_m": 0.6161,
+        "min_obstacle_clearance_m": 0.6513
+      }
+    },
+    {
+      "name": "effector_mix_lab",
+      "kind": "heterogeneous_end_effectors",
+      "description": "Three AEGIS robots validate dexterous-hand, electromagnet, and slide-rail end-effectors against fragile, metal, and rail-tote payloads.",
+      "video": "outputs/physics_evidence/effector_mix_lab.mp4",
+      "trajectory": "outputs/physics_evidence/effector_mix_lab_trajectory.json",
+      "duration_s": 3.4,
+      "fps": 30,
+      "payload": {
+        "style": "heterogeneous",
+        "items": [
+          "fragile_vial",
+          "metal_puck",
+          "rail_tote"
+        ],
+        "end_effectors": [
+          "dexterous_hand",
+          "electromagnet",
+          "slide_rail"
+        ]
+      },
+      "mujoco_depth": {
+        "quadruped_leg_joints": 36,
+        "arm_dof_per_robot": 7,
+        "gripper_slide_joints_per_robot": 2,
+        "collision_geoms": [
+          "package box",
+          "left/right gripper fingers and pads",
+          "cargo basket floor and rails",
+          "pickup shelf decks",
+          "fleet corridor obstacle pillar",
+          "fragile vial cylinder",
+          "electromagnet contact plate",
+          "low-friction slide rail carriage"
+        ],
+        "sensors": [
+          "leg joint position",
+          "Futurist right-arm joint position",
+          "gripper frame position",
+          "basket frame position",
+          "left/right finger touch",
+          "basket touch",
+          "heterogeneous end-effector contact counters"
+        ],
+        "actuators": "position actuators on AEGIS leg joints, seven Futurist-derived arm joints, and two finger slide joints"
+      },
+      "contact_totals": {
+        "gripper_box": 0,
+        "receiver_gripper_box": 0,
+        "box_basket": 0,
+        "box_shelf": 0,
+        "arm_basket": 0,
+        "robot_obstacle": 0,
+        "box_obstacle": 0,
+        "dexterous_fragile": 1077,
+        "magnet_metal": 508,
+        "rail_tote": 1020,
+        "total_contacts": 11794
+      },
+      "end_effector_mix": {
+        "dexterous_hand": "fragile cylindrical vial / high-friction multi-pad contact",
+        "electromagnet": "ferrous metal puck / magnetic plate contact surrogate",
+        "slide_rail": "low-friction rail tote / guided slide contact"
+      }
+    }
+  ]
+}
