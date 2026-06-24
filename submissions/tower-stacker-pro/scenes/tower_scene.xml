@@ -1,0 +1,100 @@
+<mujoco model="tower_stacker">
+  <compiler angle="radian" meshdir="../../../vendor/mujoco_menagerie/franka_emika_panda/assets"/>
+
+  <option integrator="implicitfast" timestep="0.002">
+    <flag contact="enable" energy="enable"/>
+  </option>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+
+  <!-- Include the Franka Panda model -->
+  <include file="../../../vendor/mujoco_menagerie/franka_emika_panda/panda.xml"/>
+
+  <worldbody>
+    <!-- Floor -->
+    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.1 0.12 0.15 1" friction="0.8 0.01 0.001"/>
+
+    <!-- Table -->
+    <body name="table" pos="0.55 0.0 0.25">
+      <geom name="table_top" type="box" size="0.25 0.5 0.25" rgba="0.38 0.28 0.2 1" friction="0.8 0.01 0.001"/>
+    </body>
+
+    <!-- Pedestal for the robot base -->
+    <body name="robot_pedestal" pos="0 0 0">
+      <geom type="cylinder" size="0.12 0.01" rgba="0.25 0.25 0.25 1"/>
+    </body>
+
+    <!-- Target Stacking Platform (Mocap Body so we can tilt/perturb it in Level 3) -->
+    <body name="platform" pos="0.55 0.0 0.5" mocap="true">
+      <!-- Gray base platform -->
+      <geom name="platform_geom" type="box" size="0.08 0.08 0.01" rgba="0.25 0.27 0.3 1" friction="0.9 0.02 0.002" condim="6" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+      <!-- Green target zone marker -->
+      <geom type="box" size="0.07 0.07 0.011" rgba="0.1 0.8 0.1 0.4" conaffinity="0" contype="0"/>
+    </body>
+
+    <!-- 8 Colored Cubes -->
+    <body name="cube1" pos="0.50 -0.2 0.525">
+      <freejoint name="cube1_joint"/>
+      <geom name="cube1_geom" type="box" size="0.025 0.025 0.025" rgba="0.9 0.1 0.15 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube2" pos="0.50 -0.1 0.525">
+      <freejoint name="cube2_joint"/>
+      <geom name="cube2_geom" type="box" size="0.025 0.025 0.025" rgba="0.1 0.8 0.2 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube3" pos="0.50 0.1 0.525">
+      <freejoint name="cube3_joint"/>
+      <geom name="cube3_geom" type="box" size="0.025 0.025 0.025" rgba="0.15 0.4 0.9 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube4" pos="0.50 0.2 0.525">
+      <freejoint name="cube4_joint"/>
+      <geom name="cube4_geom" type="box" size="0.025 0.025 0.025" rgba="0.9 0.8 0.1 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube5" pos="0.60 -0.2 0.525">
+      <freejoint name="cube5_joint"/>
+      <geom name="cube5_geom" type="box" size="0.025 0.025 0.025" rgba="0.9 0.4 0.1 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube6" pos="0.60 -0.1 0.525">
+      <freejoint name="cube6_joint"/>
+      <geom name="cube6_geom" type="box" size="0.025 0.025 0.025" rgba="0.7 0.1 0.9 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube7" pos="0.60 0.1 0.525">
+      <freejoint name="cube7_joint"/>
+      <geom name="cube7_geom" type="box" size="0.025 0.025 0.025" rgba="0.1 0.85 0.85 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <body name="cube8" pos="0.60 0.2 0.525">
+      <freejoint name="cube8_joint"/>
+      <geom name="cube8_geom" type="box" size="0.025 0.025 0.025" rgba="0.8 0.4 0.2 1" mass="0.05" condim="6" friction="0.85 0.005 0.0002" solimp="0.99 0.99 0.01" solref="0.01 1"/>
+    </body>
+
+    <!-- Camera setup -->
+    <camera name="top_down" pos="0.55 0.0 1.6" fovy="42" target="platform"/>
+    <camera name="side_angle" pos="1.1 0.8 0.95" fovy="42" target="platform"/>
+    <camera name="dramatic_low" pos="1.0 -0.65 0.58" fovy="45" target="platform"/>
+
+    <!-- Additional Lighting -->
+    <light name="spotlight" pos="0.5 0.0 2.2" dir="-0.1 0.0 -1.0" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2"/>
+  </worldbody>
+
+  <!-- Sensors for Contact Feedback -->
+  <sensor>
+    <force name="grip_force" site="pinch"/>
+    <torque name="grip_torque" site="pinch"/>
+    <touch name="touch_l1" site="touch_left_1"/>
+    <touch name="touch_l2" site="touch_left_2"/>
+    <touch name="touch_l3" site="touch_left_3"/>
+    <touch name="touch_l4" site="touch_left_4"/>
+    <touch name="touch_r1" site="touch_right_1"/>
+    <touch name="touch_r2" site="touch_right_2"/>
+    <touch name="touch_r3" site="touch_right_3"/>
+    <touch name="touch_r4" site="touch_right_4"/>
+  </sensor>
+</mujoco>

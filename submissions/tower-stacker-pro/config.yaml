@@ -1,0 +1,42 @@
+# Tower Stacker Pro - Configuration Parameters
+
+levels:
+  1:
+    name: "Easy Stacking"
+    cube_count: 3
+    random_positions: false
+    tilted_platform: false
+    perturbations: false
+  2:
+    name: "Medium Randomized"
+    cube_count: 5
+    random_positions: true
+    tilted_platform: false
+    perturbations: false
+  3:
+    name: "Hard Stacking under Perturbations"
+    cube_count: 8
+    random_positions: true
+    tilted_platform: true
+    tilt_angle_deg: 5.0
+    perturbations: true
+    perturbation_interval_s: 2.0
+    perturbation_force: 0.15 # Force magnitude applied randomly to cubes
+
+robot:
+  home_qpos: [0.0, 0.0, 0.0, -1.57079, 0.0, 1.57079, -0.7853]
+  platform_pos: [0.55, 0.0, 0.5]
+  table_z: 0.5
+  cube_half_size: 0.025
+  cube_mass: 0.05
+  spawn_area:
+    x_min: 0.44
+    x_max: 0.62
+    y_min: -0.14
+    y_max: 0.14
+
+control:
+  ik_step_size: 0.1
+  ik_max_iters: 50
+  ik_tol: 0.001
+  damping: 0.015
