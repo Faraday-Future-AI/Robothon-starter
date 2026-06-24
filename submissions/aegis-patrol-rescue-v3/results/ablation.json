@@ -1,0 +1,45 @@
+{
+  "runs": [
+    {
+      "label": "full_fsm",
+      "final_state": "REPORT",
+      "n_transitions": 5,
+      "report_time": 11.466000000000498,
+      "min_distance": 0.18,
+      "ever_close": true
+    },
+    {
+      "label": "no_sensor",
+      "final_state": "PATROL",
+      "n_transitions": 0,
+      "report_time": null,
+      "min_distance": 0.05,
+      "ever_close": true
+    },
+    {
+      "label": "time_scripted",
+      "final_state": "SCRIPTED",
+      "n_transitions": 0,
+      "report_time": null,
+      "min_distance": 3.0004,
+      "ever_close": false
+    },
+    {
+      "label": "sensor_cut",
+      "final_state": "PATROL",
+      "n_transitions": 0,
+      "report_time": null,
+      "min_distance": 0.05,
+      "ever_close": true
+    },
+    {
+      "label": "no_friction",
+      "final_state": "REPORT",
+      "n_transitions": 5,
+      "report_time": 11.466000000000498,
+      "min_distance": 0.18,
+      "ever_close": true
+    }
+  ],
+  "duration_s": 25.0
+}

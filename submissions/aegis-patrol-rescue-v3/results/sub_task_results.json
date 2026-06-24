@@ -1,0 +1,48 @@
+{
+  "n_subtasks": 4,
+  "n_reached": 4,
+  "success_pct": 100.0,
+  "claim": "4/4 sub-tasks reach REPORT (100%)",
+  "results": [
+    {
+      "name": "red_ball",
+      "target_body": "hazard_red_ball",
+      "description": "approach hazard_red_ball",
+      "final_state": "REPORT",
+      "n_transitions": 5,
+      "report_time": 10.78000000000027,
+      "min_distance": 0.18,
+      "reached": true
+    },
+    {
+      "name": "yellow_box",
+      "target_body": "hazard_yellow_box",
+      "description": "approach hazard_yellow_box",
+      "final_state": "REPORT",
+      "n_transitions": 5,
+      "report_time": 8.751999999999592,
+      "min_distance": 0.1799,
+      "reached": true
+    },
+    {
+      "name": "blue_cyl",
+      "target_body": "hazard_blue_cyl",
+      "description": "approach hazard_blue_cyl",
+      "final_state": "REPORT",
+      "n_transitions": 5,
+      "report_time": 8.339999999999455,
+      "min_distance": 0.1799,
+      "reached": true
+    },
+    {
+      "name": "green_cyl",
+      "target_body": "hazard_green_cyl",
+      "description": "approach hazard_green_cyl",
+      "final_state": "REPORT",
+      "n_transitions": 5,
+      "report_time": 12.208000000000746,
+      "min_distance": 0.1799,
+      "reached": true
+    }
+  ]
+}
