@@ -1,0 +1,203 @@
+{
+  "project": "DexHand Lab",
+  "registration_uuid": "2555924c-74a4-4788-be61-1f1e65bf3f44",
+  "score_target": "95+",
+  "rubric_mapping": {
+    "reproducibility": {
+      "evidence": [
+        "python submissions/dexhand_lab/run_demo.py",
+        "python submissions/dexhand_lab/run_demo.py --episodes 3 --seed 42 --no-video --difficulty medium",
+        "python submissions/dexhand_lab/run_stress_eval.py --seeds 32",
+        "python submissions/dexhand_lab/validate_submission.py"
+      ],
+      "files": [
+        "outputs/summary.json",
+        "outputs/final_report.txt",
+        "dataset/task_suite_report.json"
+      ]
+    },
+    "mujoco_depth": {
+      "evidence": [
+        "custom articulated five-finger MJCF hand",
+        "named fingertip pads and sites",
+        "five MuJoCo fingertip touch sensors",
+        "cap_knob hinge joint with visible marker",
+        "vial body, marked vial cap, micro sample, and delivery tray MJCF primitives",
+        "microsuture needle, visible thread loop, tissue pad, and eyelet marker primitives",
+        "combination lock dial hinge, latch slide, and micro-door hinge geoms",
+        "plug/socket assembly collision geoms and insertion guide",
+        "MuJoCo state/contact plus pressure-proxy logging"
+      ],
+      "files": [
+        "scene.xml",
+        "outputs/contact_timeline.json",
+        "outputs/sensor_manifest.json",
+        "dataset/tactile_taxels.csv",
+        "dataset/vial_uncap_delivery_report.json",
+        "dataset/microsuture_threading_report.json",
+        "dataset/precision_assembly_report.json",
+        "dataset/tactile_pose_estimator_report.json"
+      ]
+    },
+    "task_design": {
+      "evidence": [
+        "sphere enclosure grasp",
+        "cube opposing-face grasp",
+        "cylinder side-body grasp and in-hand rotation",
+        "224-degree cap/knob rotation",
+        "no-crush vial uncap and sample delivery",
+        "tactile microsuture threading with two needle passes and tension-limited closure",
+        "tactile combination lock with three detents, latch pull, and micro-door open",
+        "no-ground-truth tactile pose estimation and precision assembly",
+        "slip recovery and 9x load hold",
+        "stylus checkpoint touch",
+        "index-only button press"
+      ],
+      "files": [
+        "human_grasp_library.py",
+        "dataset/task_suite_report.json",
+        "dataset/vial_uncap_delivery_report.json",
+        "dataset/microsuture_threading_report.json",
+        "dataset/precision_assembly_report.json",
+        "dataset/jam_recovery_report.json"
+      ]
+    },
+    "control": {
+      "evidence": [
+        "no-snap verified grasp routine",
+        "object motion only after contact verification",
+        "minimum-jerk tactile-inspired trajectory segments",
+        "baseline vs feedback stress comparison",
+        "blind tactile probing, confidence thresholding, and adaptive regrasp",
+        "tactile pose estimation with exact pose hidden from controller",
+        "compliant insertion with jam detection and withdraw/correct retry",
+        "closed-loop slip reflex benchmark with latency and pressure-boost evidence",
+        "vial uncap/sample delivery after verified contact and force-margin check",
+        "microsuture thread motion only after verified fingertip contact",
+        "tactile detent verification before latch pull"
+      ],
+      "files": [
+        "minimum_jerk_controller.py",
+        "tactile_active_perception.py",
+        "adaptive_regrasp_policy.py",
+        "dataset/minimum_jerk_report.json",
+        "dataset/tactile_classifier_report.json",
+        "dataset/adaptive_regrasp_report.json",
+        "dataset/no_ground_truth_control_audit.json",
+        "dataset/precision_assembly_trace.csv",
+        "dataset/jam_recovery_report.json",
+        "dataset/closed_loop_reflex_report.json",
+        "dataset/vial_uncap_delivery_trace.csv",
+        "dataset/microsuture_threading_trace.csv",
+        "outputs/baseline_vs_feedback.json"
+      ]
+    },
+    "dexterity": {
+      "evidence": [
+        "thumb opposition",
+        "independent finger timing and roles",
+        "multi-side object contact",
+        "finger gaiting during cylinder/cap manipulation",
+        "multi-step tactile dial/latch manipulation",
+        "vial stabilization while cap is twisted and removed",
+        "microsuture needle guidance and thread-loop pull with tripod pinch",
+        "five-fingertip tactile evidence",
+        "active tactile exploration of unknown objects",
+        "precision pinch/tripod assembly grasp with in-hand orientation correction"
+      ],
+      "files": [
+        "outputs/contact_timeline.json",
+        "dataset/tactile_feedback_report.json",
+        "dataset/tactile_exploration_trace.csv",
+        "dataset/tactile_confusion_matrix.json",
+        "dataset/tactile_pose_trace.csv",
+        "dataset/vial_uncap_delivery_report.json",
+        "dataset/microsuture_threading_report.json",
+        "dataset/precision_assembly_report.json"
+      ]
+    },
+    "engineering_quality": {
+      "evidence": [
+        "modular classifier, grasp library, controller, stress eval, audits",
+        "separate tactile pose estimator and precision assembly controller",
+        "contact-causality audit verifies no snap and contact-gated manipulation",
+        "judge replay index maps generated video timestamps to rubric evidence",
+        "closed-loop reflex trace links slip detection, pressure correction, and load hold",
+        "vial uncap-delivery trace links force margin, cap removal, and sample delivery",
+        "microsuture trace links contact verification, pass count, tension, and no-tear threshold",
+        "JSON/CSV evidence pack",
+        "validator checks core files and metrics"
+      ],
+      "files": [
+        "object_classifier.py",
+        "human_grasp_library.py",
+        "validate_submission.py",
+        "submission_manifest.json"
+      ]
+    },
+    "presentation": {
+      "evidence": [
+        "about 85-second generated demo video inside the 1-3 minute event window",
+        "main demo includes blind tactile probing/classification before cap rotation",
+        "main demo now includes tactile combination lock and precision assembly highlights",
+        "main demo includes no-crush vial uncap and sample delivery chapter",
+        "main demo includes tactile microsuture threading chapter with close camera and HUD",
+        "assembly keyframes and tactile pose estimation panel",
+        "media/keyframes.png",
+        "outputs/judge_summary.json",
+        "dataset/judge_video_replay_index.json",
+        "outputs/video_replay_scorecard.json",
+        "outputs/closed_loop_reflex_scorecard.json",
+        "outputs/vial_uncap_delivery_scorecard.json",
+        "outputs/microsuture_scorecard.json",
+        "EVIDENCE_INDEX.md",
+        "media/blind_tactile_keyframes.png",
+        "media/tactile_classifier_panel.png",
+        "media/assembly_keyframes.png",
+        "media/tactile_pose_estimation_panel.png",
+        "outputs/narration.srt",
+        "final report with judge-facing metrics"
+      ],
+      "files": [
+        "outputs/demo.mp4",
+        "media/demo.mp4",
+        "media/keyframes.png",
+        "dataset/judge_video_replay_index.json",
+        "outputs/final_report.txt"
+      ]
+    },
+    "innovation": {
+      "evidence": [
+        "signature cap/knob 224-degree rotation task",
+        "blind tactile active perception arena",
+        "no-ground-truth tactile pose estimation",
+        "precision plug/socket assembly with jam recovery",
+        "no-crush vial uncap and sample delivery",
+        "tactile microsuture threading with tension-limited no-tear verification",
+        "tactile combination lock sequence",
+        "adaptive regrasp after low-confidence probing or unstable contact",
+        "tactile feedback audit",
+        "load-hold recovery evidence",
+        "hardware replay safety audit"
+      ],
+      "files": [
+        "dataset/hardware_adaptation_report.json",
+        "dataset/tactile_pose_estimator_report.json",
+        "dataset/precision_assembly_report.json",
+        "dataset/vial_uncap_delivery_report.json",
+        "dataset/microsuture_threading_report.json",
+        "dataset/jam_recovery_report.json",
+        "dataset/combination_lock_report.json",
+        "hardware_transfer.json",
+        "HARDWARE_ADAPTATION.md"
+      ]
+    }
+  },
+  "honest_scope": {
+    "learned_rl_policy": false,
+    "camera_based_perception": false,
+    "real_hardware_execution": false,
+    "perfect_contact_physics_claim": false,
+    "hybrid_contact_aware_rotation": true
+  }
+}

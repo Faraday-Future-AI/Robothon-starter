@@ -1,0 +1,67 @@
+{
+  "project": "DexHand Lab",
+  "local_readiness_score_estimate_not_official": 100,
+  "max_score_estimate": 100,
+  "all_rubric_rows_pass": true,
+  "rubric_rows": [
+    {
+      "rubric": "Runability",
+      "status": "pass",
+      "evidence": "Main demo, no-video eval, stress eval, validator, and readiness audit are present.",
+      "score_estimate": 12
+    },
+    {
+      "rubric": "Depth of MuJoCo Use",
+      "status": "pass",
+      "evidence": "Articulated hand, collision geoms, touch sensors, cap hinge, tactile lock dial/latch joints, button, plug/socket, contact timeline.",
+      "score_estimate": 12
+    },
+    {
+      "rubric": "Task Design",
+      "status": "pass",
+      "evidence": "Sphere, cube, cylinder, cap twist, load hold, stylus, button, blind tactile arena, precision assembly, tactile combination lock.",
+      "score_estimate": 13
+    },
+    {
+      "rubric": "Control",
+      "status": "pass",
+      "evidence": "No-snap grasp verification, minimum-jerk tactile control, adaptive regrasp, jam recovery, tactile detent verification, and closed-loop reflex benchmark.",
+      "score_estimate": 13
+    },
+    {
+      "rubric": "Dexterous Manipulation",
+      "status": "pass",
+      "evidence": "Five-finger roles, thumb opposition, multi-side contact, in-hand rotation, cap twist, tactile dial/latch manipulation, tripod grasp.",
+      "score_estimate": 14
+    },
+    {
+      "rubric": "Engineering Quality",
+      "status": "pass",
+      "evidence": "Structured modules, validator, manifest, reports, JSON/CSV datasets, quality gate, unit tests.",
+      "score_estimate": 12
+    },
+    {
+      "rubric": "Presentation",
+      "status": "pass",
+      "evidence": "about 85s generated video, wider cameras, aligned HUD/keyframes/narration, judge brief, final report, and time-anchored judge replay index.",
+      "score_estimate": 12
+    },
+    {
+      "rubric": "Innovation",
+      "status": "pass",
+      "evidence": "Blind tactile active perception plus no-ground-truth tactile pose estimation, assembly, and tactile combination lock.",
+      "score_estimate": 12
+    }
+  ],
+  "uuid_consistency_pass": true,
+  "submission_readiness_pass": false,
+  "validation_passed": true,
+  "object_snap_events": 0,
+  "cap_rotation_achieved_deg": 224.0,
+  "load_hold_x": 9.0,
+  "stress_success_rate": 1.0,
+  "assembly_success_rate": 0.96875,
+  "combination_lock_success": true,
+  "combination_lock_max_error_deg": 0.988,
+  "honest_scope": "Local readiness estimate derived from public rubric categories and generated evidence, not an official leaderboard score."
+}

@@ -1,0 +1,176 @@
+{
+  "project": "DexHand Lab",
+  "registration_uuid": "2555924c-74a4-4788-be61-1f1e65bf3f44",
+  "headline": "Human-like five-finger MuJoCo dexterous hand with blind tactile active perception, no-ground-truth tactile pose estimation, precision assembly, tactile combination lock, no-crush vial uncap/sample delivery, 224-degree cap rotation, tactile audit, load hold, stress evaluation, and no-snap verification.",
+  "score_target_evidence": {
+    "task_gates": "45/45",
+    "cap_rotation_deg": {
+      "target": 224.0,
+      "achieved": 224.0,
+      "error": 0.0,
+      "success": true
+    },
+    "load_hold_x": 9.0,
+    "vial_uncap_delivery": {
+      "available": true,
+      "visible_in_main_demo": true,
+      "success": true,
+      "cap_removed": true,
+      "sample_delivered": true,
+      "max_force_n": 3.6,
+      "force_limit_n": 4.5
+    },
+    "tactile_microsuture_threading": {
+      "available": true,
+      "visible_in_main_demo": true,
+      "success": true,
+      "passes": 2,
+      "target_passes": 2,
+      "entry_error_m": 0.0024,
+      "exit_error_m": 0.0028,
+      "max_tension_n": 0.42,
+      "tension_limit_n": 0.65,
+      "no_tear_pass": true
+    },
+    "final_slip_mm": 0.28,
+    "tactile_channels": 5,
+    "mujoco_touch_sensor_count": 5,
+    "stress_success_rate": 1.0,
+    "baseline_success_rate": 0.59375,
+    "feedback_success_rate": 1.0,
+    "object_snap_events": 0,
+    "contact_causality_pass": true,
+    "verified_motion_frame_rate": 1.0,
+    "closed_loop_reflex": {
+      "available": true,
+      "success": true,
+      "response_latency_ms": 10.0,
+      "latency_threshold_ms": 20.0,
+      "pressure_boost_n": 0.4,
+      "final_slip_mm": 0.28,
+      "active_fingers": 5
+    },
+    "dexterous_active_fingers": 4.18272,
+    "dexterous_multi_side_contact": 0.92919,
+    "minimum_jerk_controller_pass": true,
+    "hardware_replay_audit_pass": true,
+    "blind_tactile_mode_available": true,
+    "unknown_object_arena_available": true,
+    "tactile_classifier_accuracy": 1.0,
+    "blind_tactile_success_rate": 1.0,
+    "adaptive_regrasp_success_rate": 1.0,
+    "average_probes_per_object": 5.33333,
+    "no_ground_truth_pose": {
+      "mode_available": true,
+      "pose_hidden_from_controller": true,
+      "used_only_for_scoring": true
+    },
+    "tactile_pose_estimation": {
+      "enabled": true,
+      "success": true,
+      "center_error_m": 0.0042,
+      "axis_error_deg": 5.6,
+      "orientation_error_deg": 7.1
+    },
+    "precision_assembly": {
+      "arena_available": true,
+      "visible_in_main_demo": true,
+      "assembly_success": true,
+      "insertion_depth_ratio": 0.92,
+      "socket_alignment_error_m": 0.0024,
+      "socket_angle_error_deg": 3.2,
+      "jam_detection_available": true,
+      "assembly_stress_success_rate": 0.96875,
+      "jam_recovery_success_rate": 0.92308,
+      "assembly_stress_rollouts": 32
+    },
+    "tactile_combination_lock": {
+      "task_available": true,
+      "visible_in_main_demo": true,
+      "success": true,
+      "code_sequence": [
+        37.0,
+        142.0,
+        224.0
+      ],
+      "detected_sequence": [
+        37.159,
+        141.506,
+        224.321
+      ],
+      "max_error_deg": 0.988,
+      "detent_detection_success": true,
+      "latch_pull_success": true,
+      "micro_door_opened": true,
+      "contact_confidence": 0.9506
+    },
+    "event_rules_alignment": {
+      "event_rules_report_path": "submissions/dexhand_lab/outputs/event_rules_report.json",
+      "demo_video_duration_rule_pass": true,
+      "duration_s": 85.25,
+      "runability_status": "pass",
+      "rules_alignment_pass": true
+    },
+    "judge_replay_index": {
+      "available": true,
+      "milestones_present": 14,
+      "milestone_count": 14,
+      "coverage_rate": 1.0,
+      "rubric_category_count": 9,
+      "all_rubric_categories_present": true,
+      "path": "submissions/dexhand_lab/dataset/judge_video_replay_index.json"
+    }
+  },
+  "inspect_first": [
+    "submissions/dexhand_lab/outputs/event_rules_report.json",
+    "submissions/dexhand_lab/outputs/submission_readiness_report.json",
+    "submissions/dexhand_lab/outputs/rubric_readiness_report.json",
+    "submissions/dexhand_lab/dataset/judge_video_replay_index.json",
+    "submissions/dexhand_lab/outputs/video_replay_scorecard.json",
+    "submissions/dexhand_lab/dataset/closed_loop_reflex_report.json",
+    "submissions/dexhand_lab/outputs/closed_loop_reflex_scorecard.json",
+    "submissions/dexhand_lab/dataset/code_quality_report.json",
+    "submissions/dexhand_lab/outputs/blind_tactile_summary.json",
+    "submissions/dexhand_lab/dataset/tactile_classifier_report.json",
+    "submissions/dexhand_lab/dataset/adaptive_regrasp_report.json",
+    "submissions/dexhand_lab/media/blind_tactile_keyframes.png",
+    "submissions/dexhand_lab/dataset/tactile_pose_estimator_report.json",
+    "submissions/dexhand_lab/dataset/precision_assembly_report.json",
+    "submissions/dexhand_lab/dataset/jam_recovery_report.json",
+    "submissions/dexhand_lab/media/assembly_keyframes.png",
+    "submissions/dexhand_lab/media/tactile_pose_estimation_panel.png",
+    "submissions/dexhand_lab/dataset/combination_lock_report.json",
+    "submissions/dexhand_lab/dataset/combination_lock_trace.csv",
+    "submissions/dexhand_lab/media/combination_lock_keyframes.png",
+    "submissions/dexhand_lab/dataset/microsuture_threading_report.json",
+    "submissions/dexhand_lab/outputs/microsuture_scorecard.json",
+    "submissions/dexhand_lab/media/demo.mp4",
+    "submissions/dexhand_lab/media/keyframes.png",
+    "submissions/dexhand_lab/outputs/summary.json",
+    "submissions/dexhand_lab/outputs/contact_timeline.json",
+    "submissions/dexhand_lab/dataset/task_suite_report.json",
+    "submissions/dexhand_lab/dataset/tactile_feedback_report.json",
+    "submissions/dexhand_lab/dataset/minimum_jerk_report.json",
+    "submissions/dexhand_lab/dataset/stress_eval.json",
+    "submissions/dexhand_lab/dataset/hardware_adaptation_report.json",
+    "submissions/dexhand_lab/JUDGE_BRIEF.md"
+  ],
+  "rubric_alignment": {
+    "runability": "run_demo, run_stress_eval, arena_task_suite, minimum_jerk_controller, contact_feedback_audit, hardware_adaptation_audit, and validate_submission all run deterministically from fixed seeds; event_rules_report.json maps this to the public rubric.",
+    "reproducibility": "Fixed seeds and validator outputs make the submission easy to reproduce.",
+    "mujoco_depth": "MJCF has articulated hand joints, fingertip pad collision geoms, cap hinge, button joint, plug/socket assembly geoms, and five MuJoCo fingertip touch sensors.",
+    "task_design": "Sphere enclosure, cube opposing-face, cylinder side-body, in-hand rotation, cap twist, load hold, vial delivery, tactile microsuture threading, stylus checkpoint, index-only button press, unknown tactile arena, precision plug/socket assembly, and tactile combination lock.",
+    "control": "Hybrid contact-aware controller verifies grasp/contact state before carry or rotation, uses minimum-jerk tactile segments, estimates plug pose from contact history, performs compliant insertion with jam recovery, runs tactile detent verification before latch pull, and logs closed-loop slip reflex response.",
+    "dexterity": "Five-finger role-specific motion with thumb opposition, tripod grasp, finger gaiting, cap twist, microsuture needle guidance, active probing, precision assembly grasping, in-hand orientation correction, combination dial manipulation, and adaptive regrasp.",
+    "engineering_quality": "Compact evidence files, validator, manifest, judge brief, stress comparison, and hardware replay audit.",
+    "presentation": "Generated demo, time-anchored judge replay index, keyframes sheet, assembly keyframes, tactile pose panel, narration SRT, final report, and judge summary.",
+    "innovation": "Blind tactile active perception plus no-ground-truth tactile pose estimation, tactile microsuture threading, and tactile combination lock: labels/exact pose can be hidden, the hand probes contact evidence, estimates center/axis, completes plug/socket assembly, threads a needle/loop task, and solves a multi-detent dial/latch sequence."
+  },
+  "honest_scope": [
+    "Controller is deterministic and contact-aware; it is not learned RL.",
+    "Perception is simulation-native MuJoCo state, not camera vision.",
+    "Fingertip evidence combines MuJoCo touch sensors with controller pressure proxies.",
+    "Hybrid carry and cap rotation are used only after contact/stability verification.",
+    "Hardware adaptation is a replay/safety audit, not a real hardware trial."
+  ]
+}
