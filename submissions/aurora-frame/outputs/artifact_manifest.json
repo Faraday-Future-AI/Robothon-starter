@@ -1,0 +1,19 @@
+{
+  "generated_by": "python run_aurora_frame.py",
+  "cases_per_condition": 128,
+  "scenario_suite": [
+    "calm",
+    "crosswind",
+    "rotating_gust",
+    "microburst_recovery"
+  ],
+  "artifacts": [
+    "aurora_frame_demo.mp4",
+    "aurora_frame_scene.xml",
+    "metrics.json",
+    "paired_ablation.json",
+    "demo_trajectory.json",
+    "sensor_policy_card.json",
+    "benchmark.csv"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "observations": [
+    "frame hinge angle",
+    "frame angular velocity",
+    "latch slide positions",
+    "guyline tendon lengths",
+    "palm-handle contact forces"
+  ],
+  "actions": [
+    "left/right Cartesian palm x/y/z position targets"
+  ],
+  "feedback_law": "palm contact points shift with measured frame-pitch error; recovery events are triggered during rotating gusts and microbursts while tendon lengths are monitored as passive load checks",
+  "safety_gates": [
+    "all three latch positions >= 39 mm",
+    "terminal frame error < 10.5 degrees",
+    "maximum gust deflection < 6.0 degrees"
+  ]
+}
