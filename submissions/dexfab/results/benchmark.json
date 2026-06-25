@@ -13,8 +13,13 @@
     "reorient_mean_angle_deg": 29.367,
     "reorient_crush_avoid_rate": 1.0,
     "integration_composite_score": 100.0,
+    "integration_trials": 3,
+    "integration_success_rate": 1.0,
+    "integration_mean_composite": 100.0,
     "control_step_ms": 10.0,
     "reflex_response_ms": 70.0,
+    "uncap_trials": 3,
+    "uncap_success_rate": 1.0,
     "uncap_mean_cap_twist_deg": 218.8,
     "uncap_crush_avoid_rate": 1.0,
     "uncap_mean_held_rmse_N": 0.027,
@@ -390,7 +395,8 @@
         {
           "phase": "reorient",
           "pass": true,
-          "metric_N": 0.013
+          "metric_N": 0.013,
+          "gate": "rmse<0.12N & angle>28deg"
         },
         {
           "phase": "disturb",
@@ -400,7 +406,8 @@
         {
           "phase": "recover",
           "pass": true,
-          "metric_ms": 10.0
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
         },
         {
           "phase": "fragile_safe",
@@ -770,7 +777,8 @@
         {
           "phase": "reorient",
           "pass": true,
-          "metric_N": 0.041
+          "metric_N": 0.041,
+          "gate": "rmse<0.12N & angle>28deg"
         },
         {
           "phase": "disturb",
@@ -780,7 +788,8 @@
         {
           "phase": "recover",
           "pass": true,
-          "metric_ms": 10.0
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
         },
         {
           "phase": "fragile_safe",
@@ -1150,7 +1159,8 @@
         {
           "phase": "reorient",
           "pass": true,
-          "metric_N": 0.031
+          "metric_N": 0.031,
+          "gate": "rmse<0.12N & angle>28deg"
         },
         {
           "phase": "disturb",
@@ -1160,7 +1170,8 @@
         {
           "phase": "recover",
           "pass": true,
-          "metric_ms": 70.0
+          "metric_ms": 70.0,
+          "gate": "recover within 250ms"
         },
         {
           "phase": "fragile_safe",

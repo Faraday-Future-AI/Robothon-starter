@@ -3,9 +3,10 @@
 **One-line:** a 16-DOF LEAP Hand (+ wrist) that chains every skill into ONE continuous **true
 closed-loop integration** (grip → track → reorient → disturb → recover → fragile-safe, composite **100/100**):
 per-finger **tactile force control** (`mj_contactForce`), **reorients the held glass vial ±30° with the wrist
-while holding grip force**, **unscrews the screw-cap ≈219° (a real OUTCOME, cap angle from `d.qpos`) while
-holding grip < crush**, reacts in **≈70 ms** and re-grips in **≈103 ms** after a slip, and never crushes
-the glass — every number measured live.
+while holding grip force**, and **unscrews the screw-cap ≈219° on 3/3 trials** — a real OUTCOME where the
+cap is **UN-ACTUATED and turns by fingertip friction alone** (angle from `d.qpos[cap_spin]`), grip held
+< crush. Reacts in **≈70 ms** and re-grips in **≈103 ms** after a slip, and never crushes the glass —
+every number measured live.
 
 ## Inspect first (one command each)
 
@@ -27,7 +28,8 @@ the glass — every number measured live.
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Per-finger force-regulation RMSE | **0.019 N** (targets 3–8 N)                                                                                                                                       |
 | Wrist reorientation under force  | **±30° (29.4° measured), holding 0.135 N mean RMSE (range 0.008–0.309 N) — 100% crush-safe on the 9 fragile/compliant trials; rigid_block (crush 40 N) excluded** |
-| Integrated 6-phase task          | **composite 100/100** (grip → track → reorient → disturb → recover → safe)                                                                                        |
+| Uncap OUTCOME — success rate     | **3/3 trials** unscrew the cap **≈219°**, grip held < 6 N crush (100% crush-safe); cap **un-actuated, turns by fingertip friction** (`d.qpos[cap_spin]`)          |
+| Integrated 6-phase task          | **3/3 full-pass, composite 100/100 under TIGHT gates** (reorient ≤ 0.12 N, recover ≤ 250 ms) — grip → track → reorient → disturb → recover → safe                 |
 | Fragile-glass crush-avoidance    | **100%** on the benchmark                                                                                                                                         |
 | Ablation (closed vs open-loop)   | under ±2 mm jitter: **closed 90% safe vs open 76.7%** — 2.3× fewer crushes                                                                                        |
 | Sensor-cut control (audit)       | blind the force read → grip crushes to **60.9 N** (proves the loop is real)                                                                                       |
