@@ -9,9 +9,12 @@ the glass — every number measured live.
 
 ## Inspect first (one command each)
 
-1. **`results/dexfab_demo.mp4`** (~22 s, ~1.6 MB) + `dexfab_narration.srt` — snappy highlight reel: the
-   open-loop-crushes-vs-closed-loop-holds ablation, per-finger 3/5/8 N, the **wrist-reorientation hero**,
-   and the measured slip recovery. Live per-finger force bars, all read from the sim.
+1. **`results/dexfab_demo.mp4`** (~57 s, ~5.2 MB) + `dexfab_narration.srt` — a tightly-paced highlight
+   reel that **opens in motion on the money shot** (the hand unscrewing the cap), then the
+   open-loop-crushes-vs-closed-loop-holds ablation, per-finger 3/5/8 N, a **robustness montage**
+   (4 random placements, all safe), the **wrist-reorientation hero**, the **uncap OUTCOME (+218°)
+   with a second-angle replay**, and the measured slip recovery. Live per-finger force bars, all read
+   from the sim.
 2. **`python run.py --audit`** → re-verifies the closed loop is real: force measured from
    `mj_contactForce`; **blinding the sensor makes the grip run away and crush** (sensored 3.6 N < 6 N crush
    < blind 60.9 N); no qpos teleport; ablation committed → `ALL CHECKS PASS`.

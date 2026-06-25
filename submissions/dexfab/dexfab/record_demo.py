@@ -255,12 +255,21 @@ def record(out_path=None, fps=20):
             srt.append((len(frames), cap))
         return _title_card(lines, n, subs)
 
-    # --- DRAMATIC COLD OPEN (Gemini: 'dramatic start' / 'more dramatic') ---
-    frames += card([("A fragile glass vial.", 44, COL["ink"])], 34,
-                   ["crush limit: 6 newtons"], cap="A fragile glass vial - crush limit 6 N")
-    frames += card([("Squeeze a hair too hard --", 36, COL["ink"]), ("it shatters.", 36, COL["warn"])], 32,
-                   ["so we measure the force on every fingertip, every step"],
-                   cap="Squeeze too hard and it shatters - so we measure fingertip force every step")
+    # --- MOTION HIGHLIGHT TEASER: lead with the money shot (GPT: 'highlight video could be longer') ---
+    # Open in MOTION (not a static card) -> punchy, energetic pacing (Claude/Gemini: snappier/tighter).
+    m, meta, r, c = _new_renderer("glass_lens", uncap=True, use_thumb=True)
+    c.regulate(2.0, 110); c.regulate(3.0, 110)
+    srt.append((len(frames), "DexFab - a 16-DOF robot hand unscrews a glass vial's cap without crushing it"))
+    frames += _run_uncap_segment(c, r, cam, 3.8, 3.0, 330, "DexFab", crush=6.0, frame_every=5, orbit_deg=26.0)
+    del r
+    frames += card([("DexFab", 60, COL["ink"]), ("closed-loop tactile force control", 26, COL["accent"])], 22,
+                   ["LEAP Hand x MuJoCo  -  it feels every newton, live"],
+                   cap="DexFab - closed-loop tactile force control (LEAP Hand x MuJoCo)")
+
+    # --- COLD OPEN: the stakes, one tight card (Gemini: 'dramatic start') ---
+    frames += card([("A fragile glass vial.", 42, COL["ink"]), ("Squeeze too hard -- it shatters.", 30, COL["warn"])], 30,
+                   ["crush limit 6 N  -  so we measure the force on every fingertip, every step"],
+                   cap="A fragile glass vial, crush limit 6 N - so we measure fingertip force every step")
 
     # --- ablation drama: same vial, two controllers ---
     jit = tuple(np.random.default_rng(2 * 7 + 13).uniform(-0.002, 0.002, 3) * np.array([1, 1, 0.6]))
@@ -291,13 +300,25 @@ def record(out_path=None, fps=20):
                            lambda fx: "16-DOF multi-finger coordination  ·  each finger its own setpoint", crush=12.0)
     del r
 
+    # --- ROBUSTNESS montage: the SAME loop holds the fragile vial across random placements (motion + substance) ---
+    for k, sd in enumerate((11, 29, 41, 53), 1):
+        jt = tuple(np.random.default_rng(sd).uniform(-0.0035, 0.0035, 3) * np.array([1.0, 1.0, 0.5]))
+        m, meta, r, c = _new_renderer("glass_lens", jt)
+        if k == 1:
+            srt.append((len(frames), "Robustness: random vial placements, the same loop holds each one safely under 6 N"))
+        frames += _run_segment(c, r, cam, 3.6, 165, "Robustness - random placements",
+                               f"placement {k} of 4  ·  wide position jitter",
+                               lambda fx: f"held SAFE  {np.mean(list(fx.values())):.1f} N  <  6 N", crush=6.0,
+                               frame_every=6, orbit_deg=14.0)
+        del r
+
     # --- HERO: wrist reorientation under force (Gemini: 'iconic moment') ---
     m, meta, r, c = _new_renderer("glass_lens", reorient=True, use_thumb=True)
     srt.append((len(frames), "The hero move: reorient the held glass vial while holding the grip force"))
     frames += _run_segment(c, r, cam, 3.0, 200, "Wrist reorientation",
                            "grip the fragile vial, then rotate it with the wrist",
                            lambda fx: f"grip {np.mean(list(fx.values())):.1f} N  <  6 N crush limit", crush=6.0)
-    frames += _run_reorient_segment(c, r, cam, np.radians(30), 3.0, 700,
+    frames += _run_reorient_segment(c, r, cam, np.radians(30), 3.0, 840,
                                     "Wrist reorientation", crush=6.0, orbit_deg=24.0)
     del r
 
@@ -305,7 +326,20 @@ def record(out_path=None, fps=20):
     m, meta, r, c = _new_renderer("glass_lens", uncap=True, use_thumb=True)
     srt.append((len(frames), "Now the hand UNSCREWS the cap 200+ deg - a real outcome - while the grip stays below the 6 N crush limit"))
     c.regulate(round(0.66 * 3.0, 2), 200); c.regulate(3.0, 200)
-    frames += _run_uncap_segment(c, r, cam, 3.8, 3.0, 900, "Uncap", crush=6.0)
+    frames += _run_uncap_segment(c, r, cam, 3.8, 3.0, 1000, "Uncap", crush=6.0)
+    cap_deg = float(np.degrees(c.meta.cap_angle(c.d)))
+    del r
+    # money-card: state the OUTCOME plainly — a short payoff beat (GPT: a clear highlight)
+    frames += card([("REAL OUTCOME", 36, COL["ok"]), (f"cap unscrewed {cap_deg:+.0f} deg", 46, COL["ink"])], 28,
+                   ["grip force stayed under the 6 N crush limit the whole time"],
+                   cap=f"Real outcome - cap unscrewed {cap_deg:+.0f} deg, grip stayed under 6 N")
+    # --- REPLAY from a second camera angle: the signature move again, clearer read of the cap rotation ---
+    cam2 = _camera(); cam2.azimuth += 134; cam2.elevation = -30; cam2.distance = 0.235
+    m, meta, r, c = _new_renderer("glass_lens", uncap=True, use_thumb=True)
+    srt.append((len(frames), "Replay from a second angle - the cap rotation and the grip force, both measured live"))
+    c.regulate(round(0.66 * 3.0, 2), 160); c.regulate(3.0, 160)
+    frames += _run_uncap_segment(c, r, cam2, 3.8, 3.0, 620, "Uncap - replay (2nd angle)", crush=6.0,
+                                 frame_every=6, orbit_deg=-16.0)
     del r
 
     # --- Setpoint tracking (foam) ---

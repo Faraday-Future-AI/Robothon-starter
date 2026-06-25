@@ -1,44 +1,60 @@
 1
-00:00:00,000 --> 00:00:01,700
-A fragile glass vial - crush limit 6 N
+00:00:00,000 --> 00:00:03,300
+DexFab - a 16-DOF robot hand unscrews a glass vial's cap without crushing it
 
 2
-00:00:01,700 --> 00:00:03,300
-Squeeze too hard and it shatters - so we measure fingertip force every step
+00:00:03,300 --> 00:00:04,400
+DexFab - closed-loop tactile force control (LEAP Hand x MuJoCo)
 
 3
-00:00:03,300 --> 00:00:05,800
-OPEN-LOOP grip, no feedback: the force runs away and crushes the glass
+00:00:04,400 --> 00:00:05,900
+A fragile glass vial, crush limit 6 N - so we measure fingertip force every step
 
 4
-00:00:05,800 --> 00:00:08,300
-CLOSED-LOOP tactile force control: same vial, held safely under the crush limit
+00:00:05,900 --> 00:00:08,400
+OPEN-LOOP grip, no feedback: the force runs away and crushes the glass
 
 5
-00:00:08,300 --> 00:00:11,000
-Three fingers regulated to the same 5 N setpoint
+00:00:08,400 --> 00:00:10,900
+CLOSED-LOOP tactile force control: same vial, held safely under the crush limit
 
 6
-00:00:11,000 --> 00:00:14,000
-Now each finger holds a DIFFERENT force at once: 3, 5 and 8 N
+00:00:10,900 --> 00:00:13,600
+Three fingers regulated to the same 5 N setpoint
 
 7
-00:00:14,000 --> 00:00:21,550
-The hero move: reorient the held glass vial while holding the grip force
+00:00:13,600 --> 00:00:16,600
+Now each finger holds a DIFFERENT force at once: 3, 5 and 8 N
 
 8
-00:00:21,550 --> 00:00:29,050
-Now the hand UNSCREWS the cap 200+ deg - a real outcome - while the grip stays below the 6 N crush limit
+00:00:16,600 --> 00:00:22,200
+Robustness: random vial placements, the same loop holds each one safely under 6 N
 
 9
-00:00:29,050 --> 00:00:32,800
-Tracking a time-varying force setpoint on a compliant part
+00:00:22,200 --> 00:00:30,900
+The hero move: reorient the held glass vial while holding the grip force
 
 10
-00:00:32,800 --> 00:00:36,100
-A slip knocks the fingers off - watch the loop re-grip
+00:00:30,900 --> 00:00:39,250
+Now the hand UNSCREWS the cap 200+ deg - a real outcome - while the grip stays below the 6 N crush limit
 
 11
-00:00:36,100 --> 00:00:40,600
+00:00:39,250 --> 00:00:40,650
+Real outcome - cap unscrewed +218 deg, grip stayed under 6 N
+
+12
+00:00:40,650 --> 00:00:45,850
+Replay from a second angle - the cap rotation and the grip force, both measured live
+
+13
+00:00:45,850 --> 00:00:49,600
+Tracking a time-varying force setpoint on a compliant part
+
+14
+00:00:49,600 --> 00:00:52,900
+A slip knocks the fingers off - watch the loop re-grip
+
+15
+00:00:52,900 --> 00:00:57,400
 Every number measured live from the simulation - 0.019 N RMSE, 100% fragile-safe
 
