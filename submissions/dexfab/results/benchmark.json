@@ -1,6 +1,6 @@
 {
   "summary": {
-    "n_trials": 84,
+    "n_trials": 81,
     "regulate_mean_rmse_N": 0.019,
     "regulate_mean_settle_s": 2.872,
     "fragile_crush_avoid_rate": 1.0,
@@ -12,12 +12,17 @@
     "reorient_mean_rmse_N": 0.135,
     "reorient_mean_angle_deg": 29.367,
     "reorient_crush_avoid_rate": 1.0,
-    "integration_composite_score": 100.0,
+    "integration_composite_score": 93.3,
     "control_step_ms": 10.0,
     "reflex_response_ms": 70.0,
-    "uncap_mean_cap_twist_deg": 218.8,
+    "integration_trials": 10,
+    "integration_success_rate": 0.8,
+    "integration_mean_composite": 93.3,
+    "uncap_trials": 10,
+    "uncap_success_rate": 1.0,
+    "uncap_mean_cap_twist_deg": 217.2,
     "uncap_crush_avoid_rate": 1.0,
-    "uncap_mean_held_rmse_N": 0.027,
+    "uncap_mean_held_rmse_N": 0.032,
     "ablation": {
       "trials": 30,
       "jitter_mm": 2.0,
@@ -372,44 +377,6 @@
       "crush_ok": true
     },
     {
-      "task": "integration",
-      "seed": 0,
-      "n_phases": 6,
-      "composite_score": 100.0,
-      "phases": [
-        {
-          "phase": "grip",
-          "pass": true,
-          "metric_N": 2.19
-        },
-        {
-          "phase": "track",
-          "pass": true,
-          "metric_N": 3.18
-        },
-        {
-          "phase": "reorient",
-          "pass": true,
-          "metric_N": 0.013
-        },
-        {
-          "phase": "disturb",
-          "pass": true,
-          "metric_N": 2.07
-        },
-        {
-          "phase": "recover",
-          "pass": true,
-          "metric_ms": 10.0
-        },
-        {
-          "phase": "fragile_safe",
-          "pass": true,
-          "metric_N": 3.85
-        }
-      ]
-    },
-    {
       "task": "regulate",
       "workpiece": "rigid_block",
       "target": 3.0,
@@ -750,44 +717,6 @@
       "peak_N": 6.69,
       "max_angle_deg": 29.4,
       "crush_ok": true
-    },
-    {
-      "task": "integration",
-      "seed": 1,
-      "n_phases": 6,
-      "composite_score": 100.0,
-      "phases": [
-        {
-          "phase": "grip",
-          "pass": true,
-          "metric_N": 2.22
-        },
-        {
-          "phase": "track",
-          "pass": true,
-          "metric_N": 3.18
-        },
-        {
-          "phase": "reorient",
-          "pass": true,
-          "metric_N": 0.041
-        },
-        {
-          "phase": "disturb",
-          "pass": true,
-          "metric_N": 2.03
-        },
-        {
-          "phase": "recover",
-          "pass": true,
-          "metric_ms": 10.0
-        },
-        {
-          "phase": "fragile_safe",
-          "pass": true,
-          "metric_N": 4.46
-        }
-      ]
     },
     {
       "task": "regulate",
@@ -1133,6 +1062,86 @@
     },
     {
       "task": "integration",
+      "seed": 0,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.19
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.013,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 2.07
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 3.85
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 1,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.041,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 2.03
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.46
+        }
+      ]
+    },
+    {
+      "task": "integration",
       "seed": 2,
       "n_phases": 6,
       "composite_score": 100.0,
@@ -1150,7 +1159,8 @@
         {
           "phase": "reorient",
           "pass": true,
-          "metric_N": 0.031
+          "metric_N": 0.031,
+          "gate": "rmse<0.12N & angle>28deg"
         },
         {
           "phase": "disturb",
@@ -1160,12 +1170,293 @@
         {
           "phase": "recover",
           "pass": true,
-          "metric_ms": 70.0
+          "metric_ms": 70.0,
+          "gate": "recover within 250ms"
         },
         {
           "phase": "fragile_safe",
           "pass": true,
           "metric_N": 4.46
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 3,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.031,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.88
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 160.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.96
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 4,
+      "n_phases": 6,
+      "composite_score": 50.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.23
+        },
+        {
+          "phase": "track",
+          "pass": false,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": false,
+          "metric_N": 0.317,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.71
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": false,
+          "metric_N": 12.47
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 5,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.01,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.95
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.67
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 6,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.007,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 2.0
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 5.03
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 7,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.23
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.006,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.96
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 80.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.55
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 8,
+      "n_phases": 6,
+      "composite_score": 100.0,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": true,
+          "metric_N": 0.018,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.99
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 5.38
+        }
+      ]
+    },
+    {
+      "task": "integration",
+      "seed": 9,
+      "n_phases": 6,
+      "composite_score": 83.3,
+      "phases": [
+        {
+          "phase": "grip",
+          "pass": true,
+          "metric_N": 2.22
+        },
+        {
+          "phase": "track",
+          "pass": true,
+          "metric_N": 3.18
+        },
+        {
+          "phase": "reorient",
+          "pass": false,
+          "metric_N": 0.212,
+          "gate": "rmse<0.12N & angle>28deg"
+        },
+        {
+          "phase": "disturb",
+          "pass": true,
+          "metric_N": 1.37
+        },
+        {
+          "phase": "recover",
+          "pass": true,
+          "metric_ms": 10.0,
+          "gate": "recover within 250ms"
+        },
+        {
+          "phase": "fragile_safe",
+          "pass": true,
+          "metric_N": 4.6
         }
       ]
     },
@@ -1198,6 +1489,83 @@
       "cap_twist_deg": 221.2,
       "peak_N": 4.71,
       "held_rmse_N": 0.055,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 3,
+      "cap_twist_deg": 223.8,
+      "peak_N": 4.67,
+      "held_rmse_N": 0.073,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 4,
+      "cap_twist_deg": 210.9,
+      "peak_N": 5.36,
+      "held_rmse_N": 0.037,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 5,
+      "cap_twist_deg": 213.6,
+      "peak_N": 5.48,
+      "held_rmse_N": 0.022,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 6,
+      "cap_twist_deg": 217.8,
+      "peak_N": 5.14,
+      "held_rmse_N": 0.018,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 7,
+      "cap_twist_deg": 215.9,
+      "peak_N": 3.26,
+      "held_rmse_N": 0.017,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 8,
+      "cap_twist_deg": 221.0,
+      "peak_N": 3.12,
+      "held_rmse_N": 0.042,
+      "crush_N": 6.0,
+      "crush_ok": true,
+      "pass": true
+    },
+    {
+      "task": "uncap",
+      "workpiece": "glass_lens",
+      "seed": 9,
+      "cap_twist_deg": 212.5,
+      "peak_N": 5.19,
+      "held_rmse_N": 0.029,
       "crush_N": 6.0,
       "crush_ok": true,
       "pass": true

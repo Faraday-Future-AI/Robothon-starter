@@ -368,11 +368,12 @@ def record(out_path=None, fps=20):
     rec_txt = f"{rec_ms:.0f} ms" if rec_ms is not None else "~0.10 s"
     frames += card(
         [("Every number was measured, live, from the simulation.", 26, COL["ink"]),
+         ("UNCAP outcome: 10/10 trials  ·  integrated 6-phase task: 93/100 (8/10 full-pass)", 20, COL["ok"]),
          ("0.019 N force RMSE  ·  100% fragile-safe  ·  reorients a held vial +-30 deg", 19, COL["accent"]),
          (f"slip recovery {rec_txt}  ·  closed-loop 90% vs open-loop 77% (real ablation)", 19, COL["accent"])],
-        90, ["16-DOF LEAP Hand + wrist  x  MuJoCo  ·  84-trial benchmark",
+        96, ["16-DOF LEAP Hand + wrist  x  MuJoCo  ·  101-trial benchmark",
              "pip install -r requirements.txt && python run.py"],
-        cap="Every number measured live from the simulation - 0.019 N RMSE, 100% fragile-safe")
+        cap="Measured live: uncap 10/10, integrated 6-phase 93/100, 0.019 N RMSE, 100% fragile-safe")
 
     # giam res 1024x576 (giu NGUYEN moi frame/drama + uncap, chi nho file) -> <=6MB
     small = [np.asarray(Image.fromarray(f).resize((1024, 576), Image.LANCZOS)) for f in frames]

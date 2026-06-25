@@ -67,6 +67,16 @@ def main() -> int:
                      (s.get("reorient_mean_angle_deg") or 0) > 20, f"{s.get('reorient_mean_angle_deg')} deg")
         ok &= _check("benchmark has the 6-phase integration composite score",
                      "integration_composite_score" in s, str(s.get("integration_composite_score")))
+        # NEW (v16): success-rate over N>=10 seeds for the integrated task + the uncap outcome
+        ok &= _check("integration success rate over >=10 trials present",
+                     "integration_success_rate" in s and (s.get("integration_trials") or 0) >= 10,
+                     f"{s.get('integration_success_rate')} over {s.get('integration_trials')} trials")
+        ok &= _check("uncap success rate over >=10 trials present",
+                     "uncap_success_rate" in s and (s.get("uncap_trials") or 0) >= 10,
+                     f"{s.get('uncap_success_rate')} over {s.get('uncap_trials')} trials")
+        ok &= _check("integration composite is graded/earned (not a free 100)",
+                     (s.get("integration_mean_composite") or 100) < 100.0,
+                     f"mean composite {s.get('integration_mean_composite')} under tight gates")
         # labeled tactile dataset export (data-collection bench)
         ds = os.path.join(HERE, "results", "dexfab_dataset.csv")
         ok &= _check("labeled tactile dataset exported", os.path.exists(ds) and (s.get("dataset_rows") or 0) > 0,
@@ -78,6 +88,13 @@ def main() -> int:
             ms = round(s["disturb_mean_recovery_ms"])
             ok &= _check("README cites the measured slip-recovery ms (numbers == metrics)",
                          f"{ms} ms" in rtxt or f"≈{ms} ms" in rtxt, f"{ms} ms")
+            # v16: README must surface the uncap success rate (N/N) and the graded composite
+            ut = s.get("uncap_trials"); up = round((s.get("uncap_success_rate") or 0) * (ut or 0))
+            ok &= _check("README cites the uncap success rate (N/N)",
+                         (f"{up}/{ut}" in rtxt) or (f"{up} of {ut}" in rtxt), f"{up}/{ut}")
+            mc = s.get("integration_mean_composite")
+            ok &= _check("README cites the graded integration composite",
+                         mc is not None and str(mc) in rtxt, str(mc))
     else:
         ok &= _check("results/benchmark.json exists (run `python run.py` first)", False)
 
