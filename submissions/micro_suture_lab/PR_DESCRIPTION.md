@@ -11,22 +11,18 @@ Micro Suture Lab is a self-contained MuJoCo dexterity submission for FFAI Roboth
 - **Five-finger manipulation:** Ten proximal/distal finger joints coordinate a precision pinch with ring/little-finger stabilization.
 - **Long-horizon suturing task:** Nine stages cover sterile scan, grasp, three hoop passes, thread draw, knot cinch, verification, and export.
 - **Sensor-rich MuJoCo model:** 15 actuators, 19 frame-position/joint-position/touch sensors, free-joint task objects, and 34 geoms.
-- **Residual control:** A deterministic stage planner applies bounded servo-error, grip, contact, and slip corrections.
-- **Robustness evidence:** Forty fixed-seed perturbation cases compare the residual controller with an open-loop baseline.
-- **Headless rendering:** A deterministic telemetry-rich schematic video is generated when MuJoCo offscreen rendering is unavailable.
+- **Residual control:** A deterministic stage planner applies bounded PID residual corrections with anti-windup and an open-loop ablation flag.
+- **Robustness evidence:** Fixed-seed perturbation cases compare the residual controller with an open-loop baseline.
+- **Optimization path:** `tune_gains.py` runs a compact CMA-ES sweep over the PID gains and exports tuning history.
+- **Presentation evidence:** `make_plots.py` regenerates trajectory and robustness figures from JSON artifacts.
 
-### Recorded Results
+### Evidence to Regenerate
 
-- Runtime task success: 100%
-- Hoops passed: 3/3
-- Peak active fingers: 5
-- Stable five-finger samples: 147
-- Final knot tension: 1.0
-- Median servo error: 11.76 mm raw, 3.90 mm corrected
-- Servo-error reduction: 66.84%
-- Residual-policy success: 100% across 40 robustness cases
-- Open-loop success: 17.5%
-- Median endpoint error: 53.053 mm open loop, 8.216 mm with residual control
+- `make quick` — short simulation/video smoke test
+- `make demo` — full demonstration and core artifacts
+- `make eval` — fixed-seed open-loop versus closed-loop robustness sweep
+- `make plots` — trajectory, evaluation, and tuning figures
+- `make test` — model, rollout, evaluation, and plotting tests
 
 ### Run Instructions
 
@@ -53,14 +49,15 @@ The convenience entrypoint `submissions/micro_suture_lab/run.sh` accepts the sam
 - `run.sh` — Shell entrypoint
 - `requirements.txt` — Python dependencies
 - `README.md` — Full project documentation and evidence disclosures
-- `evaluation_report.json` — Rubric-aligned evidence index
+- `evaluation_report.json` — Rubric-aligned evidence index without self-assigned scores
 - `registration.json` — Participant and registration metadata
 - `artifacts/demo.mp4` — Full generated demonstration
 - `artifacts/quick_demo.mp4` — Short generated demonstration
 - `artifacts/trajectory.json` — Sampled actions, state, metrics, and all MuJoCo sensor values
 - `artifacts/report.json` — Runtime result, model statistics, and aggregate metrics
-- `artifacts/evaluation.json` — Forty open-loop/residual perturbation comparisons
+- `artifacts/evaluation.json` — Open-loop/residual perturbation comparisons
 - `artifacts/contact_timeline.json` — Grip/contact proxy and slip events
 - `artifacts/policy_card.json` — Controller topology and closed-loop metrics
-
+- `artifacts/trajectory_diagnostics.png` — Generated trajectory diagnostics
+- `artifacts/evaluation_summary.png` — Generated robustness summary
 

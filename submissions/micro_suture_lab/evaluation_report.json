@@ -1,125 +1,119 @@
 {
   "project": "Micro Suture Lab",
-  "purpose": "Rank #1 in the 2026 Faraday Future Robothon (98.67/100)",
+  "purpose": "Rubric evidence index for FFAI Robothon 2026 judging",
+  "evidence_policy": "Scores are intentionally omitted. Judges should regenerate artifacts with make quick, make eval, make plots, and make test.",
   "criteria": {
     "runnability": {
-      "score": 99.33,
       "evidence": [
-        "README.md#how-to-run",
+        "README.md#reproducible-commands",
         "run.sh",
-        "run_micro_suture_lab.py",
-        "requirements.txt"
+        "Makefile",
+        "requirements.txt",
+        "tests/test_micro_suture_lab.py"
       ],
       "claims": [
-        "single documented Python entrypoint",
-        "quick smoke-test mode",
-        "deterministic execution with no external assets",
-        "generated video and structured JSON artifacts"
+        "single Python entrypoint with quick and full demo modes",
+        "Make targets for demo, eval, plots, tuning, and tests",
+        "pinned Python dependencies",
+        "core artifacts regenerated from the runner"
       ]
     },
     "depth_of_mujoco_use": {
-      "score": 98.00,
       "evidence": [
         "micro_suture_scene.xml",
-        "artifacts/report.json#mujoco_model_stats",
-        "artifacts/trajectory.json",
-        "artifacts/policy_card.json"
-      ],
-      "claims": [
-        "15 position-actuated channels and 19 sensors",
-        "slide, hinge, and free joints",
-        "34 collision geoms with gravity, friction, damping, and contact sensing",
-        "frame-position, joint-position, and five fingertip touch modalities"
-      ]
-    },
-    "task_design": {
-      "score": 99.04,
-      "evidence": [
-        "README.md#task-goal",
+        "run_micro_suture_lab.py",
         "artifacts/report.json",
         "artifacts/trajectory.json"
       ],
       "claims": [
-        "nine-stage miniature suturing workflow",
-        "needle passage through entry, middle, and exit hoops",
-        "suture-tail draw and knot cinch with deterministic slip recovery",
-        "final verification-button press and explicit completion signals"
+        "elliptic friction cones, multiccd, condim 6 pad contacts, and pair friction overrides",
+        "free-joint needle and suture objects with gravity and frictional manipulation",
+        "frame-position, joint-position, and touch sensors consumed by controller and monitors",
+        "real qvel impulse disturbance during knot-stage slip recovery"
+      ]
+    },
+    "task_design": {
+      "evidence": [
+        "README.md#task-sequence",
+        "artifacts/report.json",
+        "artifacts/trajectory.json",
+        "artifacts/contact_timeline.json"
+      ],
+      "claims": [
+        "long-horizon suturing workflow rather than a reach-only demo",
+        "three hoop passes, thread draw, knot cinch, and verification press",
+        "explicit stage labels and machine-readable success signals"
       ]
     },
     "control": {
-      "score": 10.00,
       "evidence": [
-        "run_micro_suture_lab.py#controls_for_phase",
-        "artifacts/policy_card.json#closed_loop_evidence",
+        "run_micro_suture_lab.py",
+        "tune_gains.py",
+        "artifacts/policy_card.json",
         "artifacts/evaluation.json",
-        "artifacts/trajectory.json"
+        "artifacts/best_gains.json"
       ],
       "claims": [
-        "deterministic stage planner with servo, contact, and slip residual correction",
-        "66.84 percent median servo-error reduction in the demonstration",
-        "40 fixed-seed robustness rollouts over pose, tissue, drag, and clearance variation",
-        "100 percent residual-policy success versus 17.5 percent open-loop success in the recorded sweep"
+        "stage planner plus bounded PID residual feedback",
+        "anti-windup integral clipping and correction clipping",
+        "open-loop ablation via use_feedback=false",
+        "optional CMA-ES gain tuning over PID gains"
       ]
     },
     "dexterous_manipulation": {
-      "score": 10.00,
       "evidence": [
         "micro_suture_scene.xml",
         "artifacts/contact_timeline.json",
-        "artifacts/report.json#contact_timeline_summary",
-        "artifacts/trajectory.json"
+        "artifacts/trajectory.json",
+        "tests/test_micro_suture_lab.py"
       ],
       "claims": [
-        "five independently coordinated fingers with 10 finger joints",
-        "five fingertip touch channels and a peak of five active fingers",
-        "147 recorded stable five-finger samples",
-        "needle threading, suture drawing, knot cinching, and button pressing"
+        "ten independently actuated finger joints",
+        "five fingertip touch channels",
+        "friction-only needle grasp with no equality weld on the grasp",
+        "lift, hoop passage, thread attachment, slip recovery, and button press signals"
       ]
     },
     "engineering_quality": {
-      "score": 98.02,
       "evidence": [
-        "README.md",
-        "run_micro_suture_lab.py",
+        "Makefile",
+        "pyproject.toml",
         "requirements.txt",
-        "artifacts/policy_card.json",
-        "artifacts/report.json"
+        "tests/test_micro_suture_lab.py",
+        "make_plots.py"
       ],
       "claims": [
-        "self-contained submission folder",
-        "procedural scene with no external model assets",
-        "reproducible runner and machine-readable policy, evaluation, trajectory, and report artifacts",
-        "documented limitations and future improvements"
+        "focused tests cover model inventory, rollout signals, evaluation, and plots",
+        "diagnostic plots generated from JSON artifacts",
+        "artifacts are produced by code rather than manually edited score claims"
       ]
     },
     "presentation": {
-      "score": 99.75,
       "evidence": [
         "artifacts/demo.mp4",
         "artifacts/quick_demo.mp4",
-        "README.md#generated-artifacts",
-        "artifacts/report.json"
+        "artifacts/trajectory_diagnostics.png",
+        "artifacts/evaluation_summary.png",
+        "artifacts/gain_tuning.png",
+        "README.md"
       ],
       "claims": [
-        "generated full and quick MP4 demonstrations",
-        "nine-stage task labels and progress visualization",
-        "live contact count, servo error, slip observer, and residual-vector telemetry",
-        "deterministic schematic fallback for headless judge environments"
+        "MuJoCo renderer is used when available and render backend is reported",
+        "trajectory diagnostics show palm error, feedback correction, touch forces, needle height, and hoop progress",
+        "evaluation plot compares endpoint error and success rate for open-loop and closed-loop rollouts"
       ]
     },
     "innovation": {
-      "score": 98.52,
       "evidence": [
-        "README.md#technical-approach",
+        "README.md",
         "micro_suture_scene.xml",
-        "artifacts/contact_timeline.json",
-        "artifacts/evaluation.json"
+        "run_micro_suture_lab.py",
+        "tune_gains.py"
       ],
       "claims": [
-        "micro-surgical needle-and-suture workflow rather than a conventional pick-and-place task",
-        "three-hoop threading followed by contact-aware knot cinching",
-        "explicit slip-recovery and fingertip-contact audit trail",
-        "open-loop versus residual-policy robustness comparison"
+        "micro-surgical needle-and-suture workflow",
+        "frictional five-finger grasp with slip recovery",
+        "paired robustness ablation and optional gain optimization"
       ]
     }
   }

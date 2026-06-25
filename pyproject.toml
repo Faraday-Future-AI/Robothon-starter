@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["submissions/micro_suture_lab"]
+addopts = "-q"

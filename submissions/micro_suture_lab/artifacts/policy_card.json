@@ -1,37 +1,44 @@
 {
-  "policy_name": "Micro Suture Residual Policy v2",
-  "controller_type": "deterministic stage planner plus closed-loop residual servo/contact/slip controller",
-  "actuated_channels": 15,
-  "actuator_order": [
-    "gantry_x",
-    "gantry_y",
-    "gantry_z",
-    "wrist_yaw",
-    "thumb_opp",
-    "thumb_distal",
-    "index_flex",
-    "index_distal",
-    "middle_flex",
-    "middle_distal",
-    "ring_flex",
-    "ring_distal",
-    "little_flex",
-    "little_distal",
-    "button_slide"
+  "controller": "stage_planner_plus_bounded_pid_residual",
+  "version": "v5",
+  "feedback_channels": [
+    "palm frame-position error",
+    "fingertip touch sensors",
+    "needle and hoop frame-position sensors",
+    "button joint-position sensor"
   ],
-  "sensor_modalities": [
-    "framepos",
-    "jointpos",
-    "touch"
+  "actuated_channels": [
+    "x_servo",
+    "y_servo",
+    "z_servo",
+    "wrist_servo",
+    "thumb_opp_servo",
+    "thumb_distal_servo",
+    "index_flex_servo",
+    "index_distal_servo",
+    "middle_flex_servo",
+    "middle_distal_servo",
+    "ring_flex_servo",
+    "ring_distal_servo",
+    "little_flex_servo",
+    "little_distal_servo",
+    "button_servo"
   ],
-  "dexterous_topology": "five-finger hand with thumb, index, middle, ring, and little fingers; 10 finger joints plus wrist/gantry/button",
-  "closed_loop_evidence": {
-    "median_raw_servo_error_m": 0.01176,
-    "median_closed_loop_servo_error_m": 0.0039,
-    "servo_error_reduction_pct": 66.84,
-    "mean_policy_confidence": 0.7465,
-    "max_grip_residual": 0.1155,
-    "peak_slip_observer_mm": 18.186
+  "gains": {
+    "kp_xy": 1.1,
+    "kp_z": 1.0,
+    "ki_xy": 0.35,
+    "ki_z": 0.25,
+    "kd_xy": 0.08,
+    "kd_z": 0.08
   },
-  "reproducibility": "fixed seed, no external assets, generated video and JSON artifacts from one command"
+  "anti_windup_integral_clip_m": 0.025,
+  "residual_clip_m": 0.03,
+  "closed_loop_metrics": {
+    "median_palm_error_m": 0.03742,
+    "p95_palm_error_m": 0.19524,
+    "mean_correction_magnitude_m": 0.03528,
+    "samples": 1000
+  },
+  "final_task_success": true
 }
