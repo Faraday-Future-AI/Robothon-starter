@@ -27,34 +27,30 @@ Three fingers regulated to the same 5 N setpoint
 Now each finger holds a DIFFERENT force at once: 3, 5 and 8 N
 
 8
-00:00:16,600 --> 00:00:22,200
+00:00:16,600 --> 00:00:19,100
 Robustness: random vial placements, the same loop holds each one safely under 6 N
 
 9
-00:00:22,200 --> 00:00:30,900
+00:00:19,100 --> 00:00:25,500
 The hero move: reorient the held glass vial while holding the grip force
 
 10
-00:00:30,900 --> 00:00:39,250
+00:00:25,500 --> 00:00:33,850
 Now the hand UNSCREWS the cap 200+ deg - a real outcome - while the grip stays below the 6 N crush limit
 
 11
-00:00:39,250 --> 00:00:40,650
+00:00:33,850 --> 00:00:35,250
 Real outcome - cap unscrewed +218 deg, grip stayed under 6 N
 
 12
-00:00:40,650 --> 00:00:45,850
-Replay from a second angle - the cap rotation and the grip force, both measured live
+00:00:35,250 --> 00:00:36,500
+Tracking a force setpoint on a compliant part
 
 13
-00:00:45,850 --> 00:00:49,600
-Tracking a time-varying force setpoint on a compliant part
-
-14
-00:00:49,600 --> 00:00:52,900
+00:00:36,500 --> 00:00:39,800
 A slip knocks the fingers off - watch the loop re-grip
 
-15
-00:00:52,900 --> 00:00:57,400
+14
+00:00:39,800 --> 00:00:44,300
 Every number measured live from the simulation - 0.019 N RMSE, 100% fragile-safe
 
