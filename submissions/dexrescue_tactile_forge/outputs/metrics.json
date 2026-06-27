@@ -1,0 +1,7483 @@
+{
+  "project": "DexRescue Tactile Forge",
+  "registration_uuid": "b5dff473-9112-4b8b-a87c-4f2c26347a0d",
+  "task": "Five-finger tactile hand completes a 10-subtask emergency triage arena with autonomous sorting, sensor logging, and stress testing.",
+  "task_inventory": [
+    {
+      "object": "thermal_tag",
+      "target_zone": "urgent red zone",
+      "short_label": "THERMAL",
+      "wrist_roll": 0.08,
+      "grasp_profile": 0.92
+    },
+    {
+      "object": "med_vial",
+      "target_zone": "fragile medicine zone",
+      "short_label": "VIAL",
+      "wrist_roll": -0.18,
+      "grasp_profile": 0.86
+    },
+    {
+      "object": "salvage_key",
+      "target_zone": "safe green zone",
+      "short_label": "KEY",
+      "wrist_roll": 0.16,
+      "grasp_profile": 0.84
+    },
+    {
+      "object": "airway_clip",
+      "target_zone": "urgent red zone",
+      "short_label": "AIR",
+      "wrist_roll": -0.12,
+      "grasp_profile": 0.9
+    },
+    {
+      "object": "iv_connector",
+      "target_zone": "fragile medicine zone",
+      "short_label": "IV",
+      "wrist_roll": 0.22,
+      "grasp_profile": 0.92
+    },
+    {
+      "object": "radio_beacon",
+      "target_zone": "urgent red zone",
+      "short_label": "RADIO",
+      "wrist_roll": 0.0,
+      "grasp_profile": 0.88
+    },
+    {
+      "object": "data_chip",
+      "target_zone": "safe green zone",
+      "short_label": "CHIP",
+      "wrist_roll": -0.25,
+      "grasp_profile": 0.72
+    },
+    {
+      "object": "pressure_syringe",
+      "target_zone": "fragile medicine zone",
+      "short_label": "SYR",
+      "wrist_roll": 0.28,
+      "grasp_profile": 0.94
+    },
+    {
+      "object": "hazmat_cap",
+      "target_zone": "urgent red zone",
+      "short_label": "HAZ",
+      "wrist_roll": -0.05,
+      "grasp_profile": 0.82
+    },
+    {
+      "object": "seal_puck",
+      "target_zone": "safe green zone",
+      "short_label": "SEAL",
+      "wrist_roll": 0.18,
+      "grasp_profile": 0.82
+    }
+  ],
+  "rubric_targets": [
+    "native MJCF joints, collisions, position actuators, cameras, frame sensors and touch sensors",
+    "10 object-specific triage subtasks with multi-finger pre-shape, grasp, transport, release and inspection phases",
+    "deterministic one-command reproduction with video and metrics outputs"
+  ],
+  "scene": "submissions/dexrescue_tactile_forge/scene.xml",
+  "video": "submissions/dexrescue_tactile_forge/demo.mp4",
+  "metrics": "submissions/dexrescue_tactile_forge/outputs/metrics.json",
+  "judge_report": "submissions/dexrescue_tactile_forge/JUDGE_REPORT.md",
+  "duration_s": 65.0,
+  "plan_duration_s": 38.5,
+  "fps": 30,
+  "model_audit": {
+    "bodies": 23,
+    "geoms": 27,
+    "joints": 24,
+    "degrees_of_freedom": 74,
+    "actuators": 14,
+    "sensors": 10,
+    "sites": 16,
+    "cameras": 2,
+    "actuator_names": [
+      "gantry_x",
+      "gantry_y",
+      "gantry_z",
+      "wrist_roll_ctrl",
+      "thumb_abd_ctrl",
+      "thumb_flex_ctrl",
+      "index_mcp_ctrl",
+      "index_pip_ctrl",
+      "middle_mcp_ctrl",
+      "middle_pip_ctrl",
+      "ring_mcp_ctrl",
+      "ring_pip_ctrl",
+      "little_mcp_ctrl",
+      "little_pip_ctrl"
+    ],
+    "sensor_names": [
+      "palm_position",
+      "thumb_touch_force",
+      "index_touch_force",
+      "middle_touch_force",
+      "ring_touch_force",
+      "little_touch_force",
+      "thumb_flexion",
+      "index_flexion",
+      "middle_flexion",
+      "wrist_roll_rate"
+    ],
+    "camera_names": [
+      "overview",
+      "wrist_cam"
+    ]
+  },
+  "phase_timeline": [
+    {
+      "phase": "scan and open hand",
+      "start_s": 0.0,
+      "end_s": 0.6,
+      "duration_s": 0.6,
+      "palm_target": [
+        0.0,
+        -0.3,
+        0.31
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach thermal_tag",
+      "start_s": 0.6,
+      "end_s": 1.05,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.25
+      ],
+      "grasp": 0.05,
+      "wrist_roll": 0.08,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape thermal_tag",
+      "start_s": 1.05,
+      "end_s": 1.5,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.17
+      ],
+      "grasp": 0.34,
+      "wrist_roll": 0.08,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp thermal_tag",
+      "start_s": 1.5,
+      "end_s": 1.95,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.17
+      ],
+      "grasp": 0.92,
+      "wrist_roll": 0.08,
+      "carried_object": "thermal_tag"
+    },
+    {
+      "phase": "lift thermal_tag",
+      "start_s": 1.95,
+      "end_s": 2.5,
+      "duration_s": 0.55,
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.31
+      ],
+      "grasp": 0.92,
+      "wrist_roll": 0.08,
+      "carried_object": "thermal_tag"
+    },
+    {
+      "phase": "transport thermal_tag",
+      "start_s": 2.5,
+      "end_s": 3.3,
+      "duration_s": 0.8,
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.195
+      ],
+      "grasp": 0.88,
+      "wrist_roll": -0.08,
+      "carried_object": "thermal_tag"
+    },
+    {
+      "phase": "place thermal_tag",
+      "start_s": 3.3,
+      "end_s": 3.75,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.15
+      ],
+      "grasp": 0.52,
+      "wrist_roll": -0.08,
+      "carried_object": "thermal_tag"
+    },
+    {
+      "phase": "release thermal_tag",
+      "start_s": 3.75,
+      "end_s": 4.15,
+      "duration_s": 0.4,
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.195
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach med_vial",
+      "start_s": 4.15,
+      "end_s": 4.6,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.27
+      ],
+      "grasp": 0.05,
+      "wrist_roll": -0.18,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape med_vial",
+      "start_s": 4.6,
+      "end_s": 5.05,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.19
+      ],
+      "grasp": 0.34,
+      "wrist_roll": -0.18,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp med_vial",
+      "start_s": 5.05,
+      "end_s": 5.5,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.19
+      ],
+      "grasp": 0.86,
+      "wrist_roll": -0.18,
+      "carried_object": "med_vial"
+    },
+    {
+      "phase": "lift med_vial",
+      "start_s": 5.5,
+      "end_s": 6.05,
+      "duration_s": 0.55,
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.33
+      ],
+      "grasp": 0.86,
+      "wrist_roll": -0.18,
+      "carried_object": "med_vial"
+    },
+    {
+      "phase": "transport med_vial",
+      "start_s": 6.05,
+      "end_s": 6.85,
+      "duration_s": 0.8,
+      "palm_target": [
+        0.36,
+        0.34,
+        0.215
+      ],
+      "grasp": 0.82,
+      "wrist_roll": 0.18,
+      "carried_object": "med_vial"
+    },
+    {
+      "phase": "place med_vial",
+      "start_s": 6.85,
+      "end_s": 7.3,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.36,
+        0.34,
+        0.17
+      ],
+      "grasp": 0.52,
+      "wrist_roll": 0.18,
+      "carried_object": "med_vial"
+    },
+    {
+      "phase": "release med_vial",
+      "start_s": 7.3,
+      "end_s": 7.7,
+      "duration_s": 0.4,
+      "palm_target": [
+        0.36,
+        0.34,
+        0.215
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach salvage_key",
+      "start_s": 7.7,
+      "end_s": 8.15,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.245
+      ],
+      "grasp": 0.05,
+      "wrist_roll": 0.16,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape salvage_key",
+      "start_s": 8.15,
+      "end_s": 8.6,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.165
+      ],
+      "grasp": 0.34,
+      "wrist_roll": 0.16,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp salvage_key",
+      "start_s": 8.6,
+      "end_s": 9.05,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.165
+      ],
+      "grasp": 0.84,
+      "wrist_roll": 0.16,
+      "carried_object": "salvage_key"
+    },
+    {
+      "phase": "lift salvage_key",
+      "start_s": 9.05,
+      "end_s": 9.6,
+      "duration_s": 0.55,
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.305
+      ],
+      "grasp": 0.84,
+      "wrist_roll": 0.16,
+      "carried_object": "salvage_key"
+    },
+    {
+      "phase": "transport salvage_key",
+      "start_s": 9.6,
+      "end_s": 10.4,
+      "duration_s": 0.8,
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.2
+      ],
+      "grasp": 0.8,
+      "wrist_roll": -0.16,
+      "carried_object": "salvage_key"
+    },
+    {
+      "phase": "place salvage_key",
+      "start_s": 10.4,
+      "end_s": 10.85,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.155
+      ],
+      "grasp": 0.52,
+      "wrist_roll": -0.16,
+      "carried_object": "salvage_key"
+    },
+    {
+      "phase": "release salvage_key",
+      "start_s": 10.85,
+      "end_s": 11.25,
+      "duration_s": 0.4,
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.2
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach airway_clip",
+      "start_s": 11.25,
+      "end_s": 11.7,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.25
+      ],
+      "grasp": 0.05,
+      "wrist_roll": -0.12,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape airway_clip",
+      "start_s": 11.7,
+      "end_s": 12.15,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.17
+      ],
+      "grasp": 0.34,
+      "wrist_roll": -0.12,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp airway_clip",
+      "start_s": 12.15,
+      "end_s": 12.6,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.17
+      ],
+      "grasp": 0.9,
+      "wrist_roll": -0.12,
+      "carried_object": "airway_clip"
+    },
+    {
+      "phase": "lift airway_clip",
+      "start_s": 12.6,
+      "end_s": 13.15,
+      "duration_s": 0.55,
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.31
+      ],
+      "grasp": 0.9,
+      "wrist_roll": -0.12,
+      "carried_object": "airway_clip"
+    },
+    {
+      "phase": "transport airway_clip",
+      "start_s": 13.15,
+      "end_s": 13.95,
+      "duration_s": 0.8,
+      "palm_target": [
+        0.0,
+        0.32,
+        0.195
+      ],
+      "grasp": 0.86,
+      "wrist_roll": 0.12,
+      "carried_object": "airway_clip"
+    },
+    {
+      "phase": "place airway_clip",
+      "start_s": 13.95,
+      "end_s": 14.4,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.0,
+        0.32,
+        0.15
+      ],
+      "grasp": 0.52,
+      "wrist_roll": 0.12,
+      "carried_object": "airway_clip"
+    },
+    {
+      "phase": "release airway_clip",
+      "start_s": 14.4,
+      "end_s": 14.8,
+      "duration_s": 0.4,
+      "palm_target": [
+        0.0,
+        0.32,
+        0.195
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach iv_connector",
+      "start_s": 14.8,
+      "end_s": 15.25,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.255
+      ],
+      "grasp": 0.05,
+      "wrist_roll": 0.22,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape iv_connector",
+      "start_s": 15.25,
+      "end_s": 15.7,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.175
+      ],
+      "grasp": 0.34,
+      "wrist_roll": 0.22,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp iv_connector",
+      "start_s": 15.7,
+      "end_s": 16.15,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.175
+      ],
+      "grasp": 0.92,
+      "wrist_roll": 0.22,
+      "carried_object": "iv_connector"
+    },
+    {
+      "phase": "lift iv_connector",
+      "start_s": 16.15,
+      "end_s": 16.7,
+      "duration_s": 0.55,
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.315
+      ],
+      "grasp": 0.92,
+      "wrist_roll": 0.22,
+      "carried_object": "iv_connector"
+    },
+    {
+      "phase": "transport iv_connector",
+      "start_s": 16.7,
+      "end_s": 17.5,
+      "duration_s": 0.8,
+      "palm_target": [
+        0.43,
+        0.3,
+        0.215
+      ],
+      "grasp": 0.88,
+      "wrist_roll": -0.22,
+      "carried_object": "iv_connector"
+    },
+    {
+      "phase": "place iv_connector",
+      "start_s": 17.5,
+      "end_s": 17.95,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.43,
+        0.3,
+        0.17
+      ],
+      "grasp": 0.52,
+      "wrist_roll": -0.22,
+      "carried_object": "iv_connector"
+    },
+    {
+      "phase": "release iv_connector",
+      "start_s": 17.95,
+      "end_s": 18.35,
+      "duration_s": 0.4,
+      "palm_target": [
+        0.43,
+        0.3,
+        0.215
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach radio_beacon",
+      "start_s": 18.35,
+      "end_s": 18.8,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.253
+      ],
+      "grasp": 0.05,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape radio_beacon",
+      "start_s": 18.8,
+      "end_s": 19.25,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.173
+      ],
+      "grasp": 0.34,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp radio_beacon",
+      "start_s": 19.25,
+      "end_s": 19.7,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.173
+      ],
+      "grasp": 0.88,
+      "wrist_roll": 0.0,
+      "carried_object": "radio_beacon"
+    },
+    {
+      "phase": "lift radio_beacon",
+      "start_s": 19.7,
+      "end_s": 20.25,
+      "duration_s": 0.55,
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.313
+      ],
+      "grasp": 0.88,
+      "wrist_roll": 0.0,
+      "carried_object": "radio_beacon"
+    },
+    {
+      "phase": "transport radio_beacon",
+      "start_s": 20.25,
+      "end_s": 21.05,
+      "duration_s": 0.8,
+      "palm_target": [
+        0.07,
+        0.34,
+        0.205
+      ],
+      "grasp": 0.84,
+      "wrist_roll": -0.0,
+      "carried_object": "radio_beacon"
+    },
+    {
+      "phase": "place radio_beacon",
+      "start_s": 21.05,
+      "end_s": 21.5,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.07,
+        0.34,
+        0.16
+      ],
+      "grasp": 0.52,
+      "wrist_roll": -0.0,
+      "carried_object": "radio_beacon"
+    },
+    {
+      "phase": "release radio_beacon",
+      "start_s": 21.5,
+      "end_s": 21.9,
+      "duration_s": 0.4,
+      "palm_target": [
+        0.07,
+        0.34,
+        0.205
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach data_chip",
+      "start_s": 21.9,
+      "end_s": 22.35,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.245
+      ],
+      "grasp": 0.05,
+      "wrist_roll": -0.25,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape data_chip",
+      "start_s": 22.35,
+      "end_s": 22.8,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.165
+      ],
+      "grasp": 0.34,
+      "wrist_roll": -0.25,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp data_chip",
+      "start_s": 22.8,
+      "end_s": 23.25,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.165
+      ],
+      "grasp": 0.72,
+      "wrist_roll": -0.25,
+      "carried_object": "data_chip"
+    },
+    {
+      "phase": "lift data_chip",
+      "start_s": 23.25,
+      "end_s": 23.8,
+      "duration_s": 0.55,
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.305
+      ],
+      "grasp": 0.72,
+      "wrist_roll": -0.25,
+      "carried_object": "data_chip"
+    },
+    {
+      "phase": "transport data_chip",
+      "start_s": 23.8,
+      "end_s": 24.6,
+      "duration_s": 0.8,
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.19
+      ],
+      "grasp": 0.74,
+      "wrist_roll": 0.25,
+      "carried_object": "data_chip"
+    },
+    {
+      "phase": "place data_chip",
+      "start_s": 24.6,
+      "end_s": 25.05,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.145
+      ],
+      "grasp": 0.52,
+      "wrist_roll": 0.25,
+      "carried_object": "data_chip"
+    },
+    {
+      "phase": "release data_chip",
+      "start_s": 25.05,
+      "end_s": 25.45,
+      "duration_s": 0.4,
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.19
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach pressure_syringe",
+      "start_s": 25.45,
+      "end_s": 25.9,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.265
+      ],
+      "grasp": 0.05,
+      "wrist_roll": 0.28,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape pressure_syringe",
+      "start_s": 25.9,
+      "end_s": 26.35,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.185
+      ],
+      "grasp": 0.34,
+      "wrist_roll": 0.28,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp pressure_syringe",
+      "start_s": 26.35,
+      "end_s": 26.8,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.185
+      ],
+      "grasp": 0.94,
+      "wrist_roll": 0.28,
+      "carried_object": "pressure_syringe"
+    },
+    {
+      "phase": "lift pressure_syringe",
+      "start_s": 26.8,
+      "end_s": 27.35,
+      "duration_s": 0.55,
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.325
+      ],
+      "grasp": 0.94,
+      "wrist_roll": 0.28,
+      "carried_object": "pressure_syringe"
+    },
+    {
+      "phase": "transport pressure_syringe",
+      "start_s": 27.35,
+      "end_s": 28.15,
+      "duration_s": 0.8,
+      "palm_target": [
+        0.5,
+        0.34,
+        0.215
+      ],
+      "grasp": 0.9,
+      "wrist_roll": -0.28,
+      "carried_object": "pressure_syringe"
+    },
+    {
+      "phase": "place pressure_syringe",
+      "start_s": 28.15,
+      "end_s": 28.6,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.5,
+        0.34,
+        0.17
+      ],
+      "grasp": 0.52,
+      "wrist_roll": -0.28,
+      "carried_object": "pressure_syringe"
+    },
+    {
+      "phase": "release pressure_syringe",
+      "start_s": 28.6,
+      "end_s": 29.0,
+      "duration_s": 0.4,
+      "palm_target": [
+        0.5,
+        0.34,
+        0.215
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach hazmat_cap",
+      "start_s": 29.0,
+      "end_s": 29.45,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.247
+      ],
+      "grasp": 0.05,
+      "wrist_roll": -0.05,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape hazmat_cap",
+      "start_s": 29.45,
+      "end_s": 29.9,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.167
+      ],
+      "grasp": 0.34,
+      "wrist_roll": -0.05,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp hazmat_cap",
+      "start_s": 29.9,
+      "end_s": 30.35,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.167
+      ],
+      "grasp": 0.82,
+      "wrist_roll": -0.05,
+      "carried_object": "hazmat_cap"
+    },
+    {
+      "phase": "lift hazmat_cap",
+      "start_s": 30.35,
+      "end_s": 30.9,
+      "duration_s": 0.55,
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.307
+      ],
+      "grasp": 0.82,
+      "wrist_roll": -0.05,
+      "carried_object": "hazmat_cap"
+    },
+    {
+      "phase": "transport hazmat_cap",
+      "start_s": 30.9,
+      "end_s": 31.7,
+      "duration_s": 0.8,
+      "palm_target": [
+        0.0,
+        0.39,
+        0.195
+      ],
+      "grasp": 0.78,
+      "wrist_roll": 0.05,
+      "carried_object": "hazmat_cap"
+    },
+    {
+      "phase": "place hazmat_cap",
+      "start_s": 31.7,
+      "end_s": 32.15,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.0,
+        0.39,
+        0.15
+      ],
+      "grasp": 0.52,
+      "wrist_roll": 0.05,
+      "carried_object": "hazmat_cap"
+    },
+    {
+      "phase": "release hazmat_cap",
+      "start_s": 32.15,
+      "end_s": 32.55,
+      "duration_s": 0.4,
+      "palm_target": [
+        0.0,
+        0.39,
+        0.195
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "approach seal_puck",
+      "start_s": 32.55,
+      "end_s": 33.0,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.16,
+        0.1,
+        0.247
+      ],
+      "grasp": 0.05,
+      "wrist_roll": 0.18,
+      "carried_object": null
+    },
+    {
+      "phase": "tactile pre-shape seal_puck",
+      "start_s": 33.0,
+      "end_s": 33.45,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.16,
+        0.1,
+        0.167
+      ],
+      "grasp": 0.34,
+      "wrist_roll": 0.18,
+      "carried_object": null
+    },
+    {
+      "phase": "closed-loop grasp seal_puck",
+      "start_s": 33.45,
+      "end_s": 33.9,
+      "duration_s": 0.45,
+      "palm_target": [
+        0.16,
+        0.1,
+        0.167
+      ],
+      "grasp": 0.82,
+      "wrist_roll": 0.18,
+      "carried_object": "seal_puck"
+    },
+    {
+      "phase": "lift seal_puck",
+      "start_s": 33.9,
+      "end_s": 34.45,
+      "duration_s": 0.55,
+      "palm_target": [
+        0.16,
+        0.1,
+        0.307
+      ],
+      "grasp": 0.82,
+      "wrist_roll": 0.18,
+      "carried_object": "seal_puck"
+    },
+    {
+      "phase": "transport seal_puck",
+      "start_s": 34.45,
+      "end_s": 35.25,
+      "duration_s": 0.8,
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.19
+      ],
+      "grasp": 0.78,
+      "wrist_roll": -0.18,
+      "carried_object": "seal_puck"
+    },
+    {
+      "phase": "place seal_puck",
+      "start_s": 35.25,
+      "end_s": 35.7,
+      "duration_s": 0.45,
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.145
+      ],
+      "grasp": 0.52,
+      "wrist_roll": -0.18,
+      "carried_object": "seal_puck"
+    },
+    {
+      "phase": "release seal_puck",
+      "start_s": 35.7,
+      "end_s": 36.1,
+      "duration_s": 0.4,
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.19
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    },
+    {
+      "phase": "final inspection",
+      "start_s": 36.1,
+      "end_s": 38.5,
+      "duration_s": 2.4,
+      "palm_target": [
+        0.0,
+        0.1,
+        0.34
+      ],
+      "grasp": 0.0,
+      "wrist_roll": 0.0,
+      "carried_object": null
+    }
+  ],
+  "task_score": {
+    "success_rate": 1.0,
+    "objects_sorted": 10,
+    "total_objects": 10,
+    "object_results": {
+      "thermal_tag": {
+        "target_zone": "urgent red zone",
+        "final_position": [
+          -0.07,
+          0.34,
+          0.065
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "med_vial": {
+        "target_zone": "fragile medicine zone",
+        "final_position": [
+          0.36,
+          0.34,
+          0.085
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "salvage_key": {
+        "target_zone": "safe green zone",
+        "final_position": [
+          -0.48,
+          0.34,
+          0.07
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "airway_clip": {
+        "target_zone": "urgent red zone",
+        "final_position": [
+          0.0,
+          0.32,
+          0.065
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "iv_connector": {
+        "target_zone": "fragile medicine zone",
+        "final_position": [
+          0.43,
+          0.3,
+          0.085
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "radio_beacon": {
+        "target_zone": "urgent red zone",
+        "final_position": [
+          0.07,
+          0.34,
+          0.075
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "data_chip": {
+        "target_zone": "safe green zone",
+        "final_position": [
+          -0.42,
+          0.3,
+          0.06
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "pressure_syringe": {
+        "target_zone": "fragile medicine zone",
+        "final_position": [
+          0.5,
+          0.34,
+          0.085
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "hazmat_cap": {
+        "target_zone": "urgent red zone",
+        "final_position": [
+          0.0,
+          0.39,
+          0.065
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      },
+      "seal_puck": {
+        "target_zone": "safe green zone",
+        "final_position": [
+          -0.34,
+          0.34,
+          0.06
+        ],
+        "xy_error_m": 0.0,
+        "success_radius_m": 0.08,
+        "success_margin_m": 0.08,
+        "success": true
+      }
+    }
+  },
+  "object_motion": {
+    "thermal_tag": {
+      "path_length_m": 1.3742,
+      "max_height_m": 0.2255,
+      "first_success_time_s": 6.7
+    },
+    "med_vial": {
+      "path_length_m": 1.9474,
+      "max_height_m": 0.2524,
+      "first_success_time_s": 12.67
+    },
+    "salvage_key": {
+      "path_length_m": 2.1001,
+      "max_height_m": 0.2231,
+      "first_success_time_s": 18.67
+    },
+    "airway_clip": {
+      "path_length_m": 1.5978,
+      "max_height_m": 0.225,
+      "first_success_time_s": 24.67
+    },
+    "iv_connector": {
+      "path_length_m": 1.9422,
+      "max_height_m": 0.2361,
+      "first_success_time_s": 30.67
+    },
+    "radio_beacon": {
+      "path_length_m": 1.5015,
+      "max_height_m": 0.2356,
+      "first_success_time_s": 36.67
+    },
+    "data_chip": {
+      "path_length_m": 1.4692,
+      "max_height_m": 0.2189,
+      "first_success_time_s": 42.63
+    },
+    "pressure_syringe": {
+      "path_length_m": 1.9267,
+      "max_height_m": 0.2033,
+      "first_success_time_s": 48.63
+    },
+    "hazmat_cap": {
+      "path_length_m": 3.367,
+      "max_height_m": 0.2227,
+      "first_success_time_s": 54.63
+    },
+    "seal_puck": {
+      "path_length_m": 1.5917,
+      "max_height_m": 0.2232,
+      "first_success_time_s": 60.63
+    }
+  },
+  "contact_metrics": {
+    "max_simultaneous_contacts": 52,
+    "contact_step_ratio": 1.0,
+    "unique_contact_pairs": 108,
+    "top_contact_pairs": [
+      [
+        "seal_puck_geom <-> workbench",
+        42500
+      ],
+      [
+        "hazmat_cap_geom <-> workbench",
+        26729
+      ],
+      [
+        "data_chip_geom <-> workbench",
+        23318
+      ],
+      [
+        "radio_beacon_geom <-> workbench",
+        19580
+      ],
+      [
+        "pressure_syringe_geom <-> workbench",
+        13103
+      ],
+      [
+        "airway_clip_geom <-> workbench",
+        12307
+      ],
+      [
+        "iv_connector_geom <-> workbench",
+        11252
+      ],
+      [
+        "salvage_key_geom <-> workbench",
+        10872
+      ],
+      [
+        "geom_15 <-> geom_17",
+        9750
+      ],
+      [
+        "geom_15 <-> geom_19",
+        9750
+      ],
+      [
+        "geom_15 <-> geom_21",
+        9750
+      ],
+      [
+        "geom_15 <-> geom_23",
+        9750
+      ]
+    ]
+  },
+  "actuator_metrics": {
+    "gantry_x": {
+      "min_cmd": -0.48,
+      "max_cmd": 0.5,
+      "peak_abs_cmd": 0.5,
+      "total_variation": 6.3199
+    },
+    "gantry_y": {
+      "min_cmd": -0.31,
+      "max_cmd": 0.39,
+      "peak_abs_cmd": 0.39,
+      "total_variation": 9.3
+    },
+    "gantry_z": {
+      "min_cmd": -0.075,
+      "max_cmd": 0.12,
+      "peak_abs_cmd": 0.12,
+      "total_variation": 4.8724
+    },
+    "wrist_roll_ctrl": {
+      "min_cmd": -0.28,
+      "max_cmd": 0.28,
+      "peak_abs_cmd": 0.28,
+      "total_variation": 6.0792
+    },
+    "thumb_abd_ctrl": {
+      "min_cmd": -0.2,
+      "max_cmd": 0.3443,
+      "peak_abs_cmd": 0.3443,
+      "total_variation": 10.3674
+    },
+    "thumb_flex_ctrl": {
+      "min_cmd": 0.08,
+      "max_cmd": 1.0202,
+      "peak_abs_cmd": 1.0202,
+      "total_variation": 17.9073
+    },
+    "index_mcp_ctrl": {
+      "min_cmd": 0.02,
+      "max_cmd": 0.9305,
+      "peak_abs_cmd": 0.9305,
+      "total_variation": 17.3418
+    },
+    "index_pip_ctrl": {
+      "min_cmd": 0.04,
+      "max_cmd": 1.0791,
+      "peak_abs_cmd": 1.0791,
+      "total_variation": 19.7923
+    },
+    "middle_mcp_ctrl": {
+      "min_cmd": 0.02,
+      "max_cmd": 0.9898,
+      "peak_abs_cmd": 0.9898,
+      "total_variation": 18.4728
+    },
+    "middle_pip_ctrl": {
+      "min_cmd": 0.04,
+      "max_cmd": 1.1286,
+      "peak_abs_cmd": 1.1286,
+      "total_variation": 20.7348
+    },
+    "ring_mcp_ctrl": {
+      "min_cmd": 0.02,
+      "max_cmd": 0.8909,
+      "peak_abs_cmd": 0.8909,
+      "total_variation": 16.5878
+    },
+    "ring_pip_ctrl": {
+      "min_cmd": 0.04,
+      "max_cmd": 0.99,
+      "peak_abs_cmd": 0.99,
+      "total_variation": 18.0958
+    },
+    "little_mcp_ctrl": {
+      "min_cmd": 0.02,
+      "max_cmd": 0.7919,
+      "peak_abs_cmd": 0.7919,
+      "total_variation": 14.7028
+    },
+    "little_pip_ctrl": {
+      "min_cmd": 0.04,
+      "max_cmd": 0.8911,
+      "peak_abs_cmd": 0.8911,
+      "total_variation": 16.2108
+    }
+  },
+  "sensor_peaks": {
+    "palm_position": 0.7337,
+    "thumb_touch_force": 42.2174,
+    "index_touch_force": 9.5171,
+    "middle_touch_force": 66.2491,
+    "ring_touch_force": 48.5521,
+    "little_touch_force": 12.9523,
+    "thumb_flexion": 1.018,
+    "index_flexion": 0.9252,
+    "middle_flexion": 0.9908,
+    "wrist_roll_rate": 2.0904
+  },
+  "per_object_touch_peaks": {
+    "thermal_tag": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 16.8905,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 12.9523
+    },
+    "med_vial": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 0.0,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "salvage_key": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 14.7254,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "airway_clip": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 13.1475,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "iv_connector": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 0.0,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "radio_beacon": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 36.5257,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "data_chip": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 16.3543,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "pressure_syringe": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 0.0,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "hazmat_cap": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 14.0624,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    },
+    "seal_puck": {
+      "thumb_touch_force": 0.0,
+      "index_touch_force": 0.0,
+      "middle_touch_force": 13.1751,
+      "ring_touch_force": 0.0,
+      "little_touch_force": 0.0
+    }
+  },
+  "stress_tests": {
+    "trials": 5,
+    "initial_position_jitter_m": 0.008,
+    "mean_success_rate": 1.0,
+    "min_success_rate": 1.0,
+    "all_trials_passed": true,
+    "results": [
+      {
+        "trial": 1,
+        "initial_xy_offsets_m": {
+          "thermal_tag": [
+            0.0078,
+            -0.0002,
+            0.0
+          ],
+          "med_vial": [
+            -0.0038,
+            0.0043,
+            0.0
+          ],
+          "salvage_key": [
+            0.0052,
+            0.0017,
+            0.0
+          ],
+          "airway_clip": [
+            -0.0022,
+            0.0008,
+            0.0
+          ],
+          "iv_connector": [
+            0.0047,
+            -0.0027,
+            0.0
+          ],
+          "radio_beacon": [
+            0.006,
+            -0.0061,
+            0.0
+          ],
+          "data_chip": [
+            -0.0065,
+            0.0052,
+            0.0
+          ],
+          "pressure_syringe": [
+            0.0,
+            -0.0076,
+            0.0
+          ],
+          "hazmat_cap": [
+            -0.0038,
+            0.0027,
+            0.0
+          ],
+          "seal_puck": [
+            0.0013,
+            0.004,
+            0.0
+          ]
+        },
+        "success_rate": 1.0,
+        "objects_sorted": 10,
+        "max_contacts": 50,
+        "contact_step_ratio": 1.0,
+        "object_results": {
+          "thermal_tag": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              -0.07,
+              0.34,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "med_vial": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.36,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "salvage_key": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.48,
+              0.34,
+              0.07
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "airway_clip": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.32,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "iv_connector": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.43,
+              0.3,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "radio_beacon": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.07,
+              0.34,
+              0.075
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "data_chip": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.42,
+              0.3,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "pressure_syringe": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.5,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "hazmat_cap": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.39,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "seal_puck": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.34,
+              0.34,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "initial_xy_offsets_m": {
+          "thermal_tag": [
+            0.0077,
+            -0.0062,
+            0.0
+          ],
+          "med_vial": [
+            -0.0022,
+            0.0063,
+            0.0
+          ],
+          "salvage_key": [
+            0.007,
+            0.0025,
+            0.0
+          ],
+          "airway_clip": [
+            0.0009,
+            0.0066,
+            0.0
+          ],
+          "iv_connector": [
+            0.0032,
+            -0.008,
+            0.0
+          ],
+          "radio_beacon": [
+            0.0034,
+            -0.0007,
+            0.0
+          ],
+          "data_chip": [
+            -0.0074,
+            0.0054,
+            0.0
+          ],
+          "pressure_syringe": [
+            0.0001,
+            -0.0007,
+            0.0
+          ],
+          "hazmat_cap": [
+            0.0023,
+            -0.0042,
+            0.0
+          ],
+          "seal_puck": [
+            -0.0062,
+            -0.002,
+            0.0
+          ]
+        },
+        "success_rate": 1.0,
+        "objects_sorted": 10,
+        "max_contacts": 52,
+        "contact_step_ratio": 1.0,
+        "object_results": {
+          "thermal_tag": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              -0.07,
+              0.34,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "med_vial": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.36,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "salvage_key": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.48,
+              0.34,
+              0.07
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "airway_clip": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.32,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "iv_connector": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.43,
+              0.3,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "radio_beacon": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.07,
+              0.34,
+              0.075
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "data_chip": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.42,
+              0.3,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "pressure_syringe": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.5,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "hazmat_cap": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.39,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "seal_puck": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.34,
+              0.34,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "initial_xy_offsets_m": {
+          "thermal_tag": [
+            -0.0011,
+            -0.0001,
+            0.0
+          ],
+          "med_vial": [
+            0.0066,
+            0.0059,
+            0.0
+          ],
+          "salvage_key": [
+            0.0076,
+            0.002,
+            0.0
+          ],
+          "airway_clip": [
+            -0.0015,
+            -0.0053,
+            0.0
+          ],
+          "iv_connector": [
+            -0.0031,
+            0.0037,
+            0.0
+          ],
+          "radio_beacon": [
+            0.0042,
+            -0.003,
+            0.0
+          ],
+          "data_chip": [
+            0.006,
+            -0.0044,
+            0.0
+          ],
+          "pressure_syringe": [
+            0.0053,
+            0.0076,
+            0.0
+          ],
+          "hazmat_cap": [
+            0.006,
+            0.0048,
+            0.0
+          ],
+          "seal_puck": [
+            0.0018,
+            -0.0015,
+            0.0
+          ]
+        },
+        "success_rate": 1.0,
+        "objects_sorted": 10,
+        "max_contacts": 50,
+        "contact_step_ratio": 1.0,
+        "object_results": {
+          "thermal_tag": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              -0.07,
+              0.34,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "med_vial": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.36,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "salvage_key": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.48,
+              0.34,
+              0.07
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "airway_clip": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.32,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "iv_connector": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.43,
+              0.3,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "radio_beacon": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.07,
+              0.34,
+              0.075
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "data_chip": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.42,
+              0.3,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "pressure_syringe": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.5,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "hazmat_cap": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.39,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "seal_puck": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.34,
+              0.34,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          }
+        }
+      },
+      {
+        "trial": 4,
+        "initial_xy_offsets_m": {
+          "thermal_tag": [
+            -0.0063,
+            0.0062,
+            0.0
+          ],
+          "med_vial": [
+            -0.0076,
+            0.0004,
+            0.0
+          ],
+          "salvage_key": [
+            0.0032,
+            -0.0014,
+            0.0
+          ],
+          "airway_clip": [
+            -0.0075,
+            -0.0052,
+            0.0
+          ],
+          "iv_connector": [
+            0.0065,
+            -0.0042,
+            0.0
+          ],
+          "radio_beacon": [
+            -0.0065,
+            0.0015,
+            0.0
+          ],
+          "data_chip": [
+            0.0017,
+            -0.0015,
+            0.0
+          ],
+          "pressure_syringe": [
+            -0.006,
+            -0.0019,
+            0.0
+          ],
+          "hazmat_cap": [
+            -0.0075,
+            0.0025,
+            0.0
+          ],
+          "seal_puck": [
+            -0.0056,
+            -0.0041,
+            0.0
+          ]
+        },
+        "success_rate": 1.0,
+        "objects_sorted": 10,
+        "max_contacts": 50,
+        "contact_step_ratio": 1.0,
+        "object_results": {
+          "thermal_tag": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              -0.07,
+              0.34,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "med_vial": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.36,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "salvage_key": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.48,
+              0.34,
+              0.07
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "airway_clip": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.32,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "iv_connector": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.43,
+              0.3,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "radio_beacon": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.07,
+              0.34,
+              0.075
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "data_chip": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.42,
+              0.3,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "pressure_syringe": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.5,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "hazmat_cap": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.39,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "seal_puck": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.34,
+              0.34,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          }
+        }
+      },
+      {
+        "trial": 5,
+        "initial_xy_offsets_m": {
+          "thermal_tag": [
+            0.0017,
+            -0.0037,
+            0.0
+          ],
+          "med_vial": [
+            0.0006,
+            0.006,
+            0.0
+          ],
+          "salvage_key": [
+            -0.0007,
+            -0.0037,
+            0.0
+          ],
+          "airway_clip": [
+            -0.0059,
+            -0.0078,
+            0.0
+          ],
+          "iv_connector": [
+            0.0063,
+            0.0015,
+            0.0
+          ],
+          "radio_beacon": [
+            -0.002,
+            -0.0006,
+            0.0
+          ],
+          "data_chip": [
+            0.005,
+            0.0021,
+            0.0
+          ],
+          "pressure_syringe": [
+            -0.0055,
+            0.0013,
+            0.0
+          ],
+          "hazmat_cap": [
+            0.0071,
+            0.0044,
+            0.0
+          ],
+          "seal_puck": [
+            0.0064,
+            -0.0074,
+            0.0
+          ]
+        },
+        "success_rate": 1.0,
+        "objects_sorted": 10,
+        "max_contacts": 50,
+        "contact_step_ratio": 1.0,
+        "object_results": {
+          "thermal_tag": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              -0.07,
+              0.34,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "med_vial": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.36,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "salvage_key": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.48,
+              0.34,
+              0.07
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "airway_clip": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.32,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "iv_connector": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.43,
+              0.3,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "radio_beacon": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.07,
+              0.34,
+              0.075
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "data_chip": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.42,
+              0.3,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "pressure_syringe": {
+            "target_zone": "fragile medicine zone",
+            "final_position": [
+              0.5,
+              0.34,
+              0.085
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "hazmat_cap": {
+            "target_zone": "urgent red zone",
+            "final_position": [
+              0.0,
+              0.39,
+              0.065
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          },
+          "seal_puck": {
+            "target_zone": "safe green zone",
+            "final_position": [
+              -0.34,
+              0.34,
+              0.06
+            ],
+            "xy_error_m": 0.0,
+            "success_radius_m": 0.08,
+            "success_margin_m": 0.08,
+            "success": true
+          }
+        }
+      }
+    ]
+  },
+  "trajectory_samples": [
+    {
+      "video_time_s": 0.0,
+      "plan_time_s": 0.0,
+      "phase": "scan and open hand",
+      "palm_target": [
+        0.0,
+        -0.3,
+        0.31
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 0.23,
+      "plan_time_s": 0.14,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.0,
+        -0.3,
+        0.31
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 0.47,
+      "plan_time_s": 0.28,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.0,
+        -0.3,
+        0.31
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 0.7,
+      "plan_time_s": 0.41,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.0,
+        -0.3,
+        0.31
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 0.93,
+      "plan_time_s": 0.55,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.0,
+        -0.3,
+        0.31
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 1.17,
+      "plan_time_s": 0.69,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.002,
+        -0.292,
+        0.304
+      ],
+      "grasp": 0.005,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 1.4,
+      "plan_time_s": 0.83,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.01,
+        -0.259,
+        0.279
+      ],
+      "grasp": 0.026,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 1.63,
+      "plan_time_s": 0.97,
+      "phase": "approach thermal_tag",
+      "palm_target": [
+        0.018,
+        -0.227,
+        0.255
+      ],
+      "grasp": 0.046,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 1.87,
+      "plan_time_s": 1.11,
+      "phase": "tactile pre-shape thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.247
+      ],
+      "grasp": 0.062,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 2.1,
+      "plan_time_s": 1.24,
+      "phase": "tactile pre-shape thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.218
+      ],
+      "grasp": 0.165,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 2.33,
+      "plan_time_s": 1.38,
+      "phase": "tactile pre-shape thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.184
+      ],
+      "grasp": 0.291,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 2.57,
+      "plan_time_s": 1.52,
+      "phase": "closed-loop grasp thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.17
+      ],
+      "grasp": 0.343,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 2.8,
+      "plan_time_s": 1.66,
+      "phase": "closed-loop grasp thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.17
+      ],
+      "grasp": 0.505,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 3.03,
+      "plan_time_s": 1.8,
+      "phase": "closed-loop grasp thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.17
+      ],
+      "grasp": 0.764,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 3.27,
+      "plan_time_s": 1.93,
+      "phase": "closed-loop grasp thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.17
+      ],
+      "grasp": 0.918,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 3.5,
+      "plan_time_s": 2.07,
+      "phase": "lift thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.188
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 3.73,
+      "plan_time_s": 2.21,
+      "phase": "lift thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.235
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 3.97,
+      "plan_time_s": 2.35,
+      "phase": "lift thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.284
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 4.2,
+      "plan_time_s": 2.49,
+      "phase": "lift thermal_tag",
+      "palm_target": [
+        0.02,
+        -0.22,
+        0.31
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 4.43,
+      "plan_time_s": 2.63,
+      "phase": "transport thermal_tag",
+      "palm_target": [
+        0.014,
+        -0.183,
+        0.302
+      ],
+      "grasp": 0.917,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 4.67,
+      "plan_time_s": 2.76,
+      "phase": "transport thermal_tag",
+      "palm_target": [
+        -0.003,
+        -0.077,
+        0.281
+      ],
+      "grasp": 0.91,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 4.9,
+      "plan_time_s": 2.9,
+      "phase": "transport thermal_tag",
+      "palm_target": [
+        -0.025,
+        0.062,
+        0.252
+      ],
+      "grasp": 0.9,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 5.13,
+      "plan_time_s": 3.04,
+      "phase": "transport thermal_tag",
+      "palm_target": [
+        -0.048,
+        0.201,
+        0.223
+      ],
+      "grasp": 0.89,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 5.37,
+      "plan_time_s": 3.18,
+      "phase": "transport thermal_tag",
+      "palm_target": [
+        -0.064,
+        0.305,
+        0.202
+      ],
+      "grasp": 0.882,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 5.6,
+      "plan_time_s": 3.32,
+      "phase": "place thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.195
+      ],
+      "grasp": 0.879,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 5.83,
+      "plan_time_s": 3.46,
+      "phase": "place thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.183
+      ],
+      "grasp": 0.781,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 6.07,
+      "plan_time_s": 3.59,
+      "phase": "place thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.163
+      ],
+      "grasp": 0.621,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 6.3,
+      "plan_time_s": 3.73,
+      "phase": "place thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.15
+      ],
+      "grasp": 0.522,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 6.53,
+      "plan_time_s": 3.87,
+      "phase": "release thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.16
+      ],
+      "grasp": 0.408,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 6.77,
+      "plan_time_s": 4.01,
+      "phase": "release thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.182
+      ],
+      "grasp": 0.15,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 16.9089,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 7.0,
+      "plan_time_s": 4.15,
+      "phase": "release thermal_tag",
+      "palm_target": [
+        -0.07,
+        0.34,
+        0.195
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 7.23,
+      "plan_time_s": 4.28,
+      "phase": "approach med_vial",
+      "palm_target": [
+        -0.115,
+        0.229,
+        0.211
+      ],
+      "grasp": 0.011,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 7.47,
+      "plan_time_s": 4.42,
+      "phase": "approach med_vial",
+      "palm_target": [
+        -0.208,
+        -0.001,
+        0.244
+      ],
+      "grasp": 0.033,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 7.7,
+      "plan_time_s": 4.56,
+      "phase": "approach med_vial",
+      "palm_target": [
+        -0.275,
+        -0.169,
+        0.268
+      ],
+      "grasp": 0.049,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 7.93,
+      "plan_time_s": 4.7,
+      "phase": "tactile pre-shape med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.26
+      ],
+      "grasp": 0.086,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 8.17,
+      "plan_time_s": 4.84,
+      "phase": "tactile pre-shape med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.227
+      ],
+      "grasp": 0.207,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 8.4,
+      "plan_time_s": 4.98,
+      "phase": "tactile pre-shape med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.196
+      ],
+      "grasp": 0.319,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 8.63,
+      "plan_time_s": 5.11,
+      "phase": "closed-loop grasp med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.19
+      ],
+      "grasp": 0.368,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 8.87,
+      "plan_time_s": 5.25,
+      "phase": "closed-loop grasp med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.19
+      ],
+      "grasp": 0.56,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 9.1,
+      "plan_time_s": 5.39,
+      "phase": "closed-loop grasp med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.19
+      ],
+      "grasp": 0.782,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 9.33,
+      "plan_time_s": 5.53,
+      "phase": "lift med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.191
+      ],
+      "grasp": 0.86,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 9.57,
+      "plan_time_s": 5.67,
+      "phase": "lift med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.221
+      ],
+      "grasp": 0.86,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 9.8,
+      "plan_time_s": 5.8,
+      "phase": "lift med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.271
+      ],
+      "grasp": 0.86,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 10.03,
+      "plan_time_s": 5.94,
+      "phase": "lift med_vial",
+      "palm_target": [
+        -0.28,
+        -0.18,
+        0.316
+      ],
+      "grasp": 0.86,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 10.27,
+      "plan_time_s": 6.08,
+      "phase": "transport med_vial",
+      "palm_target": [
+        -0.277,
+        -0.178,
+        0.329
+      ],
+      "grasp": 0.86,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 10.5,
+      "plan_time_s": 6.22,
+      "phase": "transport med_vial",
+      "palm_target": [
+        -0.206,
+        -0.12,
+        0.317
+      ],
+      "grasp": 0.855,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 10.73,
+      "plan_time_s": 6.36,
+      "phase": "transport med_vial",
+      "palm_target": [
+        -0.069,
+        -0.009,
+        0.292
+      ],
+      "grasp": 0.847,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 10.97,
+      "plan_time_s": 6.5,
+      "phase": "transport med_vial",
+      "palm_target": [
+        0.095,
+        0.124,
+        0.263
+      ],
+      "grasp": 0.837,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 11.2,
+      "plan_time_s": 6.63,
+      "phase": "transport med_vial",
+      "palm_target": [
+        0.245,
+        0.247,
+        0.236
+      ],
+      "grasp": 0.827,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 11.43,
+      "plan_time_s": 6.77,
+      "phase": "transport med_vial",
+      "palm_target": [
+        0.343,
+        0.326,
+        0.218
+      ],
+      "grasp": 0.821,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 11.67,
+      "plan_time_s": 6.91,
+      "phase": "place med_vial",
+      "palm_target": [
+        0.36,
+        0.34,
+        0.213
+      ],
+      "grasp": 0.805,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 11.9,
+      "plan_time_s": 7.05,
+      "phase": "place med_vial",
+      "palm_target": [
+        0.36,
+        0.34,
+        0.196
+      ],
+      "grasp": 0.696,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 12.13,
+      "plan_time_s": 7.19,
+      "phase": "place med_vial",
+      "palm_target": [
+        0.36,
+        0.34,
+        0.177
+      ],
+      "grasp": 0.568,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 12.37,
+      "plan_time_s": 7.32,
+      "phase": "release med_vial",
+      "palm_target": [
+        0.36,
+        0.34,
+        0.171
+      ],
+      "grasp": 0.514,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 12.6,
+      "plan_time_s": 7.46,
+      "phase": "release med_vial",
+      "palm_target": [
+        0.36,
+        0.34,
+        0.186
+      ],
+      "grasp": 0.331,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 12.83,
+      "plan_time_s": 7.6,
+      "phase": "release med_vial",
+      "palm_target": [
+        0.36,
+        0.34,
+        0.208
+      ],
+      "grasp": 0.079,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 13.07,
+      "plan_time_s": 7.74,
+      "phase": "approach salvage_key",
+      "palm_target": [
+        0.359,
+        0.329,
+        0.216
+      ],
+      "grasp": 0.001,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0736,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 13.3,
+      "plan_time_s": 7.88,
+      "phase": "approach salvage_key",
+      "palm_target": [
+        0.339,
+        0.164,
+        0.225
+      ],
+      "grasp": 0.017,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 3.7952,
+        "ring_touch_force": 4.5139,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 13.53,
+      "plan_time_s": 8.02,
+      "phase": "approach salvage_key",
+      "palm_target": [
+        0.313,
+        -0.061,
+        0.239
+      ],
+      "grasp": 0.039,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 26.1427,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 13.77,
+      "plan_time_s": 8.15,
+      "phase": "tactile pre-shape salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.245
+      ],
+      "grasp": 0.05,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 14.0,
+      "plan_time_s": 8.29,
+      "phase": "tactile pre-shape salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.226
+      ],
+      "grasp": 0.119,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 14.23,
+      "plan_time_s": 8.43,
+      "phase": "tactile pre-shape salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.19
+      ],
+      "grasp": 0.248,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 14.47,
+      "plan_time_s": 8.57,
+      "phase": "tactile pre-shape salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.166
+      ],
+      "grasp": 0.336,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 14.7,
+      "plan_time_s": 8.71,
+      "phase": "closed-loop grasp salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.165
+      ],
+      "grasp": 0.411,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 8.6385,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 14.93,
+      "plan_time_s": 8.85,
+      "phase": "closed-loop grasp salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.165
+      ],
+      "grasp": 0.623,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 15.17,
+      "plan_time_s": 8.98,
+      "phase": "closed-loop grasp salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.165
+      ],
+      "grasp": 0.81,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 15.4,
+      "plan_time_s": 9.12,
+      "phase": "lift salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.171
+      ],
+      "grasp": 0.84,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 15.63,
+      "plan_time_s": 9.26,
+      "phase": "lift salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.211
+      ],
+      "grasp": 0.84,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 15.87,
+      "plan_time_s": 9.4,
+      "phase": "lift salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.262
+      ],
+      "grasp": 0.84,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 16.1,
+      "plan_time_s": 9.54,
+      "phase": "lift salvage_key",
+      "palm_target": [
+        0.3,
+        -0.17,
+        0.3
+      ],
+      "grasp": 0.84,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 16.33,
+      "plan_time_s": 9.67,
+      "phase": "transport salvage_key",
+      "palm_target": [
+        0.281,
+        -0.158,
+        0.302
+      ],
+      "grasp": 0.839,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 16.57,
+      "plan_time_s": 9.81,
+      "phase": "transport salvage_key",
+      "palm_target": [
+        0.164,
+        -0.081,
+        0.287
+      ],
+      "grasp": 0.833,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 16.8,
+      "plan_time_s": 9.95,
+      "phase": "transport salvage_key",
+      "palm_target": [
+        -0.018,
+        0.038,
+        0.262
+      ],
+      "grasp": 0.824,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 17.03,
+      "plan_time_s": 10.09,
+      "phase": "transport salvage_key",
+      "palm_target": [
+        -0.218,
+        0.169,
+        0.235
+      ],
+      "grasp": 0.813,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 17.27,
+      "plan_time_s": 10.23,
+      "phase": "transport salvage_key",
+      "palm_target": [
+        -0.387,
+        0.279,
+        0.213
+      ],
+      "grasp": 0.805,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 17.5,
+      "plan_time_s": 10.37,
+      "phase": "transport salvage_key",
+      "palm_target": [
+        -0.476,
+        0.337,
+        0.201
+      ],
+      "grasp": 0.8,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 17.73,
+      "plan_time_s": 10.5,
+      "phase": "place salvage_key",
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.194
+      ],
+      "grasp": 0.762,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 17.97,
+      "plan_time_s": 10.64,
+      "phase": "place salvage_key",
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.175
+      ],
+      "grasp": 0.644,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 18.2,
+      "plan_time_s": 10.78,
+      "phase": "place salvage_key",
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.158
+      ],
+      "grasp": 0.538,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 18.43,
+      "plan_time_s": 10.92,
+      "phase": "release salvage_key",
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.158
+      ],
+      "grasp": 0.48,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 18.67,
+      "plan_time_s": 11.06,
+      "phase": "release salvage_key",
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.179
+      ],
+      "grasp": 0.248,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 16.4733,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 18.9,
+      "plan_time_s": 11.19,
+      "phase": "release salvage_key",
+      "palm_target": [
+        -0.48,
+        0.34,
+        0.198
+      ],
+      "grasp": 0.027,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 19.13,
+      "plan_time_s": 11.33,
+      "phase": "approach airway_clip",
+      "palm_target": [
+        -0.48,
+        0.289,
+        0.204
+      ],
+      "grasp": 0.004,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 19.37,
+      "plan_time_s": 11.47,
+      "phase": "approach airway_clip",
+      "palm_target": [
+        -0.48,
+        0.063,
+        0.224
+      ],
+      "grasp": 0.024,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 19.6,
+      "plan_time_s": 11.61,
+      "phase": "approach airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.17,
+        0.245
+      ],
+      "grasp": 0.045,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 27.0343,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 19.83,
+      "plan_time_s": 11.75,
+      "phase": "tactile pre-shape airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.248
+      ],
+      "grasp": 0.059,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 20.07,
+      "plan_time_s": 11.89,
+      "phase": "tactile pre-shape airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.22
+      ],
+      "grasp": 0.157,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 20.3,
+      "plan_time_s": 12.02,
+      "phase": "tactile pre-shape airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.185
+      ],
+      "grasp": 0.284,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 20.53,
+      "plan_time_s": 12.16,
+      "phase": "closed-loop grasp airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.17
+      ],
+      "grasp": 0.341,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 20.77,
+      "plan_time_s": 12.3,
+      "phase": "closed-loop grasp airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.17
+      ],
+      "grasp": 0.486,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 21.0,
+      "plan_time_s": 12.44,
+      "phase": "closed-loop grasp airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.17
+      ],
+      "grasp": 0.735,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 21.23,
+      "plan_time_s": 12.58,
+      "phase": "closed-loop grasp airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.17
+      ],
+      "grasp": 0.896,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 21.47,
+      "plan_time_s": 12.71,
+      "phase": "lift airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.186
+      ],
+      "grasp": 0.9,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 21.7,
+      "plan_time_s": 12.85,
+      "phase": "lift airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.232
+      ],
+      "grasp": 0.9,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 21.93,
+      "plan_time_s": 12.99,
+      "phase": "lift airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.282
+      ],
+      "grasp": 0.9,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 22.17,
+      "plan_time_s": 13.13,
+      "phase": "lift airway_clip",
+      "palm_target": [
+        -0.48,
+        -0.23,
+        0.309
+      ],
+      "grasp": 0.9,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 22.4,
+      "plan_time_s": 13.27,
+      "phase": "transport airway_clip",
+      "palm_target": [
+        -0.452,
+        -0.198,
+        0.303
+      ],
+      "grasp": 0.898,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 22.63,
+      "plan_time_s": 13.41,
+      "phase": "transport airway_clip",
+      "palm_target": [
+        -0.364,
+        -0.097,
+        0.282
+      ],
+      "grasp": 0.89,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 22.87,
+      "plan_time_s": 13.54,
+      "phase": "transport airway_clip",
+      "palm_target": [
+        -0.245,
+        0.039,
+        0.254
+      ],
+      "grasp": 0.88,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 23.1,
+      "plan_time_s": 13.68,
+      "phase": "transport airway_clip",
+      "palm_target": [
+        -0.125,
+        0.176,
+        0.225
+      ],
+      "grasp": 0.87,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 23.33,
+      "plan_time_s": 13.82,
+      "phase": "transport airway_clip",
+      "palm_target": [
+        -0.034,
+        0.281,
+        0.203
+      ],
+      "grasp": 0.863,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 23.57,
+      "plan_time_s": 13.96,
+      "phase": "place airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.195
+      ],
+      "grasp": 0.86,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 23.8,
+      "plan_time_s": 14.1,
+      "phase": "place airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.184
+      ],
+      "grasp": 0.775,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 24.03,
+      "plan_time_s": 14.24,
+      "phase": "place airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.164
+      ],
+      "grasp": 0.623,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 24.27,
+      "plan_time_s": 14.37,
+      "phase": "place airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.15
+      ],
+      "grasp": 0.523,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 24.5,
+      "plan_time_s": 14.51,
+      "phase": "release airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.159
+      ],
+      "grasp": 0.421,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 24.73,
+      "plan_time_s": 14.65,
+      "phase": "release airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.181
+      ],
+      "grasp": 0.165,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 16.0097,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 24.97,
+      "plan_time_s": 14.79,
+      "phase": "release airway_clip",
+      "palm_target": [
+        0.0,
+        0.32,
+        0.195
+      ],
+      "grasp": 0.001,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 25.2,
+      "plan_time_s": 14.93,
+      "phase": "approach iv_connector",
+      "palm_target": [
+        -0.023,
+        0.199,
+        0.207
+      ],
+      "grasp": 0.01,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 25.43,
+      "plan_time_s": 15.06,
+      "phase": "approach iv_connector",
+      "palm_target": [
+        -0.076,
+        -0.077,
+        0.233
+      ],
+      "grasp": 0.031,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 25.67,
+      "plan_time_s": 15.2,
+      "phase": "approach iv_connector",
+      "palm_target": [
+        -0.116,
+        -0.29,
+        0.253
+      ],
+      "grasp": 0.048,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 25.9,
+      "plan_time_s": 15.34,
+      "phase": "tactile pre-shape iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.247
+      ],
+      "grasp": 0.081,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 26.13,
+      "plan_time_s": 15.48,
+      "phase": "tactile pre-shape iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.214
+      ],
+      "grasp": 0.199,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 26.37,
+      "plan_time_s": 15.62,
+      "phase": "tactile pre-shape iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.182
+      ],
+      "grasp": 0.314,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 26.6,
+      "plan_time_s": 15.76,
+      "phase": "closed-loop grasp iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.175
+      ],
+      "grasp": 0.364,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 26.83,
+      "plan_time_s": 15.89,
+      "phase": "closed-loop grasp iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.175
+      ],
+      "grasp": 0.57,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 27.07,
+      "plan_time_s": 16.03,
+      "phase": "closed-loop grasp iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.175
+      ],
+      "grasp": 0.821,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 27.3,
+      "plan_time_s": 16.17,
+      "phase": "lift iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.176
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 27.53,
+      "plan_time_s": 16.31,
+      "phase": "lift iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.203
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 27.77,
+      "plan_time_s": 16.45,
+      "phase": "lift iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.253
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 28.0,
+      "plan_time_s": 16.58,
+      "phase": "lift iv_connector",
+      "palm_target": [
+        -0.12,
+        -0.31,
+        0.299
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 28.23,
+      "plan_time_s": 16.72,
+      "phase": "transport iv_connector",
+      "palm_target": [
+        -0.119,
+        -0.309,
+        0.315
+      ],
+      "grasp": 0.92,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 28.47,
+      "plan_time_s": 16.86,
+      "phase": "transport iv_connector",
+      "palm_target": [
+        -0.062,
+        -0.246,
+        0.304
+      ],
+      "grasp": 0.916,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 28.7,
+      "plan_time_s": 17.0,
+      "phase": "transport iv_connector",
+      "palm_target": [
+        0.053,
+        -0.118,
+        0.283
+      ],
+      "grasp": 0.907,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 28.93,
+      "plan_time_s": 17.14,
+      "phase": "transport iv_connector",
+      "palm_target": [
+        0.193,
+        0.038,
+        0.258
+      ],
+      "grasp": 0.897,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 29.17,
+      "plan_time_s": 17.28,
+      "phase": "transport iv_connector",
+      "palm_target": [
+        0.324,
+        0.183,
+        0.234
+      ],
+      "grasp": 0.888,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 29.4,
+      "plan_time_s": 17.41,
+      "phase": "transport iv_connector",
+      "palm_target": [
+        0.412,
+        0.28,
+        0.218
+      ],
+      "grasp": 0.881,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 29.63,
+      "plan_time_s": 17.55,
+      "phase": "place iv_connector",
+      "palm_target": [
+        0.43,
+        0.3,
+        0.213
+      ],
+      "grasp": 0.867,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 29.87,
+      "plan_time_s": 17.69,
+      "phase": "place iv_connector",
+      "palm_target": [
+        0.43,
+        0.3,
+        0.198
+      ],
+      "grasp": 0.741,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 30.1,
+      "plan_time_s": 17.83,
+      "phase": "place iv_connector",
+      "palm_target": [
+        0.43,
+        0.3,
+        0.178
+      ],
+      "grasp": 0.585,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 30.33,
+      "plan_time_s": 17.97,
+      "phase": "release iv_connector",
+      "palm_target": [
+        0.43,
+        0.3,
+        0.17
+      ],
+      "grasp": 0.517,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 30.57,
+      "plan_time_s": 18.1,
+      "phase": "release iv_connector",
+      "palm_target": [
+        0.43,
+        0.3,
+        0.185
+      ],
+      "grasp": 0.347,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 7.6641
+      }
+    },
+    {
+      "video_time_s": 30.8,
+      "plan_time_s": 18.24,
+      "phase": "release iv_connector",
+      "palm_target": [
+        0.43,
+        0.3,
+        0.207
+      ],
+      "grasp": 0.092,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 31.03,
+      "plan_time_s": 18.38,
+      "phase": "approach radio_beacon",
+      "palm_target": [
+        0.431,
+        0.292,
+        0.216
+      ],
+      "grasp": 0.001,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 31.27,
+      "plan_time_s": 18.52,
+      "phase": "approach radio_beacon",
+      "palm_target": [
+        0.446,
+        0.122,
+        0.227
+      ],
+      "grasp": 0.016,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 31.5,
+      "plan_time_s": 18.66,
+      "phase": "approach radio_beacon",
+      "palm_target": [
+        0.468,
+        -0.127,
+        0.244
+      ],
+      "grasp": 0.038,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 31.73,
+      "plan_time_s": 18.8,
+      "phase": "approach radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.253
+      ],
+      "grasp": 0.05,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 31.97,
+      "plan_time_s": 18.93,
+      "phase": "tactile pre-shape radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.236
+      ],
+      "grasp": 0.112,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 32.2,
+      "plan_time_s": 19.07,
+      "phase": "tactile pre-shape radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.201
+      ],
+      "grasp": 0.24,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 32.43,
+      "plan_time_s": 19.21,
+      "phase": "tactile pre-shape radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.175
+      ],
+      "grasp": 0.334,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 32.67,
+      "plan_time_s": 19.35,
+      "phase": "closed-loop grasp radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.173
+      ],
+      "grasp": 0.407,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 32.9,
+      "plan_time_s": 19.49,
+      "phase": "closed-loop grasp radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.173
+      ],
+      "grasp": 0.631,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 33.13,
+      "plan_time_s": 19.63,
+      "phase": "closed-loop grasp radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.173
+      ],
+      "grasp": 0.84,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 33.37,
+      "plan_time_s": 19.76,
+      "phase": "lift radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.178
+      ],
+      "grasp": 0.88,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 33.6,
+      "plan_time_s": 19.9,
+      "phase": "lift radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.216
+      ],
+      "grasp": 0.88,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 33.83,
+      "plan_time_s": 20.04,
+      "phase": "lift radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.267
+      ],
+      "grasp": 0.88,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 34.07,
+      "plan_time_s": 20.18,
+      "phase": "lift radio_beacon",
+      "palm_target": [
+        0.48,
+        -0.26,
+        0.306
+      ],
+      "grasp": 0.88,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 34.3,
+      "plan_time_s": 20.32,
+      "phase": "transport radio_beacon",
+      "palm_target": [
+        0.472,
+        -0.248,
+        0.311
+      ],
+      "grasp": 0.879,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 34.53,
+      "plan_time_s": 20.45,
+      "phase": "transport radio_beacon",
+      "palm_target": [
+        0.413,
+        -0.163,
+        0.295
+      ],
+      "grasp": 0.874,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 34.77,
+      "plan_time_s": 20.59,
+      "phase": "transport radio_beacon",
+      "palm_target": [
+        0.319,
+        -0.024,
+        0.271
+      ],
+      "grasp": 0.864,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 35.0,
+      "plan_time_s": 20.73,
+      "phase": "transport radio_beacon",
+      "palm_target": [
+        0.214,
+        0.13,
+        0.243
+      ],
+      "grasp": 0.854,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 35.23,
+      "plan_time_s": 20.87,
+      "phase": "transport radio_beacon",
+      "palm_target": [
+        0.123,
+        0.262,
+        0.219
+      ],
+      "grasp": 0.845,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 35.47,
+      "plan_time_s": 21.01,
+      "phase": "transport radio_beacon",
+      "palm_target": [
+        0.073,
+        0.335,
+        0.206
+      ],
+      "grasp": 0.84,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 35.7,
+      "plan_time_s": 21.15,
+      "phase": "place radio_beacon",
+      "palm_target": [
+        0.07,
+        0.34,
+        0.2
+      ],
+      "grasp": 0.803,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 35.93,
+      "plan_time_s": 21.28,
+      "phase": "place radio_beacon",
+      "palm_target": [
+        0.07,
+        0.34,
+        0.181
+      ],
+      "grasp": 0.671,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 36.17,
+      "plan_time_s": 21.42,
+      "phase": "place radio_beacon",
+      "palm_target": [
+        0.07,
+        0.34,
+        0.164
+      ],
+      "grasp": 0.546,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 36.4,
+      "plan_time_s": 21.56,
+      "phase": "release radio_beacon",
+      "palm_target": [
+        0.07,
+        0.34,
+        0.163
+      ],
+      "grasp": 0.488,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 18.4174,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 36.63,
+      "plan_time_s": 21.7,
+      "phase": "release radio_beacon",
+      "palm_target": [
+        0.07,
+        0.34,
+        0.182
+      ],
+      "grasp": 0.263,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 22.5302,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 36.87,
+      "plan_time_s": 21.84,
+      "phase": "release radio_beacon",
+      "palm_target": [
+        0.07,
+        0.34,
+        0.202
+      ],
+      "grasp": 0.035,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 37.1,
+      "plan_time_s": 21.97,
+      "phase": "approach data_chip",
+      "palm_target": [
+        0.038,
+        0.311,
+        0.208
+      ],
+      "grasp": 0.004,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 37.33,
+      "plan_time_s": 22.11,
+      "phase": "approach data_chip",
+      "palm_target": [
+        -0.128,
+        0.156,
+        0.223
+      ],
+      "grasp": 0.023,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 37.57,
+      "plan_time_s": 22.25,
+      "phase": "approach data_chip",
+      "palm_target": [
+        -0.307,
+        -0.01,
+        0.24
+      ],
+      "grasp": 0.044,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 37.8,
+      "plan_time_s": 22.39,
+      "phase": "tactile pre-shape data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.243
+      ],
+      "grasp": 0.056,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 38.03,
+      "plan_time_s": 22.53,
+      "phase": "tactile pre-shape data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.217
+      ],
+      "grasp": 0.15,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 38.27,
+      "plan_time_s": 22.67,
+      "phase": "tactile pre-shape data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.182
+      ],
+      "grasp": 0.278,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 38.5,
+      "plan_time_s": 22.8,
+      "phase": "closed-loop grasp data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.165
+      ],
+      "grasp": 0.34,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 16.3543,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 38.73,
+      "plan_time_s": 22.94,
+      "phase": "closed-loop grasp data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.165
+      ],
+      "grasp": 0.43,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 10.456,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 38.97,
+      "plan_time_s": 23.08,
+      "phase": "closed-loop grasp data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.165
+      ],
+      "grasp": 0.599,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 39.2,
+      "plan_time_s": 23.22,
+      "phase": "closed-loop grasp data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.165
+      ],
+      "grasp": 0.715,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 39.43,
+      "plan_time_s": 23.36,
+      "phase": "lift data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.179
+      ],
+      "grasp": 0.72,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 39.67,
+      "plan_time_s": 23.49,
+      "phase": "lift data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.224
+      ],
+      "grasp": 0.72,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 39.9,
+      "plan_time_s": 23.63,
+      "phase": "lift data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.274
+      ],
+      "grasp": 0.72,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 40.13,
+      "plan_time_s": 23.77,
+      "phase": "lift data_chip",
+      "palm_target": [
+        -0.36,
+        -0.06,
+        0.304
+      ],
+      "grasp": 0.72,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 40.37,
+      "plan_time_s": 23.91,
+      "phase": "transport data_chip",
+      "palm_target": [
+        -0.363,
+        -0.042,
+        0.299
+      ],
+      "grasp": 0.721,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 40.6,
+      "plan_time_s": 24.05,
+      "phase": "transport data_chip",
+      "palm_target": [
+        -0.374,
+        0.022,
+        0.279
+      ],
+      "grasp": 0.725,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 40.83,
+      "plan_time_s": 24.19,
+      "phase": "transport data_chip",
+      "palm_target": [
+        -0.388,
+        0.11,
+        0.251
+      ],
+      "grasp": 0.729,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 41.07,
+      "plan_time_s": 24.32,
+      "phase": "transport data_chip",
+      "palm_target": [
+        -0.404,
+        0.201,
+        0.222
+      ],
+      "grasp": 0.735,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 41.3,
+      "plan_time_s": 24.46,
+      "phase": "transport data_chip",
+      "palm_target": [
+        -0.415,
+        0.272,
+        0.199
+      ],
+      "grasp": 0.738,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 41.53,
+      "plan_time_s": 24.6,
+      "phase": "place data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.19
+      ],
+      "grasp": 0.74,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 41.77,
+      "plan_time_s": 24.74,
+      "phase": "place data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.18
+      ],
+      "grasp": 0.69,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 42.0,
+      "plan_time_s": 24.88,
+      "phase": "place data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.16
+      ],
+      "grasp": 0.593,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 42.23,
+      "plan_time_s": 25.02,
+      "phase": "place data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.146
+      ],
+      "grasp": 0.524,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 42.47,
+      "plan_time_s": 25.15,
+      "phase": "release data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.152
+      ],
+      "grasp": 0.434,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 17.2178,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 42.7,
+      "plan_time_s": 25.29,
+      "phase": "release data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.174
+      ],
+      "grasp": 0.18,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 15.668,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 42.93,
+      "plan_time_s": 25.43,
+      "phase": "release data_chip",
+      "palm_target": [
+        -0.42,
+        0.3,
+        0.19
+      ],
+      "grasp": 0.004,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 43.17,
+      "plan_time_s": 25.57,
+      "phase": "approach pressure_syringe",
+      "palm_target": [
+        -0.349,
+        0.242,
+        0.203
+      ],
+      "grasp": 0.009,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 43.4,
+      "plan_time_s": 25.71,
+      "phase": "approach pressure_syringe",
+      "palm_target": [
+        -0.167,
+        0.095,
+        0.235
+      ],
+      "grasp": 0.03,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 43.63,
+      "plan_time_s": 25.84,
+      "phase": "approach pressure_syringe",
+      "palm_target": [
+        -0.018,
+        -0.026,
+        0.262
+      ],
+      "grasp": 0.048,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 43.87,
+      "plan_time_s": 25.98,
+      "phase": "tactile pre-shape pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.258
+      ],
+      "grasp": 0.076,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 44.1,
+      "plan_time_s": 26.12,
+      "phase": "tactile pre-shape pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.226
+      ],
+      "grasp": 0.191,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 44.33,
+      "plan_time_s": 26.26,
+      "phase": "tactile pre-shape pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.193
+      ],
+      "grasp": 0.309,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 44.57,
+      "plan_time_s": 26.4,
+      "phase": "closed-loop grasp pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.185
+      ],
+      "grasp": 0.358,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 44.8,
+      "plan_time_s": 26.54,
+      "phase": "closed-loop grasp pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.185
+      ],
+      "grasp": 0.562,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 45.03,
+      "plan_time_s": 26.67,
+      "phase": "closed-loop grasp pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.185
+      ],
+      "grasp": 0.825,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 45.27,
+      "plan_time_s": 26.81,
+      "phase": "lift pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.185
+      ],
+      "grasp": 0.94,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 45.5,
+      "plan_time_s": 26.95,
+      "phase": "lift pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.211
+      ],
+      "grasp": 0.94,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 45.73,
+      "plan_time_s": 27.09,
+      "phase": "lift pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.26
+      ],
+      "grasp": 0.94,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 45.97,
+      "plan_time_s": 27.23,
+      "phase": "lift pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.307
+      ],
+      "grasp": 0.94,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 46.2,
+      "plan_time_s": 27.36,
+      "phase": "transport pressure_syringe",
+      "palm_target": [
+        0.0,
+        -0.04,
+        0.325
+      ],
+      "grasp": 0.94,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 46.43,
+      "plan_time_s": 27.5,
+      "phase": "transport pressure_syringe",
+      "palm_target": [
+        0.048,
+        -0.004,
+        0.314
+      ],
+      "grasp": 0.936,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 46.67,
+      "plan_time_s": 27.64,
+      "phase": "transport pressure_syringe",
+      "palm_target": [
+        0.15,
+        0.074,
+        0.292
+      ],
+      "grasp": 0.928,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 46.9,
+      "plan_time_s": 27.78,
+      "phase": "transport pressure_syringe",
+      "palm_target": [
+        0.277,
+        0.171,
+        0.264
+      ],
+      "grasp": 0.918,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 47.13,
+      "plan_time_s": 27.92,
+      "phase": "transport pressure_syringe",
+      "palm_target": [
+        0.398,
+        0.262,
+        0.237
+      ],
+      "grasp": 0.908,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 47.37,
+      "plan_time_s": 28.06,
+      "phase": "transport pressure_syringe",
+      "palm_target": [
+        0.481,
+        0.325,
+        0.219
+      ],
+      "grasp": 0.902,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 47.6,
+      "plan_time_s": 28.19,
+      "phase": "place pressure_syringe",
+      "palm_target": [
+        0.5,
+        0.34,
+        0.214
+      ],
+      "grasp": 0.89,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 47.83,
+      "plan_time_s": 28.33,
+      "phase": "place pressure_syringe",
+      "palm_target": [
+        0.5,
+        0.34,
+        0.199
+      ],
+      "grasp": 0.764,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 48.07,
+      "plan_time_s": 28.47,
+      "phase": "place pressure_syringe",
+      "palm_target": [
+        0.5,
+        0.34,
+        0.179
+      ],
+      "grasp": 0.597,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 48.3,
+      "plan_time_s": 28.61,
+      "phase": "release pressure_syringe",
+      "palm_target": [
+        0.5,
+        0.34,
+        0.17
+      ],
+      "grasp": 0.519,
+      "sensor_norms": {
+        "thumb_touch_force": 42.2174,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 48.53,
+      "plan_time_s": 28.75,
+      "phase": "release pressure_syringe",
+      "palm_target": [
+        0.5,
+        0.34,
+        0.184
+      ],
+      "grasp": 0.362,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 48.77,
+      "plan_time_s": 28.88,
+      "phase": "release pressure_syringe",
+      "palm_target": [
+        0.5,
+        0.34,
+        0.206
+      ],
+      "grasp": 0.104,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 49.0,
+      "plan_time_s": 29.02,
+      "phase": "approach hazmat_cap",
+      "palm_target": [
+        0.499,
+        0.337,
+        0.215
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 49.23,
+      "plan_time_s": 29.16,
+      "phase": "approach hazmat_cap",
+      "palm_target": [
+        0.459,
+        0.226,
+        0.224
+      ],
+      "grasp": 0.015,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 49.47,
+      "plan_time_s": 29.3,
+      "phase": "approach hazmat_cap",
+      "palm_target": [
+        0.397,
+        0.052,
+        0.239
+      ],
+      "grasp": 0.037,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 49.7,
+      "plan_time_s": 29.44,
+      "phase": "approach hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.049,
+        0.247
+      ],
+      "grasp": 0.05,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 49.93,
+      "plan_time_s": 29.58,
+      "phase": "tactile pre-shape hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.232
+      ],
+      "grasp": 0.105,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 50.17,
+      "plan_time_s": 29.71,
+      "phase": "tactile pre-shape hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.197
+      ],
+      "grasp": 0.232,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 50.4,
+      "plan_time_s": 29.85,
+      "phase": "tactile pre-shape hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.17
+      ],
+      "grasp": 0.331,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 50.63,
+      "plan_time_s": 29.99,
+      "phase": "closed-loop grasp hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.167
+      ],
+      "grasp": 0.39,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 7.548,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 50.87,
+      "plan_time_s": 30.13,
+      "phase": "closed-loop grasp hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.167
+      ],
+      "grasp": 0.586,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 51.1,
+      "plan_time_s": 30.27,
+      "phase": "closed-loop grasp hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.167
+      ],
+      "grasp": 0.777,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 51.33,
+      "plan_time_s": 30.41,
+      "phase": "lift hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.171
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 51.57,
+      "plan_time_s": 30.54,
+      "phase": "lift hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.207
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 51.8,
+      "plan_time_s": 30.68,
+      "phase": "lift hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.258
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 52.03,
+      "plan_time_s": 30.82,
+      "phase": "lift hazmat_cap",
+      "palm_target": [
+        0.36,
+        -0.05,
+        0.299
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 52.27,
+      "plan_time_s": 30.96,
+      "phase": "transport hazmat_cap",
+      "palm_target": [
+        0.355,
+        -0.043,
+        0.305
+      ],
+      "grasp": 0.819,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 52.5,
+      "plan_time_s": 31.1,
+      "phase": "transport hazmat_cap",
+      "palm_target": [
+        0.306,
+        0.016,
+        0.29
+      ],
+      "grasp": 0.814,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 52.73,
+      "plan_time_s": 31.23,
+      "phase": "transport hazmat_cap",
+      "palm_target": [
+        0.224,
+        0.116,
+        0.265
+      ],
+      "grasp": 0.805,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 52.97,
+      "plan_time_s": 31.37,
+      "phase": "transport hazmat_cap",
+      "palm_target": [
+        0.132,
+        0.229,
+        0.236
+      ],
+      "grasp": 0.795,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 53.2,
+      "plan_time_s": 31.51,
+      "phase": "transport hazmat_cap",
+      "palm_target": [
+        0.051,
+        0.328,
+        0.211
+      ],
+      "grasp": 0.786,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 53.43,
+      "plan_time_s": 31.65,
+      "phase": "transport hazmat_cap",
+      "palm_target": [
+        0.004,
+        0.385,
+        0.196
+      ],
+      "grasp": 0.78,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 53.67,
+      "plan_time_s": 31.79,
+      "phase": "place hazmat_cap",
+      "palm_target": [
+        0.0,
+        0.39,
+        0.191
+      ],
+      "grasp": 0.755,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 53.9,
+      "plan_time_s": 31.93,
+      "phase": "place hazmat_cap",
+      "palm_target": [
+        0.0,
+        0.39,
+        0.172
+      ],
+      "grasp": 0.65,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 54.13,
+      "plan_time_s": 32.06,
+      "phase": "place hazmat_cap",
+      "palm_target": [
+        0.0,
+        0.39,
+        0.154
+      ],
+      "grasp": 0.545,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 54.37,
+      "plan_time_s": 32.2,
+      "phase": "release hazmat_cap",
+      "palm_target": [
+        0.0,
+        0.39,
+        0.152
+      ],
+      "grasp": 0.496,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 54.6,
+      "plan_time_s": 32.34,
+      "phase": "release hazmat_cap",
+      "palm_target": [
+        0.0,
+        0.39,
+        0.171
+      ],
+      "grasp": 0.279,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 16.9612,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 54.83,
+      "plan_time_s": 32.48,
+      "phase": "release hazmat_cap",
+      "palm_target": [
+        0.0,
+        0.39,
+        0.191
+      ],
+      "grasp": 0.044,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 55.07,
+      "plan_time_s": 32.62,
+      "phase": "approach seal_puck",
+      "palm_target": [
+        0.009,
+        0.373,
+        0.198
+      ],
+      "grasp": 0.003,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 55.3,
+      "plan_time_s": 32.75,
+      "phase": "approach seal_puck",
+      "palm_target": [
+        0.069,
+        0.265,
+        0.217
+      ],
+      "grasp": 0.022,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 55.53,
+      "plan_time_s": 32.89,
+      "phase": "approach seal_puck",
+      "palm_target": [
+        0.137,
+        0.142,
+        0.24
+      ],
+      "grasp": 0.043,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 55.77,
+      "plan_time_s": 33.03,
+      "phase": "tactile pre-shape seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.246
+      ],
+      "grasp": 0.054,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 56.0,
+      "plan_time_s": 33.17,
+      "phase": "tactile pre-shape seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.222
+      ],
+      "grasp": 0.142,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 56.23,
+      "plan_time_s": 33.31,
+      "phase": "tactile pre-shape seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.186
+      ],
+      "grasp": 0.271,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 56.47,
+      "plan_time_s": 33.45,
+      "phase": "tactile pre-shape seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.167
+      ],
+      "grasp": 0.34,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 56.7,
+      "plan_time_s": 33.58,
+      "phase": "closed-loop grasp seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.167
+      ],
+      "grasp": 0.442,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 56.93,
+      "plan_time_s": 33.72,
+      "phase": "closed-loop grasp seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.167
+      ],
+      "grasp": 0.654,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 57.17,
+      "plan_time_s": 33.86,
+      "phase": "closed-loop grasp seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.167
+      ],
+      "grasp": 0.809,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 57.4,
+      "plan_time_s": 34.0,
+      "phase": "lift seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.179
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 57.63,
+      "plan_time_s": 34.14,
+      "phase": "lift seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.222
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 57.87,
+      "plan_time_s": 34.27,
+      "phase": "lift seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.273
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 58.1,
+      "plan_time_s": 34.41,
+      "phase": "lift seal_puck",
+      "palm_target": [
+        0.16,
+        0.1,
+        0.305
+      ],
+      "grasp": 0.82,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 58.33,
+      "plan_time_s": 34.55,
+      "phase": "transport seal_puck",
+      "palm_target": [
+        0.138,
+        0.111,
+        0.302
+      ],
+      "grasp": 0.818,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 58.57,
+      "plan_time_s": 34.69,
+      "phase": "transport seal_puck",
+      "palm_target": [
+        0.052,
+        0.152,
+        0.282
+      ],
+      "grasp": 0.811,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 58.8,
+      "plan_time_s": 34.83,
+      "phase": "transport seal_puck",
+      "palm_target": [
+        -0.069,
+        0.21,
+        0.253
+      ],
+      "grasp": 0.802,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 59.03,
+      "plan_time_s": 34.97,
+      "phase": "transport seal_puck",
+      "palm_target": [
+        -0.196,
+        0.271,
+        0.224
+      ],
+      "grasp": 0.792,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 59.27,
+      "plan_time_s": 35.1,
+      "phase": "transport seal_puck",
+      "palm_target": [
+        -0.296,
+        0.319,
+        0.2
+      ],
+      "grasp": 0.784,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 59.5,
+      "plan_time_s": 35.24,
+      "phase": "transport seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.19
+      ],
+      "grasp": 0.78,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 59.73,
+      "plan_time_s": 35.38,
+      "phase": "place seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.181
+      ],
+      "grasp": 0.727,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 59.97,
+      "plan_time_s": 35.52,
+      "phase": "place seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.161
+      ],
+      "grasp": 0.613,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 60.2,
+      "plan_time_s": 35.66,
+      "phase": "place seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.146
+      ],
+      "grasp": 0.527,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 60.43,
+      "plan_time_s": 35.8,
+      "phase": "release seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.151
+      ],
+      "grasp": 0.446,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 60.67,
+      "plan_time_s": 35.93,
+      "phase": "release seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.173
+      ],
+      "grasp": 0.196,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 16.6424,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 60.9,
+      "plan_time_s": 36.07,
+      "phase": "release seal_puck",
+      "palm_target": [
+        -0.34,
+        0.34,
+        0.189
+      ],
+      "grasp": 0.008,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 12.9911,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 61.13,
+      "plan_time_s": 36.21,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.338,
+        0.339,
+        0.191
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 61.37,
+      "plan_time_s": 36.35,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.33,
+        0.333,
+        0.194
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 61.6,
+      "plan_time_s": 36.49,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.316,
+        0.323,
+        0.2
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 61.83,
+      "plan_time_s": 36.62,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.298,
+        0.311,
+        0.208
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 62.07,
+      "plan_time_s": 36.76,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.277,
+        0.295,
+        0.218
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 62.3,
+      "plan_time_s": 36.9,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.252,
+        0.278,
+        0.229
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 62.53,
+      "plan_time_s": 37.04,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.225,
+        0.259,
+        0.241
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 62.77,
+      "plan_time_s": 37.18,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.196,
+        0.238,
+        0.254
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 63.0,
+      "plan_time_s": 37.32,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.167,
+        0.218,
+        0.266
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 63.23,
+      "plan_time_s": 37.45,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.138,
+        0.197,
+        0.279
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 63.47,
+      "plan_time_s": 37.59,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.109,
+        0.177,
+        0.292
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 63.7,
+      "plan_time_s": 37.73,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.083,
+        0.158,
+        0.304
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 63.93,
+      "plan_time_s": 37.87,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.058,
+        0.141,
+        0.314
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 64.17,
+      "plan_time_s": 38.01,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.037,
+        0.126,
+        0.324
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 64.4,
+      "plan_time_s": 38.14,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.02,
+        0.114,
+        0.331
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 64.63,
+      "plan_time_s": 38.28,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.008,
+        0.106,
+        0.337
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    },
+    {
+      "video_time_s": 64.87,
+      "plan_time_s": 38.42,
+      "phase": "final inspection",
+      "palm_target": [
+        -0.001,
+        0.101,
+        0.34
+      ],
+      "grasp": 0.0,
+      "sensor_norms": {
+        "thumb_touch_force": 0.0,
+        "index_touch_force": 0.0,
+        "middle_touch_force": 0.0,
+        "ring_touch_force": 0.0,
+        "little_touch_force": 0.0
+      }
+    }
+  ]
+}
