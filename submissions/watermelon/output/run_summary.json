@@ -1,0 +1,155 @@
+{
+  "submission": "FF Master \u00d7 PrecisionCutBench",
+  "timestamp_utc": "2026-06-27T23:02:02Z",
+  "n_episodes": 8,
+  "success_rate": 1.0,
+  "n_success": 8,
+  "avg_cut_time_s": 2.1153,
+  "std_cut_time_s": 0.0179,
+  "avg_posture_rms_rad": 0.08073,
+  "wm_seed": 42,
+  "wm_offsets_cm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -1.0,
+      2.1
+    ],
+    [
+      -2.5,
+      0.8
+    ],
+    [
+      -0.6,
+      1.4
+    ],
+    [
+      -1.4,
+      1.2
+    ],
+    [
+      -4.1,
+      2.4
+    ],
+    [
+      -0.1,
+      1.8
+    ],
+    [
+      -1.1,
+      2.1
+    ]
+  ],
+  "render": {
+    "video_path": "robot_demo.mp4",
+    "fps": 30,
+    "width": 960,
+    "height": 540
+  },
+  "sensor_types": [
+    "touch",
+    "velocimeter",
+    "accelerometer",
+    "gyro",
+    "framequat",
+    "framelinvel",
+    "framepos"
+  ],
+  "n_sensors": 10,
+  "n_control_phases": 18,
+  "material_k_per_episode_Npm": [
+    10327.6,
+    12000.0,
+    12000.0,
+    12000.0,
+    12000.0,
+    12000.0,
+    12000.0,
+    12000.0
+  ],
+  "material_k_final_Npm": 12000.0,
+  "episodes": [
+    {
+      "ep": 1,
+      "success": "YES",
+      "cut_time_s": "2.116",
+      "min_blade_mm": "82.7",
+      "max_force_N": "178.2",
+      "posture_rms_rad": "0.0803",
+      "cut_quality_pct": "22.9",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 2,
+      "success": "YES",
+      "cut_time_s": "2.104",
+      "min_blade_mm": "67.5",
+      "max_force_N": "190.4",
+      "posture_rms_rad": "0.0806",
+      "cut_quality_pct": "23.6",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 3,
+      "success": "YES",
+      "cut_time_s": "2.120",
+      "min_blade_mm": "61.9",
+      "max_force_N": "199.3",
+      "posture_rms_rad": "0.0809",
+      "cut_quality_pct": "23.5",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 4,
+      "success": "YES",
+      "cut_time_s": "2.106",
+      "min_blade_mm": "72.7",
+      "max_force_N": "185.2",
+      "posture_rms_rad": "0.0806",
+      "cut_quality_pct": "23.5",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 5,
+      "success": "YES",
+      "cut_time_s": "2.110",
+      "min_blade_mm": "67.6",
+      "max_force_N": "191.1",
+      "posture_rms_rad": "0.0807",
+      "cut_quality_pct": "23.5",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 6,
+      "success": "YES",
+      "cut_time_s": "2.160",
+      "min_blade_mm": "47.4",
+      "max_force_N": "245.3",
+      "posture_rms_rad": "0.0815",
+      "cut_quality_pct": "23.7",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 7,
+      "success": "YES",
+      "cut_time_s": "2.104",
+      "min_blade_mm": "75.0",
+      "max_force_N": "182.5",
+      "posture_rms_rad": "0.0806",
+      "cut_quality_pct": "23.5",
+      "failure": "\u2014"
+    },
+    {
+      "ep": 8,
+      "success": "YES",
+      "cut_time_s": "2.102",
+      "min_blade_mm": "66.5",
+      "max_force_N": "189.1",
+      "posture_rms_rad": "0.0806",
+      "cut_quality_pct": "23.6",
+      "failure": "\u2014"
+    }
+  ]
+}
