@@ -64,7 +64,9 @@ def scan_source_health() -> dict:
 
 
 def build_rubric_rows(summary: dict, readiness: dict) -> list[dict]:
-    runability_pass = bool(readiness.get("submission_readiness_pass")) or (
+    runability_pass = bool(summary.get("submission_readiness_pass")) or bool(
+        readiness.get("submission_readiness_pass")
+    ) or (
         str(summary.get("runability_status", "")).lower() == "pass"
         and bool(summary.get("rules_alignment_pass"))
         and bool(summary.get("demo_video_duration_rule_pass"))

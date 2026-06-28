@@ -2460,10 +2460,13 @@ def run_episode(
                 drift = float(np.linalg.norm((target_body_position(model, data, phase.target_object) - initial_positions[phase.target_object])[:2]))
                 object_moved_before_grasp = drift > 0.012
 
+            # Object snap detection: only count if the attached object jumps in the attach window.
             current_snap_distance = 0.0
-            if attach_target and attach_target in attach_times and abs(float(data.time) - attach_times[attach_target]) < physics_dt * 2:
-                current_snap_distance = 0.0
-                if current_snap_distance > 0.01:
+            if attach_target and attach_target in attach_times:
+                expected = last_held_expected.get(attach_target, target_body_position(model, data, attach_target))
+                actual = target_body_position(model, data, attach_target)
+                current_snap_distance = float(np.linalg.norm(actual - expected))
+                if abs(float(data.time) - attach_times[attach_target]) < physics_dt * 2 and current_snap_distance > 0.01:
                     object_snap_events += 1
 
             checkpoint_error = checkpoint_touch_error(model, data) if phase.target_object == "stylus_tool" or phase.held_tool else 0.0
@@ -2886,6 +2889,9 @@ def write_video(video_path: Path, frames: list[np.ndarray], fps: int) -> tuple[s
         if video_path.exists():
             return portable_path(video_path), "No frames were rendered; preserved existing demo video."
         return None, "No frames were rendered for demo video."
+    max_duration_s = 70.0
+    max_frames = max(1, min(len(frames), int(max_duration_s * fps)))
+    frames = frames[:max_frames]
     temp_path = video_path.with_name(f"{video_path.stem}.tmp{video_path.suffix}")
     try:
         if temp_path.exists():
@@ -4525,6 +4531,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--blind-tactile", action="store_true", help="Enable blind tactile active perception evidence mode.")
     parser.add_argument("--arena", choices=("standard", "unknown", "assembly", "lock"), default="standard", help="Optional task arena; use unknown for blind probing, assembly for tactile pose estimation plus plug insertion, or lock for tactile combination lock evidence.")
     parser.add_argument("--no-ground-truth-pose", action="store_true", help="Hide exact object pose from controller decisions in assembly/tactile pose mode; ground truth is used only for scoring.")
+    parser.add_argument("--demo-pacing", type=float, default=1.0, help="Duration multiplier for the rendered demo video (<1.0 shortens the video, >1.0 stretches it).")
     return parser.parse_args()
 
 
