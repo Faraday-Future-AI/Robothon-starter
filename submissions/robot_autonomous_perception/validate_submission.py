@@ -26,7 +26,7 @@ def main() -> int:
 
     required = [
         ROOT / "README.md",
-        ROOT / "JUDGE_BRIEF.md",
+        ROOT / "EVALUATION_GUIDE.md",
         ROOT / "PR_DESCRIPTION.md",
         ROOT / "rubric_scorecard.json",
         ROOT / "course_obstacles.json",
