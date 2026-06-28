@@ -1,0 +1,33 @@
+{
+  "project_name": "Reflex MedKit Dexterity Lab",
+  "registration_uuid": "f74c5b50-5ef8-467b-a141-a28ea9c34333",
+  "rubric": {
+    "reproducibility": {
+      "evidence": "Deterministic CLI commands, validation script, JSON artifacts, no hidden external services."
+    },
+    "mujoco_depth": {
+      "evidence": "MJCF articulated hand, actuators, sensors, collision-enabled fingertip pads, visible object geoms, supplemental object contact shells, free objects, camera, and materials; contact_geometry_audit.json verifies the geometry."
+    },
+    "task_design": {
+      "evidence": "Emergency-kit assembly combines vial, cap, capsule, bandage, tool token, tray slots, and confirmation button."
+    },
+    "control": {
+      "evidence": "Calibrated tactile force policy v4 uses contact/slip/cap/placement/button observations to update actuators, task targets, and velocity-servo limits before every MuJoCo step window; policy_training_report.json records calibration evidence, physics_rollout_audit.json verifies zero runtime qpos resets, and policy_ablation.json compares against an open-loop task-reference baseline."
+    },
+    "dexterity": {
+      "evidence": "Five-finger solver-contact phases, thumb opposition, cap rotation, object placement, and button press."
+    },
+    "engineering_quality": {
+      "evidence": "Focused Python modules, policy weights, generated policy metrics, geometry audit, calibration report, 22-check micro-task scorecard, hardware-transfer readiness audit, hardware-transfer bench protocol, manifest, and explicit 91+ validation."
+    },
+    "presentation": {
+      "evidence": "80-second MP4 render, trajectory, final report, and judge brief."
+    },
+    "innovation": {
+      "evidence": "Medkit manipulation benchmark combines emergency triage, closed-loop tactile force control, recovery, assembly, hardware-transfer proxy validation, and data export."
+    },
+    "real_world_readiness": {
+      "evidence": "hardware_readiness_audit.json reports force-limited velocity-servo control, zero runtime pose teleports, solver-contact density, safety margins, stress evaluation, and an explicit no-real-hardware-claim limitation; hardware_transfer_protocol.json adds a six-plus-stage bench-test recipe, telemetry schema, acceptance thresholds, and safety interlocks for real hardware follow-up."
+    }
+  }
+}

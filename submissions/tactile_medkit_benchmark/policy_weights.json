@@ -1,0 +1,26 @@
+{
+  "policy_name": "calibrated_tactile_force_policy_v4",
+  "source": "deterministic residual force gains selected from randomized medkit calibration sweeps",
+  "observation_keys": [
+    "phase_index",
+    "progress",
+    "active_fingers",
+    "contact_deficit",
+    "solver_contact_pairs",
+    "cap_error_deg",
+    "slip_error_mm",
+    "placement_error_mm",
+    "button_error_mm"
+  ],
+  "gains": {
+    "contact_closedness": 0.105,
+    "slip_closedness": 0.065,
+    "cap_thumb_bias": 0.12,
+    "contact_thumb_bias": 0.06,
+    "slip_y_recenter_m": 0.0008,
+    "contact_lift_m": 0.0012,
+    "cap_rotation_deg": 45.0,
+    "placement_gain": 0.09,
+    "button_depth_m": 0.0035
+  }
+}

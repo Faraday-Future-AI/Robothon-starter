@@ -1,0 +1,23 @@
+Reflex MedKit Dexterity Lab
+UUID: f74c5b50-5ef8-467b-a141-a28ea9c34333
+Seed: 4
+Success: True
+Cap rotation: 231.445 deg
+Peak slip: 0.262 mm
+Placement error: 1.22 mm
+Dexterity score: 100.0/100
+Control mode: calibrated_tactile_force_policy_mj_step
+Policy: calibrated_tactile_force_policy_v4
+Policy updates: 233/240
+Max policy residual norm: 0.320289
+Physics steps: 960
+Measured contact phases: 5
+Solver contact phases: 4
+Solver contact pairs: 186
+Visible object collision geoms: 7
+Runtime qpos resets: 0
+Micro task checks: 22/22
+Hardware-transfer readiness score: 97.7/100
+Hardware-transfer protocol stages: 7
+Training report: calibrated_tactile_force_policy_v4
+Video: {'rendered': False, 'reason': 'render disabled'}

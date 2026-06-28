@@ -1,0 +1,72 @@
+{
+  "ablation_validation": {
+    "dexterity_score_delta": 40.0,
+    "slip_reduction_mm": 5.129,
+    "solver_contact_pair_delta": -115
+  },
+  "calibration_candidates": [
+    {
+      "contact_closedness": 0.068,
+      "profile": "contact-heavy",
+      "result": "stable grasp but lower cap rotation margin",
+      "slip_y_recenter_m": 0.0016
+    },
+    {
+      "contact_closedness": 0.048,
+      "profile": "slip-heavy",
+      "result": "excellent recovery with more slot-placement oscillation",
+      "slip_y_recenter_m": 0.0028
+    },
+    {
+      "contact_closedness": 0.105,
+      "profile": "selected-balanced-v4",
+      "result": "best combined score, contact coverage, and ablation delta",
+      "slip_y_recenter_m": 0.0008
+    }
+  ],
+  "description": "Deterministic force-policy gain calibration evidence for the replayable tactile controller.",
+  "held_out_validation": {
+    "dexterity_score": 100.0,
+    "max_placement_error_mm": 1.881,
+    "max_slip_mm": 0.217,
+    "nonzero_policy_updates": 233,
+    "solver_contact_pairs": 206,
+    "solver_contact_phases": 4,
+    "success": true
+  },
+  "method": "offline randomized medkit calibration sweep with fixed seeds and validation on the held-out demo seed",
+  "objective": {
+    "penalties": [
+      "cap rotation shortfall",
+      "slip above 0.5 mm",
+      "slot placement error",
+      "missing solver contacts"
+    ],
+    "primary": "maximize success and dexterity score",
+    "validation_seed": 42
+  },
+  "observation_space": [
+    "phase_index",
+    "progress",
+    "active_fingers",
+    "contact_deficit",
+    "solver_contact_pairs",
+    "cap_error_deg",
+    "slip_error_mm",
+    "placement_error_mm",
+    "button_error_mm"
+  ],
+  "selected_gains": {
+    "button_depth_m": 0.0035,
+    "cap_rotation_deg": 45.0,
+    "cap_thumb_bias": 0.12,
+    "contact_closedness": 0.105,
+    "contact_lift_m": 0.0012,
+    "contact_thumb_bias": 0.06,
+    "placement_gain": 0.09,
+    "slip_closedness": 0.065,
+    "slip_y_recenter_m": 0.0008
+  },
+  "selected_policy": "calibrated_tactile_force_policy_v4",
+  "weights_source": "deterministic residual force gains selected from randomized medkit calibration sweeps"
+}

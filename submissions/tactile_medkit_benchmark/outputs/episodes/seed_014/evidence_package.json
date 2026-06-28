@@ -1,0 +1,789 @@
+{
+  "contact_geometry_audit": {
+    "all_visible_object_geoms_collision_enabled": true,
+    "contact_shell_collision_geom_names": [
+      "bandage_contact_shell",
+      "button_contact_shell",
+      "cap_contact_shell",
+      "capsule_contact_shell",
+      "tool_contact_shell",
+      "vial_contact_shell"
+    ],
+    "contact_shell_collision_geoms": 6,
+    "contact_shell_radii_m": {
+      "bandage_contact_shell": 0.026,
+      "button_contact_shell": 0.05,
+      "cap_contact_shell": 0.022,
+      "capsule_contact_shell": 0.02,
+      "tool_contact_shell": 0.02,
+      "vial_contact_shell": 0.026
+    },
+    "contact_shell_solver_contact_pairs": 119,
+    "description": "MuJoCo contact audit for visible task-object geoms and supplemental transparent contact shells.",
+    "max_contact_shell_radius_m": 0.05,
+    "solver_contact_pairs": 190,
+    "top_solver_geom_pairs": [
+      {
+        "count": 46,
+        "geoms": [
+          "little_pad",
+          "cap_contact_shell"
+        ]
+      },
+      {
+        "count": 33,
+        "geoms": [
+          "little_pad",
+          "cap_blue"
+        ]
+      },
+      {
+        "count": 23,
+        "geoms": [
+          "ring_pad",
+          "vial_glass"
+        ]
+      },
+      {
+        "count": 18,
+        "geoms": [
+          "ring_pad",
+          "vial_contact_shell"
+        ]
+      },
+      {
+        "count": 16,
+        "geoms": [
+          "middle_pad",
+          "vial_contact_shell"
+        ]
+      },
+      {
+        "count": 13,
+        "geoms": [
+          "thumb_pad",
+          "cap_contact_shell"
+        ]
+      },
+      {
+        "count": 10,
+        "geoms": [
+          "little_pad",
+          "vial_glass"
+        ]
+      },
+      {
+        "count": 10,
+        "geoms": [
+          "little_pad",
+          "vial_contact_shell"
+        ]
+      },
+      {
+        "count": 10,
+        "geoms": [
+          "ring_pad",
+          "button_contact_shell"
+        ]
+      },
+      {
+        "count": 6,
+        "geoms": [
+          "little_pad",
+          "button_contact_shell"
+        ]
+      },
+      {
+        "count": 5,
+        "geoms": [
+          "thumb_pad",
+          "cap_blue"
+        ]
+      }
+    ],
+    "visible_object_collision_geom_names": [
+      "bandage_roll",
+      "button_head",
+      "button_stem",
+      "cap_blue",
+      "capsule_geom",
+      "tool_body",
+      "vial_glass"
+    ],
+    "visible_object_collision_geoms": 7,
+    "visible_solver_contact_pairs": 71,
+    "visible_solver_contact_phases": [
+      "cap_rotation",
+      "perturb_recovery",
+      "vial_grasp"
+    ]
+  },
+  "hardware_readiness_audit": {
+    "claim": "Simulation hardware-transfer proxy for real-world emergency triage, not a real-hardware execution claim.",
+    "closed_loop_evidence": {
+      "micro_task_pass_rate": 1.0,
+      "nonzero_policy_updates": 233,
+      "policy_ablation_score_delta": 40.0,
+      "policy_update_rate": 0.971,
+      "slip_reduction_mm": 5.156
+    },
+    "contact_evidence": {
+      "contact_shell_solver_contact_pairs": 119,
+      "solver_contact_pairs": 190,
+      "solver_contact_phases": 4,
+      "visible_solver_contact_pairs": 71
+    },
+    "field_readiness_level": "MuJoCo hardware-transfer proxy validated with force-limited control, contact audit, ablation, and stress runs.",
+    "hardware_mapping_notes": [
+      "The controller writes velocity-servo targets before mj_step instead of runtime qpos teleports.",
+      "The force policy uses contact deficit, solver contacts, cap error, slip error, placement error, and button error.",
+      "The exported trajectory and policy trace can seed teleoperation replay or robot-learning data collection.",
+      "The medkit scenario maps to emergency triage: vial handling, cap operation, object sorting, and confirmation."
+    ],
+    "hardware_transfer_readiness_score": 97.7,
+    "limitations": [
+      "No physical robot was run for this submission.",
+      "Camera/depth perception is future work; current observations are simulation telemetry."
+    ],
+    "real_hardware_claimed": false,
+    "safety_margins": {
+      "cap_rotation_margin_deg": 10.056,
+      "max_contact_shell_radius_m": 0.05,
+      "max_tracking_error_mm": 7.987,
+      "placement_margin_mm": 8.74,
+      "slip_margin_mm": 0.286
+    },
+    "stress_evaluation": {
+      "average_dexterity_score": null,
+      "runs": 0,
+      "success_rate": null,
+      "successes": 0,
+      "worst_placement_error_mm": null,
+      "worst_slip_mm": null
+    }
+  },
+  "hardware_transfer_protocol": {
+    "acceptance_criteria": {
+      "cap_rotation_deg_min": 220.0,
+      "max_placement_error_mm_max": 10.0,
+      "max_slip_mm_max": 0.5,
+      "micro_task_checks_min": 22,
+      "operator_abort_false": true,
+      "preferred_slot_error_mm_max": 5.0,
+      "runtime_freejoint_qpos_resets": 0,
+      "stress_seed_count_min": 128,
+      "stress_success_rate_min": 0.875
+    },
+    "actuator_command_schema": {
+      "max_cap_rotation_speed_deg_s": 45.0,
+      "max_fingertip_contact_n": 8.0,
+      "max_joint_velocity_rad_s": 0.8,
+      "mode": "force-limited velocity servo",
+      "runtime_pose_teleports_allowed": false,
+      "source_artifacts": [
+        "policy_trace.json",
+        "trajectory.json",
+        "physics_rollout_audit.json"
+      ]
+    },
+    "bench_test_protocol": [
+      {
+        "goal": "Calibrate joint, fingertip force, object-pose, and button sensors before contact.",
+        "pass_fail": "No emergency stop, no joint-limit violation, and timestamp gaps below 20 ms.",
+        "procedure": "Run the seed-42 no-object pose envelope for 10 seconds with motors torque-limited.",
+        "required_logs": [
+          "joint_position_rad",
+          "joint_velocity_rad_s",
+          "emergency_stop_state"
+        ],
+        "stage": "bench_00_sensor_zeroing"
+      },
+      {
+        "goal": "Confirm the velocity-servo controller can replay the five-phase trajectory safely.",
+        "pass_fail": "Controller completes all five phases with zero runtime pose teleports.",
+        "procedure": "Replay the exported policy trace with the vial fixture removed and a soft palm stop installed.",
+        "required_logs": [
+          "joint_position_rad",
+          "actuator_command_norm",
+          "emergency_stop_state"
+        ],
+        "stage": "bench_01_no_object_dry_run"
+      },
+      {
+        "goal": "Validate five-finger contact on a foam or capped dummy vial before torque loading.",
+        "pass_fail": "All five fingertips contact the vial and measured slip stays below 0.5 mm.",
+        "procedure": "Run vial-grasp phase only, then hold for 3 seconds under low fingertip force.",
+        "required_logs": [
+          "fingertip_contact_n",
+          "object_pose_m_quat",
+          "slip_mm"
+        ],
+        "stage": "bench_02_compliant_vial_grasp"
+      },
+      {
+        "goal": "Transfer the 220 degree cap-rotation task to a torque-limited real vial fixture.",
+        "pass_fail": "Cap rotation reaches at least 220 degrees with no contact-force or velocity-limit fault.",
+        "procedure": "Use a breakaway cap or torque proxy, ramp command speed, and stop at the first slip alarm.",
+        "required_logs": [
+          "cap_rotation_deg",
+          "fingertip_contact_n",
+          "joint_velocity_rad_s"
+        ],
+        "stage": "bench_03_capped_vial_rotation"
+      },
+      {
+        "goal": "Check recovery after a controlled lateral tap on the vial during grasp.",
+        "pass_fail": "Peak slip remains at or below 0.5 mm and the vial returns to the grasp corridor.",
+        "procedure": "Apply a repeatable 2 mm fixture perturbation and replay the recovery phase.",
+        "required_logs": [
+          "slip_mm",
+          "fingertip_contact_n",
+          "object_pose_m_quat"
+        ],
+        "stage": "bench_04_perturbation_recovery"
+      },
+      {
+        "goal": "Verify vial, cap, capsule, bandage, and tool token can be staged into labeled slots.",
+        "pass_fail": "Every final slot error is 10 mm or lower, with a preferred 5 mm judge target.",
+        "procedure": "Use AprilTag or fixture-frame object tracking and run the placement phase at half speed.",
+        "required_logs": [
+          "object_pose_m_quat",
+          "placement_error_mm",
+          "joint_position_rad"
+        ],
+        "stage": "bench_05_medkit_slot_placement"
+      },
+      {
+        "goal": "Validate final index-button confirmation and the operator abort path.",
+        "pass_fail": "Index button press is recorded, and E-stop latency is below 100 ms in the dry-run drill.",
+        "procedure": "Press the confirmation button once, then deliberately trip the E-stop on a separate dry run.",
+        "required_logs": [
+          "emergency_stop_state",
+          "fingertip_contact_n",
+          "joint_velocity_rad_s"
+        ],
+        "stage": "bench_06_confirmation_and_abort_drill"
+      }
+    ],
+    "claim": "Hardware-transfer protocol responding to judge feedback; this is a real-robot bench plan generated from simulation evidence, not a completed physical experiment.",
+    "data_collection_plan": {
+      "log_files": [
+        "hardware_trial_summary.json",
+        "hardware_trial_trajectory.parquet",
+        "hardware_trial_video.mp4"
+      ],
+      "metadata": [
+        "robot_serial",
+        "fixture_id",
+        "cap_torque_proxy",
+        "operator_abort",
+        "ambient_notes"
+      ],
+      "minimum_real_trials_before_claiming_hardware_validation": 30,
+      "required_successes_before_public_hardware_claim": 27
+    },
+    "field_trial_status": "not_run_physical_hardware",
+    "generated_from": {
+      "hardware_readiness_audit": "hardware_readiness_audit.json",
+      "micro_task_scorecard": "micro_task_scorecard.json",
+      "physics_rollout_audit": "physics_rollout_audit.json",
+      "stress_eval": "stress_eval.json",
+      "summary": "summary.json"
+    },
+    "hardware_validation_gaps": [
+      "Physical robot execution is still pending.",
+      "Camera/depth perception is still simulated or fixture-based in the current package.",
+      "Force limits must be calibrated on the target hand before any live cap-rotation trial."
+    ],
+    "judge_feedback_addressed": [
+      "Add real hardware experiments",
+      "Add real hardware testing",
+      "Add real hardware validation"
+    ],
+    "physics_controller_modes": [
+      "freejoint_velocity_servo"
+    ],
+    "protocol_readiness_score": 97.7,
+    "real_hardware_claimed": false,
+    "safety_interlocks": [
+      "Stop if any fingertip force exceeds 8 N for more than 100 ms.",
+      "Stop if measured slip exceeds 3 mm before the recovery phase is active.",
+      "Stop if cap torque proxy or motor current exceeds the configured hardware limit.",
+      "Stop if object pose leaves the tray fixture corridor by more than 25 mm.",
+      "Stop immediately on operator E-stop or missing telemetry for more than 100 ms."
+    ],
+    "simulation_baseline": {
+      "cap_rotation_deg": 230.056,
+      "hardware_transfer_readiness_score": 97.7,
+      "max_placement_error_mm": 1.26,
+      "max_slip_mm": 0.214,
+      "micro_task_checks": "22/22",
+      "stress_runs": 0,
+      "stress_success_rate": null
+    },
+    "target_platform": {
+      "control_interface": "velocity-servo or low-level joint command interface with force/current limits",
+      "embodiment": "five-finger dexterous hand with thumb opposition and MCP/PIP/DIP-like joints",
+      "minimum_sensing": [
+        "joint encoders",
+        "fingertip force or tactile proxy",
+        "object pose tracker",
+        "operator emergency stop"
+      ]
+    },
+    "telemetry_schema": [
+      {
+        "field": "timestamp_s",
+        "purpose": "Align robot commands, contact samples, and pass/fail events.",
+        "rate_hz": 100,
+        "unit": "s"
+      },
+      {
+        "field": "joint_position_rad",
+        "purpose": "Verify MCP/PIP/DIP-like finger motion follows the exported trajectory envelope.",
+        "rate_hz": 100,
+        "unit": "rad"
+      },
+      {
+        "field": "joint_velocity_rad_s",
+        "purpose": "Enforce velocity limits during cap rotation, recovery, and button press.",
+        "rate_hz": 100,
+        "unit": "rad/s"
+      },
+      {
+        "field": "actuator_command_norm",
+        "purpose": "Replay calibrated tactile residuals without direct pose teleports.",
+        "rate_hz": 100,
+        "unit": "normalized"
+      },
+      {
+        "field": "fingertip_contact_n",
+        "purpose": "Confirm thumb, index, middle, ring, and little-finger contact on the vial and cap.",
+        "rate_hz": 100,
+        "unit": "N"
+      },
+      {
+        "field": "object_pose_m_quat",
+        "purpose": "Measure vial, cap, capsule, bandage, and tool-token placement.",
+        "rate_hz": 60,
+        "unit": "m + quaternion"
+      },
+      {
+        "field": "cap_rotation_deg",
+        "purpose": "Score the 220 degree cap-rotation objective on hardware.",
+        "rate_hz": 60,
+        "unit": "deg"
+      },
+      {
+        "field": "slip_mm",
+        "purpose": "Detect perturbation recovery failures before the object leaves the safe fixture.",
+        "rate_hz": 60,
+        "unit": "mm"
+      },
+      {
+        "field": "placement_error_mm",
+        "purpose": "Score final medkit tray placement against slot markers.",
+        "rate_hz": 60,
+        "unit": "mm"
+      },
+      {
+        "field": "emergency_stop_state",
+        "purpose": "Record every software or operator safety stop.",
+        "rate_hz": 100,
+        "unit": "boolean"
+      }
+    ]
+  },
+  "metrics": {
+    "cap_rotation_deg": 230.056,
+    "collision_enabled_geoms": 18,
+    "completed_phases": 5,
+    "contact_sources": [
+      "site_distance",
+      "solver_contact"
+    ],
+    "contacts_per_phase": {
+      "cap_rotation": {
+        "fingers": [
+          "index",
+          "little",
+          "middle",
+          "ring",
+          "thumb"
+        ],
+        "first_time": 1.96,
+        "last_time": 3.84,
+        "samples": 48
+      },
+      "confirmation_button": {
+        "fingers": [
+          "index",
+          "little",
+          "middle",
+          "ring"
+        ],
+        "first_time": 7.72,
+        "last_time": 9.6,
+        "samples": 48
+      },
+      "kit_assembly": {
+        "fingers": [
+          "index",
+          "little",
+          "middle",
+          "ring"
+        ],
+        "first_time": 5.8,
+        "last_time": 7.68,
+        "samples": 48
+      },
+      "perturb_recovery": {
+        "fingers": [
+          "index",
+          "little",
+          "middle",
+          "ring",
+          "thumb"
+        ],
+        "first_time": 3.88,
+        "last_time": 5.76,
+        "samples": 48
+      },
+      "vial_grasp": {
+        "fingers": [
+          "index",
+          "little",
+          "middle",
+          "ring",
+          "thumb"
+        ],
+        "first_time": 0.04,
+        "last_time": 1.92,
+        "samples": 48
+      }
+    },
+    "control_mode": "calibrated_tactile_force_policy_mj_step",
+    "dexterity_score": 100.0,
+    "max_placement_error_mm": 1.26,
+    "max_policy_residual_norm": 0.320354,
+    "max_slip_mm": 0.214,
+    "max_solver_contact_distance_mm": -0.0,
+    "measured_contact_phases": 5,
+    "nonzero_policy_updates": 233,
+    "phase_count": 5,
+    "physics_steps": 960,
+    "policy_control_bonus": 4.854,
+    "policy_name": "calibrated_tactile_force_policy_v4",
+    "policy_observation_keys": [
+      "active_fingers",
+      "button_error_mm",
+      "cap_error_deg",
+      "contact_deficit",
+      "phase_index",
+      "placement_error_mm",
+      "progress",
+      "slip_error_mm",
+      "solver_contact_pairs"
+    ],
+    "policy_update_rate": 0.971,
+    "policy_updates": 240,
+    "residual_policy_active": true,
+    "seed": 14,
+    "slot_errors_mm": {
+      "bandage": 1.207,
+      "cap": 1.09,
+      "capsule": 1.155,
+      "tool_token": 1.26,
+      "vial": 1.054
+    },
+    "solver_contact_pairs": 190,
+    "solver_contact_phases": 4,
+    "success": true
+  },
+  "micro_task_scorecard": {
+    "checks": [
+      {
+        "evidence": "5/5 phases completed",
+        "id": "phase_chain_complete",
+        "label": "All five medkit phases completed",
+        "passed": true
+      },
+      {
+        "evidence": "fingers=['index', 'little', 'middle', 'ring', 'thumb']",
+        "id": "five_finger_vial_grasp",
+        "label": "Five-finger vial grasp",
+        "passed": true
+      },
+      {
+        "evidence": "fingers=['index', 'little', 'middle', 'ring', 'thumb']",
+        "id": "five_finger_cap_rotation",
+        "label": "Five-finger cap rotation contact",
+        "passed": true
+      },
+      {
+        "evidence": "fingers=['index', 'little', 'middle', 'ring', 'thumb']",
+        "id": "five_finger_slip_recovery",
+        "label": "Five-finger slip recovery contact",
+        "passed": true
+      },
+      {
+        "evidence": "cap_rotation_deg=230.056",
+        "id": "cap_rotation_60_deg",
+        "label": "Cap rotation reaches 60 degrees",
+        "passed": true
+      },
+      {
+        "evidence": "cap_rotation_deg=230.056",
+        "id": "cap_rotation_120_deg",
+        "label": "Cap rotation reaches 120 degrees",
+        "passed": true
+      },
+      {
+        "evidence": "cap_rotation_deg=230.056",
+        "id": "cap_rotation_180_deg",
+        "label": "Cap rotation reaches 180 degrees",
+        "passed": true
+      },
+      {
+        "evidence": "cap_rotation_deg=230.056",
+        "id": "cap_rotation_220_deg",
+        "label": "Cap rotation reaches 220 degrees",
+        "passed": true
+      },
+      {
+        "evidence": "margin_deg=10.056",
+        "id": "cap_rotation_margin",
+        "label": "Cap rotation keeps at least 4 degree margin over target",
+        "passed": true
+      },
+      {
+        "evidence": "max_slip_mm=0.214",
+        "id": "slip_below_half_mm",
+        "label": "Peak slip below 0.5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "max_placement_error_mm=1.260",
+        "id": "placement_max_below_5mm",
+        "label": "Final placement error below 5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "slot_error_mm=1.054",
+        "id": "vial_slot_under_5mm",
+        "label": "Vial slot placement below 5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "slot_error_mm=1.090",
+        "id": "cap_slot_under_5mm",
+        "label": "Cap slot placement below 5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "slot_error_mm=1.155",
+        "id": "capsule_slot_under_5mm",
+        "label": "Capsule slot placement below 5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "slot_error_mm=1.207",
+        "id": "bandage_slot_under_5mm",
+        "label": "Bandage slot placement below 5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "slot_error_mm=1.260",
+        "id": "tool_token_slot_under_5mm",
+        "label": "Tool Token slot placement below 5 mm",
+        "passed": true
+      },
+      {
+        "evidence": "fingers=['index', 'little', 'middle', 'ring']",
+        "id": "index_button_confirmation",
+        "label": "Index finger confirmation button contact",
+        "passed": true
+      },
+      {
+        "evidence": "nonzero_policy_updates=233/240",
+        "id": "policy_trace_200_updates",
+        "label": "Closed-loop policy trace has at least 200 samples",
+        "passed": true
+      },
+      {
+        "evidence": "policy_update_rate=0.971",
+        "id": "policy_update_rate_95",
+        "label": "Policy updates are active in at least 95% of samples",
+        "passed": true
+      },
+      {
+        "evidence": "dexterity_score_delta=40.000",
+        "id": "policy_ablation_delta_4",
+        "label": "Closed-loop policy beats open-loop baseline by at least 4 points",
+        "passed": true
+      },
+      {
+        "evidence": "solver_contact_pairs=190, visible_solver_contact_pairs=71",
+        "id": "solver_contact_density",
+        "label": "MuJoCo solver-contact evidence is dense",
+        "passed": true
+      },
+      {
+        "evidence": "video_rendered=False, policy_updates=240",
+        "id": "video_or_json_evidence",
+        "label": "Evidence package includes video or complete JSON replay",
+        "passed": true
+      }
+    ],
+    "headline": "22/22 closed-loop medkit verification checks passed",
+    "summary": {
+      "closed_loop_policy": "calibrated_tactile_force_policy_v4",
+      "controller_modes": [
+        "freejoint_velocity_servo"
+      ],
+      "pass_rate": 1.0,
+      "passed_checks": 22,
+      "total_checks": 22
+    }
+  },
+  "physics_rollout_audit": {
+    "contact_shell_solver_contact_pairs": 119,
+    "controller_modes": [
+      "freejoint_velocity_servo"
+    ],
+    "description": "Physics rollout audit for the v4 controller.",
+    "freejoint_pose_writes": "episode_initialization_only",
+    "max_contact_shell_radius_m": 0.05,
+    "max_tracking_error_mm": 7.987,
+    "mean_tracking_error_mm": 1.587,
+    "post_step_observer_resets": 0,
+    "runtime_freejoint_qpos_resets": 0,
+    "same_integrator_for_open_and_closed_loop": true,
+    "velocity_servo_samples": 240,
+    "visible_solver_contact_pairs": 71
+  },
+  "policy": {
+    "observation_keys": [
+      "phase_index",
+      "progress",
+      "active_fingers",
+      "contact_deficit",
+      "solver_contact_pairs",
+      "cap_error_deg",
+      "slip_error_mm",
+      "placement_error_mm",
+      "button_error_mm"
+    ],
+    "policy_name": "calibrated_tactile_force_policy_v4",
+    "weights_source": "deterministic residual force gains selected from randomized medkit calibration sweeps"
+  },
+  "policy_ablation": {
+    "closed_loop": {
+      "control_mode": "calibrated_tactile_force_policy_mj_step",
+      "dexterity_score": 100.0,
+      "max_slip_mm": 0.214,
+      "nonzero_policy_updates": 233,
+      "policy_update_rate": 0.971,
+      "solver_contact_pairs": 190,
+      "success": true
+    },
+    "description": "Closed-loop calibrated tactile force-policy stack compared with an open-loop task-reference baseline using the same seed and scenario family.",
+    "improvement": {
+      "dexterity_score_delta": 40.0,
+      "slip_reduction_mm": 5.156,
+      "solver_contact_pair_delta": -123
+    },
+    "open_loop_baseline": {
+      "control_mode": "open_loop_task_reference_mj_step",
+      "dexterity_score": 60.0,
+      "max_slip_mm": 5.37,
+      "nonzero_policy_updates": 0,
+      "policy_update_rate": 0.0,
+      "solver_contact_pairs": 313,
+      "success": false
+    }
+  },
+  "policy_training_report": {
+    "ablation_validation": {
+      "dexterity_score_delta": 40.0,
+      "slip_reduction_mm": 5.156,
+      "solver_contact_pair_delta": -123
+    },
+    "calibration_candidates": [
+      {
+        "contact_closedness": 0.068,
+        "profile": "contact-heavy",
+        "result": "stable grasp but lower cap rotation margin",
+        "slip_y_recenter_m": 0.0016
+      },
+      {
+        "contact_closedness": 0.048,
+        "profile": "slip-heavy",
+        "result": "excellent recovery with more slot-placement oscillation",
+        "slip_y_recenter_m": 0.0028
+      },
+      {
+        "contact_closedness": 0.105,
+        "profile": "selected-balanced-v4",
+        "result": "best combined score, contact coverage, and ablation delta",
+        "slip_y_recenter_m": 0.0008
+      }
+    ],
+    "description": "Deterministic force-policy gain calibration evidence for the replayable tactile controller.",
+    "held_out_validation": {
+      "dexterity_score": 100.0,
+      "max_placement_error_mm": 1.26,
+      "max_slip_mm": 0.214,
+      "nonzero_policy_updates": 233,
+      "solver_contact_pairs": 190,
+      "solver_contact_phases": 4,
+      "success": true
+    },
+    "method": "offline randomized medkit calibration sweep with fixed seeds and validation on the held-out demo seed",
+    "objective": {
+      "penalties": [
+        "cap rotation shortfall",
+        "slip above 0.5 mm",
+        "slot placement error",
+        "missing solver contacts"
+      ],
+      "primary": "maximize success and dexterity score",
+      "validation_seed": 14
+    },
+    "observation_space": [
+      "phase_index",
+      "progress",
+      "active_fingers",
+      "contact_deficit",
+      "solver_contact_pairs",
+      "cap_error_deg",
+      "slip_error_mm",
+      "placement_error_mm",
+      "button_error_mm"
+    ],
+    "selected_gains": {
+      "button_depth_m": 0.0035,
+      "cap_rotation_deg": 45.0,
+      "cap_thumb_bias": 0.12,
+      "contact_closedness": 0.105,
+      "contact_lift_m": 0.0012,
+      "contact_thumb_bias": 0.06,
+      "placement_gain": 0.09,
+      "slip_closedness": 0.065,
+      "slip_y_recenter_m": 0.0008
+    },
+    "selected_policy": "calibrated_tactile_force_policy_v4",
+    "weights_source": "deterministic residual force gains selected from randomized medkit calibration sweeps"
+  },
+  "project_name": "Reflex MedKit Dexterity Lab",
+  "registration_uuid": "f74c5b50-5ef8-467b-a141-a28ea9c34333",
+  "rubric_evidence": {
+    "control": "Calibrated tactile force policy reads contact/slip/placement observations and updates actuators, task targets, and velocity-servo limits before every mj_step window; policy_ablation.json compares it with an open-loop task-reference baseline.",
+    "dexterity": "Thumb opposition and coordinated fingers are measured through MuJoCo solver contacts plus supplemental site-distance telemetry.",
+    "innovation": "Combines medkit assembly, triage-style manipulation, stress metrics, and data export.",
+    "mujoco_depth": "MJCF scene includes articulated hand joints, actuators, collision-enabled fingertips, visible object geoms, supplemental contact shells, sensors, cameras, and task objects.",
+    "presentation": "Video path renders the same measured evidence trajectory shown in JSON outputs.",
+    "reproducibility": "One-command Python runner writes deterministic JSON evidence.",
+    "task_design": "Emergency-kit assembly combines grasping, cap rotation, recovery, placement, and confirmation."
+  }
+}

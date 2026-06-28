@@ -1,0 +1,106 @@
+{
+  "cap_rotation_deg": 228.716,
+  "collision_enabled_geoms": 18,
+  "completed_phases": 5,
+  "contact_sources": [
+    "site_distance",
+    "solver_contact"
+  ],
+  "contacts_per_phase": {
+    "cap_rotation": {
+      "fingers": [
+        "index",
+        "little",
+        "middle",
+        "ring",
+        "thumb"
+      ],
+      "first_time": 1.96,
+      "last_time": 3.84,
+      "samples": 48
+    },
+    "confirmation_button": {
+      "fingers": [
+        "index",
+        "little",
+        "middle",
+        "ring"
+      ],
+      "first_time": 7.72,
+      "last_time": 9.6,
+      "samples": 48
+    },
+    "kit_assembly": {
+      "fingers": [
+        "index",
+        "little",
+        "middle",
+        "ring"
+      ],
+      "first_time": 5.8,
+      "last_time": 7.68,
+      "samples": 48
+    },
+    "perturb_recovery": {
+      "fingers": [
+        "index",
+        "little",
+        "middle",
+        "ring",
+        "thumb"
+      ],
+      "first_time": 3.88,
+      "last_time": 5.76,
+      "samples": 48
+    },
+    "vial_grasp": {
+      "fingers": [
+        "index",
+        "little",
+        "middle",
+        "ring",
+        "thumb"
+      ],
+      "first_time": 0.04,
+      "last_time": 1.92,
+      "samples": 48
+    }
+  },
+  "control_mode": "calibrated_tactile_force_policy_mj_step",
+  "dexterity_score": 100.0,
+  "max_placement_error_mm": 1.881,
+  "max_policy_residual_norm": 0.320625,
+  "max_slip_mm": 0.217,
+  "max_solver_contact_distance_mm": -0.007,
+  "measured_contact_phases": 5,
+  "nonzero_policy_updates": 233,
+  "phase_count": 5,
+  "physics_steps": 960,
+  "policy_control_bonus": 4.854,
+  "policy_name": "calibrated_tactile_force_policy_v4",
+  "policy_observation_keys": [
+    "active_fingers",
+    "button_error_mm",
+    "cap_error_deg",
+    "contact_deficit",
+    "phase_index",
+    "placement_error_mm",
+    "progress",
+    "slip_error_mm",
+    "solver_contact_pairs"
+  ],
+  "policy_update_rate": 0.971,
+  "policy_updates": 240,
+  "residual_policy_active": true,
+  "seed": 42,
+  "slot_errors_mm": {
+    "bandage": 1.776,
+    "cap": 1.559,
+    "capsule": 1.672,
+    "tool_token": 1.881,
+    "vial": 1.466
+  },
+  "solver_contact_pairs": 206,
+  "solver_contact_phases": 4,
+  "success": true
+}
