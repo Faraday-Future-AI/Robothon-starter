@@ -1,0 +1,237 @@
+<mujoco model="aidoog_sentinel_sorter">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.004" integrator="RK4" gravity="0 0 -9.81" cone="elliptic"/>
+
+  <statistic center="0.05 0 0.18" extent="1.15"/>
+
+  <visual>
+    <headlight ambient="0.18 0.18 0.2" diffuse="0.7 0.7 0.74" specular="0.35 0.35 0.35"/>
+    <global azimuth="145" elevation="-26" offwidth="960" offheight="544"/>
+    <quality shadowsize="2048" offsamples="4"/>
+    <rgba haze="0.07 0.08 0.10 1"/>
+  </visual>
+
+  <default>
+    <joint damping="1.2" armature="0.012" frictionloss="0.02"/>
+    <geom condim="4" friction="1.05 0.015 0.001" solimp="0.92 0.98 0.003" solref="0.012 1"/>
+    <site rgba="0.9 0.95 1 1" size="0.012"/>
+    <default class="finger">
+      <geom type="capsule" size="0.012" rgba="0.82 0.86 0.92 1" friction="1.35 0.03 0.003"/>
+    </default>
+    <default class="bin">
+      <geom type="box" rgba="0.14 0.16 0.19 1" contype="1" conaffinity="1"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="floor_grid" type="2d" builtin="checker" rgb1="0.09 0.10 0.12" rgb2="0.13 0.15 0.18" width="256" height="256"/>
+    <material name="floor_grid" texture="floor_grid" texrepeat="6 6" reflectance="0.12"/>
+    <material name="red_part" rgba="0.95 0.16 0.11 1"/>
+    <material name="blue_part" rgba="0.10 0.44 0.95 1"/>
+    <material name="amber" rgba="1.00 0.58 0.12 1"/>
+    <material name="cap_mark" rgba="0.10 0.07 0.03 1"/>
+    <material name="green_goal" rgba="0.10 0.80 0.34 0.82"/>
+    <material name="green_part" rgba="0.12 0.86 0.32 1"/>
+    <material name="relay_beam" rgba="0.78 0.82 0.90 1"/>
+    <material name="relay_left" rgba="0.20 0.72 1.00 1"/>
+    <material name="relay_center" rgba="0.92 0.88 0.24 1"/>
+    <material name="relay_right" rgba="0.18 0.92 0.48 1"/>
+    <material name="robot_shell" rgba="0.74 0.78 0.84 1"/>
+    <material name="palm_dark" rgba="0.12 0.15 0.18 1"/>
+  </asset>
+
+  <worldbody>
+    <camera name="overview" pos="0.92 -0.92 0.68" xyaxes="0.72 0.69 0 -0.34 0.36 0.87"/>
+    <camera name="wrist_cam" mode="track" pos="0.14 -0.08 0.12" xyaxes="0.78 0.62 0 -0.46 0.58 0.68"/>
+
+    <light name="key" pos="-0.6 -0.5 1.2" dir="0.55 0.45 -1" diffuse="0.9 0.9 0.85"/>
+    <light name="rim" pos="0.7 0.5 0.8" dir="-0.5 -0.3 -1" diffuse="0.35 0.45 0.65"/>
+
+    <geom name="floor" type="plane" material="floor_grid" size="1.2 1.0 0.04"/>
+    <geom name="work_mat" type="box" pos="0.02 0 0.006" size="0.58 0.42 0.006" rgba="0.07 0.08 0.09 1"/>
+
+    <geom name="distractor_post_a" type="cylinder" pos="-0.02 0.32 0.045" size="0.018 0.045" rgba="0.52 0.56 0.62 1"/>
+    <geom name="distractor_post_b" type="cylinder" pos="0.12 0.32 0.035" size="0.015 0.035" rgba="0.52 0.56 0.62 1"/>
+    <geom name="distractor_block_a" type="box" pos="-0.22 -0.33 0.032" size="0.040 0.030 0.026" rgba="0.46 0.48 0.53 1"/>
+    <geom name="distractor_block_b" type="box" pos="0.04 -0.36 0.024" size="0.032 0.024 0.018" rgba="0.46 0.48 0.53 1"/>
+    <geom name="distractor_hazard_a" type="box" pos="0.16 0.05 0.014" euler="0 0 0.45" size="0.090 0.010 0.006" rgba="0.95 0.82 0.16 0.82"/>
+    <geom name="distractor_hazard_b" type="box" pos="-0.20 0.05 0.014" euler="0 0 -0.38" size="0.080 0.010 0.006" rgba="0.95 0.82 0.16 0.82"/>
+
+    <geom name="operator_console_base" type="box" pos="-0.46 -0.43 0.024" size="0.130 0.055 0.012" rgba="0.10 0.13 0.16 1"/>
+    <geom name="operator_console_screen" type="box" pos="-0.46 -0.475 0.060" euler="0.70 0 0" size="0.105 0.006 0.040" rgba="0.08 0.20 0.26 1" contype="0" conaffinity="0"/>
+    <geom name="operator_request_button" type="cylinder" pos="-0.525 -0.425 0.043" size="0.018 0.006" rgba="0.20 0.72 1.00 1"/>
+    <geom name="operator_relay_ack_button" type="cylinder" pos="-0.460 -0.425 0.043" size="0.018 0.006" rgba="0.92 0.88 0.24 1"/>
+    <geom name="operator_recovery_approve_button" type="cylinder" pos="-0.395 -0.425 0.043" size="0.018 0.006" rgba="0.18 0.92 0.48 1"/>
+    <geom name="operator_status_light" type="sphere" pos="-0.385 -0.472 0.087" size="0.014" rgba="0.18 0.92 0.48 1" contype="0" conaffinity="0"/>
+
+    <geom name="red_pick_pad" type="box" pos="-0.36 -0.18 0.012" size="0.085 0.085 0.006" rgba="0.50 0.10 0.08 0.8"/>
+    <geom name="blue_pick_pad" type="box" pos="-0.36 0.18 0.012" size="0.085 0.085 0.006" rgba="0.06 0.17 0.44 0.8"/>
+
+    <geom name="red_bin_floor" type="box" pos="0.42 -0.23 0.012" size="0.12 0.10 0.006" material="green_goal"/>
+    <geom name="amber_slot_floor" type="box" pos="0.42 0.00 0.012" size="0.10 0.07 0.006" rgba="1.00 0.62 0.12 0.78"/>
+    <geom name="blue_bin_floor" type="box" pos="0.42 0.23 0.012" size="0.12 0.10 0.006" material="green_goal"/>
+    <geom name="green_slot_floor" type="box" pos="0.16 -0.31 0.012" size="0.075 0.055 0.006" rgba="0.10 0.86 0.36 0.78"/>
+    <geom name="red_bin_back" class="bin" pos="0.42 -0.34 0.052" size="0.13 0.01 0.045"/>
+    <geom name="red_bin_front" class="bin" pos="0.42 -0.12 0.052" size="0.13 0.01 0.045"/>
+    <geom name="red_bin_left" class="bin" pos="0.28 -0.23 0.052" size="0.01 0.11 0.045"/>
+    <geom name="red_bin_right" class="bin" pos="0.56 -0.23 0.052" size="0.01 0.11 0.045"/>
+    <geom name="blue_bin_back" class="bin" pos="0.42 0.12 0.052" size="0.13 0.01 0.045"/>
+    <geom name="blue_bin_front" class="bin" pos="0.42 0.34 0.052" size="0.13 0.01 0.045"/>
+    <geom name="blue_bin_left" class="bin" pos="0.28 0.23 0.052" size="0.01 0.11 0.045"/>
+    <geom name="blue_bin_right" class="bin" pos="0.56 0.23 0.052" size="0.01 0.11 0.045"/>
+
+    <geom name="relay_bench_pad" type="box" pos="0.04 0.39 0.010" size="0.34 0.055 0.006" rgba="0.06 0.08 0.11 1"/>
+    <geom name="relay_left_target" type="box" pos="-0.145 0.39 0.018" size="0.045 0.038 0.004" material="relay_left"/>
+    <geom name="relay_center_target" type="box" pos="0.04 0.39 0.018" size="0.045 0.038 0.004" material="relay_center"/>
+    <geom name="relay_right_target" type="box" pos="0.225 0.39 0.018" size="0.045 0.038 0.004" material="relay_right"/>
+
+    <body name="relay_beam" pos="0.04 0.39 0.074">
+      <freejoint name="relay_beam_freejoint"/>
+      <geom name="relay_beam_geom" type="box" size="0.220 0.016 0.014" material="relay_beam" mass="5.0" contype="0" conaffinity="0"/>
+      <site name="relay_beam_center" pos="0 0 0" size="0.008" rgba="1 1 1 1"/>
+    </body>
+
+    <body name="relay_left_robot" pos="-0.145 0.39 0.034">
+      <freejoint name="relay_left_robot_freejoint"/>
+      <geom type="cylinder" size="0.022 0.025" material="relay_left" mass="0.02" contype="0" conaffinity="0"/>
+      <site name="relay_left_contact" pos="0 0 0.028" size="0.010" rgba="0.20 0.72 1.00 1"/>
+    </body>
+
+    <body name="relay_center_robot" pos="0.04 0.39 0.034">
+      <freejoint name="relay_center_robot_freejoint"/>
+      <geom type="cylinder" size="0.022 0.025" material="relay_center" mass="0.02" contype="0" conaffinity="0"/>
+      <site name="relay_center_contact" pos="0 0 0.028" size="0.010" rgba="0.92 0.88 0.24 1"/>
+    </body>
+
+    <body name="relay_right_robot" pos="0.225 0.39 0.034">
+      <freejoint name="relay_right_robot_freejoint"/>
+      <geom type="cylinder" size="0.022 0.025" material="relay_right" mass="0.02" contype="0" conaffinity="0"/>
+      <site name="relay_right_contact" pos="0 0 0.028" size="0.010" rgba="0.18 0.92 0.48 1"/>
+    </body>
+
+    <body name="red_cube" pos="-0.36 -0.18 0.052">
+      <freejoint name="red_cube_freejoint"/>
+      <geom name="red_cube_geom" type="box" size="0.045 0.045 0.045" material="red_part" mass="0.11"/>
+      <site name="red_cube_center" pos="0 0 0" size="0.006" rgba="1 0.45 0.35 1"/>
+    </body>
+
+    <body name="blue_cylinder" pos="-0.36 0.18 0.052">
+      <freejoint name="blue_cylinder_freejoint"/>
+      <geom name="blue_cylinder_geom" type="cylinder" size="0.043 0.045" material="blue_part" mass="0.10"/>
+      <site name="blue_cylinder_center" pos="0 0 0" size="0.006" rgba="0.35 0.65 1 1"/>
+    </body>
+
+    <body name="amber_capsule" pos="-0.12 0 0.052">
+      <freejoint name="amber_capsule_freejoint"/>
+      <geom name="amber_capsule_geom" type="capsule" size="0.026 0.034" material="amber" mass="0.08"/>
+      <geom name="amber_capsule_rotation_mark" type="box" pos="0.026 0 0.018" size="0.006 0.018 0.006" material="cap_mark" mass="0.002"/>
+      <site name="amber_capsule_center" pos="0 0 0" size="0.006" rgba="1 0.72 0.25 1"/>
+    </body>
+
+    <body name="green_sphere" pos="-0.12 -0.31 0.052">
+      <freejoint name="green_sphere_freejoint"/>
+      <geom name="green_sphere_geom" type="sphere" size="0.041" material="green_part" mass="0.075"/>
+      <site name="green_sphere_center" pos="0 0 0" size="0.006" rgba="0.4 1 0.45 1"/>
+    </body>
+
+    <body name="cartesian_wrist" pos="0 0 0.19">
+      <joint name="gantry_x" type="slide" axis="1 0 0" range="-0.55 0.58"/>
+      <joint name="gantry_y" type="slide" axis="0 1 0" range="-0.40 0.40"/>
+      <joint name="gantry_z" type="slide" axis="0 0 1" range="0.02 0.36"/>
+      <joint name="wrist_yaw" type="hinge" axis="0 0 1" range="-3.14159 3.14159"/>
+
+      <geom name="gantry_crossbar" type="box" pos="0 0 0.22" size="0.62 0.012 0.012" rgba="0.24 0.27 0.31 1" contype="0" conaffinity="0"/>
+      <geom name="wrist_column" type="cylinder" pos="0 0 0.075" size="0.018 0.09" material="robot_shell" contype="0" conaffinity="0"/>
+      <geom name="palm" type="box" pos="0 0 0" size="0.065 0.045 0.025" material="palm_dark"/>
+      <site name="wrist_imu" pos="0 0 0.04" size="0.01" rgba="0.2 1 0.55 1"/>
+      <site name="grasp_center" pos="0 0 -0.115" size="0.014" rgba="1 1 1 1"/>
+
+      <body name="finger_a" pos="0.050 0 0.004" euler="0 0 0">
+        <joint name="finger_a_knuckle" type="hinge" axis="0 1 0" range="-0.15 1.05"/>
+        <geom class="finger" fromto="0 0 -0.005 0.000 0 -0.140"/>
+        <body name="finger_a_tip" pos="0 0 -0.145">
+          <geom type="sphere" size="0.016" rgba="0.95 0.98 1 1" friction="1.6 0.04 0.004"/>
+          <site name="finger_a_touch" pos="0 0 0" size="0.018" rgba="1 0.8 0.4 1"/>
+        </body>
+      </body>
+
+      <body name="finger_b" pos="-0.025 0.043 0.004" euler="0 0 2.094395">
+        <joint name="finger_b_knuckle" type="hinge" axis="0 1 0" range="-0.15 1.05"/>
+        <geom class="finger" fromto="0 0 -0.005 0.000 0 -0.140"/>
+        <body name="finger_b_tip" pos="0 0 -0.145">
+          <geom type="sphere" size="0.016" rgba="0.95 0.98 1 1" friction="1.6 0.04 0.004"/>
+          <site name="finger_b_touch" pos="0 0 0" size="0.018" rgba="1 0.8 0.4 1"/>
+        </body>
+      </body>
+
+      <body name="finger_c" pos="-0.025 -0.043 0.004" euler="0 0 -2.094395">
+        <joint name="finger_c_knuckle" type="hinge" axis="0 1 0" range="-0.15 1.05"/>
+        <geom class="finger" fromto="0 0 -0.005 0.000 0 -0.140"/>
+        <body name="finger_c_tip" pos="0 0 -0.145">
+          <geom type="sphere" size="0.016" rgba="0.95 0.98 1 1" friction="1.6 0.04 0.004"/>
+          <site name="finger_c_touch" pos="0 0 0" size="0.018" rgba="1 0.8 0.4 1"/>
+        </body>
+      </body>
+
+      <body name="finger_d" pos="-0.060 0.026 0.004" euler="0 0 2.748894">
+        <joint name="finger_d_knuckle" type="hinge" axis="0 1 0" range="-0.15 1.05"/>
+        <geom class="finger" fromto="0 0 -0.005 0.000 0 -0.132"/>
+        <body name="finger_d_tip" pos="0 0 -0.137">
+          <geom type="sphere" size="0.014" rgba="0.95 0.98 1 1" friction="1.6 0.04 0.004"/>
+          <site name="finger_d_touch" pos="0 0 0" size="0.016" rgba="1 0.8 0.4 1"/>
+        </body>
+      </body>
+
+      <body name="finger_e" pos="-0.060 -0.026 0.004" euler="0 0 -2.748894">
+        <joint name="finger_e_knuckle" type="hinge" axis="0 1 0" range="-0.15 1.05"/>
+        <geom class="finger" fromto="0 0 -0.005 0.000 0 -0.132"/>
+        <body name="finger_e_tip" pos="0 0 -0.137">
+          <geom type="sphere" size="0.014" rgba="0.95 0.98 1 1" friction="1.6 0.04 0.004"/>
+          <site name="finger_e_touch" pos="0 0 0" size="0.016" rgba="1 0.8 0.4 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="x_position" joint="gantry_x" kp="220" dampratio="0.85" ctrlrange="-0.55 0.58"/>
+    <position name="y_position" joint="gantry_y" kp="220" dampratio="0.85" ctrlrange="-0.40 0.40"/>
+    <position name="z_position" joint="gantry_z" kp="260" dampratio="0.90" ctrlrange="0.02 0.36"/>
+    <position name="yaw_position" joint="wrist_yaw" kp="55" dampratio="0.80" ctrlrange="-3.14159 3.14159"/>
+    <position name="finger_a_position" joint="finger_a_knuckle" kp="40" dampratio="0.85" ctrlrange="-0.12 1.0"/>
+    <position name="finger_b_position" joint="finger_b_knuckle" kp="40" dampratio="0.85" ctrlrange="-0.12 1.0"/>
+    <position name="finger_c_position" joint="finger_c_knuckle" kp="40" dampratio="0.85" ctrlrange="-0.12 1.0"/>
+    <position name="finger_d_position" joint="finger_d_knuckle" kp="34" dampratio="0.85" ctrlrange="-0.12 1.0"/>
+    <position name="finger_e_position" joint="finger_e_knuckle" kp="34" dampratio="0.85" ctrlrange="-0.12 1.0"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="gantry_x_pos" joint="gantry_x"/>
+    <jointpos name="gantry_y_pos" joint="gantry_y"/>
+    <jointpos name="gantry_z_pos" joint="gantry_z"/>
+    <jointvel name="gantry_x_vel" joint="gantry_x"/>
+    <jointvel name="gantry_y_vel" joint="gantry_y"/>
+    <jointvel name="gantry_z_vel" joint="gantry_z"/>
+    <jointpos name="finger_a_pos" joint="finger_a_knuckle"/>
+    <jointpos name="finger_b_pos" joint="finger_b_knuckle"/>
+    <jointpos name="finger_c_pos" joint="finger_c_knuckle"/>
+    <jointpos name="finger_d_pos" joint="finger_d_knuckle"/>
+    <jointpos name="finger_e_pos" joint="finger_e_knuckle"/>
+    <touch name="finger_a_contact" site="finger_a_touch"/>
+    <touch name="finger_b_contact" site="finger_b_touch"/>
+    <touch name="finger_c_contact" site="finger_c_touch"/>
+    <touch name="finger_d_contact" site="finger_d_touch"/>
+    <touch name="finger_e_contact" site="finger_e_touch"/>
+    <accelerometer name="wrist_accel" site="wrist_imu"/>
+    <gyro name="wrist_gyro" site="wrist_imu"/>
+    <framepos name="red_cube_pos" objtype="body" objname="red_cube"/>
+    <framepos name="blue_cylinder_pos" objtype="body" objname="blue_cylinder"/>
+    <framepos name="amber_capsule_pos" objtype="body" objname="amber_capsule"/>
+    <framepos name="green_sphere_pos" objtype="body" objname="green_sphere"/>
+    <framepos name="relay_beam_pos" objtype="body" objname="relay_beam"/>
+    <framepos name="relay_left_robot_pos" objtype="body" objname="relay_left_robot"/>
+    <framepos name="relay_center_robot_pos" objtype="body" objname="relay_center_robot"/>
+    <framepos name="relay_right_robot_pos" objtype="body" objname="relay_right_robot"/>
+  </sensor>
+</mujoco>

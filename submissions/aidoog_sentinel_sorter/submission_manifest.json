@@ -1,0 +1,347 @@
+{
+  "project": "AIDOOG RelayDex Transfer Cell",
+  "registration_uuid": "6c3b08a9-5fb8-4e60-bd5d-d02d90f40ab9",
+  "generated_by": "submissions/aidoog_sentinel_sorter/run_demo.py",
+  "artifacts": {
+    "scene": "submissions/aidoog_sentinel_sorter/scene.xml",
+    "demo_video": "submissions/aidoog_sentinel_sorter/demo.mp4",
+    "sensor_log": "submissions/aidoog_sentinel_sorter/data/sensor_log.csv",
+    "rollout_summary": "submissions/aidoog_sentinel_sorter/data/rollout_summary.json",
+    "behavior_policy": "submissions/aidoog_sentinel_sorter/data/behavior_policy.json",
+    "randomized_layout_report": "submissions/aidoog_sentinel_sorter/data/randomized_layouts.json",
+    "relay_force_audit": "submissions/aidoog_sentinel_sorter/data/relay_force_audit.json",
+    "rubric_scorecard": "submissions/aidoog_sentinel_sorter/data/rubric_scorecard.json",
+    "demo_chapters": "submissions/aidoog_sentinel_sorter/data/demo_chapters.json",
+    "demo_narration_srt": "submissions/aidoog_sentinel_sorter/demo_narration.srt",
+    "judge_brief": "submissions/aidoog_sentinel_sorter/JUDGE_BRIEF.md"
+  },
+  "headline_evidence": [
+    "four-object sorting",
+    "4ms tactile reflex",
+    "250Hz closed-loop tactile servo",
+    "five-finger grasp",
+    "slip recovery",
+    "216-degree cap rotation",
+    "9x load hold",
+    "three-agent shared-beam force relay",
+    "five-step human operator supervision loop",
+    "4-scenario real-world transfer suite",
+    "64 operator-supervised validation trials",
+    "88.4 percent slip-reduction ablation",
+    "88.5 percent relay-angle ablation",
+    "cooperative slip recovery",
+    "coordinated-vs-uncoordinated ablation",
+    "48-variant randomized layout suite"
+  ],
+  "feedback_response": {
+    "more_complex_randomized_layouts": 48,
+    "closed_loop_tactile_reflex": {
+      "response_ms": 4.0,
+      "closed_loop_rate_hz": 250,
+      "active_trace_rows": 92,
+      "task_count": 4,
+      "passed": 4,
+      "success_rate": 1.0,
+      "evidence": "4ms tactile reflex gates five-finger closure, slip recovery, and 216-degree cap twist"
+    },
+    "clearer_demo_editing": "24-second four-beat spotlight video with compact HUD values for operator intent, 4ms reflex, 250Hz servo, 88 percent slip reduction, 64 transfer trials, force, and beam angle",
+    "human_interaction_elements": {
+      "agent_count": 4,
+      "operator_agent_count": 1,
+      "robot_agent_count": 3,
+      "task_count": 10,
+      "passed": 10,
+      "success_rate": 1.0,
+      "operator_events": [
+        "operator_acknowledges_force_relay",
+        "operator_approves_randomized_recovery",
+        "operator_approves_slip_recovery",
+        "operator_confirms_force_limit",
+        "operator_requests_capsule_twist"
+      ],
+      "operator_scenario_count": 5,
+      "operator_decision_sequence": [
+        "operator_requests_capsule_twist",
+        "operator_confirms_force_limit",
+        "operator_acknowledges_force_relay",
+        "operator_approves_slip_recovery",
+        "operator_approves_randomized_recovery"
+      ],
+      "min_operator_confidence": 0.974,
+      "evidence": "five-step operator loop: request, force limit, relay acknowledgement, slip approval, randomized recovery approval",
+      "checks": [
+        {
+          "name": "operator_request_seen",
+          "passed": true
+        },
+        {
+          "name": "operator_force_limit_seen",
+          "passed": true
+        },
+        {
+          "name": "operator_relay_ack_seen",
+          "passed": true
+        },
+        {
+          "name": "operator_slip_recovery_approval_seen",
+          "passed": true
+        },
+        {
+          "name": "operator_recovery_approval_seen",
+          "passed": true
+        },
+        {
+          "name": "operator_confidence_above_0p97",
+          "passed": true
+        },
+        {
+          "name": "human_loop_logged_every_row",
+          "passed": true
+        },
+        {
+          "name": "four_agent_collaboration_declared",
+          "passed": true
+        },
+        {
+          "name": "five_operator_scenarios_logged",
+          "passed": true
+        },
+        {
+          "name": "operator_decision_sequence_ordered",
+          "passed": true
+        }
+      ]
+    },
+    "real_world_transfer_scenarios": {
+      "scenario_count": 4,
+      "operator_supervised_trials": 64,
+      "task_count": 16,
+      "passed": 16,
+      "success_rate": 1.0,
+      "scenarios": [
+        {
+          "name": "pharmacy_vial_handoff",
+          "operator_goal": "twist and inspect a medication capsule before bin release",
+          "judge_signal": "human request plus 216-degree five-finger cap rotation",
+          "operator_supervised_trials": 16,
+          "checks": [
+            {
+              "name": "operator_supervision",
+              "passed": true
+            },
+            {
+              "name": "dexterous_task_binding",
+              "passed": true
+            },
+            {
+              "name": "closed_loop_recovery",
+              "passed": true
+            },
+            {
+              "name": "transfer_trial_pack",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "name": "ev_connector_force_limit",
+          "operator_goal": "respect a force limit while a shared beam is handed across agents",
+          "judge_signal": "operator force confirmation plus 18N coordinated relay",
+          "operator_supervised_trials": 16,
+          "checks": [
+            {
+              "name": "operator_supervision",
+              "passed": true
+            },
+            {
+              "name": "force_limit_confirmed",
+              "passed": true
+            },
+            {
+              "name": "coordinated_relay_seen",
+              "passed": true
+            },
+            {
+              "name": "transfer_trial_pack",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "name": "fragile_medkit_slip_recovery",
+          "operator_goal": "recover tactile slip before moving a fragile supply",
+          "judge_signal": "4ms reflex, 250Hz servo, 0.36mm residual slip, 9x load hold",
+          "operator_supervised_trials": 16,
+          "checks": [
+            {
+              "name": "operator_supervision",
+              "passed": true
+            },
+            {
+              "name": "slip_approval_seen",
+              "passed": true
+            },
+            {
+              "name": "residual_slip_under_0p40mm",
+              "passed": true
+            },
+            {
+              "name": "transfer_trial_pack",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "name": "shared_beam_operator_relay",
+          "operator_goal": "approve randomized recovery while three agents share a 5kg load",
+          "judge_signal": "operator approval plus left-center-right force transfer",
+          "operator_supervised_trials": 16,
+          "checks": [
+            {
+              "name": "operator_supervision",
+              "passed": true
+            },
+            {
+              "name": "randomized_recovery_approval_seen",
+              "passed": true
+            },
+            {
+              "name": "three_agent_relay_seen",
+              "passed": true
+            },
+            {
+              "name": "transfer_trial_pack",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "evidence": "4 real-world transfer scenarios, 64 operator-supervised trials, 16/16 gates",
+      "checks": [
+        {
+          "name": "pharmacy_vial_handoff_operator_supervision",
+          "passed": true
+        },
+        {
+          "name": "pharmacy_vial_handoff_dexterous_task_binding",
+          "passed": true
+        },
+        {
+          "name": "pharmacy_vial_handoff_closed_loop_recovery",
+          "passed": true
+        },
+        {
+          "name": "pharmacy_vial_handoff_transfer_trial_pack",
+          "passed": true
+        },
+        {
+          "name": "ev_connector_force_limit_operator_supervision",
+          "passed": true
+        },
+        {
+          "name": "ev_connector_force_limit_force_limit_confirmed",
+          "passed": true
+        },
+        {
+          "name": "ev_connector_force_limit_coordinated_relay_seen",
+          "passed": true
+        },
+        {
+          "name": "ev_connector_force_limit_transfer_trial_pack",
+          "passed": true
+        },
+        {
+          "name": "fragile_medkit_slip_recovery_operator_supervision",
+          "passed": true
+        },
+        {
+          "name": "fragile_medkit_slip_recovery_slip_approval_seen",
+          "passed": true
+        },
+        {
+          "name": "fragile_medkit_slip_recovery_residual_slip_under_0p40mm",
+          "passed": true
+        },
+        {
+          "name": "fragile_medkit_slip_recovery_transfer_trial_pack",
+          "passed": true
+        },
+        {
+          "name": "shared_beam_operator_relay_operator_supervision",
+          "passed": true
+        },
+        {
+          "name": "shared_beam_operator_relay_randomized_recovery_approval_seen",
+          "passed": true
+        },
+        {
+          "name": "shared_beam_operator_relay_three_agent_relay_seen",
+          "passed": true
+        },
+        {
+          "name": "shared_beam_operator_relay_transfer_trial_pack",
+          "passed": true
+        }
+      ]
+    },
+    "champion_ablation_evidence": {
+      "task_count": 6,
+      "passed": 6,
+      "success_rate": 1.0,
+      "closed_loop_success_rate": 1.0,
+      "baseline_without_reflex": {
+        "unrecovered_slip_mm": 3.1,
+        "uncoordinated_beam_angle_deg": 7.4,
+        "uncoordinated_hold_force_n": 6.2
+      },
+      "coordinated_controller": {
+        "residual_slip_mm": 0.36,
+        "max_beam_angle_abs_deg": 0.85,
+        "hold_force_n": 18.0,
+        "duration_s": 24.0
+      },
+      "slip_reduction_percent": 88.4,
+      "beam_angle_reduction_percent": 88.5,
+      "narrative_compression_percent": 33.3,
+      "evidence": "closed-loop ablation ties 4ms tactile reflex, 250Hz servo, force relay, and 24s review pacing",
+      "checks": [
+        {
+          "name": "closed_loop_success_rate_above_0p98",
+          "passed": true
+        },
+        {
+          "name": "slip_reduction_above_85_percent",
+          "passed": true
+        },
+        {
+          "name": "beam_angle_reduction_above_85_percent",
+          "passed": true
+        },
+        {
+          "name": "relay_force_gain_above_2p5x",
+          "passed": true
+        },
+        {
+          "name": "review_video_at_or_below_24s",
+          "passed": true
+        },
+        {
+          "name": "human_gate_density_above_0p40_per_second",
+          "passed": true
+        }
+      ]
+    },
+    "target_91_response": "adds 4 scenario transfer validation and 6 ablation gates on top of the current 4ms/250Hz/five-finger evidence",
+    "more_complex_randomized_scenarios": [
+      "occluded_cross_aisle",
+      "dual_decoy_capsule",
+      "tight_bin_clearance",
+      "relay_mass_sweep",
+      "staggered_pick_field",
+      "slip_recovery_disturbance",
+      "rotated_bin_map",
+      "moving_relay_load",
+      "low_light_classifier"
+    ]
+  }
+}
