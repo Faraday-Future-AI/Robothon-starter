@@ -1,0 +1,149 @@
+# Dexterous Data Bench
+
+Dexterous Data Bench is a self-contained MuJoCo manipulation benchmark for the
+FFAI Robothon. A five-finger hand with palm, knuckle, phalanx, nail, and
+fingertip-pad visuals performs a short task-board routine: press a four-key
+sequence, execute a two-finger chord, sweep a rotary dial, and record
+synchronized control, sensor, RGB, and depth data. The default controller is a
+learned imitation policy trained at launch time from expert rollouts and then
+stabilized with sensor-feedback corrections.
+
+## Robot Platform
+
+- Fixed-base dexterous hand with visual palm, wrist mount, knuckles, phalanxes,
+  nails, and contact fingertip pads.
+- Five controllable fingers: thumb, index, middle, ring, and pinky.
+- Each fingertip has three prismatic joints and three position actuators.
+- Task board includes four spring-loaded keys, a rotary dial, touch sensors,
+  joint-position sensors, contact dynamics, and two cameras.
+
+The model is intentionally self-contained in `scene.xml`; it does not require
+external meshes or GPU rendering.
+
+## Task Goal
+
+The robot must interact with a compact input panel:
+
+1. Press the red key with the thumb.
+2. Press the blue key with the index finger.
+3. Press the green and gold keys as a two-finger chord.
+4. Sweep a rotary dial using the pinky.
+5. Export the trajectory as a dataset-ready record.
+
+This targets dexterous coordination, contact-rich manipulation, and data
+collection rather than a single animation.
+
+## Technical Approach
+
+- MuJoCo MJCF scene with explicit joints, actuators, contacts, sensors, visual
+  hand geometry, and camera definitions.
+- RBF imitation policy trained from an expert trajectory when the demo starts.
+- Closed-loop sensor feedback uses key depth, touch, and dial angle to correct
+  contact timing during rollout.
+- Optional keyboard teleoperation presets for manual inspection.
+- Dataset collector with light domain randomization of fingertip commands.
+- JSON trajectory logs with controls, sensor values, qpos/qvel samples, contact
+  counts, task labels, and success metrics.
+- Visual dataset export with synchronized overview/topdown RGB PNG frames,
+  depth `.npy` arrays, and a `visual_manifest.json`.
+
+## Core Features
+
+- Self-contained `scene.xml` MuJoCo task board and robot model.
+- `run_demo.py` trains the learned policy, renders an annotated demo artifact,
+  and writes a trajectory file.
+- `collect_data.py` generates multiple learned-policy trajectory files and a
+  manifest.
+- `evaluate_policy.py` runs repeated learned-policy rollouts and reports
+  success rate.
+- `teleop.py` opens the MuJoCo viewer with keyboard presets.
+- Output summary reports pressed keys, maximum button depths, touch readings,
+  dial angle, and a proxy task score.
+- `run_demo.py` exports visual samples by default to
+  `outputs/visual_samples/`.
+
+## Learned Policy Evaluation
+
+The included evaluator runs repeated learned-policy rollouts:
+
+```bash
+python submissions/dexterous-data-bench/evaluate_policy.py --episodes 12
+```
+
+Local verification after the learned-policy update:
+
+- Controller: learned imitation + sensor feedback
+- Success rate: 12 / 12 episodes
+- Key sequence: red, blue, green/gold chord all pressed
+- Dial sweep: 0.72 rad maximum absolute rotation
+
+## Current Limitations
+
+- The hand uses a compact self-contained kinematic model rather than an
+  imported LEAP or Shadow Hand mesh, but includes visible palm, knuckle,
+  phalanx, nail, and fingertip-pad geometry.
+- The learned controller is imitation-based and lightweight, not a large RL
+  policy.
+- The dial manipulation is contact-driven inside the simplified task board.
+
+## Future Improvements
+
+- Add a LEAP Hand or Shadow Hand import as an optional high-fidelity backend.
+- Train a policy from the generated scripted trajectories.
+- Add randomized button layouts and distractor objects.
+
+## How to Run
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python submissions/dexterous-data-bench/run_demo.py
+```
+
+Expected outputs:
+
+- `submissions/dexterous-data-bench/demo.mp4`
+- `submissions/dexterous-data-bench/outputs/dexterous_data_bench_trajectory.json`
+- `submissions/dexterous-data-bench/outputs/visual_samples/visual_manifest.json`
+- RGB PNG and depth `.npy` samples for overview and topdown cameras
+
+Collect a small dataset:
+
+```bash
+python submissions/dexterous-data-bench/collect_data.py --episodes 5
+```
+
+Collect trajectories with visual RGB/depth export:
+
+```bash
+python submissions/dexterous-data-bench/collect_data.py --episodes 3 --visual-export
+```
+
+Evaluate the learned policy:
+
+```bash
+python submissions/dexterous-data-bench/evaluate_policy.py --episodes 12
+```
+
+Open interactive teleoperation:
+
+```bash
+python submissions/dexterous-data-bench/teleop.py
+```
+
+Controls: `space` returns home, `1`-`4` press keys, `d` and `f` sweep the dial.
+
+## Demo Video
+
+The demo video is generated by `run_demo.py`. It shows the simulation startup,
+robot platform, task board, multi-finger key sequence, chord press, dial sweep,
+and final data summary.
+
+## Submission Notes
+
+Before opening the Pull Request:
+
+- Replace `PASTE-YOUR-UUID-HERE` in `registration.json`.
+- Paste the same UUID at the top of the PR description.
+- Mention the AI tools used. This version was built with Codex.
