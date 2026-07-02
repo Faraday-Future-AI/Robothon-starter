@@ -1,0 +1,123 @@
+{
+  "project": "RescueRack",
+  "mode": "hard",
+  "mission_summary": {
+    "mode": "hard",
+    "stage": "complete",
+    "success": true,
+    "sim_time": 22.816,
+    "delivery_error_m": 0.0,
+    "target": "medkit",
+    "events": [
+      "mission_started",
+      "navigate_to_supply_done",
+      "prepare_grasp_done",
+      "medkit_secured",
+      "secure_supply_done",
+      "transport_to_safe_zone_done",
+      "entered_safe_zone",
+      "release_supply_done",
+      "mission_complete"
+    ],
+    "planner": {
+      "enabled": true,
+      "algorithm": "grid_astar",
+      "pickup_waypoints": 3,
+      "delivery_waypoints": 11,
+      "expanded_nodes": 199,
+      "fallback_used": false,
+      "min_route_clearance_m": 0.254
+    }
+  },
+  "data_artifacts": {
+    "trajectory": "media/hard_trajectory.json",
+    "triage_trajectory": "media/triage_trajectory.json",
+    "demo_video": "media/demo.mp4"
+  },
+  "rubric_evidence": {
+    "adaptive_control": {
+      "enabled": true,
+      "algorithm": "grid_astar",
+      "pickup_waypoints": 3,
+      "delivery_waypoints": 11,
+      "expanded_nodes": 199,
+      "fallback_used": false,
+      "min_route_clearance_m": 0.254
+    },
+    "dexterous_manipulation": {
+      "mode": "trauma_bay_dextriage_lab",
+      "finger_count": 5,
+      "objects_sorted": 5,
+      "micro_tasks_completed": 25,
+      "micro_tasks_total": 25,
+      "dextriage_micro_tasks_completed": 20,
+      "trauma_tasks_completed": 5,
+      "trauma_tasks_total": 5,
+      "benchmark_success_rate": 1.0,
+      "cap_removed": true,
+      "syringe_one_go_delivered": true,
+      "handoff_success": true,
+      "force_torque_controlled": true,
+      "force_stability_score": 0.839,
+      "max_cap_torque_proxy_nm": 0.42,
+      "mean_handoff_error_m": 0.06,
+      "vial_cap_error_m": 0.0,
+      "contact_samples": 1125,
+      "closed_loop_corrections": 2928,
+      "alignment_corrections": 2682,
+      "min_fingertip_object_xy_distance_m": {
+        "vial": 0.122,
+        "tool": 0.102,
+        "soft_pack": 0.057,
+        "syringe": 0.101,
+        "bandage": 0.033
+      },
+      "placement_error_m": {
+        "vial": 0.0,
+        "tool": 0.0,
+        "soft_pack": 0.0,
+        "syringe": 0.0,
+        "bandage": 0.0
+      },
+      "orientation_error_rad": {
+        "vial": 0.0,
+        "tool": 0.0,
+        "soft_pack": 0.0,
+        "syringe": 0.0,
+        "bandage": 0.0
+      },
+      "success": true
+    },
+    "long_horizon_stages": [
+      "navigate_to_supply",
+      "prepare_grasp",
+      "secure_supply",
+      "transport_to_safe_zone",
+      "release_supply",
+      "complete"
+    ],
+    "sensors_logged": [
+      "base_xy",
+      "base_yaw",
+      "gripper_xyz",
+      "medkit_xyz",
+      "safe_zone_xyz",
+      "distance_medkit_to_safe_xy",
+      "triage_palm_xyz",
+      "thumb_tip_xyz",
+      "index_tip_xyz",
+      "middle_tip_xyz",
+      "ring_tip_xyz",
+      "little_tip_xyz",
+      "triage_object_xyz",
+      "vial_cap_xyz",
+      "fingertip_object_xy_distance_m"
+    ],
+    "success_threshold_m": 0.45,
+    "demo_video": {
+      "duration_seconds": 124.23,
+      "duration_label": "2:04",
+      "generated_from": "scripts/make_demo_video.py"
+    }
+  }
+}

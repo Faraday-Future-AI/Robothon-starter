@@ -1,0 +1,5986 @@
+{
+  "summary": {
+    "mode": "hard",
+    "stage": "complete",
+    "success": true,
+    "sim_time": 22.816,
+    "delivery_error_m": 0.0,
+    "target": "medkit",
+    "events": [
+      "mission_started",
+      "navigate_to_supply_done",
+      "prepare_grasp_done",
+      "medkit_secured",
+      "secure_supply_done",
+      "transport_to_safe_zone_done",
+      "entered_safe_zone",
+      "release_supply_done",
+      "mission_complete"
+    ],
+    "planner": {
+      "enabled": true,
+      "algorithm": "grid_astar",
+      "pickup_waypoints": 3,
+      "delivery_waypoints": 11,
+      "expanded_nodes": 199,
+      "fallback_used": false,
+      "min_route_clearance_m": 0.254
+    }
+  },
+  "samples": [
+    {
+      "time": 0.002,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -2.65,
+        -1.45
+      ],
+      "base_yaw": 0.0,
+      "gripper_xyz": [
+        -1.5447,
+        -1.45,
+        0.3137
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.102,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -2.6117,
+        -1.4491
+      ],
+      "base_yaw": 0.0005,
+      "gripper_xyz": [
+        -1.5096,
+        -1.4486,
+        0.2605
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0745
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.202,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -2.5128,
+        -1.4468
+      ],
+      "base_yaw": 0.0017,
+      "gripper_xyz": [
+        -1.4276,
+        -1.445,
+        0.1397
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0795
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.302,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -2.3685,
+        -1.4435
+      ],
+      "base_yaw": 0.0035,
+      "gripper_xyz": [
+        -1.3267,
+        -1.4399,
+        -0.0053
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.402,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -2.1923,
+        -1.4394
+      ],
+      "base_yaw": 0.0058,
+      "gripper_xyz": [
+        -1.2189,
+        -1.4339,
+        -0.1422
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.502,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -1.9966,
+        -1.4348
+      ],
+      "base_yaw": 0.0083,
+      "gripper_xyz": [
+        -1.102,
+        -1.4275,
+        -0.2512
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.602,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -1.7914,
+        -1.4299
+      ],
+      "base_yaw": 0.011,
+      "gripper_xyz": [
+        -0.9682,
+        -1.4209,
+        -0.326
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.702,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -1.5845,
+        -1.4249
+      ],
+      "base_yaw": 0.0136,
+      "gripper_xyz": [
+        -0.813,
+        -1.4145,
+        -0.3706
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.802,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -1.3814,
+        -1.4199
+      ],
+      "base_yaw": 0.0158,
+      "gripper_xyz": [
+        -0.6384,
+        -1.4081,
+        -0.3924
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 0.902,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -1.1859,
+        -1.415
+      ],
+      "base_yaw": 0.0178,
+      "gripper_xyz": [
+        -0.4516,
+        -1.402,
+        -0.3987
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.002,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -1.0006,
+        -1.4104
+      ],
+      "base_yaw": 0.0194,
+      "gripper_xyz": [
+        -0.2614,
+        -1.396,
+        -0.3952
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.102,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.8274,
+        -1.406
+      ],
+      "base_yaw": 0.0207,
+      "gripper_xyz": [
+        -0.0757,
+        -1.3905,
+        -0.3862
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.202,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.6673,
+        -1.402
+      ],
+      "base_yaw": 0.0217,
+      "gripper_xyz": [
+        0.0993,
+        -1.3854,
+        -0.3749
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.302,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.5211,
+        -1.3983
+      ],
+      "base_yaw": 0.0225,
+      "gripper_xyz": [
+        0.2597,
+        -1.3808,
+        -0.3638
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.402,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.3891,
+        -1.395
+      ],
+      "base_yaw": 0.023,
+      "gripper_xyz": [
+        0.4034,
+        -1.3767,
+        -0.3543
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.502,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.2713,
+        -1.392
+      ],
+      "base_yaw": 0.0235,
+      "gripper_xyz": [
+        0.5298,
+        -1.3733,
+        -0.3471
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.602,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.1674,
+        -1.3894
+      ],
+      "base_yaw": 0.0237,
+      "gripper_xyz": [
+        0.6393,
+        -1.3703,
+        -0.3424
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.702,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        -0.0768,
+        -1.3872
+      ],
+      "base_yaw": 0.0239,
+      "gripper_xyz": [
+        0.7327,
+        -1.3678,
+        -0.3401
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.802,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.0012,
+        -1.3852
+      ],
+      "base_yaw": 0.0239,
+      "gripper_xyz": [
+        0.8114,
+        -1.3658,
+        -0.3398
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 1.902,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.0675,
+        -1.3836
+      ],
+      "base_yaw": 0.0239,
+      "gripper_xyz": [
+        0.8767,
+        -1.3643,
+        -0.3409
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.002,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.1232,
+        -1.3822
+      ],
+      "base_yaw": 0.0237,
+      "gripper_xyz": [
+        0.93,
+        -1.3631,
+        -0.3431
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.102,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.1695,
+        -1.381
+      ],
+      "base_yaw": 0.0287,
+      "gripper_xyz": [
+        0.9729,
+        -1.3584,
+        -0.3461
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.202,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.2109,
+        -1.3794
+      ],
+      "base_yaw": 0.0748,
+      "gripper_xyz": [
+        1.007,
+        -1.3208,
+        -0.351
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.302,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.2484,
+        -1.376
+      ],
+      "base_yaw": 0.1518,
+      "gripper_xyz": [
+        1.0324,
+        -1.2574,
+        -0.3555
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.402,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.282,
+        -1.3702
+      ],
+      "base_yaw": 0.2463,
+      "gripper_xyz": [
+        1.0483,
+        -1.1792,
+        -0.3582
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.502,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.3119,
+        -1.3621
+      ],
+      "base_yaw": 0.3502,
+      "gripper_xyz": [
+        1.0534,
+        -1.0931,
+        -0.3591
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.602,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.3383,
+        -1.352
+      ],
+      "base_yaw": 0.4588,
+      "gripper_xyz": [
+        1.0469,
+        -1.004,
+        -0.3586
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.702,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.3614,
+        -1.3403
+      ],
+      "base_yaw": 0.5695,
+      "gripper_xyz": [
+        1.0285,
+        -0.9153,
+        -0.3574
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.802,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.3813,
+        -1.3275
+      ],
+      "base_yaw": 0.6811,
+      "gripper_xyz": [
+        0.9982,
+        -0.8297,
+        -0.356
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 2.902,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.3982,
+        -1.3139
+      ],
+      "base_yaw": 0.7934,
+      "gripper_xyz": [
+        0.9566,
+        -0.749,
+        -0.3547
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.002,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4124,
+        -1.2999
+      ],
+      "base_yaw": 0.9068,
+      "gripper_xyz": [
+        0.904,
+        -0.6746,
+        -0.3537
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.102,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4241,
+        -1.2861
+      ],
+      "base_yaw": 1.022,
+      "gripper_xyz": [
+        0.841,
+        -0.6076,
+        -0.353
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.202,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4333,
+        -1.2722
+      ],
+      "base_yaw": 1.133,
+      "gripper_xyz": [
+        0.7723,
+        -0.551,
+        -0.3526
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.302,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4386,
+        -1.2559
+      ],
+      "base_yaw": 1.1732,
+      "gripper_xyz": [
+        0.7463,
+        -0.5238,
+        -0.355
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.402,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.442,
+        -1.2388
+      ],
+      "base_yaw": 1.1566,
+      "gripper_xyz": [
+        0.7586,
+        -0.5176,
+        -0.3603
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.502,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4454,
+        -1.2224
+      ],
+      "base_yaw": 1.1061,
+      "gripper_xyz": [
+        0.7944,
+        -0.524,
+        -0.366
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.602,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4495,
+        -1.2071
+      ],
+      "base_yaw": 1.0356,
+      "gripper_xyz": [
+        0.8441,
+        -0.5393,
+        -0.3701
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.702,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4549,
+        -1.1932
+      ],
+      "base_yaw": 0.9533,
+      "gripper_xyz": [
+        0.9014,
+        -0.5621,
+        -0.3722
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.802,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4614,
+        -1.1808
+      ],
+      "base_yaw": 0.8646,
+      "gripper_xyz": [
+        0.9618,
+        -0.592,
+        -0.3725
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 3.902,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.469,
+        -1.1698
+      ],
+      "base_yaw": 0.7727,
+      "gripper_xyz": [
+        1.0221,
+        -0.6287,
+        -0.3716
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.002,
+      "stage": "navigate_to_supply",
+      "base_xy": [
+        0.4775,
+        -1.1604
+      ],
+      "base_yaw": 0.6794,
+      "gripper_xyz": [
+        1.08,
+        -0.672,
+        -0.3702
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.102,
+      "stage": "prepare_grasp",
+      "base_xy": [
+        0.4863,
+        -1.1524
+      ],
+      "base_yaw": 0.5841,
+      "gripper_xyz": [
+        1.1344,
+        -0.7222,
+        -0.3679
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.202,
+      "stage": "prepare_grasp",
+      "base_xy": [
+        0.4952,
+        -1.1457
+      ],
+      "base_yaw": 0.4878,
+      "gripper_xyz": [
+        1.1865,
+        -0.7773,
+        -0.3628
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.302,
+      "stage": "prepare_grasp",
+      "base_xy": [
+        0.5043,
+        -1.1408
+      ],
+      "base_yaw": 0.3988,
+      "gripper_xyz": [
+        1.2319,
+        -0.8328,
+        -0.3567
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.402,
+      "stage": "prepare_grasp",
+      "base_xy": [
+        0.5136,
+        -1.1375
+      ],
+      "base_yaw": 0.3207,
+      "gripper_xyz": [
+        1.2683,
+        -0.8856,
+        -0.3515
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.502,
+      "stage": "prepare_grasp",
+      "base_xy": [
+        0.5227,
+        -1.1359
+      ],
+      "base_yaw": 0.2544,
+      "gripper_xyz": [
+        1.2959,
+        -0.9338,
+        -0.3481
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.602,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5313,
+        -1.1356
+      ],
+      "base_yaw": 0.1993,
+      "gripper_xyz": [
+        1.3158,
+        -0.9763,
+        -0.3465
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.702,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5391,
+        -1.1364
+      ],
+      "base_yaw": 0.1545,
+      "gripper_xyz": [
+        1.3296,
+        -1.0126,
+        -0.3465
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.802,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.546,
+        -1.1379
+      ],
+      "base_yaw": 0.1185,
+      "gripper_xyz": [
+        1.3389,
+        -1.0429,
+        -0.3475
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 4.902,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5518,
+        -1.1399
+      ],
+      "base_yaw": 0.09,
+      "gripper_xyz": [
+        1.3449,
+        -1.0679,
+        -0.3492
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 5.002,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5567,
+        -1.1422
+      ],
+      "base_yaw": 0.0676,
+      "gripper_xyz": [
+        1.3488,
+        -1.0882,
+        -0.351
+      ],
+      "medkit_xyz": [
+        1.42,
+        -1.15,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7765,
+      "attached": false
+    },
+    {
+      "time": 5.102,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5606,
+        -1.1445
+      ],
+      "base_yaw": 0.0503,
+      "gripper_xyz": [
+        1.3512,
+        -1.1044,
+        -0.3528
+      ],
+      "medkit_xyz": [
+        1.4311,
+        -1.1041,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7622,
+      "attached": true
+    },
+    {
+      "time": 5.202,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5637,
+        -1.1467
+      ],
+      "base_yaw": 0.0369,
+      "gripper_xyz": [
+        1.3526,
+        -1.1173,
+        -0.3544
+      ],
+      "medkit_xyz": [
+        1.4326,
+        -1.1171,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7701,
+      "attached": true
+    },
+    {
+      "time": 5.302,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.566,
+        -1.1487
+      ],
+      "base_yaw": 0.0268,
+      "gripper_xyz": [
+        1.3534,
+        -1.1275,
+        -0.3557
+      ],
+      "medkit_xyz": [
+        1.4334,
+        -1.1273,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7761,
+      "attached": true
+    },
+    {
+      "time": 5.402,
+      "stage": "secure_supply",
+      "base_xy": [
+        0.5676,
+        -1.1505
+      ],
+      "base_yaw": 0.0191,
+      "gripper_xyz": [
+        1.3538,
+        -1.1354,
+        -0.3567
+      ],
+      "medkit_xyz": [
+        1.4338,
+        -1.1352,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7806,
+      "attached": true
+    },
+    {
+      "time": 5.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5687,
+        -1.152
+      ],
+      "base_yaw": 0.0115,
+      "gripper_xyz": [
+        1.3539,
+        -1.1425,
+        -0.3576
+      ],
+      "medkit_xyz": [
+        1.4339,
+        -1.1421,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7843,
+      "attached": true
+    },
+    {
+      "time": 5.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5703,
+        -1.151
+      ],
+      "base_yaw": -0.0784,
+      "gripper_xyz": [
+        1.3515,
+        -1.2102,
+        -0.3606
+      ],
+      "medkit_xyz": [
+        1.4316,
+        -1.2082,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.8171,
+      "attached": true
+    },
+    {
+      "time": 5.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5735,
+        -1.1508
+      ],
+      "base_yaw": -0.2391,
+      "gripper_xyz": [
+        1.3343,
+        -1.3333,
+        -0.3625
+      ],
+      "medkit_xyz": [
+        1.4148,
+        -1.3306,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.8691,
+      "attached": true
+    },
+    {
+      "time": 5.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5785,
+        -1.1549
+      ],
+      "base_yaw": -0.4238,
+      "gripper_xyz": [
+        1.2965,
+        -1.4755,
+        -0.3601
+      ],
+      "medkit_xyz": [
+        1.3775,
+        -1.4726,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.9181,
+      "attached": true
+    },
+    {
+      "time": 5.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5846,
+        -1.1643
+      ],
+      "base_yaw": -0.6073,
+      "gripper_xyz": [
+        1.2382,
+        -1.6149,
+        -0.3545
+      ],
+      "medkit_xyz": [
+        1.3195,
+        -1.6123,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.953,
+      "attached": true
+    },
+    {
+      "time": 6.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5909,
+        -1.1788
+      ],
+      "base_yaw": -0.7776,
+      "gripper_xyz": [
+        1.1638,
+        -1.739,
+        -0.3486
+      ],
+      "medkit_xyz": [
+        1.2454,
+        -1.7367,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.9701,
+      "attached": true
+    },
+    {
+      "time": 6.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5964,
+        -1.1971
+      ],
+      "base_yaw": -0.9302,
+      "gripper_xyz": [
+        1.0802,
+        -1.842,
+        -0.3446
+      ],
+      "medkit_xyz": [
+        1.1619,
+        -1.8401,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.9707,
+      "attached": true
+    },
+    {
+      "time": 6.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.6006,
+        -1.2179
+      ],
+      "base_yaw": -1.0644,
+      "gripper_xyz": [
+        0.9942,
+        -1.9231,
+        -0.3436
+      ],
+      "medkit_xyz": [
+        1.0759,
+        -1.9217,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.9585,
+      "attached": true
+    },
+    {
+      "time": 6.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.603,
+        -1.2397
+      ],
+      "base_yaw": -1.1809,
+      "gripper_xyz": [
+        0.9111,
+        -1.9845,
+        -0.3452
+      ],
+      "medkit_xyz": [
+        0.9927,
+        -1.9834,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.9377,
+      "attached": true
+    },
+    {
+      "time": 6.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.6039,
+        -1.2615
+      ],
+      "base_yaw": -1.2813,
+      "gripper_xyz": [
+        0.8343,
+        -2.0295,
+        -0.349
+      ],
+      "medkit_xyz": [
+        0.9157,
+        -2.0287,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.9123,
+      "attached": true
+    },
+    {
+      "time": 6.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.6033,
+        -1.2822
+      ],
+      "base_yaw": -1.3672,
+      "gripper_xyz": [
+        0.7657,
+        -2.0617,
+        -0.354
+      ],
+      "medkit_xyz": [
+        0.8469,
+        -2.0612,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.8852,
+      "attached": true
+    },
+    {
+      "time": 6.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.6017,
+        -1.3014
+      ],
+      "base_yaw": -1.4399,
+      "gripper_xyz": [
+        0.7059,
+        -2.0845,
+        -0.3593
+      ],
+      "medkit_xyz": [
+        0.787,
+        -2.0841,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.8587,
+      "attached": true
+    },
+    {
+      "time": 6.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5968,
+        -1.3233
+      ],
+      "base_yaw": -1.5224,
+      "gripper_xyz": [
+        0.6363,
+        -2.1039,
+        -0.3663
+      ],
+      "medkit_xyz": [
+        0.7179,
+        -2.1035,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.8238,
+      "attached": true
+    },
+    {
+      "time": 6.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5865,
+        -1.3508
+      ],
+      "base_yaw": -1.6203,
+      "gripper_xyz": [
+        0.55,
+        -2.1226,
+        -0.3735
+      ],
+      "medkit_xyz": [
+        0.6318,
+        -2.1222,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7777,
+      "attached": true
+    },
+    {
+      "time": 6.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5711,
+        -1.3821
+      ],
+      "base_yaw": -1.7199,
+      "gripper_xyz": [
+        0.4589,
+        -2.14,
+        -0.3786
+      ],
+      "medkit_xyz": [
+        0.5408,
+        -2.1396,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.7285,
+      "attached": true
+    },
+    {
+      "time": 7.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5516,
+        -1.4154
+      ],
+      "base_yaw": -1.814,
+      "gripper_xyz": [
+        0.3695,
+        -2.1559,
+        -0.3813
+      ],
+      "medkit_xyz": [
+        0.4513,
+        -2.1556,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.6805,
+      "attached": true
+    },
+    {
+      "time": 7.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5293,
+        -1.4493
+      ],
+      "base_yaw": -1.8991,
+      "gripper_xyz": [
+        0.2851,
+        -2.1706,
+        -0.3822
+      ],
+      "medkit_xyz": [
+        0.3668,
+        -2.1703,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.6361,
+      "attached": true
+    },
+    {
+      "time": 7.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.5051,
+        -1.4828
+      ],
+      "base_yaw": -1.9738,
+      "gripper_xyz": [
+        0.2075,
+        -2.1841,
+        -0.382
+      ],
+      "medkit_xyz": [
+        0.289,
+        -2.1839,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.5963,
+      "attached": true
+    },
+    {
+      "time": 7.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.4802,
+        -1.5151
+      ],
+      "base_yaw": -2.0381,
+      "gripper_xyz": [
+        0.1375,
+        -2.1967,
+        -0.3812
+      ],
+      "medkit_xyz": [
+        0.2188,
+        -2.1964,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.5615,
+      "attached": true
+    },
+    {
+      "time": 7.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.4552,
+        -1.5454
+      ],
+      "base_yaw": -2.0925,
+      "gripper_xyz": [
+        0.0752,
+        -2.2084,
+        -0.3802
+      ],
+      "medkit_xyz": [
+        0.1563,
+        -2.2082,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.5317,
+      "attached": true
+    },
+    {
+      "time": 7.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.431,
+        -1.5736
+      ],
+      "base_yaw": -2.138,
+      "gripper_xyz": [
+        0.0204,
+        -2.2195,
+        -0.3794
+      ],
+      "medkit_xyz": [
+        0.1014,
+        -2.2193,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.5067,
+      "attached": true
+    },
+    {
+      "time": 7.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.4079,
+        -1.5993
+      ],
+      "base_yaw": -2.1754,
+      "gripper_xyz": [
+        -0.0271,
+        -2.2301,
+        -0.3787
+      ],
+      "medkit_xyz": [
+        0.0538,
+        -2.2299,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.4862,
+      "attached": true
+    },
+    {
+      "time": 7.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.3865,
+        -1.6225
+      ],
+      "base_yaw": -2.2058,
+      "gripper_xyz": [
+        -0.0679,
+        -2.2402,
+        -0.3783
+      ],
+      "medkit_xyz": [
+        0.0128,
+        -2.24,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.4697,
+      "attached": true
+    },
+    {
+      "time": 7.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.3669,
+        -1.6432
+      ],
+      "base_yaw": -2.2298,
+      "gripper_xyz": [
+        -0.1025,
+        -2.2499,
+        -0.3782
+      ],
+      "medkit_xyz": [
+        -0.0219,
+        -2.2497,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.457,
+      "attached": true
+    },
+    {
+      "time": 7.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.3491,
+        -1.6614
+      ],
+      "base_yaw": -2.2482,
+      "gripper_xyz": [
+        -0.1314,
+        -2.2592,
+        -0.3783
+      ],
+      "medkit_xyz": [
+        -0.0509,
+        -2.2591,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.4476,
+      "attached": true
+    },
+    {
+      "time": 8.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.3334,
+        -1.6773
+      ],
+      "base_yaw": -2.2614,
+      "gripper_xyz": [
+        -0.1548,
+        -2.2685,
+        -0.3786
+      ],
+      "medkit_xyz": [
+        -0.0744,
+        -2.2683,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.4414,
+      "attached": true
+    },
+    {
+      "time": 8.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.3054,
+        -1.6926
+      ],
+      "base_yaw": -2.2946,
+      "gripper_xyz": [
+        -0.1965,
+        -2.2625,
+        -0.3839
+      ],
+      "medkit_xyz": [
+        -0.1152,
+        -2.2629,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.4134,
+      "attached": true
+    },
+    {
+      "time": 8.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.247,
+        -1.7084
+      ],
+      "base_yaw": -2.3676,
+      "gripper_xyz": [
+        -0.2831,
+        -2.2293,
+        -0.3958
+      ],
+      "medkit_xyz": [
+        -0.201,
+        -2.2301,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.3376,
+      "attached": true
+    },
+    {
+      "time": 8.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.165,
+        -1.7229
+      ],
+      "base_yaw": -2.4593,
+      "gripper_xyz": [
+        -0.399,
+        -2.1842,
+        -0.4061
+      ],
+      "medkit_xyz": [
+        -0.3165,
+        -2.1852,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.2359,
+      "attached": true
+    },
+    {
+      "time": 8.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        0.066,
+        -1.7355
+      ],
+      "base_yaw": -2.5559,
+      "gripper_xyz": [
+        -0.533,
+        -2.1356,
+        -0.4116
+      ],
+      "medkit_xyz": [
+        -0.4502,
+        -2.1366,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.1226,
+      "attached": true
+    },
+    {
+      "time": 8.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.044,
+        -1.7457
+      ],
+      "base_yaw": -2.6493,
+      "gripper_xyz": [
+        -0.6768,
+        -2.0876,
+        -0.4122
+      ],
+      "medkit_xyz": [
+        -0.5939,
+        -2.0886,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.0064,
+      "attached": true
+    },
+    {
+      "time": 8.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.1601,
+        -1.7536
+      ],
+      "base_yaw": -2.7349,
+      "gripper_xyz": [
+        -0.8244,
+        -2.0419,
+        -0.4087
+      ],
+      "medkit_xyz": [
+        -0.7415,
+        -2.0428,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.8928,
+      "attached": true
+    },
+    {
+      "time": 8.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.2782,
+        -1.7595
+      ],
+      "base_yaw": -2.8106,
+      "gripper_xyz": [
+        -0.9707,
+        -1.9993,
+        -0.4026
+      ],
+      "medkit_xyz": [
+        -0.8878,
+        -2.0001,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.7853,
+      "attached": true
+    },
+    {
+      "time": 8.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.3968,
+        -1.7583
+      ],
+      "base_yaw": -2.791,
+      "gripper_xyz": [
+        -1.0941,
+        -2.0141,
+        -0.3955
+      ],
+      "medkit_xyz": [
+        -1.0117,
+        -2.0138,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.7416,
+      "attached": true
+    },
+    {
+      "time": 8.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.5102,
+        -1.7591
+      ],
+      "base_yaw": -2.8009,
+      "gripper_xyz": [
+        -1.2186,
+        -2.0114,
+        -0.3887
+      ],
+      "medkit_xyz": [
+        -1.1361,
+        -2.0116,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.6868,
+      "attached": true
+    },
+    {
+      "time": 9.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.6177,
+        -1.7592
+      ],
+      "base_yaw": -2.8031,
+      "gripper_xyz": [
+        -1.3347,
+        -2.0122,
+        -0.3824
+      ],
+      "medkit_xyz": [
+        -1.2525,
+        -2.012,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.6409,
+      "attached": true
+    },
+    {
+      "time": 9.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.7176,
+        -1.7599
+      ],
+      "base_yaw": -2.8126,
+      "gripper_xyz": [
+        -1.4437,
+        -2.0088,
+        -0.3768
+      ],
+      "medkit_xyz": [
+        -1.3615,
+        -2.0091,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.5978,
+      "attached": true
+    },
+    {
+      "time": 9.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.8097,
+        -1.7595
+      ],
+      "base_yaw": -2.8063,
+      "gripper_xyz": [
+        -1.5399,
+        -2.0147,
+        -0.3722
+      ],
+      "medkit_xyz": [
+        -1.458,
+        -2.0148,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.5697,
+      "attached": true
+    },
+    {
+      "time": 9.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.8931,
+        -1.7598
+      ],
+      "base_yaw": -2.809,
+      "gripper_xyz": [
+        -1.6284,
+        -2.0143,
+        -0.3686
+      ],
+      "medkit_xyz": [
+        -1.5467,
+        -2.0144,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.5407,
+      "attached": true
+    },
+    {
+      "time": 9.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -0.9679,
+        -1.7599
+      ],
+      "base_yaw": -2.8109,
+      "gripper_xyz": [
+        -1.7068,
+        -2.0139,
+        -0.3661
+      ],
+      "medkit_xyz": [
+        -1.6254,
+        -2.0136,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.5162,
+      "attached": true
+    },
+    {
+      "time": 9.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.0342,
+        -1.7599
+      ],
+      "base_yaw": -2.8085,
+      "gripper_xyz": [
+        -1.7743,
+        -2.0163,
+        -0.3647
+      ],
+      "medkit_xyz": [
+        -1.693,
+        -2.0162,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.4996,
+      "attached": true
+    },
+    {
+      "time": 9.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.0923,
+        -1.7599
+      ],
+      "base_yaw": -2.8084,
+      "gripper_xyz": [
+        -1.8331,
+        -2.0168,
+        -0.3641
+      ],
+      "medkit_xyz": [
+        -1.7519,
+        -2.017,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.4847,
+      "attached": true
+    },
+    {
+      "time": 9.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.1425,
+        -1.7598
+      ],
+      "base_yaw": -2.8052,
+      "gripper_xyz": [
+        -1.8825,
+        -2.0188,
+        -0.3642
+      ],
+      "medkit_xyz": [
+        -1.8017,
+        -2.0187,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.4739,
+      "attached": true
+    },
+    {
+      "time": 9.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.1855,
+        -1.7599
+      ],
+      "base_yaw": -2.8043,
+      "gripper_xyz": [
+        -1.9244,
+        -2.0194,
+        -0.365
+      ],
+      "medkit_xyz": [
+        -1.8437,
+        -2.0195,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.4647,
+      "attached": true
+    },
+    {
+      "time": 9.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.2217,
+        -1.7599
+      ],
+      "base_yaw": -2.8023,
+      "gripper_xyz": [
+        -1.959,
+        -2.02,
+        -0.3662
+      ],
+      "medkit_xyz": [
+        -1.8785,
+        -2.0198,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.457,
+      "attached": true
+    },
+    {
+      "time": 10.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.2686,
+        -1.7352
+      ],
+      "base_yaw": -2.5262,
+      "gripper_xyz": [
+        -1.9133,
+        -2.1838,
+        -0.3633
+      ],
+      "medkit_xyz": [
+        -1.8357,
+        -2.1785,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.6212,
+      "attached": true
+    },
+    {
+      "time": 10.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.3405,
+        -1.6926
+      ],
+      "base_yaw": -1.973,
+      "gripper_xyz": [
+        -1.6805,
+        -2.4701,
+        -0.3061
+      ],
+      "medkit_xyz": [
+        -1.6075,
+        -2.4649,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.9548,
+      "attached": true
+    },
+    {
+      "time": 10.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.4287,
+        -1.6646
+      ],
+      "base_yaw": -1.3552,
+      "gripper_xyz": [
+        -1.2332,
+        -2.6047,
+        -0.1695
+      ],
+      "medkit_xyz": [
+        -1.1633,
+        -2.6052,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.2254,
+      "attached": true
+    },
+    {
+      "time": 10.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.5078,
+        -1.6623
+      ],
+      "base_yaw": -0.7661,
+      "gripper_xyz": [
+        -0.7627,
+        -2.3941,
+        -0.0079
+      ],
+      "medkit_xyz": [
+        -0.6905,
+        -2.4015,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 4.2324,
+      "attached": true
+    },
+    {
+      "time": 10.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.5584,
+        -1.6699
+      ],
+      "base_yaw": -0.2297,
+      "gripper_xyz": [
+        -0.5096,
+        -1.9261,
+        0.1028
+      ],
+      "medkit_xyz": [
+        -0.4319,
+        -1.9366,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.965,
+      "attached": true
+    },
+    {
+      "time": 10.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.5825,
+        -1.6667
+      ],
+      "base_yaw": 0.2458,
+      "gripper_xyz": [
+        -0.5259,
+        -1.4119,
+        0.1362
+      ],
+      "medkit_xyz": [
+        -0.4433,
+        -1.4216,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.5428,
+      "attached": true
+    },
+    {
+      "time": 10.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.593,
+        -1.6435
+      ],
+      "base_yaw": 0.6581,
+      "gripper_xyz": [
+        -0.7329,
+        -0.9898,
+        0.1089
+      ],
+      "medkit_xyz": [
+        -0.6475,
+        -0.997,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 3.0852,
+      "attached": true
+    },
+    {
+      "time": 10.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.6019,
+        -1.6019
+      ],
+      "base_yaw": 1.0098,
+      "gripper_xyz": [
+        -1.0301,
+        -0.7061,
+        0.0475
+      ],
+      "medkit_xyz": [
+        -0.9439,
+        -0.7104,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.6751,
+      "attached": true
+    },
+    {
+      "time": 10.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.6164,
+        -1.5484
+      ],
+      "base_yaw": 1.3052,
+      "gripper_xyz": [
+        -1.3387,
+        -0.5512,
+        -0.0263
+      ],
+      "medkit_xyz": [
+        -1.2527,
+        -0.5533,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.3611,
+      "attached": true
+    },
+    {
+      "time": 10.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.6386,
+        -1.4905
+      ],
+      "base_yaw": 1.5515,
+      "gripper_xyz": [
+        -1.6142,
+        -0.4905,
+        -0.0992
+      ],
+      "medkit_xyz": [
+        -1.5292,
+        -0.4911,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.1554,
+      "attached": true
+    },
+    {
+      "time": 11.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.6674,
+        -1.434
+      ],
+      "base_yaw": 1.7546,
+      "gripper_xyz": [
+        -1.8393,
+        -0.4878,
+        -0.1644
+      ],
+      "medkit_xyz": [
+        -1.7553,
+        -0.4875,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.0437,
+      "attached": true
+    },
+    {
+      "time": 11.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.7004,
+        -1.3824
+      ],
+      "base_yaw": 1.9212,
+      "gripper_xyz": [
+        -2.0143,
+        -0.5143,
+        -0.2192
+      ],
+      "medkit_xyz": [
+        -1.9312,
+        -0.5136,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.9974,
+      "attached": true
+    },
+    {
+      "time": 11.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.735,
+        -1.3373
+      ],
+      "base_yaw": 2.0577,
+      "gripper_xyz": [
+        -2.1481,
+        -0.5519,
+        -0.263
+      ],
+      "medkit_xyz": [
+        -2.0658,
+        -0.5511,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.9888,
+      "attached": true
+    },
+    {
+      "time": 11.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.7691,
+        -1.2993
+      ],
+      "base_yaw": 2.1706,
+      "gripper_xyz": [
+        -2.2512,
+        -0.591,
+        -0.2966
+      ],
+      "medkit_xyz": [
+        -2.1694,
+        -0.5903,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.9989,
+      "attached": true
+    },
+    {
+      "time": 11.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.8012,
+        -1.268
+      ],
+      "base_yaw": 2.2658,
+      "gripper_xyz": [
+        -2.3327,
+        -0.628,
+        -0.3214
+      ],
+      "medkit_xyz": [
+        -2.2512,
+        -0.6273,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.0171,
+      "attached": true
+    },
+    {
+      "time": 11.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.8302,
+        -1.2425
+      ],
+      "base_yaw": 2.3488,
+      "gripper_xyz": [
+        -2.3998,
+        -0.6624,
+        -0.3392
+      ],
+      "medkit_xyz": [
+        -2.3186,
+        -0.6618,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.0389,
+      "attached": true
+    },
+    {
+      "time": 11.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.8558,
+        -1.2221
+      ],
+      "base_yaw": 2.4248,
+      "gripper_xyz": [
+        -2.4577,
+        -0.6961,
+        -0.3513
+      ],
+      "medkit_xyz": [
+        -2.3766,
+        -0.6954,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.0636,
+      "attached": true
+    },
+    {
+      "time": 11.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.8799,
+        -1.2059
+      ],
+      "base_yaw": 2.4488,
+      "gripper_xyz": [
+        -2.4866,
+        -0.7025,
+        -0.3607
+      ],
+      "medkit_xyz": [
+        -2.4064,
+        -0.7027,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.0671,
+      "attached": true
+    },
+    {
+      "time": 11.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9027,
+        -1.1922
+      ],
+      "base_yaw": 2.4103,
+      "gripper_xyz": [
+        -2.483,
+        -0.6727,
+        -0.3686
+      ],
+      "medkit_xyz": [
+        -2.4033,
+        -0.6735,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 2.0385,
+      "attached": true
+    },
+    {
+      "time": 11.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9228,
+        -1.1793
+      ],
+      "base_yaw": 2.3344,
+      "gripper_xyz": [
+        -2.458,
+        -0.6222,
+        -0.3738
+      ],
+      "medkit_xyz": [
+        -2.3786,
+        -0.6233,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.9919,
+      "attached": true
+    },
+    {
+      "time": 12.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9399,
+        -1.1663
+      ],
+      "base_yaw": 2.2364,
+      "gripper_xyz": [
+        -2.4168,
+        -0.5614,
+        -0.3757
+      ],
+      "medkit_xyz": [
+        -2.3377,
+        -0.5627,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.938,
+      "attached": true
+    },
+    {
+      "time": 12.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.954,
+        -1.1527
+      ],
+      "base_yaw": 2.1259,
+      "gripper_xyz": [
+        -2.362,
+        -0.4981,
+        -0.3748
+      ],
+      "medkit_xyz": [
+        -2.2832,
+        -0.4993,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.8854,
+      "attached": true
+    },
+    {
+      "time": 12.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9652,
+        -1.1386
+      ],
+      "base_yaw": 2.009,
+      "gripper_xyz": [
+        -2.2955,
+        -0.4379,
+        -0.3722
+      ],
+      "medkit_xyz": [
+        -2.2169,
+        -0.4391,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.8407,
+      "attached": true
+    },
+    {
+      "time": 12.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9736,
+        -1.124
+      ],
+      "base_yaw": 1.8895,
+      "gripper_xyz": [
+        -2.2194,
+        -0.385,
+        -0.3689
+      ],
+      "medkit_xyz": [
+        -2.141,
+        -0.386,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.8091,
+      "attached": true
+    },
+    {
+      "time": 12.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9796,
+        -1.1092
+      ],
+      "base_yaw": 1.7693,
+      "gripper_xyz": [
+        -2.1358,
+        -0.3422,
+        -0.3657
+      ],
+      "medkit_xyz": [
+        -2.0575,
+        -0.3429,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.7936,
+      "attached": true
+    },
+    {
+      "time": 12.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9833,
+        -1.0946
+      ],
+      "base_yaw": 1.6495,
+      "gripper_xyz": [
+        -2.0469,
+        -0.311,
+        -0.363
+      ],
+      "medkit_xyz": [
+        -1.9687,
+        -0.3115,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.7958,
+      "attached": true
+    },
+    {
+      "time": 12.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.985,
+        -1.0803
+      ],
+      "base_yaw": 1.5302,
+      "gripper_xyz": [
+        -1.9548,
+        -0.2923,
+        -0.361
+      ],
+      "medkit_xyz": [
+        -1.8766,
+        -0.2926,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.8155,
+      "attached": true
+    },
+    {
+      "time": 12.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9862,
+        -1.0624
+      ],
+      "base_yaw": 1.457,
+      "gripper_xyz": [
+        -1.8971,
+        -0.2808,
+        -0.3624
+      ],
+      "medkit_xyz": [
+        -1.8173,
+        -0.2811,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.8313,
+      "attached": true
+    },
+    {
+      "time": 12.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -1.9918,
+        -1.0348
+      ],
+      "base_yaw": 1.48,
+      "gripper_xyz": [
+        -1.9204,
+        -0.2618,
+        -0.3708
+      ],
+      "medkit_xyz": [
+        -1.8393,
+        -0.2622,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.8046,
+      "attached": true
+    },
+    {
+      "time": 12.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.0041,
+        -1.0
+      ],
+      "base_yaw": 1.5542,
+      "gripper_xyz": [
+        -1.9898,
+        -0.2357,
+        -0.3801
+      ],
+      "medkit_xyz": [
+        -1.9081,
+        -0.2363,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.7512,
+      "attached": true
+    },
+    {
+      "time": 13.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.0233,
+        -0.9602
+      ],
+      "base_yaw": 1.6513,
+      "gripper_xyz": [
+        -2.0822,
+        -0.2063,
+        -0.3863
+      ],
+      "medkit_xyz": [
+        -2.0002,
+        -0.2069,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.687,
+      "attached": true
+    },
+    {
+      "time": 13.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.0487,
+        -0.9174
+      ],
+      "base_yaw": 1.7542,
+      "gripper_xyz": [
+        -2.1841,
+        -0.1766,
+        -0.3886
+      ],
+      "medkit_xyz": [
+        -2.1021,
+        -0.1771,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.6225,
+      "attached": true
+    },
+    {
+      "time": 13.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.0788,
+        -0.8732
+      ],
+      "base_yaw": 1.8537,
+      "gripper_xyz": [
+        -2.2876,
+        -0.1486,
+        -0.3879
+      ],
+      "medkit_xyz": [
+        -2.2055,
+        -0.1491,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.5636,
+      "attached": true
+    },
+    {
+      "time": 13.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.1123,
+        -0.829
+      ],
+      "base_yaw": 1.9449,
+      "gripper_xyz": [
+        -2.3875,
+        -0.1235,
+        -0.3854
+      ],
+      "medkit_xyz": [
+        -2.3056,
+        -0.1239,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.5136,
+      "attached": true
+    },
+    {
+      "time": 13.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.1477,
+        -0.786
+      ],
+      "base_yaw": 2.026,
+      "gripper_xyz": [
+        -2.4812,
+        -0.1015,
+        -0.3822
+      ],
+      "medkit_xyz": [
+        -2.3994,
+        -0.1019,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.4734,
+      "attached": true
+    },
+    {
+      "time": 13.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.1838,
+        -0.7452
+      ],
+      "base_yaw": 2.0967,
+      "gripper_xyz": [
+        -2.5669,
+        -0.0826,
+        -0.3792
+      ],
+      "medkit_xyz": [
+        -2.4853,
+        -0.0829,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.4424,
+      "attached": true
+    },
+    {
+      "time": 13.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.2195,
+        -0.707
+      ],
+      "base_yaw": 2.1574,
+      "gripper_xyz": [
+        -2.6441,
+        -0.0663,
+        -0.3766
+      ],
+      "medkit_xyz": [
+        -2.5627,
+        -0.0666,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.4193,
+      "attached": true
+    },
+    {
+      "time": 13.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.254,
+        -0.672
+      ],
+      "base_yaw": 2.209,
+      "gripper_xyz": [
+        -2.7127,
+        -0.0522,
+        -0.3748
+      ],
+      "medkit_xyz": [
+        -2.6314,
+        -0.0525,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.4026,
+      "attached": true
+    },
+    {
+      "time": 13.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.2866,
+        -0.6403
+      ],
+      "base_yaw": 2.2526,
+      "gripper_xyz": [
+        -2.7729,
+        -0.04,
+        -0.3736
+      ],
+      "medkit_xyz": [
+        -2.6918,
+        -0.0403,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.3909,
+      "attached": true
+    },
+    {
+      "time": 13.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.3168,
+        -0.612
+      ],
+      "base_yaw": 2.2893,
+      "gripper_xyz": [
+        -2.8254,
+        -0.0294,
+        -0.3731
+      ],
+      "medkit_xyz": [
+        -2.7444,
+        -0.0296,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.3828,
+      "attached": true
+    },
+    {
+      "time": 14.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.3444,
+        -0.5869
+      ],
+      "base_yaw": 2.3199,
+      "gripper_xyz": [
+        -2.8708,
+        -0.0202,
+        -0.373
+      ],
+      "medkit_xyz": [
+        -2.7899,
+        -0.0204,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.3775,
+      "attached": true
+    },
+    {
+      "time": 14.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.3692,
+        -0.5651
+      ],
+      "base_yaw": 2.3454,
+      "gripper_xyz": [
+        -2.9097,
+        -0.0122,
+        -0.3733
+      ],
+      "medkit_xyz": [
+        -2.829,
+        -0.0123,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.374,
+      "attached": true
+    },
+    {
+      "time": 14.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.3912,
+        -0.5462
+      ],
+      "base_yaw": 2.3664,
+      "gripper_xyz": [
+        -2.9428,
+        -0.0053,
+        -0.3739
+      ],
+      "medkit_xyz": [
+        -2.8622,
+        -0.0054,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.372,
+      "attached": true
+    },
+    {
+      "time": 14.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4105,
+        -0.53
+      ],
+      "base_yaw": 2.3835,
+      "gripper_xyz": [
+        -2.9706,
+        0.0006,
+        -0.3747
+      ],
+      "medkit_xyz": [
+        -2.8901,
+        0.0005,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.3707,
+      "attached": true
+    },
+    {
+      "time": 14.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4289,
+        -0.5141
+      ],
+      "base_yaw": 2.3623,
+      "gripper_xyz": [
+        -2.9762,
+        0.0256,
+        -0.377
+      ],
+      "medkit_xyz": [
+        -2.8964,
+        0.0248,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.3479,
+      "attached": true
+    },
+    {
+      "time": 14.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4466,
+        -0.496
+      ],
+      "base_yaw": 2.3002,
+      "gripper_xyz": [
+        -2.9572,
+        0.0734,
+        -0.38
+      ],
+      "medkit_xyz": [
+        -2.8777,
+        0.0723,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.2978,
+      "attached": true
+    },
+    {
+      "time": 14.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4624,
+        -0.4756
+      ],
+      "base_yaw": 2.2184,
+      "gripper_xyz": [
+        -2.9236,
+        0.1319,
+        -0.3816
+      ],
+      "medkit_xyz": [
+        -2.8443,
+        0.1307,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.2347,
+      "attached": true
+    },
+    {
+      "time": 14.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4757,
+        -0.4531
+      ],
+      "base_yaw": 2.1292,
+      "gripper_xyz": [
+        -2.881,
+        0.1931,
+        -0.3816
+      ],
+      "medkit_xyz": [
+        -2.8019,
+        0.1918,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1681,
+      "attached": true
+    },
+    {
+      "time": 14.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4864,
+        -0.4291
+      ],
+      "base_yaw": 2.0396,
+      "gripper_xyz": [
+        -2.833,
+        0.2522,
+        -0.3803
+      ],
+      "medkit_xyz": [
+        -2.754,
+        0.251,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1039,
+      "attached": true
+    },
+    {
+      "time": 14.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.4947,
+        -0.4045
+      ],
+      "base_yaw": 1.9532,
+      "gripper_xyz": [
+        -2.782,
+        0.3064,
+        -0.3785
+      ],
+      "medkit_xyz": [
+        -2.7031,
+        0.3054,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.046,
+      "attached": true
+    },
+    {
+      "time": 15.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5006,
+        -0.3798
+      ],
+      "base_yaw": 1.8719,
+      "gripper_xyz": [
+        -2.7299,
+        0.3543,
+        -0.3767
+      ],
+      "medkit_xyz": [
+        -2.6509,
+        0.3534,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9966,
+      "attached": true
+    },
+    {
+      "time": 15.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5046,
+        -0.3557
+      ],
+      "base_yaw": 1.7961,
+      "gripper_xyz": [
+        -2.6779,
+        0.3954,
+        -0.3753
+      ],
+      "medkit_xyz": [
+        -2.599,
+        0.3947,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9567,
+      "attached": true
+    },
+    {
+      "time": 15.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5068,
+        -0.3328
+      ],
+      "base_yaw": 1.7258,
+      "gripper_xyz": [
+        -2.627,
+        0.4298,
+        -0.3744
+      ],
+      "medkit_xyz": [
+        -2.548,
+        0.4292,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9265,
+      "attached": true
+    },
+    {
+      "time": 15.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5076,
+        -0.3113
+      ],
+      "base_yaw": 1.6604,
+      "gripper_xyz": [
+        -2.5777,
+        0.4579,
+        -0.3741
+      ],
+      "medkit_xyz": [
+        -2.4987,
+        0.4574,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9053,
+      "attached": true
+    },
+    {
+      "time": 15.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5072,
+        -0.2916
+      ],
+      "base_yaw": 1.5993,
+      "gripper_xyz": [
+        -2.5302,
+        0.4804,
+        -0.3742
+      ],
+      "medkit_xyz": [
+        -2.4511,
+        0.48,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8925,
+      "attached": true
+    },
+    {
+      "time": 15.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5062,
+        -0.2737
+      ],
+      "base_yaw": 1.5418,
+      "gripper_xyz": [
+        -2.4846,
+        0.4977,
+        -0.3747
+      ],
+      "medkit_xyz": [
+        -2.4054,
+        0.4974,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.887,
+      "attached": true
+    },
+    {
+      "time": 15.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5088,
+        -0.2486
+      ],
+      "base_yaw": 1.5367,
+      "gripper_xyz": [
+        -2.4821,
+        0.5157,
+        -0.38
+      ],
+      "medkit_xyz": [
+        -2.4016,
+        0.5153,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8709,
+      "attached": true
+    },
+    {
+      "time": 15.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5191,
+        -0.2128
+      ],
+      "base_yaw": 1.5861,
+      "gripper_xyz": [
+        -2.5294,
+        0.5405,
+        -0.3886
+      ],
+      "medkit_xyz": [
+        -2.4481,
+        0.54,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8348,
+      "attached": true
+    },
+    {
+      "time": 15.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5372,
+        -0.1696
+      ],
+      "base_yaw": 1.6616,
+      "gripper_xyz": [
+        -2.6031,
+        0.5717,
+        -0.3953
+      ],
+      "medkit_xyz": [
+        -2.5215,
+        0.571,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7895,
+      "attached": true
+    },
+    {
+      "time": 15.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.562,
+        -0.1217
+      ],
+      "base_yaw": 1.7464,
+      "gripper_xyz": [
+        -2.6897,
+        0.607,
+        -0.3985
+      ],
+      "medkit_xyz": [
+        -2.6079,
+        0.6063,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7449,
+      "attached": true
+    },
+    {
+      "time": 16.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.5922,
+        -0.0712
+      ],
+      "base_yaw": 1.8307,
+      "gripper_xyz": [
+        -2.7808,
+        0.6444,
+        -0.3982
+      ],
+      "medkit_xyz": [
+        -2.699,
+        0.6436,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7081,
+      "attached": true
+    },
+    {
+      "time": 16.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.6261,
+        -0.02
+      ],
+      "base_yaw": 1.9094,
+      "gripper_xyz": [
+        -2.8717,
+        0.6819,
+        -0.3955
+      ],
+      "medkit_xyz": [
+        -2.7899,
+        0.6811,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6833,
+      "attached": true
+    },
+    {
+      "time": 16.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.6622,
+        0.0305
+      ],
+      "base_yaw": 1.9802,
+      "gripper_xyz": [
+        -2.9591,
+        0.7181,
+        -0.3916
+      ],
+      "medkit_xyz": [
+        -2.8774,
+        0.7174,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6723,
+      "attached": true
+    },
+    {
+      "time": 16.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.6993,
+        0.0792
+      ],
+      "base_yaw": 2.0423,
+      "gripper_xyz": [
+        -3.0411,
+        0.752,
+        -0.3873
+      ],
+      "medkit_xyz": [
+        -2.9595,
+        0.7514,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6739,
+      "attached": true
+    },
+    {
+      "time": 16.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.7362,
+        0.1252
+      ],
+      "base_yaw": 2.096,
+      "gripper_xyz": [
+        -3.1165,
+        0.7834,
+        -0.3832
+      ],
+      "medkit_xyz": [
+        -3.035,
+        0.7828,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6856,
+      "attached": true
+    },
+    {
+      "time": 16.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.772,
+        0.1681
+      ],
+      "base_yaw": 2.1419,
+      "gripper_xyz": [
+        -3.1847,
+        0.8118,
+        -0.3797
+      ],
+      "medkit_xyz": [
+        -3.1034,
+        0.8113,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7041,
+      "attached": true
+    },
+    {
+      "time": 16.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.8061,
+        0.2074
+      ],
+      "base_yaw": 2.1808,
+      "gripper_xyz": [
+        -3.2456,
+        0.8374,
+        -0.377
+      ],
+      "medkit_xyz": [
+        -3.1645,
+        0.8369,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7266,
+      "attached": true
+    },
+    {
+      "time": 16.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.838,
+        0.243
+      ],
+      "base_yaw": 2.2136,
+      "gripper_xyz": [
+        -3.2995,
+        0.8601,
+        -0.3751
+      ],
+      "medkit_xyz": [
+        -3.2185,
+        0.8597,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7507,
+      "attached": true
+    },
+    {
+      "time": 16.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.8673,
+        0.2749
+      ],
+      "base_yaw": 2.2412,
+      "gripper_xyz": [
+        -3.3467,
+        0.8802,
+        -0.374
+      ],
+      "medkit_xyz": [
+        -3.2658,
+        0.8798,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7748,
+      "attached": true
+    },
+    {
+      "time": 16.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.8938,
+        0.303
+      ],
+      "base_yaw": 2.2642,
+      "gripper_xyz": [
+        -3.3876,
+        0.8977,
+        -0.3734
+      ],
+      "medkit_xyz": [
+        -3.3068,
+        0.8974,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7977,
+      "attached": true
+    },
+    {
+      "time": 17.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.9175,
+        0.3276
+      ],
+      "base_yaw": 2.2835,
+      "gripper_xyz": [
+        -3.4228,
+        0.9127,
+        -0.3733
+      ],
+      "medkit_xyz": [
+        -3.3421,
+        0.9125,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8188,
+      "attached": true
+    },
+    {
+      "time": 17.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.9384,
+        0.3489
+      ],
+      "base_yaw": 2.2995,
+      "gripper_xyz": [
+        -3.4528,
+        0.9255,
+        -0.3737
+      ],
+      "medkit_xyz": [
+        -3.3722,
+        0.9253,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8378,
+      "attached": true
+    },
+    {
+      "time": 17.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.9565,
+        0.3671
+      ],
+      "base_yaw": 2.3118,
+      "gripper_xyz": [
+        -3.4776,
+        0.9367,
+        -0.3743
+      ],
+      "medkit_xyz": [
+        -3.3973,
+        0.9364,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8541,
+      "attached": true
+    },
+    {
+      "time": 17.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.9742,
+        0.3867
+      ],
+      "base_yaw": 2.2835,
+      "gripper_xyz": [
+        -3.4771,
+        0.9675,
+        -0.3773
+      ],
+      "medkit_xyz": [
+        -3.3974,
+        0.9666,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.84,
+      "attached": true
+    },
+    {
+      "time": 17.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -2.9908,
+        0.4099
+      ],
+      "base_yaw": 2.2189,
+      "gripper_xyz": [
+        -3.4527,
+        1.018,
+        -0.3809
+      ],
+      "medkit_xyz": [
+        -3.3733,
+        1.0168,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7964,
+      "attached": true
+    },
+    {
+      "time": 17.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0052,
+        0.4364
+      ],
+      "base_yaw": 2.1379,
+      "gripper_xyz": [
+        -3.415,
+        1.0773,
+        -0.3831
+      ],
+      "medkit_xyz": [
+        -3.3358,
+        1.0761,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7385,
+      "attached": true
+    },
+    {
+      "time": 17.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.017,
+        0.4653
+      ],
+      "base_yaw": 2.0518,
+      "gripper_xyz": [
+        -3.37,
+        1.1387,
+        -0.3834
+      ],
+      "medkit_xyz": [
+        -3.2909,
+        1.1375,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6752,
+      "attached": true
+    },
+    {
+      "time": 17.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0261,
+        0.4958
+      ],
+      "base_yaw": 1.967,
+      "gripper_xyz": [
+        -3.3213,
+        1.1979,
+        -0.3824
+      ],
+      "medkit_xyz": [
+        -3.2423,
+        1.1967,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6118,
+      "attached": true
+    },
+    {
+      "time": 17.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0327,
+        0.5268
+      ],
+      "base_yaw": 1.8868,
+      "gripper_xyz": [
+        -3.2714,
+        1.2524,
+        -0.3806
+      ],
+      "medkit_xyz": [
+        -3.1924,
+        1.2514,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.5512,
+      "attached": true
+    },
+    {
+      "time": 17.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0371,
+        0.5575
+      ],
+      "base_yaw": 1.8127,
+      "gripper_xyz": [
+        -3.2218,
+        1.3011,
+        -0.3788
+      ],
+      "medkit_xyz": [
+        -3.1428,
+        1.3002,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.4953,
+      "attached": true
+    },
+    {
+      "time": 18.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0395,
+        0.5872
+      ],
+      "base_yaw": 1.745,
+      "gripper_xyz": [
+        -3.1737,
+        1.3436,
+        -0.3773
+      ],
+      "medkit_xyz": [
+        -3.0946,
+        1.3428,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.4447,
+      "attached": true
+    },
+    {
+      "time": 18.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0403,
+        0.6154
+      ],
+      "base_yaw": 1.6834,
+      "gripper_xyz": [
+        -3.1278,
+        1.3799,
+        -0.3763
+      ],
+      "medkit_xyz": [
+        -3.0487,
+        1.3792,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.3997,
+      "attached": true
+    },
+    {
+      "time": 18.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0399,
+        0.6416
+      ],
+      "base_yaw": 1.6275,
+      "gripper_xyz": [
+        -3.0844,
+        1.4105,
+        -0.3757
+      ],
+      "medkit_xyz": [
+        -3.0053,
+        1.41,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.3603,
+      "attached": true
+    },
+    {
+      "time": 18.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0385,
+        0.6655
+      ],
+      "base_yaw": 1.5765,
+      "gripper_xyz": [
+        -3.0437,
+        1.4359,
+        -0.3756
+      ],
+      "medkit_xyz": [
+        -2.9645,
+        1.4354,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.3259,
+      "attached": true
+    },
+    {
+      "time": 18.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0365,
+        0.6871
+      ],
+      "base_yaw": 1.5295,
+      "gripper_xyz": [
+        -3.0054,
+        1.4566,
+        -0.3759
+      ],
+      "medkit_xyz": [
+        -2.9261,
+        1.4562,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.2959,
+      "attached": true
+    },
+    {
+      "time": 18.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.034,
+        0.7063
+      ],
+      "base_yaw": 1.4863,
+      "gripper_xyz": [
+        -2.9696,
+        1.4731,
+        -0.3764
+      ],
+      "medkit_xyz": [
+        -2.8902,
+        1.4728,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.2697,
+      "attached": true
+    },
+    {
+      "time": 18.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0332,
+        0.7285
+      ],
+      "base_yaw": 1.4981,
+      "gripper_xyz": [
+        -2.9768,
+        1.4916,
+        -0.3797
+      ],
+      "medkit_xyz": [
+        -2.8961,
+        1.4912,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.2837,
+      "attached": true
+    },
+    {
+      "time": 18.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0369,
+        0.7555
+      ],
+      "base_yaw": 1.5645,
+      "gripper_xyz": [
+        -3.0307,
+        1.5145,
+        -0.3844
+      ],
+      "medkit_xyz": [
+        -2.9493,
+        1.5141,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.3413,
+      "attached": true
+    },
+    {
+      "time": 18.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.046,
+        0.7861
+      ],
+      "base_yaw": 1.6558,
+      "gripper_xyz": [
+        -3.1085,
+        1.5386,
+        -0.3873
+      ],
+      "medkit_xyz": [
+        -3.0268,
+        1.5381,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.4212,
+      "attached": true
+    },
+    {
+      "time": 18.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0604,
+        0.8188
+      ],
+      "base_yaw": 1.7551,
+      "gripper_xyz": [
+        -3.197,
+        1.5609,
+        -0.3877
+      ],
+      "medkit_xyz": [
+        -3.1152,
+        1.5605,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.5106,
+      "attached": true
+    },
+    {
+      "time": 19.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.0792,
+        0.8524
+      ],
+      "base_yaw": 1.8526,
+      "gripper_xyz": [
+        -3.2881,
+        1.5798,
+        -0.386
+      ],
+      "medkit_xyz": [
+        -3.2063,
+        1.5795,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6017,
+      "attached": true
+    },
+    {
+      "time": 19.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.1014,
+        0.8859
+      ],
+      "base_yaw": 1.9436,
+      "gripper_xyz": [
+        -3.3768,
+        1.5945,
+        -0.3833
+      ],
+      "medkit_xyz": [
+        -3.2951,
+        1.5942,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.6898,
+      "attached": true
+    },
+    {
+      "time": 19.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.1257,
+        0.9183
+      ],
+      "base_yaw": 2.0258,
+      "gripper_xyz": [
+        -3.4602,
+        1.6051,
+        -0.3805
+      ],
+      "medkit_xyz": [
+        -3.3786,
+        1.6049,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7719,
+      "attached": true
+    },
+    {
+      "time": 19.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.1513,
+        0.949
+      ],
+      "base_yaw": 2.0988,
+      "gripper_xyz": [
+        -3.5368,
+        1.6122,
+        -0.3781
+      ],
+      "medkit_xyz": [
+        -3.4553,
+        1.6121,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8469,
+      "attached": true
+    },
+    {
+      "time": 19.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.1772,
+        0.9775
+      ],
+      "base_yaw": 2.1629,
+      "gripper_xyz": [
+        -3.6057,
+        1.6165,
+        -0.3763
+      ],
+      "medkit_xyz": [
+        -3.5244,
+        1.6164,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9141,
+      "attached": true
+    },
+    {
+      "time": 19.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.2026,
+        1.0035
+      ],
+      "base_yaw": 2.2187,
+      "gripper_xyz": [
+        -3.6671,
+        1.6186,
+        -0.3752
+      ],
+      "medkit_xyz": [
+        -3.5859,
+        1.6186,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9737,
+      "attached": true
+    },
+    {
+      "time": 19.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.2269,
+        1.0269
+      ],
+      "base_yaw": 2.2672,
+      "gripper_xyz": [
+        -3.7211,
+        1.6192,
+        -0.3747
+      ],
+      "medkit_xyz": [
+        -3.6401,
+        1.6192,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.0261,
+      "attached": true
+    },
+    {
+      "time": 19.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.2498,
+        1.0477
+      ],
+      "base_yaw": 2.3091,
+      "gripper_xyz": [
+        -3.7685,
+        1.6187,
+        -0.3747
+      ],
+      "medkit_xyz": [
+        -3.6876,
+        1.6187,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.0718,
+      "attached": true
+    },
+    {
+      "time": 19.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.2708,
+        1.066
+      ],
+      "base_yaw": 2.3455,
+      "gripper_xyz": [
+        -3.8097,
+        1.6173,
+        -0.3751
+      ],
+      "medkit_xyz": [
+        -3.7289,
+        1.6174,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1116,
+      "attached": true
+    },
+    {
+      "time": 19.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.2899,
+        1.0818
+      ],
+      "base_yaw": 2.3771,
+      "gripper_xyz": [
+        -3.8455,
+        1.6153,
+        -0.3757
+      ],
+      "medkit_xyz": [
+        -3.7648,
+        1.6153,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1459,
+      "attached": true
+    },
+    {
+      "time": 20.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3069,
+        1.0953
+      ],
+      "base_yaw": 2.4043,
+      "gripper_xyz": [
+        -3.8762,
+        1.6128,
+        -0.3765
+      ],
+      "medkit_xyz": [
+        -3.7957,
+        1.6128,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1755,
+      "attached": true
+    },
+    {
+      "time": 20.102,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3239,
+        1.1082
+      ],
+      "base_yaw": 2.3924,
+      "gripper_xyz": [
+        -3.8856,
+        1.63,
+        -0.3786
+      ],
+      "medkit_xyz": [
+        -3.8057,
+        1.6294,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.189,
+      "attached": true
+    },
+    {
+      "time": 20.202,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3406,
+        1.1221
+      ],
+      "base_yaw": 2.3407,
+      "gripper_xyz": [
+        -3.8726,
+        1.6695,
+        -0.3812
+      ],
+      "medkit_xyz": [
+        -3.793,
+        1.6686,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1866,
+      "attached": true
+    },
+    {
+      "time": 20.302,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3559,
+        1.1376
+      ],
+      "base_yaw": 2.2688,
+      "gripper_xyz": [
+        -3.8462,
+        1.7201,
+        -0.3827
+      ],
+      "medkit_xyz": [
+        -3.7668,
+        1.719,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1762,
+      "attached": true
+    },
+    {
+      "time": 20.402,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3693,
+        1.1545
+      ],
+      "base_yaw": 2.1881,
+      "gripper_xyz": [
+        -3.811,
+        1.7746,
+        -0.3828
+      ],
+      "medkit_xyz": [
+        -3.7318,
+        1.7735,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1617,
+      "attached": true
+    },
+    {
+      "time": 20.502,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3806,
+        1.1726
+      ],
+      "base_yaw": 2.1049,
+      "gripper_xyz": [
+        -3.77,
+        1.8285,
+        -0.3817
+      ],
+      "medkit_xyz": [
+        -3.6909,
+        1.8274,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1451,
+      "attached": true
+    },
+    {
+      "time": 20.602,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.3898,
+        1.1913
+      ],
+      "base_yaw": 2.0229,
+      "gripper_xyz": [
+        -3.7251,
+        1.8788,
+        -0.38
+      ],
+      "medkit_xyz": [
+        -3.646,
+        1.8779,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1273,
+      "attached": true
+    },
+    {
+      "time": 20.702,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.397,
+        1.2102
+      ],
+      "base_yaw": 1.9439,
+      "gripper_xyz": [
+        -3.6778,
+        1.9241,
+        -0.3783
+      ],
+      "medkit_xyz": [
+        -3.5987,
+        1.9233,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.1085,
+      "attached": true
+    },
+    {
+      "time": 20.802,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.4023,
+        1.2287
+      ],
+      "base_yaw": 1.8686,
+      "gripper_xyz": [
+        -3.6291,
+        1.9635,
+        -0.3768
+      ],
+      "medkit_xyz": [
+        -3.5501,
+        1.9628,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.0889,
+      "attached": true
+    },
+    {
+      "time": 20.902,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.4061,
+        1.2465
+      ],
+      "base_yaw": 1.797,
+      "gripper_xyz": [
+        -3.5799,
+        1.9969,
+        -0.3758
+      ],
+      "medkit_xyz": [
+        -3.5009,
+        1.9963,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.0686,
+      "attached": true
+    },
+    {
+      "time": 21.002,
+      "stage": "transport_to_safe_zone",
+      "base_xy": [
+        -3.4085,
+        1.2633
+      ],
+      "base_yaw": 1.7287,
+      "gripper_xyz": [
+        -3.5308,
+        2.0245,
+        -0.3753
+      ],
+      "medkit_xyz": [
+        -3.4518,
+        2.024,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.0474,
+      "attached": true
+    },
+    {
+      "time": 21.102,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4107,
+        1.2786
+      ],
+      "base_yaw": 1.6505,
+      "gripper_xyz": [
+        -3.4739,
+        2.0472,
+        -0.375
+      ],
+      "medkit_xyz": [
+        -3.3956,
+        2.0468,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 1.0205,
+      "attached": true
+    },
+    {
+      "time": 21.202,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4178,
+        1.2924
+      ],
+      "base_yaw": 1.4873,
+      "gripper_xyz": [
+        -3.3557,
+        2.0677,
+        -0.3692
+      ],
+      "medkit_xyz": [
+        -3.2786,
+        2.0674,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.9538,
+      "attached": true
+    },
+    {
+      "time": 21.302,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4257,
+        1.3065
+      ],
+      "base_yaw": 1.282,
+      "gripper_xyz": [
+        -3.2025,
+        2.0692,
+        -0.3547
+      ],
+      "medkit_xyz": [
+        -3.1256,
+        2.0694,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.8624,
+      "attached": true
+    },
+    {
+      "time": 21.402,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.431,
+        1.3214
+      ],
+      "base_yaw": 1.074,
+      "gripper_xyz": [
+        -3.0447,
+        2.0405,
+        -0.3353
+      ],
+      "medkit_xyz": [
+        -2.9677,
+        2.0414,
+        0.34
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.7609,
+      "attached": true
+    },
+    {
+      "time": 21.502,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4323,
+        1.3362
+      ],
+      "base_yaw": 0.8816,
+      "gripper_xyz": [
+        -2.903,
+        1.9831,
+        -0.3169
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 21.602,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4294,
+        1.3494
+      ],
+      "base_yaw": 0.7122,
+      "gripper_xyz": [
+        -2.7885,
+        1.9061,
+        -0.3038
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 21.702,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4234,
+        1.3601
+      ],
+      "base_yaw": 0.5672,
+      "gripper_xyz": [
+        -2.704,
+        1.821,
+        -0.2979
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 21.802,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4155,
+        1.3676
+      ],
+      "base_yaw": 0.4459,
+      "gripper_xyz": [
+        -2.6465,
+        1.7373,
+        -0.2988
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 21.902,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.4069,
+        1.3721
+      ],
+      "base_yaw": 0.3462,
+      "gripper_xyz": [
+        -2.6106,
+        1.661,
+        -0.3048
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.002,
+      "stage": "release_supply",
+      "base_xy": [
+        -3.3985,
+        1.3739
+      ],
+      "base_yaw": 0.2654,
+      "gripper_xyz": [
+        -2.5904,
+        1.5949,
+        -0.3136
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.12
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.102,
+      "stage": "complete",
+      "base_xy": [
+        -3.3909,
+        1.3736
+      ],
+      "base_yaw": 0.2013,
+      "gripper_xyz": [
+        -2.5803,
+        1.54,
+        -0.3236
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.1136
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.202,
+      "stage": "complete",
+      "base_xy": [
+        -3.3842,
+        1.3718
+      ],
+      "base_yaw": 0.151,
+      "gripper_xyz": [
+        -2.5791,
+        1.4951,
+        -0.3368
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0763
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.302,
+      "stage": "complete",
+      "base_xy": [
+        -3.3786,
+        1.3691
+      ],
+      "base_yaw": 0.1121,
+      "gripper_xyz": [
+        -2.585,
+        1.459,
+        -0.3515
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0798
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.402,
+      "stage": "complete",
+      "base_xy": [
+        -3.3745,
+        1.3657
+      ],
+      "base_yaw": 0.0822,
+      "gripper_xyz": [
+        -2.5936,
+        1.4306,
+        -0.3649
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.502,
+      "stage": "complete",
+      "base_xy": [
+        -3.3717,
+        1.3622
+      ],
+      "base_yaw": 0.0597,
+      "gripper_xyz": [
+        -2.6022,
+        1.4085,
+        -0.3756
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.602,
+      "stage": "complete",
+      "base_xy": [
+        -3.3702,
+        1.3587
+      ],
+      "base_yaw": 0.0429,
+      "gripper_xyz": [
+        -2.6095,
+        1.3916,
+        -0.3835
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.702,
+      "stage": "complete",
+      "base_xy": [
+        -3.3697,
+        1.3554
+      ],
+      "base_yaw": 0.0304,
+      "gripper_xyz": [
+        -2.6151,
+        1.3786,
+        -0.3888
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    },
+    {
+      "time": 22.802,
+      "stage": "complete",
+      "base_xy": [
+        -3.3699,
+        1.3525
+      ],
+      "base_yaw": 0.0213,
+      "gripper_xyz": [
+        -2.6192,
+        1.3687,
+        -0.3921
+      ],
+      "medkit_xyz": [
+        -2.65,
+        1.35,
+        0.0799
+      ],
+      "safe_zone_xyz": [
+        -2.65,
+        1.35,
+        0.08
+      ],
+      "distance_medkit_to_safe_xy": 0.0,
+      "attached": false
+    }
+  ]
+}

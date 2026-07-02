@@ -1,0 +1,191 @@
+{
+  "video": "media/demo.mp4",
+  "duration_seconds": 124.23,
+  "fps": 30,
+  "storyboard": [
+    "single continuous hard-mode rescue mission with overlayed A* and obstacle-clearance evidence",
+    "Trauma Bay DexTriage Lab with on-video 25/25 benchmark evidence, visible vial cap removal, syringe delivery, handoff, and force control",
+    "final evidence card lists cap removal, syringe delivery, handoff stability, force/torque control, and zero placement error"
+  ],
+  "clips": [
+    {
+      "mode": "hard",
+      "stage": "complete",
+      "success": true,
+      "sim_time": 28.07,
+      "delivery_error_m": 0.0,
+      "target": "medkit",
+      "events": [
+        "mission_started",
+        "navigate_to_supply_done",
+        "prepare_grasp_done",
+        "medkit_secured",
+        "secure_supply_done",
+        "transport_to_safe_zone_done",
+        "entered_safe_zone",
+        "release_supply_done",
+        "mission_complete"
+      ],
+      "planner": {
+        "enabled": true,
+        "algorithm": "grid_astar",
+        "pickup_waypoints": 3,
+        "delivery_waypoints": 11,
+        "expanded_nodes": 199,
+        "fallback_used": false,
+        "min_route_clearance_m": 0.254
+      },
+      "clip_label": "hard_single_take_rescue",
+      "video_frames": 2005,
+      "video_seconds": 66.83,
+      "stage_segments": [
+        {
+          "stage": "navigate_to_supply",
+          "camera": "overview",
+          "start_second": 0.0,
+          "end_second": 9.6
+        },
+        {
+          "stage": "prepare_grasp",
+          "camera": "robot_chase",
+          "start_second": 9.6,
+          "end_second": 10.9
+        },
+        {
+          "stage": "secure_supply",
+          "camera": "robot_chase",
+          "start_second": 10.9,
+          "end_second": 13.03
+        },
+        {
+          "stage": "transport_to_safe_zone",
+          "camera": "robot_chase",
+          "start_second": 13.03,
+          "end_second": 27.13
+        },
+        {
+          "stage": "transport_to_safe_zone",
+          "camera": "overview",
+          "start_second": 27.13,
+          "end_second": 50.13
+        },
+        {
+          "stage": "release_supply",
+          "camera": "overview",
+          "start_second": 50.13,
+          "end_second": 52.53
+        },
+        {
+          "stage": "complete",
+          "camera": "overview",
+          "start_second": 52.53,
+          "end_second": 66.83
+        }
+      ]
+    },
+    {
+      "mode": "trauma_bay_dextriage_lab",
+      "success": true,
+      "sim_time": 15.72,
+      "objects_sorted": 5,
+      "finger_count": 5,
+      "micro_tasks_completed": 25,
+      "micro_tasks_total": 25,
+      "dextriage_micro_tasks_completed": 20,
+      "trauma_tasks_completed": 5,
+      "trauma_tasks_total": 5,
+      "benchmark_success_rate": 1.0,
+      "cap_removed": true,
+      "syringe_one_go_delivered": true,
+      "handoff_success": true,
+      "force_torque_controlled": true,
+      "force_stability_score": 0.839,
+      "max_cap_torque_proxy_nm": 0.42,
+      "mean_handoff_error_m": 0.06,
+      "vial_cap_error_m": 0.0,
+      "placement_error_m": {
+        "vial": 0.0,
+        "tool": 0.0,
+        "soft_pack": 0.0,
+        "syringe": 0.0,
+        "bandage": 0.0
+      },
+      "orientation_error_rad": {
+        "vial": 0.0,
+        "tool": 0.0,
+        "soft_pack": 0.0,
+        "syringe": 0.0,
+        "bandage": 0.0
+      },
+      "contact_samples": 1125,
+      "closed_loop_corrections": 2928,
+      "alignment_corrections": 2682,
+      "min_fingertip_object_xy_distance_m": {
+        "vial": 0.122,
+        "tool": 0.102,
+        "soft_pack": 0.057,
+        "syringe": 0.101,
+        "bandage": 0.033
+      },
+      "events": [
+        "triage_started",
+        "centered_vial",
+        "grasped_vial",
+        "transported_vial",
+        "placed_vial",
+        "next_object_tool",
+        "centered_tool",
+        "grasped_tool",
+        "transported_tool",
+        "placed_tool",
+        "next_object_soft_pack",
+        "centered_soft_pack",
+        "grasped_soft_pack",
+        "transported_soft_pack",
+        "placed_soft_pack",
+        "next_object_syringe",
+        "centered_syringe",
+        "grasped_syringe",
+        "transported_syringe",
+        "placed_syringe",
+        "next_object_bandage",
+        "centered_bandage",
+        "grasped_bandage",
+        "transported_bandage",
+        "placed_bandage",
+        "triage_complete"
+      ],
+      "clip_label": "trauma_bay_dextriage_followup",
+      "video_frames": 1722,
+      "video_seconds": 57.4
+    }
+  ],
+  "hard_mode_data_summary": {
+    "mode": "hard",
+    "stage": "complete",
+    "success": true,
+    "sim_time": 22.816,
+    "delivery_error_m": 0.0,
+    "target": "medkit",
+    "events": [
+      "mission_started",
+      "navigate_to_supply_done",
+      "prepare_grasp_done",
+      "medkit_secured",
+      "secure_supply_done",
+      "transport_to_safe_zone_done",
+      "entered_safe_zone",
+      "release_supply_done",
+      "mission_complete"
+    ],
+    "planner": {
+      "enabled": true,
+      "algorithm": "grid_astar",
+      "pickup_waypoints": 3,
+      "delivery_waypoints": 11,
+      "expanded_nodes": 199,
+      "fallback_used": false,
+      "min_route_clearance_m": 0.254
+    }
+  }
+}
