@@ -1,0 +1,150 @@
+"""
+Unit tests for the Futurist serving stack: combined-model assembly,
+articulated fingers, phase machine, hip-bow kinematics, and DLS-IK
+waypoint tracking.
+
+Run with:  pytest tests/test_futurist_serving.py -v
+"""
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+
+import numpy as np
+import pytest
+import mujoco
+
+from scripts.record_robot_video import (
+    _build_combined_model, _FTR_BASE_POS, _FTR_BASE_QUAT, _QA_PLATE_POS)
+from src.futurist_controller import (
+    FuturistController, _PHASE_SEQUENCE, _PHASE_DUR,
+    _P_GRIP, _P_CONTACT, _BOW_GRIP)
+
+
+@pytest.fixture(scope="module")
+def combined():
+    model = _build_combined_model()
+    data  = mujoco.MjData(model)
+    ftr   = FuturistController()
+    ftr.build(model, base_world_pos=_FTR_BASE_POS,
+              base_world_quat=_FTR_BASE_QUAT)
+    mujoco.mj_resetDataKeyframe(model, data, 0)
+    ftr.reset(0.0)
+    mujoco.mj_forward(model, data)
+    return model, data, ftr
+
+
+class TestModelAssembly:
+    def test_futurist_attached(self, combined):
+        model, _, _ = combined
+        assert mujoco.mj_name2id(
+            model, mujoco.mjtObj.mjOBJ_BODY, "ftr_right_hand") >= 0
+
+    def test_articulated_fingers_present(self, combined):
+        model, _, ftr = combined
+        # 4 fingers + thumb per hand → 5 prox (incl thumb) + 4 dist
+        assert len(ftr._rf_prox_adrs) == 5
+        assert len(ftr._rf_dist_adrs) == 4
+        assert len(ftr._lf_prox_adrs) == 5
+        assert len(ftr._lf_dist_adrs) == 4
+
+    def test_fingertip_sites(self, combined):
+        model, _, _ = combined
+        for s in ("ftr_rf0_tip", "ftr_rf3_tip", "ftr_rthumb_tip",
+                  "ftr_lf0_tip", "ftr_lthumb_tip"):
+            assert mujoco.mj_name2id(
+                model, mujoco.mjtObj.mjOBJ_SITE, s) >= 0, f"missing site {s}"
+
+    def test_grip_weld_exists_inactive(self, combined):
+        model, data, _ = combined
+        eq = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY,
+                               "ftr_grip_weld")
+        assert eq >= 0
+        assert data.eq_active[eq] == 0
+
+
+class TestPhaseMachine:
+    def test_full_sequence_reaches_done(self, combined):
+        model, data, ftr = combined
+        ftr.reset(0.0)
+        ftr.notify_start(0.0)
+        t, dt = 0.0, 0.02
+        for _ in range(2000):
+            t += dt
+            ftr.step(data, t)
+            mujoco.mj_forward(model, data)
+            if ftr.phase == "DONE":
+                break
+        assert ftr.phase == "DONE"
+
+    def test_grip_and_release_flags_fire_once(self, combined):
+        model, data, ftr = combined
+        ftr.reset(0.0)
+        ftr.notify_start(0.0)
+        t, dt = 0.0, 0.02
+        grips, releases = 0, 0
+        for _ in range(2000):
+            t += dt
+            ga, gr = ftr.grip_should_activate, ftr.grip_should_release
+            ftr.step(data, t)
+            mujoco.mj_forward(model, data)
+            grips    += int(ftr.grip_should_activate and not ga)
+            releases += int(ftr.grip_should_release and not gr)
+            if ftr.phase == "DONE":
+                break
+        assert grips == 1 and releases == 1
+
+    def test_durations_positive(self):
+        for ph in _PHASE_SEQUENCE:
+            assert _PHASE_DUR[ph] > 0
+
+
+class TestKinematics:
+    @staticmethod
+    def _settle(ftr, model, data, phase, n=80):
+        """Step a phase toward its end pose without letting it advance."""
+        ftr.reset(0.0)
+        ftr._phase = phase
+        ftr._phase_start_t = 0.0
+        t_max = _PHASE_DUR[phase] * 0.99
+        for i in range(n):
+            ftr.step(data, min(i * 0.02, t_max))
+            mujoco.mj_forward(model, data)
+
+    def test_grip_waypoint_reaches_low(self, combined):
+        """With the hip bow, the wrist must dip below z=0.85 to reach the
+        quarter zone — impossible with the arm alone (limit ≈ 0.91)."""
+        model, data, ftr = combined
+        self._settle(ftr, model, data, "GRIP")
+        wrist = data.xpos[ftr._hand_bid]
+        assert wrist[2] < 0.85, f"bowed GRIP wrist too high: {wrist}"
+
+    def test_contact_fingertips_over_plate(self, combined):
+        model, data, ftr = combined
+        self._settle(ftr, model, data, "CONTACT_PLATE")
+        # overhand placement: the wrist trails behind while the fingertip
+        # centroid reaches over the wedge rest point on the plate
+        tips = np.mean([data.site_xpos[
+            mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, s)]
+            for s in ("ftr_rf0_tip", "ftr_rf1_tip", "ftr_rf2_tip",
+                      "ftr_rf3_tip", "ftr_rthumb_tip")], axis=0)
+        assert np.linalg.norm(tips[:2] - _QA_PLATE_POS[:2]) < 0.06
+        # tips grip the wedge flank: above the plate surface, at or below
+        # the wedge-centre rest height
+        assert _QA_PLATE_POS[2] - 0.06 < tips[2] < _QA_PLATE_POS[2] + 0.02
+
+    def test_ik_waypoints_precomputed(self, combined):
+        _, _, ftr = combined
+        assert len(ftr._waypoints) >= 6
+
+    def test_ik_tracking_converges(self, combined):
+        """Task-space error at the end of a held phase must be small."""
+        model, data, ftr = combined
+        self._settle(ftr, model, data, "LOWER", n=120)
+        assert ftr.track_err_m < 0.03, \
+            f"IK residual too large: {ftr.track_err_m*1000:.0f} mm"
+
+    def test_legs_stay_vertical_during_bow(self, combined):
+        """Hip counter-rotation: at full bow the hip-pitch qpos equals −bow."""
+        model, data, ftr = combined
+        self._settle(ftr, model, data, "GRIP")
+        hip = data.qpos[ftr._hip_joint_adrs[0]]
+        assert abs(hip + _BOW_GRIP) < 0.05

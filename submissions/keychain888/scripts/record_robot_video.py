@@ -1,0 +1,1207 @@
+"""
+record_robot_video.py — Bimanual Edition
+-----------------------------------------
+FF Master cuts the watermelon; Futurist serves the quarter to a plate.
+
+FF Master phases (13):
+  APPROACH → ALIGN → CONTACT → SLICE → RETRACT → DONE →
+  REGRASP → REPOSITION2 → APPROACH2 → ALIGN2 → CONTACT2 → SLICE2 → RETRACT2 → DONE2
+
+Futurist phases (9 active + WAIT):
+  WAIT → REACH → GRIP → LIFT → CARRY → LOWER → CONTACT_PLATE → RELEASE → RETRACT → DONE
+
+Futurist is loaded via MjSpec URDF attachment; arm controlled by direct qpos.
+
+Flags
+-----
+  --seed N          RNG seed for WM position offsets (default 42)
+  --n-episodes N    Number of episodes (default 8; use 1 for fast check)
+  --quick           Physics-only mode: no video, ~60 s. Writes run_summary.json.
+  --collect         Save per-step demo data to output/demo_ep<N>.csv
+"""
+
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+
+import os, re, tempfile, argparse
+import numpy as np
+import mujoco
+import imageio
+
+from src.cut_trigger_robot    import CutTriggerRobot
+from src.robot_arm_controller import RobotArmController, ArmConfig
+from src.episode_logger       import EpisodeLogger, LogConfig, RunLogger
+from src.feedback_controller  import FeedbackController
+from src.material_estimator   import MaterialEstimator
+from src.futurist_controller  import FuturistController
+from src.hud_renderer         import (draw_hud, title_card, episode_card,
+                                       summary_card, recompress)
+
+# ── Paths ─────────────────────────────────────────────────────────────
+_ROOT         = pathlib.Path(__file__).parent.parent
+_SCENE        = _ROOT / "assets" / "scene_robot.xml"
+_FTR_URDF     = (_ROOT / "assets" / "futurist_unlocked.urdf").resolve()
+_FTR_MESHDIR  = (_ROOT / ".." / ".." / "assets" / "Futurist").resolve()
+_OUT          = _ROOT / "output"
+_OUT.mkdir(exist_ok=True)
+_VIDEO        = _OUT / "robot_demo.mp4"
+
+# ── Futurist world position — x=0.90 so arm (len≈0.70m) reaches stand at x=0.75 ──
+_FTR_BASE_POS  = np.array([0.90, -0.30, 0.98])
+_FTR_BASE_QUAT = np.array([0.0,  0.0,  0.0,  1.0])   # 180° around Z → faces −X
+
+
+_FINGER_RGBA = [0.75, 0.75, 0.78, 1.0]
+
+
+def _add_fingers(spec: mujoco.MjSpec, body_name: str, side: str):
+    """Articulated 9-DOF finger set on a hand hull (4×2-joint fingers + thumb).
+
+    Hand local frame: palm surface on +x side, fingers extend along +z.
+    Each finger: proximal + distal body, hinge about local +y (curl toward
+    palm). Joints are named ``{side}f{i}_prox/dist`` / ``{side}thumb`` and are
+    driven kinematically by FuturistController (curl per phase). Fingertip
+    sites allow closure metrics around the grasped quarter.
+    """
+    hand = spec.body(body_name)
+    r    = 0.008
+    seg1, seg2 = 0.042, 0.034
+    for i, y in enumerate((-0.040, -0.013, 0.014, 0.041)):
+        prox = hand.add_body()
+        prox.name = f"{side}f{i}_prox"
+        prox.pos  = [0.015, y, 0.078]
+        j = prox.add_joint()
+        j.name = f"{side}f{i}_prox"; j.type = mujoco.mjtJoint.mjJNT_HINGE
+        j.axis = [0.0, 1.0, 0.0];    j.range = [-0.2, 1.6]
+        g = prox.add_geom()
+        g.type = mujoco.mjtGeom.mjGEOM_CAPSULE
+        g.size[0] = r
+        g.fromto = [0, 0, 0, 0, 0, seg1]
+        g.rgba = _FINGER_RGBA; g.mass = 0.01; g.contype = 0; g.conaffinity = 0
+
+        dist = prox.add_body()
+        dist.name = f"{side}f{i}_dist"
+        dist.pos  = [0.0, 0.0, seg1]
+        j = dist.add_joint()
+        j.name = f"{side}f{i}_dist"; j.type = mujoco.mjtJoint.mjJNT_HINGE
+        j.axis = [0.0, 1.0, 0.0];    j.range = [-0.2, 1.8]
+        g = dist.add_geom()
+        g.type = mujoco.mjtGeom.mjGEOM_CAPSULE
+        g.size[0] = r * 0.9
+        g.fromto = [0, 0, 0, 0, 0, seg2]
+        g.rgba = _FINGER_RGBA; g.mass = 0.008; g.contype = 0; g.conaffinity = 0
+        s = dist.add_site()
+        s.name = f"{side}f{i}_tip"; s.pos = [0, 0, seg2]; s.size = [0.004, 0.004, 0.004]
+
+    # palm plate: thin pad the fingers grow out of (the original hand hull is
+    # stripped on the right hand — without this the hand looks hollow)
+    g = hand.add_geom()
+    g.type = mujoco.mjtGeom.mjGEOM_BOX
+    g.size = [0.010, 0.052, 0.034]
+    g.pos  = [0.006, -0.008, 0.044]
+    g.rgba = _FINGER_RGBA; g.mass = 0.02; g.contype = 0; g.conaffinity = 0
+
+    # opposing thumb: single hinge, sweeps toward the palm normal (+x)
+    thumb = hand.add_body()
+    thumb.name = f"{side}thumb"
+    thumb.pos  = [0.015, -0.060, 0.030]
+    j = thumb.add_joint()
+    j.name = f"{side}thumb"; j.type = mujoco.mjtJoint.mjJNT_HINGE
+    j.axis = [0.0, 1.0, 0.0]; j.range = [-0.2, 1.6]
+    g = thumb.add_geom()
+    g.type = mujoco.mjtGeom.mjGEOM_CAPSULE
+    g.size[0] = r * 1.1
+    g.fromto = [0, 0, 0, 0, -0.012, 0.050]
+    g.rgba = _FINGER_RGBA; g.mass = 0.012; g.contype = 0; g.conaffinity = 0
+    s = thumb.add_site()
+    s.name = f"{side}thumb_tip"; s.pos = [0, -0.012, 0.050]; s.size = [0.004, 0.004, 0.004]
+
+
+def _build_combined_model() -> mujoco.MjModel:
+    """Combine scene_robot.xml + Futurist URDF via MjSpec; add grip weld."""
+    urdf_text = _FTR_URDF.read_text()
+    meshdir   = str(_FTR_MESHDIR)
+    compiler_block = (
+        "  <mujoco>\n"
+        f'    <compiler meshdir="{meshdir}" discardvisual="false"/>\n'
+        "  </mujoco>\n"
+    )
+    if "<mujoco>" not in urdf_text:
+        urdf_text = re.sub(r"(<robot[^>]*>\n)", r"\1" + compiler_block, urdf_text, count=1)
+
+    # Strip the right-hand wedge hull (a big cone-like mitten mesh): the
+    # articulated fingers are the hand now, and the hull visually collided
+    # with Master's blade while Futurist steadies the melon during cut 2.
+    urdf_text = re.sub(r'<link name="right_hand">.*?</link>',
+                       '<link name="right_hand"/>', urdf_text, flags=re.S)
+
+    with tempfile.NamedTemporaryFile(suffix=".urdf", mode="w", delete=False) as f:
+        f.write(urdf_text)
+        tmp_urdf = f.name
+    try:
+        ftr_spec = mujoco.MjSpec.from_file(tmp_urdf)
+        base = ftr_spec.worldbody.find_child("base_link")
+        base.add_freejoint(name="floating")
+
+        _add_fingers(ftr_spec, "left_hand",  side="l")   # palm-up: holds plate
+        _add_fingers(ftr_spec, "right_hand", side="r")   # closes around quarter
+
+        scene_spec = mujoco.MjSpec.from_file(str(_SCENE))
+        attach_frame = scene_spec.worldbody.add_frame(pos=[0.0, 0.0, 0.0])
+        scene_spec.attach(ftr_spec, prefix="ftr_", suffix="", frame=attach_frame)
+
+        gw = scene_spec.add_equality()
+        gw.type    = mujoco.mjtEq.mjEQ_WELD
+        gw.name    = "ftr_grip_weld"
+        gw.name1   = "ftr_right_arm_link07"
+        gw.name2   = "wm_quarter_A"
+        gw.objtype = mujoco.mjtObj.mjOBJ_BODY
+        gw.active  = False
+
+        return scene_spec.compile()
+    finally:
+        os.unlink(tmp_urdf)
+
+
+# ── Defaults ──────────────────────────────────────────────────────────
+FPS         = 30
+WIDTH       = 864
+HEIGHT      = 480
+EPISODE_DUR = 18.0
+FREEZE_DUR  = 1.0
+N_EPISODES  = 8
+
+_WM_RNG    = np.random.default_rng(42)
+WM_OFFSETS = [(0.0, 0.0)] + [
+    (round(float(dx), 3), round(float(dy), 3))
+    for dx, dy in zip(
+        _WM_RNG.uniform(-0.045, 0.000, N_EPISODES - 1),
+        _WM_RNG.uniform(0.005, 0.025,  N_EPISODES - 1),
+    )
+]
+
+# Main: wide overview — Master (x=0) cuts, Futurist (x=0.90) waits
+_CAM_MAIN  = dict(lookat=np.array([0.42, -0.20, 0.82]), dist=2.60, az=115.0, el=-20.0)
+# Serve: Futurist right arm during GRIP/LIFT/CARRY — south side like main cam
+# (Futurist faces −X; its right arm and the plate are on the −Y side, unblocked)
+_CAM_SERVE = dict(lookat=np.array([0.62, -0.30, 0.95]), dist=1.50, az=120.0, el=-16.0)
+# Plate: tight on the plate in Futurist's left palm for LOWER/CONTACT/RELEASE
+_CAM_PLATE = dict(lookat=np.array([0.713, -0.266, 1.10]), dist=0.85, az=95.0, el=-26.0)
+_CAM_CLOSE = dict(lookat=np.array([0.44, -0.28, 0.65]), dist=1.20, az=145.0, el=-24.0)
+# Cutting close-up: framed on the knife hand + melon during ALIGN..SLICE
+_CAM_CUT   = dict(lookat=np.array([0.42, -0.30, 0.72]), dist=1.30, az=135.0, el=-18.0)
+
+_GRIP_OPEN  = np.array([0.9, 0.5, 0.3,  0.9, 0.5, 0.3,  0.9, 0.5, 0.3,
+                         0.9, 0.4, 0.2,  -0.9, -0.5, -0.3], dtype=float)
+_GRIP_CLOSE    = np.zeros(15, dtype=float)
+_GRIP_DUR      = 1.3
+_GRIP_OPEN_ABS = np.abs(_GRIP_OPEN)
+_LEFT_ARM_NATURAL = np.array([-0.30, 0.30, 0.00, -0.80, 0.00], dtype=float)
+_GRIP_STAGGER  = [0.000, 0.085, 0.170, 0.255, 0.050]
+_GRIP_CASCADE  = [0.000, 0.070, 0.140]
+
+_SERVE_ARC_DUR   = 0.80 + 1.20
+_SERVE_LOWER_DUR = 1.20
+# Wedge mesh: rind arc bottom is 0.090 below body center; +0.004 plate face.
+_QA_PLATE_POS    = np.array([0.638, -0.301, 1.178])  # wedge rest point at hand-off (live plate pos + 0.055)
+_QA_GRIP_OFFSET  = np.array([0.0, 0.0, -0.06])       # quarter hangs 6 cm below gripping hand
+
+
+def _ss(t: float) -> float:
+    t = float(np.clip(t, 0.0, 1.0))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _biomimetic_grip_ctrl(t_sim: float, blade_dist_m: float = 1.0) -> np.ndarray:
+    _dist_factor = float(np.clip(1.0 - blade_dist_m / 0.35, 0.0, 1.0))
+    t_eff = t_sim + _dist_factor * 0.45
+    ctrl = np.zeros(15)
+    for fi, stag in enumerate(_GRIP_STAGGER):
+        for ji, casc in enumerate(_GRIP_CASCADE):
+            t0    = stag + casc
+            avail = max(_GRIP_DUR - t0 - 0.04, 0.20)
+            alpha = _ss(float(np.clip((t_eff - t0) / avail, 0.0, 1.0)))
+            ctrl[fi * 3 + ji] = _GRIP_OPEN[fi * 3 + ji] * (1.0 - alpha)
+    return ctrl
+
+
+# ── Main ──────────────────────────────────────────────────────────────
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fps",        type=int,  default=FPS)
+    ap.add_argument("--width",      type=int,  default=WIDTH)
+    ap.add_argument("--height",     type=int,  default=HEIGHT)
+    ap.add_argument("--seed",       type=int,  default=42,
+                    help="RNG seed for WM position offsets (default 42)")
+    ap.add_argument("--n-episodes", type=int,  default=None, dest="n_episodes",
+                    help="Override episode count (default 8)")
+    ap.add_argument("--quick",      action="store_true",
+                    help="Physics-only validation (no video), ~60 s. Writes run_summary.json.")
+    ap.add_argument("--wm-dx", type=float, default=None, dest="wm_dx",
+                    help="Fixed watermelon x-offset (m) for all episodes "
+                         "(robustness-envelope probing)")
+    ap.add_argument("--wm-dy", type=float, default=None, dest="wm_dy",
+                    help="Fixed watermelon y-offset (m)")
+    ap.add_argument("--material",   choices=("soft", "firm", "hard"),
+                    default="firm",
+                    help="Watermelon material profile: contact stiffness "
+                         "(solref) + fracture work threshold. The RLS "
+                         "estimator identifies the resulting k online.")
+    ap.add_argument("--collect",    action="store_true",
+                    help="Save per-step demo data to output/demo_ep<N>.csv")
+    args = ap.parse_args()
+
+    n_ep = (args.n_episodes if args.n_episodes is not None
+            else (1 if args.quick else N_EPISODES))
+
+    global WM_OFFSETS
+    if args.seed != 42:
+        _rng2 = np.random.default_rng(args.seed)
+        WM_OFFSETS = [(0.0, 0.0)] + [
+            (round(float(dx), 3), round(float(dy), 3))
+            for dx, dy in zip(
+                _rng2.uniform(-0.045, 0.000, N_EPISODES - 1),
+                _rng2.uniform(0.005, 0.025,  N_EPISODES - 1),
+            )
+        ]
+    if args.wm_dx is not None or args.wm_dy is not None:
+        WM_OFFSETS = [(float(args.wm_dx or 0.0), float(args.wm_dy or 0.0))] * max(n_ep, 1)
+
+    w, h, fps = args.width, args.height, args.fps
+
+    if args.quick:
+        print(f"[quick mode] seed={args.seed}  episodes={n_ep}  (physics-only, no video)")
+    else:
+        print(f"Building bimanual scene: {_SCENE.name} + {_FTR_URDF.name}")
+
+    model = _build_combined_model()
+    data  = mujoco.MjData(model)
+    print(f"  Combined model: nbody={model.nbody}, nq={model.nq}, neq={model.neq}")
+
+    if not args.quick:
+        model.vis.global_.offwidth  = w
+        model.vis.global_.offheight = h
+        renderer     = mujoco.Renderer(model, height=h, width=w)
+        _INSET_W, _INSET_H = 240, 135
+        _iy0_ins = h - _INSET_H - 62
+        _ix0_ins = w - _INSET_W - 8
+        renderer_top = mujoco.Renderer(model, height=_INSET_H, width=_INSET_W)
+        cam_top = mujoco.MjvCamera()
+        mujoco.mjv_defaultCamera(cam_top)
+        cam_top.lookat[:] = np.array([0.45, -0.22, 0.65])
+        cam_top.elevation = -89.0
+        cam_top.azimuth   = 0.0
+        cam_top.distance  = 2.40
+
+    # Sensor addresses
+    sn = mujoco.mjtObj.mjOBJ_SENSOR
+    def _sadr(name): return model.sensor_adr[mujoco.mj_name2id(model, sn, name)]
+    adr_bpos   = _sadr("blade_pos")
+    adr_wpos   = _sadr("wm_pos")
+    adr_bvel   = _sadr("blade_vel")
+    adr_baccel = _sadr("blade_accel")
+    adr_bgyro  = _sadr("blade_gyro")
+    adr_bori   = _sadr("blade_ori")
+    adr_blinv  = _sadr("blade_linv")
+    adr_btouch = _sadr("blade_touch")
+    adr_left   = _sadr("left_pos")
+    adr_ft = [_sadr(n) for n in ("ft_touch_index", "ft_touch_middle",
+                                  "ft_touch_ring",  "ft_touch_pinky", "ft_touch_thumb")]
+    adr_gh = [_sadr(n) for n in ("gh_touch_index", "gh_touch_middle",
+                                  "gh_touch_ring",  "gh_touch_pinky", "gh_touch_thumb")]
+    _jid_kslip = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "knife_slide_z")
+    _qa_kslip  = model.jnt_qposadr[_jid_kslip]
+
+    _blade_edge_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "blade_edge_trigger")
+    _blade_geom_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "blade_geom")
+    _fbuf = np.zeros(6)
+
+    if not args.quick:
+        _blade_rgba0 = model.geom_rgba[_blade_geom_id].copy()
+        _geom_t = mujoco.mjtObj.mjOBJ_GEOM
+        _juice_ids_cut1 = [
+            mujoco.mj_name2id(model, _geom_t, n)
+            for n in ("wm_left_juice1", "wm_left_juice2", "wm_left_juice3", "wm_left_juice4")
+            if mujoco.mj_name2id(model, _geom_t, n) != -1
+        ]
+        _juice_ids = [
+            mujoco.mj_name2id(model, _geom_t, n)
+            for n in ("wm_qA_juice1", "wm_qA_juice2", "wm_qA_juice3", "wm_qA_juice4",
+                      "wm_qA_juice5", "wm_qA_juice6",
+                      "wm_qB_juice1", "wm_qB_juice2", "wm_qB_juice3", "wm_qB_juice4")
+            if mujoco.mj_name2id(model, _geom_t, n) != -1
+        ]
+        _juice_pos0_cut1 = (np.vstack([model.geom_pos[jid].copy() for jid in _juice_ids_cut1])
+                            if _juice_ids_cut1 else np.zeros((0, 3)))
+        _juice_pos0_cut2 = (np.vstack([model.geom_pos[jid].copy() for jid in _juice_ids])
+                            if _juice_ids else np.zeros((0, 3)))
+        _JUICE_SPEED_BASE = 0.32
+        _JUICE_GRAVITY    = 9.81
+        _juice_dir_cut1 = (np.array([pos / (np.linalg.norm(pos) + 1e-9)
+                                     for pos in _juice_pos0_cut1])
+                           if len(_juice_pos0_cut1) else np.zeros((0, 3)))
+        _juice_dir_cut2 = (np.array([pos / (np.linalg.norm(pos) + 1e-9)
+                                     for pos in _juice_pos0_cut2])
+                           if len(_juice_pos0_cut2) else np.zeros((0, 3)))
+        _juice_vel1 = np.zeros_like(_juice_dir_cut1)
+        _juice_vel2 = np.zeros_like(_juice_dir_cut2)
+
+    eq_wm_id      = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "wm_weld")
+    eq_wm_L_id    = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "wm_L_weld")
+    _wm_base_pos   = model.eq_data[eq_wm_id,   3:6].copy()
+    _wm_L_base_ref = model.eq_data[eq_wm_L_id, 3:6].copy()
+
+    jnt_rw = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "right_wrist_yaw_joint")
+    qa_rw  = model.jnt_qposadr[jnt_rw]
+    _POSTURE_SLICE = slice(19, 24)
+
+    if not args.quick:
+        cam = mujoco.MjvCamera()
+        mujoco.mjv_defaultCamera(cam)
+        cam.lookat[:]  = _CAM_MAIN["lookat"]
+        cam.distance   = _CAM_MAIN["dist"]
+        cam.azimuth    = _CAM_MAIN["az"]
+        cam.elevation  = _CAM_MAIN["el"]
+
+    cut       = CutTriggerRobot(model, data)
+
+    # ── Material profile: contact stiffness + fracture work ──────────────
+    # solref timeconst sets how stiff the rind contact is (smaller = harder);
+    # the work threshold scales the fracture energy. The RLS estimator then
+    # identifies the resulting k online from (depth, force) pairs.
+    _MATERIALS = {
+        "soft": dict(solref=(0.050, 1.0), work_scale=0.65),
+        "firm": dict(solref=(0.020, 1.0), work_scale=1.00),
+        "hard": dict(solref=(0.009, 1.0), work_scale=1.60),
+    }
+    _mat = _MATERIALS[args.material]
+    for _gn in ("wm_whole", "wm_left_col", "wm_right_col"):
+        _gid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, _gn)
+        if _gid >= 0:
+            model.geom_solref[_gid, 0] = _mat["solref"][0]
+            model.geom_solref[_gid, 1] = _mat["solref"][1]
+    cut.work_threshold *= _mat["work_scale"]
+    print(f"  Material profile: {args.material}  "
+          f"(solref={_mat['solref'][0]}, work×{_mat['work_scale']})")
+
+    arm       = RobotArmController(ArmConfig())
+    ftr       = FuturistController()
+    ftr.build(model, base_world_pos=_FTR_BASE_POS, base_world_quat=_FTR_BASE_QUAT)
+    run_log   = RunLogger()
+    feedback  = FeedbackController(model)
+    estimator = MaterialEstimator()
+
+    _eq_grip_id  = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "ftr_grip_weld")
+    _eq_wm_qA_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, "wm_qA_weld")
+    _jid_qA_free = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "wm_qA_free")
+    _hand_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "ftr_right_arm_link07")
+    _qA_free_adr  = model.joint(_jid_qA_free).qposadr[0] if _jid_qA_free >= 0 else -1
+    _qA_dof_adr   = model.joint(_jid_qA_free).dofadr[0]  if _jid_qA_free >= 0 else -1
+    # Right-hand fingertip sites — used to quantify multi-finger grasp closure
+    # around the quarter (distance from each tip to the wedge surface).
+    _rtip_sids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, n)
+                  for n in ("ftr_rf0_tip", "ftr_rf1_tip", "ftr_rf2_tip",
+                            "ftr_rf3_tip", "ftr_rthumb_tip")]
+    _rtip_sids = [i for i in _rtip_sids if i >= 0]
+    _rhand_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "ftr_right_hand")
+    _QA_COL_R  = 0.065   # quarter collision-sphere radius
+
+    # Plate follows the left PALM in the hand's local frame (not a fixed world
+    # offset — that let the forearm sweep through the plate whenever the arm
+    # pose changed). Local offset derived from the waiter hold: palm-normal
+    # (+x) up 4cm, toward the fingers (+z) 4.8cm.
+    _lhand_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "ftr_left_hand")
+    _plate_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "serving_plate")
+    _PLATE_OFF_LOCAL = np.array([0.040, 0.002, 0.048])
+    print(f"  ftr_grip_weld eq_id={_eq_grip_id}  wm_qA_free={_jid_qA_free}  hand_body={_hand_body_id}")
+
+    dt        = model.opt.timestep
+    step_skip = max(1, round(1.0 / (fps * dt)))
+    n_steps   = round(EPISODE_DUR / dt)
+
+    if not args.quick:
+        writer = imageio.get_writer(str(_VIDEO), fps=fps, codec="libx264", quality=8)
+        for f in title_card(w, h, 1.0, fps):
+            writer.append_data(f)
+
+    _k_per_episode: list[float] = []
+    _k_serve_errs:  list = []          # delivery error (mm) per episode, None if serve failed
+    _k_closures:    list = []          # (n_tips_within_3cm, mean_tip_dist_mm) per episode
+
+    for ep in range(n_ep):
+        dx, dy = WM_OFFSETS[ep % len(WM_OFFSETS)]
+        print(f"\n─── Episode {ep + 1}/{n_ep} ───")
+        ep_log = EpisodeLogger(ep, LogConfig())
+
+        if not args.quick:
+            for f in episode_card(w, h, ep, n_ep, dx, dy, fps, duration_s=0.3):
+                writer.append_data(f)
+
+        model.eq_data[eq_wm_id,   3] = _wm_base_pos[0] + dx
+        model.eq_data[eq_wm_id,   4] = _wm_base_pos[1] + dy
+        model.eq_data[eq_wm_L_id, 3:6]  = _wm_L_base_ref
+        model.eq_data[eq_wm_L_id, 6:10] = [1, 0, 0, 0]
+
+        mujoco.mj_resetDataKeyframe(model, data, 0)
+        data.ctrl[:] = 0.0
+        cut.reset(model, data)
+        arm.reset()
+        ftr.reset(0.0)
+        data.eq_active[_eq_grip_id] = 0
+        if _eq_wm_qA_id >= 0:
+            data.eq_active[_eq_wm_qA_id] = 1
+
+        if not args.quick:
+            for _i, _jid in enumerate(_juice_ids_cut1):
+                model.geom_rgba[_jid, 3] = 0.0
+                model.geom_pos[_jid]     = _juice_pos0_cut1[_i].copy()
+            for _i, _jid in enumerate(_juice_ids):
+                model.geom_rgba[_jid, 3] = 0.0
+                model.geom_pos[_jid]     = _juice_pos0_cut2[_i].copy()
+            _juice_vel1[:] = 0.0
+            _juice_vel2[:] = 0.0
+
+        mujoco.mj_forward(model, data)
+        data.ctrl[15:30] = _GRIP_OPEN
+        data.ctrl[10:15] = _LEFT_ARM_NATURAL
+
+        cut_frame = False
+        cut_t     = None
+        current_failure = None
+        blade_speed_ms  = 0.0
+        touch_sensor    = 0.0
+        touch_N         = 0.0
+        _done_reached_t   = None
+        cut2_frame        = False
+        cut2_t            = None
+        _align2_start_t   = None
+        _retract2_start_t = None
+        _regrasp_start_t  = None
+
+        if ep == 0:
+            estimator.reset()
+        else:
+            estimator.soft_reset()
+        _slice_adapted  = False
+        _material_k     = estimator.stiffness_Npm
+        _material_conf  = 0.0
+
+        _ftr_triggered     = False
+        _ftr_settle_end_t  = None
+        _ftr_prev_phase    = "WAIT"
+        _grip_activated    = False
+        _grip_phase_start_t = None   # camera pan to serve cam
+        _grasp_start_t     = None
+        _grasp_from_pos    = None
+        _qA_anim_start_t   = None
+        _qA_anim_start_pos = None
+        _qA_lower_start_t  = None
+        _qA_released       = False
+        _serve_err_mm      = float("nan")
+        _contact_z0        = None           # blade z at first rind contact
+        _closure_n         = 0              # fingertips within threshold of the wedge
+        _closure_mm        = float("nan")   # mean fingertip→surface distance while held
+        _lower_blend_t     = None           # grasp target: fingertips → under-wrist blend
+        _plate_cam_start_t = None
+        _plate_retract_t   = None
+        _slice_start_t     = None
+        _slice2_start_t    = None
+
+        if not args.quick:
+            _juice1_countdown = 0
+            _juice_countdown  = 0
+            _SPLIT_DUR        = 14
+            _split1_countdown = 0
+            _split2_countdown = 0
+
+        _GH_BASE_N  = 10.0
+        _GH_CUT_K   = 0.12
+        _GH_SERVO_K = 0.00012
+        gh_forces    = [0.0] * 5
+        knife_slip_mm = 0.0
+        _peak_impact_g = 0.0
+        blade_accel_g  = 0.0
+        blade_tilt_deg = 0.0
+        blade_gyro_dps = 0.0
+        _LEFT_GUARD = np.array([-1.05, -0.06, -1.50, -1.10, 0.00], dtype=float)
+        ep_data: list = []
+        _phase_history_hud: list = [(0.0, "APPROACH")]
+        _prev_phase_hud: str     = "APPROACH"
+        _force_hist_hud: list    = []
+        ft_contacts  = [0.0] * 5
+        _wrist_corr  = 0.0
+        _cut_quality = 0.0
+        _LEAN_MAX  = 0.22
+        _LEAN_ADUR = 1.0
+        _LEAN_RDUR = 1.5
+        _wm_stab_ref: np.ndarray | None = None
+        _prev_phase      = "APPROACH"
+        _align_start_t   = None
+        _retract_start_t = None
+        posture_rms      = 0.0
+        grip_pct         = 0.0
+
+        for s in range(n_steps):
+            t_sim = s * dt
+            sd    = data.sensordata
+
+            blade_xyz    = np.array(sd[adr_bpos:adr_bpos + 3])
+            wm_xyz       = np.array(sd[adr_wpos:adr_wpos + 3])
+            half_xyz     = np.array(sd[adr_left:adr_left + 3])
+            blade_dist   = float(np.linalg.norm(blade_xyz - wm_xyz))
+            blade_dist2  = float(np.linalg.norm(blade_xyz - half_xyz))
+            blade_speed_ms = float(np.linalg.norm(sd[adr_bvel:adr_bvel + 3]))
+            touch_sensor   = float(sd[adr_btouch])
+            blade_accel_g  = float(np.linalg.norm(sd[adr_baccel:adr_baccel + 3])) / 9.81
+            if arm.phase in ("CONTACT", "SLICE", "CONTACT2", "SLICE2"):
+                _peak_impact_g = max(_peak_impact_g, blade_accel_g)
+            blade_gyro_dps = float(np.linalg.norm(sd[adr_bgyro:adr_bgyro + 3])) * (180.0 / np.pi)
+            _bq = sd[adr_bori:adr_bori + 4]
+            _bq = _bq / (np.linalg.norm(_bq) + 1e-9)
+            _bz_world = np.array([
+                2*(_bq[1]*_bq[3] + _bq[0]*_bq[2]),
+                2*(_bq[2]*_bq[3] - _bq[0]*_bq[1]),
+                _bq[0]**2 - _bq[1]**2 - _bq[2]**2 + _bq[3]**2,
+            ])
+            blade_tilt_deg = float(np.degrees(np.arccos(np.clip(abs(_bz_world[2]), 0, 1))))
+
+            _second_phase = arm.phase in (
+                "REGRASP", "REPOSITION2", "APPROACH2", "ALIGN2", "CONTACT2",
+                "SLICE2", "RETRACT2", "DONE2",
+            )
+            _arm_target_xyz = half_xyz if _second_phase else wm_xyz
+            _hud_dist       = blade_dist2 if _second_phase else blade_dist
+
+            arm.set_material_state(_material_k, _material_conf)
+            wrist_q = float(data.qpos[qa_rw])
+            data.ctrl[:5] = arm.ctrl_target(t_sim, blade_xyz=blade_xyz,
+                                            wm_xyz=_arm_target_xyz, wrist_q=wrist_q,
+                                            touch_N=touch_N)
+
+            if arm.phase in ("ALIGN", "ALIGN2"):
+                _fb_target = np.array([_arm_target_xyz[0], _arm_target_xyz[1], blade_xyz[2]])
+                data.ctrl[:5] = feedback.servo(model, data, _fb_target, data.ctrl[:5])
+
+            if arm.phase in ("CONTACT", "SLICE") and not cut.cut_fired:
+                cut.update_blade_penetration(model, data, blade_xyz[2], wm_xyz[2],
+                                             blade_force_n=touch_N,
+                                             blade_vel_ms=blade_speed_ms,
+                                             k_wm=_material_k,
+                                             blade_tilt_deg=blade_tilt_deg)
+                # penetration proxy: blade descent since first rind contact
+                # (the servo presses in; softer material yields more depth for
+                # the same force → RLS identifies a lower k)
+                if touch_N > 2.0:
+                    if _contact_z0 is None:
+                        _contact_z0 = float(blade_xyz[2])
+                    _pen_depth     = max(0.0, _contact_z0 - float(blade_xyz[2]))
+                    _material_k    = estimator.update(_pen_depth, touch_N)
+                    _material_conf = estimator.confidence
+
+            if arm.phase in ("CONTACT", "SLICE", "CONTACT2", "SLICE2"):
+                _wrist_corr = float(np.clip(-_bz_world[0] * 0.22, -0.09, 0.09))
+                data.ctrl[4] = float(np.clip(data.ctrl[4] + _wrist_corr, -2.556, 2.556))
+            else:
+                _wrist_corr = 0.0
+
+            ft_contacts   = [float(sd[adr]) for adr in adr_ft]
+            gh_forces     = [float(sd[adr]) for adr in adr_gh]
+            knife_slip_mm = float(data.qpos[_qa_kslip]) * 1000.0
+
+            if arm.phase == "APPROACH":
+                data.ctrl[15:30] = _biomimetic_grip_ctrl(t_sim, blade_dist_m=blade_dist)
+            elif arm.phase == "REGRASP":
+                if _regrasp_start_t is None:
+                    _regrasp_start_t = t_sim
+                _rg_frac = float(np.clip(
+                    (t_sim - _regrasp_start_t) / ArmConfig().regrasp_dur, 0.0, 1.0))
+                _gh_mean = max(sum(gh_forces) / 5.0, 1.0)
+                if _rg_frac < 0.35:
+                    _rg_a = _ss(_rg_frac / 0.35)
+                    for _fi in range(5):
+                        _load_ratio = float(np.clip(gh_forces[_fi] / _gh_mean, 0.4, 2.0))
+                        _open_fi = 0.28 * _rg_a * _load_ratio
+                        _ci_mcp  = 15 + _fi * 3
+                        data.ctrl[_ci_mcp]     = _GRIP_CLOSE[_fi*3]   + _GRIP_OPEN[_fi*3]   * _open_fi
+                        data.ctrl[_ci_mcp + 1] = _GRIP_CLOSE[_fi*3+1] + _GRIP_OPEN[_fi*3+1] * 0.28 * _rg_a
+                        data.ctrl[_ci_mcp + 2] = _GRIP_CLOSE[_fi*3+2] + _GRIP_OPEN[_fi*3+2] * 0.28 * _rg_a
+                elif _rg_frac < 0.65:
+                    data.ctrl[15:30] = _GRIP_CLOSE + _GRIP_OPEN * 0.28
+                else:
+                    _rg_a = _ss((_rg_frac - 0.65) / 0.35)
+                    data.ctrl[15:30] = (_GRIP_CLOSE + _GRIP_OPEN * 0.28) * (1.0 - _rg_a)
+            else:
+                data.ctrl[15:30] = _GRIP_CLOSE
+
+            if arm.phase != "APPROACH":
+                _blade_load  = max(0.0, float(sd[adr_btouch]) - 5.0)
+                _gh_target_n = min(_GH_BASE_N + _GH_CUT_K * _blade_load, 55.0)
+                for fi, adr in enumerate(adr_gh):
+                    gh_n  = float(sd[adr])
+                    ci    = 15 + fi * 3
+                    og    = float(_GRIP_OPEN[fi * 3])
+                    delta = float(np.clip(
+                        (gh_n - _gh_target_n) * _GH_SERVO_K, -0.006, 0.006))
+                    if og >= 0:
+                        data.ctrl[ci] = float(np.clip(
+                            data.ctrl[ci] + delta, 0.0, abs(og) * 0.18))
+                    else:
+                        data.ctrl[ci] = float(np.clip(
+                            data.ctrl[ci] - delta, og * 0.18, 0.0))
+
+            if arm.phase != _prev_phase:
+                if   arm.phase == "ALIGN":   _align_start_t   = t_sim
+                elif arm.phase == "RETRACT": _retract_start_t = t_sim
+                elif arm.phase == "ALIGN2":  _align2_start_t  = t_sim
+                elif arm.phase == "RETRACT2": _retract2_start_t = t_sim
+                elif arm.phase == "SLICE":   _slice_start_t   = t_sim
+                elif arm.phase == "SLICE2":  _slice2_start_t  = t_sim
+                elif (arm.phase == "DONE" and _done_reached_t is None and cut.cut_fired):
+                    _done_reached_t = t_sim
+                    cut.prepare_second_cut(model)
+                    _mult = estimator.slice_dur_multiplier()
+                    arm._cfg.slice_dur  = ArmConfig().slice_dur * _mult
+                    _k_norm = estimator.stiffness_Npm / 2200.0
+                    _arc_delta = float(np.clip((_k_norm - 1.0) * 0.10, -0.07, 0.07))
+                    arm._cfg.slice_arc  = list(ArmConfig().slice_arc)
+                    arm._cfg.slice_arc[0] = ArmConfig().slice_arc[0] + _arc_delta
+                    _slice_adapted = abs(_mult - 1.0) > 0.05 or abs(_arc_delta) > 0.01
+                    arm.notify_reposition(t_sim)
+                elif arm.phase == "REGRASP" and _regrasp_start_t is None:
+                    _regrasp_start_t = t_sim
+                _prev_phase = arm.phase
+                if arm.phase != _prev_phase_hud:
+                    _phase_history_hud.append((t_sim, arm.phase))
+                    _prev_phase_hud = arm.phase
+
+            # Futurist coordination
+            if ftr.phase == "WAIT" and t_sim >= 0.15:
+                ftr.notify_steady(t_sim)   # lean in and steady the melon
+            if cut.cut2_fired and _ftr_settle_end_t is None:
+                _ftr_settle_end_t = t_sim + 0.80
+            if (_ftr_settle_end_t is not None
+                    and t_sim >= _ftr_settle_end_t
+                    and not _ftr_triggered):
+                ftr.notify_start(t_sim)
+                _ftr_triggered = True
+
+            ftr.step(data, t_sim)
+
+            # Plate rides ON the left palm: position follows the hand's local
+            # frame (so the arm can never sweep through it); the disc itself
+            # stays level like a waiter's tray.
+            if _plate_body_id >= 0 and _lhand_body_id >= 0:
+                _Rlh = data.xmat[_lhand_body_id].reshape(3, 3)
+                model.body_pos[_plate_body_id] = (
+                    data.xpos[_lhand_body_id] + _Rlh @ _PLATE_OFF_LOCAL)
+
+            if ftr.phase != _ftr_prev_phase:
+                if args.quick:
+                    _dbg_tc = (np.mean([data.site_xpos[i] for i in _rtip_sids], axis=0)
+                               if _rtip_sids else data.xpos[_hand_body_id])
+                    _dbg_qa = cut.get_qA_pos(data)
+                    print(f"    ftr {_ftr_prev_phase:>13s}→{ftr.phase:<13s} t={t_sim:6.2f}"
+                          f"  tips_c=({_dbg_tc[0]:+.3f},{_dbg_tc[1]:+.3f},{_dbg_tc[2]:+.3f})"
+                          f"  qA=({_dbg_qa[0]:+.2f},{_dbg_qa[1]:+.2f},{_dbg_qa[2]:+.2f})"
+                          f"  ik={np.linalg.norm(ftr._ik_corr):.2f}")
+                if ftr.phase == "GRIP" and _grip_phase_start_t is None:
+                    _grip_phase_start_t = t_sim
+                elif ftr.phase == "LIFT" and not _qA_anim_start_t:
+                    _qA_anim_start_t   = t_sim  # camera timing ref
+                    _qA_anim_start_pos = cut.get_qA_pos(data).copy()
+                elif ftr.phase == "LOWER" and _qA_lower_start_t is None:
+                    _qA_lower_start_t  = t_sim
+                    _plate_cam_start_t = t_sim
+                elif ftr.phase == "RETRACT" and _plate_retract_t is None:
+                    _plate_retract_t = t_sim
+                _ftr_prev_phase = ftr.phase
+
+            # Kinematic grasp via wm_qA_weld (world weld, always active):
+            # after GRIP completes, its target tracks the right hand every step,
+            # so the quarter moves exactly with the arm. ftr_grip_weld (body-body
+            # weld) is NOT used — activating it mid-sim explodes the constraint.
+            if not _grip_activated and ftr.grip_should_activate:
+                _grip_activated  = True
+                _grasp_start_t   = t_sim
+                _grasp_from_pos  = cut.get_qA_pos(data).copy()
+
+            if (_grip_activated and not _qA_released and _rtip_sids
+                    and ftr.phase in ("GRIP", "LIFT", "CARRY")):
+                # multi-finger closure metric: fingertip→wedge-surface distances
+                _qa_c = cut.get_qA_pos(data)
+                _tds = [float(np.linalg.norm(data.site_xpos[i] - _qa_c)) - _QA_COL_R
+                        for i in _rtip_sids]
+                _closure_n  = sum(d < 0.030 for d in _tds)
+                _closure_mm = float(np.mean(_tds)) * 1000.0
+
+            if _grip_activated and not _qA_released:
+                if ftr.grip_should_release:
+                    # Closed-loop placement: rest the quarter on the plate's
+                    # CURRENT position (it rides the left palm), not a constant.
+                    _plate_now = model.body_pos[_plate_body_id].copy()
+                    _rest = _plate_now + np.array([0.0, 0.0, 0.094])
+                    # delivery error: horizontal miss between where the hand
+                    # delivered the quarter and the plate centre
+                    _qa_now = cut.get_qA_pos(data)
+                    _serve_err_mm = float(np.linalg.norm(
+                        _qa_now[:2] - _plate_now[:2])) * 1000.0
+                    cut.set_qA_weld_pos(model, data, _rest)
+                    _qA_released = True
+                else:
+                    # Held target, staged:
+                    #  GRIP..CARRY — fingertip-centroid enclosure, pushed out
+                    #    along the wrist→tips direction so the tips rest ON
+                    #    the wedge surface
+                    #  held in the finger enclosure all the way to RELEASE —
+                    #    the left hand brings the plate to the hand-off point
+                    if _rtip_sids:
+                        _tc = np.mean([data.site_xpos[i] for i in _rtip_sids],
+                                      axis=0)
+                        _fd = _tc - data.xpos[_rhand_body_id]
+                        _fd /= max(float(np.linalg.norm(_fd)), 1e-6)
+                        # push the wedge centre 4.8 cm beyond the tip ring so
+                        # the tips rest ON the 6.5 cm-radius surface
+                        # (sqrt(65^2 - 43^2) ≈ 48 mm)
+                        _tgt = _tc + _fd * 0.048
+                        # placement: blend the held point onto the spot 5.5 cm
+                        # above the ACTUAL plate centre (the left hand holds
+                        # the plate right under the fingers) — the wedge stays
+                        # inside the finger cage and drops straight down at
+                        # release
+                        if ftr.phase in ("LOWER", "CONTACT_PLATE", "RELEASE"):
+                            if _lower_blend_t is None:
+                                _lower_blend_t = t_sim
+                            _lb = _ss(float(np.clip(
+                                (t_sim - _lower_blend_t) / 1.0, 0.0, 1.0)))
+                            _over_plate = (model.body_pos[_plate_body_id]
+                                           + np.array([0.0, 0.0, 0.055]))
+                            _tgt = _tgt * (1.0 - _lb) + _over_plate * _lb
+                    else:
+                        _tgt = data.xpos[_hand_body_id] + _QA_GRIP_OFFSET
+                    # short blend so the quarter is drawn from the table into
+                    # the hand instead of teleporting
+                    _ga = _ss(float(np.clip((t_sim - _grasp_start_t) / 0.30, 0.0, 1.0)))
+                    cut.set_qA_weld_pos(model, data,
+                                        _grasp_from_pos * (1.0 - _ga) + _tgt * _ga)
+
+            # Waist lean
+            if arm.phase == "APPROACH":
+                _lean = 0.0
+            elif arm.phase in ("ALIGN", "CONTACT", "SLICE") and _align_start_t is not None:
+                _lean = -_LEAN_MAX * _ss(min((t_sim - _align_start_t) / _LEAN_ADUR, 1.0))
+            elif arm.phase == "RETRACT" and _retract_start_t is not None:
+                _lean = -_LEAN_MAX * (1.0 - _ss((t_sim - _retract_start_t) / _LEAN_RDUR))
+            elif arm.phase in ("DONE", "REGRASP", "REPOSITION2", "APPROACH2"):
+                _lean = 0.0
+            elif arm.phase in ("ALIGN2", "CONTACT2", "SLICE2") and _align2_start_t is not None:
+                _lean = -_LEAN_MAX * _ss(min((t_sim - _align2_start_t) / _LEAN_ADUR, 1.0))
+            elif arm.phase == "RETRACT2" and _retract2_start_t is not None:
+                _lean = -_LEAN_MAX * (1.0 - _ss((t_sim - _retract2_start_t) / _LEAN_RDUR))
+            else:
+                _lean = 0.0
+
+            data.ctrl[5] = 0.0
+            data.ctrl[6] = _lean
+            data.ctrl[7] = 0.0
+
+            if arm.phase in ("APPROACH", "REGRASP", "REPOSITION2", "APPROACH2"):
+                _head_pitch = -0.10
+            elif arm.phase in ("ALIGN", "CONTACT", "SLICE", "ALIGN2", "CONTACT2", "SLICE2"):
+                _head_pitch = -0.28
+            elif arm.phase == "RETRACT" and _retract_start_t is not None:
+                _head_pitch = -0.28 * (1.0 - _ss((t_sim - _retract_start_t) / _LEAN_RDUR))
+            elif arm.phase == "RETRACT2" and _retract2_start_t is not None:
+                _head_pitch = -0.28 * (1.0 - _ss((t_sim - _retract2_start_t) / _LEAN_RDUR))
+            else:
+                _head_pitch = 0.0
+            data.ctrl[8] = 0.0
+            data.ctrl[9] = _head_pitch
+
+            if arm.phase in ("ALIGN", "CONTACT", "SLICE",
+                             "ALIGN2", "CONTACT2", "SLICE2"):
+                _g_alpha = _ss(float(np.clip(
+                    (t_sim - (_align_start_t or t_sim)) / 1.00, 0.0, 1.0)))
+                data.ctrl[10:15] = (_LEFT_ARM_NATURAL * (1.0 - _g_alpha)
+                                    + _LEFT_GUARD * _g_alpha)
+            else:
+                data.ctrl[10:15] = _LEFT_ARM_NATURAL
+                _wm_stab_ref = None
+
+            if arm.phase in ("CONTACT", "SLICE", "CONTACT2", "SLICE2"):
+                if _wm_stab_ref is None:
+                    _wm_stab_ref = _arm_target_xyz.copy()
+                _wm_err  = _arm_target_xyz - _wm_stab_ref
+                data.ctrl[10] = float(np.clip(
+                    data.ctrl[10] + float(np.clip(-_wm_err[1] * 4.0, -0.10, 0.10)), -1.2, 0.5))
+                data.ctrl[11] = float(np.clip(
+                    data.ctrl[11] + float(np.clip( _wm_err[0] * 3.0, -0.08, 0.08)), -0.8, 0.8))
+
+            if not args.quick:
+                if _split1_countdown > 0:
+                    _sp1_alpha = _ss((_SPLIT_DUR - _split1_countdown) / max(_SPLIT_DUR - 1, 1))
+                    _sp1_pos   = (cut._split1_R_start
+                                  + _sp1_alpha * (cut._split1_R_final - cut._split1_R_start))
+                    _sp1_pos   = _sp1_pos.copy()
+                    _sp1_pos[2] += 0.018 * float(np.sin(np.pi * _sp1_alpha))
+                    cut.set_R_weld_pos(model, data, _sp1_pos)
+                if _split2_countdown > 0:
+                    _sp2_alpha = _ss((_SPLIT_DUR - _split2_countdown) / max(_SPLIT_DUR - 1, 1))
+                    _sp2_pos   = (cut._split2_qB_start
+                                  + _sp2_alpha * (cut._split2_qB_final - cut._split2_qB_start))
+                    _sp2_pos   = _sp2_pos.copy()
+                    _sp2_pos[2] += 0.018 * float(np.sin(np.pi * _sp2_alpha))
+                    cut.set_qB_weld_pos(model, data, _sp2_pos)
+
+            mujoco.mj_step(model, data)
+
+            # Blade contact force
+            touch_N = 0.0
+            for _ci in range(data.ncon):
+                _c = data.contact[_ci]
+                if (_c.geom1 in (_blade_edge_id, _blade_geom_id) or
+                        _c.geom2 in (_blade_edge_id, _blade_geom_id)):
+                    mujoco.mj_contactForce(model, data, _ci, _fbuf)
+                    touch_N += abs(float(_fbuf[0]))
+
+            if not cut.cut_fired and cut.step(model, data,
+                                               touch_N=touch_N,
+                                               blade_speed_ms=blade_speed_ms):
+                cut_frame = True
+                cut_t     = t_sim
+                _cut1_force = max(touch_N, 1.0)
+                print(f"  CUT  at t={t_sim:.3f}s  phase={arm.phase}  "
+                      f"blade-WM={blade_dist*100:.1f}cm  F={_cut1_force:.0f}N")
+                arm.notify_cut(t_sim)
+                ep_log.mark_success(t_sim)
+                if not args.quick:
+                    _fscale1 = float(np.clip(_cut1_force / 150.0, 0.6, 2.8))
+                    _juice_vel1[:] = _juice_dir_cut1 * (0.32 * _fscale1)
+                    for _jid in _juice_ids_cut1:
+                        model.geom_rgba[_jid, 3] = 1.0
+                    _juice1_countdown = 50
+                    _split1_countdown = _SPLIT_DUR
+
+            if cut.cut_fired and not cut.cut2_fired and _done_reached_t is not None:
+                if cut.step2(model, data, touch_N=touch_N, blade_speed_ms=blade_speed_ms):
+                    cut2_frame = True
+                    cut2_t     = t_sim
+                    _cut2_force = max(touch_N, 1.0)
+                    print(f"  CUT2 at t={t_sim:.3f}s  phase={arm.phase}  "
+                          f"blade-half={blade_dist2*100:.1f}cm  F={_cut2_force:.0f}N")
+                    arm.notify_cut2(t_sim)
+                    if not args.quick:
+                        _fscale2 = float(np.clip(_cut2_force / 150.0, 0.6, 2.8))
+                        _juice_vel2[:] = _juice_dir_cut2 * (0.32 * _fscale2)
+                        for _jid in _juice_ids:
+                            model.geom_rgba[_jid, 3] = 1.0
+                        _juice_countdown = 50
+                        _split2_countdown = _SPLIT_DUR
+
+            posture_rms = float(np.sqrt(np.mean(data.qpos[_POSTURE_SLICE] ** 2)))
+            grip_pct    = float(np.clip(
+                1.0 - np.mean(np.abs(data.ctrl[15:30]) / (_GRIP_OPEN_ABS + 1e-6)),
+                0.0, 1.0))
+
+            # Cut quality: calibrated thresholds, contact-frames only
+            if arm.phase in ("CONTACT", "SLICE", "CONTACT2", "SLICE2") and touch_N > 10:
+                _tq = max(0.0, 1.0 - blade_tilt_deg / 30.0)
+                _gq = max(0.0, 1.0 - blade_gyro_dps / 200.0)
+                _fq = max(0.0, 1.0 - max(0.0, touch_N - 200.0) / 200.0)
+                _sq = float(np.clip(blade_speed_ms / 0.15, 0.0, 1.0))
+                _cut_quality = (_tq * 0.35 + _gq * 0.30 + _fq * 0.20 + _sq * 0.15) * 100.0
+            else:
+                _cut_quality = 0.0
+
+            fail = ep_log.step(t_sim, arm.phase, blade_dist, touch_N, posture_rms,
+                               cut_quality=_cut_quality)
+            if fail and current_failure is None:
+                current_failure = fail
+                print(f"  FAIL [{fail}] at t={t_sim:.3f}s")
+
+            if args.collect:
+                ep_data.append([
+                    round(t_sim, 4), arm.phase, ftr.phase,
+                    *[round(float(data.ctrl[i]), 5) for i in range(5)],
+                    *[round(float(data.ctrl[i]), 5) for i in range(15, 30)],
+                    *[round(float(v), 4) for v in blade_xyz],
+                    *[round(float(v), 4) for v in wm_xyz],
+                    round(float(blade_dist), 4), round(float(blade_speed_ms), 4),
+                    round(float(touch_N), 2),    round(float(grip_pct), 4),
+                    round(float(posture_rms), 5), round(float(blade_accel_g), 4),
+                    round(float(blade_tilt_deg), 3), round(float(blade_gyro_dps), 2),
+                    round(float(_material_k), 1),
+                    *[round(float(data.sensordata[a]), 2) for a in adr_gh],
+                    round(float(ftr.track_err_m), 4), round(float(ftr._bow), 3),
+                    _closure_n,
+                    round(float(_closure_mm), 1) if _closure_mm == _closure_mm else "",
+                ])
+
+            # ── Render ─────────────────────────────────────────────────
+            if args.quick:
+                continue
+
+            _slo_mo    = False
+            _curr_skip = step_skip
+            if s % _curr_skip != 0:
+                continue
+
+            # Camera — single fixed wide view for the whole episode
+            # (no zoom-ins or camera moves by request)
+            cam.lookat[:] = _CAM_MAIN["lookat"]
+            cam.distance  = _CAM_MAIN["dist"]
+            cam.azimuth   = _CAM_MAIN["az"]
+            cam.elevation = _CAM_MAIN["el"]
+
+            # Juice ballistic
+            _dt_step = _curr_skip * model.opt.timestep
+            if _juice1_countdown > 0:
+                _juice_vel1[:, 2] -= 9.81 * _dt_step
+                for _i, _jid in enumerate(_juice_ids_cut1):
+                    model.geom_pos[_jid] += _juice_vel1[_i] * _dt_step
+                _alpha1 = min(1.0, _juice1_countdown / 12.0)
+                for _jid in _juice_ids_cut1:
+                    model.geom_rgba[_jid, 3] = _alpha1
+                _juice1_countdown -= 1
+                if _juice1_countdown == 0:
+                    for _i, _jid in enumerate(_juice_ids_cut1):
+                        model.geom_rgba[_jid, 3] = 0.0
+                        model.geom_pos[_jid] = _juice_pos0_cut1[_i].copy()
+            if _juice_countdown > 0:
+                _juice_vel2[:, 2] -= 9.81 * _dt_step
+                for _i, _jid in enumerate(_juice_ids):
+                    model.geom_pos[_jid] += _juice_vel2[_i] * _dt_step
+                _alpha2 = min(1.0, _juice_countdown / 12.0)
+                for _jid in _juice_ids:
+                    model.geom_rgba[_jid, 3] = _alpha2
+                _juice_countdown -= 1
+                if _juice_countdown == 0:
+                    for _i, _jid in enumerate(_juice_ids):
+                        model.geom_rgba[_jid, 3] = 0.0
+                        model.geom_pos[_jid] = _juice_pos0_cut2[_i].copy()
+
+            renderer.update_scene(data, camera=cam)
+            pixels = renderer.render()
+
+            _spd_glow = float(np.clip(blade_speed_ms / 0.75, 0.0, 1.0))
+            if arm.phase in ("ALIGN", "CONTACT", "SLICE", "ALIGN2", "CONTACT2", "SLICE2"):
+                model.geom_rgba[_blade_geom_id, 0] = float(
+                    _blade_rgba0[0] + _spd_glow * (0.95 - _blade_rgba0[0]))
+                model.geom_rgba[_blade_geom_id, 1] = float(
+                    _blade_rgba0[1] + _spd_glow * (0.25 - _blade_rgba0[1]))
+                model.geom_rgba[_blade_geom_id, 2] = float(
+                    _blade_rgba0[2] + _spd_glow * (0.00 - _blade_rgba0[2]))
+            else:
+                model.geom_rgba[_blade_geom_id, :3] = _blade_rgba0[:3]
+
+            renderer_top.update_scene(data, camera=cam_top)
+            inset = renderer_top.render()
+            pixels[_iy0_ins:_iy0_ins+_INSET_H, _ix0_ins:_ix0_ins+_INSET_W] = inset
+            _bc = [100, 110, 160]
+            pixels[_iy0_ins-1:_iy0_ins, _ix0_ins-1:_ix0_ins+_INSET_W+1] = _bc
+            pixels[_iy0_ins+_INSET_H:_iy0_ins+_INSET_H+1, _ix0_ins-1:_ix0_ins+_INSET_W+1] = _bc
+            pixels[_iy0_ins-1:_iy0_ins+_INSET_H+1, _ix0_ins-1:_ix0_ins] = _bc
+            pixels[_iy0_ins-1:_iy0_ins+_INSET_H+1, _ix0_ins+_INSET_W:_ix0_ins+_INSET_W+1] = _bc
+
+            _force_hist_hud.append((t_sim, touch_N))
+            _left_stab = arm.phase in (
+                "ALIGN", "CONTACT", "SLICE", "ALIGN2", "CONTACT2", "SLICE2")
+            pixels = draw_hud(pixels, ep, arm.phase, t_sim,
+                              _hud_dist, touch_N, posture_rms,
+                              cut.cut_fired, current_failure,
+                              grip_pct, blade_speed_ms, touch_sensor,
+                              cut.cut2_fired, slo_mo=_slo_mo,
+                              cut_t=cut_t, cut2_t=cut2_t,
+                              phase_history=_phase_history_hud,
+                              force_hist=_force_hist_hud,
+                              impact_g=blade_accel_g,
+                              blade_tilt_deg=blade_tilt_deg,
+                              blade_gyro_dps=blade_gyro_dps,
+                              cut_quality=_cut_quality,
+                              ft_contacts=ft_contacts,
+                              wrist_corr=_wrist_corr,
+                              left_stab=_left_stab,
+                              gh_forces=gh_forces,
+                              knife_slip_mm=knife_slip_mm,
+                              material_k=_material_k,
+                              material_conf=_material_conf,
+                              slice_adapted=_slice_adapted,
+                              tear_level=cut.tear_level,
+                              crack_front_mm=cut.crack_front_mm,
+                              front_width_mm=cut.front_width_mm,
+                              local_release_prob=cut.local_release_prob,
+                              front_speed_mm_s=cut.front_speed_mm_s,
+                              front_accel_mm_s2=cut.front_accel_mm_s2,
+                              n_episodes=n_ep,
+                              episode_dur=EPISODE_DUR,
+                              ftr_phase=ftr.phase,
+                              serve_err_mm=_serve_err_mm,
+                              grasp_closure=(_closure_n, _closure_mm))
+
+            if _split1_countdown > 0:
+                _split1_countdown -= 1
+            if _split2_countdown > 0:
+                _split2_countdown -= 1
+
+            writer.append_data(pixels)
+            if cut_frame or cut2_frame:
+                for _flash in (0.65, 0.42, 0.22, 0.10, 0.04):
+                    _white  = np.ones_like(pixels, dtype=np.float32) * 255.0
+                    _fframe = (pixels.astype(np.float32) * (1.0 - _flash)
+                               + _white * _flash).clip(0, 255).astype(np.uint8)
+                    writer.append_data(_fframe)
+            cut_frame  = False
+            cut2_frame = False
+
+        # ── End of episode ─────────────────────────────────────────────
+        ep_log.finalize(success=cut.cut_fired, cut_time=cut_t)
+        run_log.add(ep_log)
+        _k_per_episode.append(_material_k)
+
+        if args.collect and ep_data:
+            import csv as _csv
+            csv_path = _OUT / f"demo_ep{ep + 1:02d}.csv"
+            with open(csv_path, "w", newline="") as _f:
+                _cw = _csv.writer(_f)
+                _fn = [f"f{fi}_{jn}" for fi in range(5) for jn in ("mcp", "pip", "dip")]
+                _cw.writerow(["t", "phase", "ftr_phase",
+                               "ctrl_sp", "ctrl_sr", "ctrl_sy", "ctrl_el", "ctrl_wr",
+                               *_fn, "bx", "by", "bz", "wx", "wy", "wz",
+                               "blade_dist", "blade_speed_ms", "touch_N",
+                               "grip_pct", "posture_rms",
+                               "blade_accel_g", "blade_tilt_deg", "blade_gyro_dps",
+                               "material_k_Npm",
+                               "gh_index_N", "gh_middle_N", "gh_ring_N",
+                               "gh_pinky_N", "gh_thumb_N",
+                               "ftr_ik_err_m", "ftr_bow_rad",
+                               "grasp_closure_n", "grasp_tip_surf_mm"])
+                _cw.writerows(ep_data)
+            print(f"  Demo data → {csv_path}  ({len(ep_data)} steps)")
+
+        _serve_ok = _qA_released and ftr.phase == "DONE"
+        _k_serve_errs.append(_serve_err_mm if _serve_ok else None)
+        _k_closures.append([_closure_n, round(_closure_mm, 1)]
+                           if _closure_mm == _closure_mm else None)
+        if args.quick:
+            _ok = "OK" if cut.cut_fired else "FAIL"
+            _ct = f"{cut_t:.3f}s" if cut_t else "—"
+            _se = f"{_serve_err_mm:.0f}mm" if _serve_ok else "—"
+            print(f"  Ep {ep+1}: {_ok}  cut={_ct}  F={ep_log.max_force:.0f}N  "
+                  f"quality={ep_log.cut_quality_mean:.1f}%  k={_material_k:.0f}N/m  "
+                  f"ftr={ftr.phase}  serve_err={_se}")
+            continue
+
+        # Freeze frame
+        _cut_stars = 0
+        if cut.cut_fired and cut_t is not None:
+            _cut_stars += int(cut_t < 3.0)
+            _cut_stars += int(cut_t < 2.5)
+            _cut_stars += int(ep_log.max_force < 300)
+            _cut_stars += int(ep_log.posture_rms_mean < 0.10)
+            _cut_stars += int(cut.cut2_fired)
+            _cut_stars  = min(5, _cut_stars)
+
+        cam.lookat[:] = _CAM_MAIN["lookat"]
+        cam.distance  = _CAM_MAIN["dist"]
+        cam.azimuth   = _CAM_MAIN["az"]
+        cam.elevation = _CAM_MAIN["el"]
+        model.geom_rgba[_blade_geom_id, :3] = _blade_rgba0[:3]
+        renderer.update_scene(data, camera=cam)
+        freeze_frame = renderer.render()
+        renderer_top.update_scene(data, camera=cam_top)
+        _inset_top = renderer_top.render()
+        freeze_frame[_iy0_ins:_iy0_ins+_INSET_H, _ix0_ins:_ix0_ins+_INSET_W] = _inset_top
+        _bc = [100, 110, 160]
+        freeze_frame[_iy0_ins-1:_iy0_ins, _ix0_ins-1:_ix0_ins+_INSET_W+1] = _bc
+        freeze_frame[_iy0_ins+_INSET_H:_iy0_ins+_INSET_H+1, _ix0_ins-1:_ix0_ins+_INSET_W+1] = _bc
+        freeze_frame[_iy0_ins-1:_iy0_ins+_INSET_H+1, _ix0_ins-1:_ix0_ins] = _bc
+        freeze_frame[_iy0_ins-1:_iy0_ins+_INSET_H+1, _ix0_ins+_INSET_W:_ix0_ins+_INSET_W+1] = _bc
+        freeze_hud = draw_hud(freeze_frame, ep, arm.phase, EPISODE_DUR,
+                              _hud_dist, touch_N, posture_rms,
+                              cut.cut_fired, current_failure,
+                              grip_pct, blade_speed_ms, touch_sensor,
+                              cut.cut2_fired,
+                              cut_t=cut_t, cut2_t=cut2_t,
+                              phase_history=_phase_history_hud,
+                              force_hist=_force_hist_hud,
+                              cut_stars=_cut_stars,
+                              impact_g=_peak_impact_g,
+                              blade_tilt_deg=blade_tilt_deg,
+                              blade_gyro_dps=blade_gyro_dps,
+                              cut_quality=ep_log.cut_quality_mean,
+                              gh_forces=gh_forces,
+                              knife_slip_mm=knife_slip_mm,
+                              material_k=_material_k,
+                              material_conf=_material_conf,
+                              slice_adapted=_slice_adapted,
+                              tear_level=0, crack_front_mm=0.0,
+                              front_width_mm=0.0, local_release_prob=0.0,
+                              front_speed_mm_s=0.0, front_accel_mm_s2=0.0,
+                              n_episodes=n_ep,
+                              episode_dur=EPISODE_DUR,
+                              ftr_phase=ftr.phase,
+                              serve_err_mm=_serve_err_mm,
+                              grasp_closure=(_closure_n, _closure_mm))
+        for _ in range(round(FREEZE_DUR * fps)):
+            writer.append_data(freeze_hud)
+
+    # ── Run wrap-up ────────────────────────────────────────────────────
+    if not args.quick:
+        for f in summary_card(w, h, run_log._episodes, fps,
+                              serve_errs_mm=_k_serve_errs,
+                              k_per_episode=_k_per_episode,
+                              wm_offsets=WM_OFFSETS, episode_dur=EPISODE_DUR,
+                              duration_s=2.0):
+            writer.append_data(f)
+        writer.close()
+        renderer.close()
+        renderer_top.close()
+        recompress(_VIDEO)
+        print(f"Saved → {_VIDEO}")
+
+    run_log.print_summary()
+
+    import json as _json, datetime as _dt
+    _cut_times = [e.cut_time for e in run_log._episodes if e.cut_time is not None]
+    _n_ok = sum(1 for e in run_log._episodes if e.success)
+    summary = {
+        "submission":     "FF Master + Futurist — Bimanual Watermelon Quartering",
+        "timestamp_utc":  _dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "n_episodes":     len(run_log._episodes),
+        "success_rate":   round(_n_ok / len(run_log._episodes), 4),
+        "n_success":      _n_ok,
+        "avg_cut_time_s": round(float(np.mean(_cut_times)), 4) if _cut_times else None,
+        "std_cut_time_s": round(float(np.std(_cut_times)), 4) if len(_cut_times) > 1 else None,
+        "avg_posture_rms_rad": round(
+            float(np.mean([e.posture_rms_mean for e in run_log._episodes])), 5),
+        "avg_cut_quality_pct": round(
+            float(np.mean([e.cut_quality_mean for e in run_log._episodes
+                           if e.cut_quality_mean > 0])), 1) if _n_ok else None,
+        "wm_seed":        args.seed,
+        "wm_offsets_cm":  [[round(dx * 100, 1), round(dy * 100, 1)]
+                           for dx, dy in WM_OFFSETS[:len(run_log._episodes)]],
+        "render": {
+            "video_path": str(_VIDEO.name) if not args.quick else None,
+            "fps": args.fps, "width": w, "height": h,
+        },
+        "sensor_types":   ["touch", "velocimeter", "accelerometer", "gyro",
+                           "framequat", "framelinvel", "framepos"],
+        "n_sensors":      10,
+        "n_control_phases": 22,
+        "robots":         ["FF Master (cuts)", "Futurist (serves)"],
+        "material_k_per_episode_Npm": [round(float(k), 1) for k in _k_per_episode],
+        "material_k_final_Npm": round(float(_k_per_episode[-1]), 1) if _k_per_episode else None,
+        "material_profile": args.material,
+        "serve_delivery_err_mm": [round(e, 1) if e is not None else None
+                                  for e in _k_serve_errs],
+        "grasp_closure_fingertips": _k_closures,
+        "serve_success_rate": (sum(e is not None for e in _k_serve_errs)
+                               / len(_k_serve_errs)) if _k_serve_errs else None,
+        "episodes":       [e.to_dict() for e in run_log._episodes],
+    }
+    summary_path = _OUT / "run_summary.json"
+    summary_path.write_text(_json.dumps(summary, indent=2))
+    print(f"  Run summary → {summary_path}")
+
+
+if __name__ == "__main__":
+    main()
