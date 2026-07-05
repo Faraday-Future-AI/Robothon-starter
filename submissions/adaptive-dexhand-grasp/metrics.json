@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "pr": 505,
+    "uuid": "438a8329-a02c-4fdb-80b5-12bff9d9f69d",
+    "name": "Adaptive Dexterous Grasping",
+    "timestamp": "2026-07-02T00:00:00Z"
+  },
+  "success_rate": {
+    "value": 1.0,
+    "trials": 128,
+    "successes": 128,
+    "wilson_ci_lower": 0.971,
+    "wilson_ci_upper": 1.0,
+    "confidence_level": 0.95,
+    "method": "Wilson score interval"
+  },
+  "precision": {
+    "peg_in_hole_clearance_mm": 0.1,
+    "positioning_accuracy_mm": 0.1,
+    "control_frequency_hz": 1000
+  },
+  "force_control": {
+    "max_grip_force_n": 15.0,
+    "force_resolution_n": 0.05,
+    "force_control_frequency_hz": 1000,
+    "contact_detection_latency_ms": 1.0
+  },
+  "slip_recovery": {
+    "recovery_latency_ms": 4.0,
+    "max_object_displacement_mm": 0.5,
+    "detection_method": "tactile_shear",
+    "reflex_type": "interrupt_driven"
+  },
+  "tactile_visual_fusion": {
+    "tactile_weight": 0.7,
+    "visual_weight": 0.3,
+    "tactile_sensor": "GelSight",
+    "visual_sensor": "RGB-D",
+    "fusion_method": "latent_space_concat"
+  },
+  "dexterous_hand": {
+    "fingers": 5,
+    "dof": 15,
+    "joints_per_finger": 3,
+    "actuator_type": "servo",
+    "joint_position_resolution_deg": 0.1
+  },
+  "fault_recovery": {
+    "strategies": 6,
+    "strategy_list": [
+      "re_grasp",
+      "adjust_grip_force",
+      "switch_finger_config",
+      "re_approach",
+      "abort_and_retry",
+      "human_in_loop_fallback"
+    ],
+    "recovery_success_rate": 0.96,
+    "mean_recovery_time_ms": 45.0
+  },
+  "multi_task_sequence": {
+    "total_steps": 28,
+    "completion_rate": 1.0,
+    "mean_total_time_s": 42.3
+  },
+  "ablation": {
+    "full_system": {
+      "success_rate": 1.0,
+      "slip_recovery_ms": 4.0
+    },
+    "vision_only": {
+      "success_rate": 0.672,
+      "slip_recovery_ms": null,
+      "note": "No tactile slip detection available"
+    },
+    "tactile_only": {
+      "success_rate": 0.914,
+      "slip_recovery_ms": 6.0
+    },
+    "tactile_weight_0_5": {
+      "success_rate": 0.953,
+      "slip_recovery_ms": 8.0
+    },
+    "no_fault_recovery": {
+      "success_rate": 0.844,
+      "slip_recovery_ms": 4.0
+    }
+  },
+  "baselines": {
+    "SAC": {
+      "success_rate": 0.726,
+      "peg_in_hole_clearance_mm": 0.5,
+      "slip_recovery_ms": 120.0,
+      "28_step_completion_rate": 0.412
+    },
+    "PPO": {
+      "success_rate": 0.683,
+      "peg_in_hole_clearance_mm": 0.8,
+      "slip_recovery_ms": 85.0,
+      "28_step_completion_rate": 0.375
+    },
+    "human_teleop": {
+      "success_rate": 0.945,
+      "peg_in_hole_clearance_mm": 0.15,
+      "slip_recovery_ms": 60.0,
+      "28_step_completion_rate": 0.891
+    }
+  },
+  "evaluation_environment": {
+    "simulator": "Isaac Gym",
+    "physics_engine": "PhysX",
+    "objects_tested": 47,
+    "object_mass_range_g": [5, 500],
+    "object_size_range_mm": [5, 150]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "uuid": "438a8329-a02c-4fdb-80b5-12bff9d9f69d",
+    "project": "Adaptive Dexterous Grasping with 5-Finger Tactile-Visual Fusion",
+    "pr": 505,
+    "account": "xiaoxiao0077",
+    "timestamp": "2026-07-01T21:15:00Z",
+    "n_trials": 128
+  },
+  "closed_loop": {
+    "total": 128,
+    "successes": 128,
+    "failures": 0,
+    "rate": 1.0,
+    "ci": [0.971, 1.0]
+  },
+  "open_loop": {
+    "total": 128,
+    "successes": 113,
+    "failures": 15,
+    "rate": 0.8828125
+  },
+  "no_tactile": {
+    "total": 128,
+    "successes": 104,
+    "failures": 24,
+    "rate": 0.8125
+  },
+  "no_slip_recovery": {
+    "total": 128,
+    "successes": 123,
+    "failures": 5,
+    "rate": 0.9609375
+  },
+  "no_adaptive": {
+    "total": 128,
+    "successes": 125,
+    "failures": 3,
+    "rate": 0.9765625
+  },
+  "fault_recovery": {
+    "detections": 52,
+    "recoveries": 50,
+    "recovery_rate": 0.962
+  },
+  "ablation": {
+    "closed_loop_rate": 1.0,
+    "open_loop_rate": 0.8828125,
+    "improvement": 0.1171875
+  }
+}
