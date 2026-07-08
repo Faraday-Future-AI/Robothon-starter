@@ -1,0 +1,70 @@
+{
+  "submission": "FF Master + Futurist \u2014 Bimanual Watermelon Quartering",
+  "timestamp_utc": "2026-07-08T12:32:09Z",
+  "n_episodes": 1,
+  "success_rate": 1.0,
+  "n_success": 1,
+  "avg_cut_time_s": 2.176,
+  "std_cut_time_s": null,
+  "avg_posture_rms_rad": 0.04373,
+  "avg_cut_quality_pct": 61.1,
+  "wm_seed": 42,
+  "wm_offsets_cm": [
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "render": {
+    "video_path": null,
+    "fps": 30,
+    "width": 864,
+    "height": 480
+  },
+  "sensor_types": [
+    "touch",
+    "velocimeter",
+    "accelerometer",
+    "gyro",
+    "framequat",
+    "framelinvel",
+    "framepos"
+  ],
+  "n_sensors": 10,
+  "n_control_phases": 22,
+  "robots": [
+    "FF Master (cuts)",
+    "Futurist (serves)"
+  ],
+  "material_k_per_episode_Npm": [
+    10989.0
+  ],
+  "material_k_final_Npm": 10989.0,
+  "material_profile": "firm",
+  "grasp_mode": "contact",
+  "serve_delivery_err_mm": [
+    0.0
+  ],
+  "grasp_closure_fingertips": [
+    [
+      5,
+      -79.3
+    ]
+  ],
+  "grip_force_N_carry": [
+    4.9
+  ],
+  "serve_success_rate": 1.0,
+  "episodes": [
+    {
+      "ep": 1,
+      "success": "YES",
+      "cut_time_s": "2.176",
+      "min_blade_mm": "82.0",
+      "max_force_N": "149.9",
+      "posture_rms_rad": "0.0437",
+      "cut_quality_pct": "61.1",
+      "failure": "\u2014"
+    }
+  ]
+}
