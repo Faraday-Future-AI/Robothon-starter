@@ -28,33 +28,36 @@ The submission focuses on dexterity evidence instead of a simple pick-and-place 
 16. `outputs/microsuture_scorecard.json`
 17. `dataset/code_quality_report.json`
 18. `dataset/unit_test_report.json`
-19. `outputs/blind_tactile_summary.json`
-20. `dataset/tactile_classifier_report.json`
-21. `dataset/tactile_confusion_matrix.json`
-22. `dataset/adaptive_regrasp_report.json`
-23. `dataset/unknown_arena_report.json`
-24. `media/blind_tactile_keyframes.png`
-25. `media/tactile_classifier_panel.png`
-26. `outputs/summary.json`
-27. `outputs/contact_timeline.json`
-28. `dataset/task_suite_report.json`
-29. `dataset/tactile_feedback_report.json`
-30. `dataset/tactile_taxels.csv`
-31. `dataset/minimum_jerk_report.json`
-32. `dataset/stress_eval.json`
-33. `outputs/baseline_vs_feedback.json`
-34. `dataset/hardware_adaptation_report.json`
-35. `dataset/tactile_pose_estimator_report.json`
-36. `dataset/precision_assembly_report.json`
-37. `dataset/jam_recovery_report.json`
-38. `dataset/no_ground_truth_control_audit.json`
-39. `media/assembly_keyframes.png`
-40. `media/tactile_pose_estimation_panel.png`
-41. `dataset/combination_lock_report.json`
-42. `dataset/combination_lock_trace.csv`
-43. `media/combination_lock_keyframes.png`
-44. `rubric_scorecard.json`
-45. `validate_submission.py`
+19. `dataset/residual_tactile_policy_report.json`
+20. `dataset/reproducibility_audit.json`
+21. `outputs/reproducibility_scorecard.json`
+22. `outputs/blind_tactile_summary.json`
+23. `dataset/tactile_classifier_report.json`
+24. `dataset/tactile_confusion_matrix.json`
+25. `dataset/adaptive_regrasp_report.json`
+26. `dataset/unknown_arena_report.json`
+27. `media/blind_tactile_keyframes.png`
+28. `media/tactile_classifier_panel.png`
+29. `outputs/summary.json`
+30. `outputs/contact_timeline.json`
+31. `dataset/task_suite_report.json`
+32. `dataset/tactile_feedback_report.json`
+33. `dataset/tactile_taxels.csv`
+34. `dataset/minimum_jerk_report.json`
+35. `dataset/stress_eval.json`
+36. `outputs/baseline_vs_feedback.json`
+37. `dataset/hardware_adaptation_report.json`
+38. `dataset/tactile_pose_estimator_report.json`
+39. `dataset/precision_assembly_report.json`
+40. `dataset/jam_recovery_report.json`
+41. `dataset/no_ground_truth_control_audit.json`
+42. `media/assembly_keyframes.png`
+43. `media/tactile_pose_estimation_panel.png`
+44. `dataset/combination_lock_report.json`
+45. `dataset/combination_lock_trace.csv`
+46. `media/combination_lock_keyframes.png`
+47. `rubric_scorecard.json`
+48. `validate_submission.py`
 
 Runability note: `python submissions/dexhand_lab/run_demo.py` preserves the included generated demo video and refreshes JSON/CSV evidence quickly for judge reproducibility. Use `python submissions/dexhand_lab/run_demo.py --force-render-video` when a fresh MuJoCo frame render is desired.
 
@@ -98,7 +101,7 @@ The closed-loop reflex benchmark audits the visible slip-monitor, recovery, and 
 
 The main demo and evidence scripts report:
 
-- 45-gate deterministic dexterity suite with actual passed count in `dataset/task_suite_report.json`
+- 47-gate deterministic dexterity suite with actual passed count in `dataset/task_suite_report.json`
 - time-anchored judge replay coverage in `dataset/judge_video_replay_index.json` and `outputs/video_replay_scorecard.json`
 - closed-loop reflex latency, pressure boost, and final slip in `dataset/closed_loop_reflex_report.json`
 - no-crush vial uncap/sample delivery success in `dataset/vial_uncap_delivery_report.json`
@@ -123,6 +126,8 @@ The main demo and evidence scripts report:
 - vial cap rotation, cap removal, no-crush force pass, and sample delivery into tray
 - microsuture pass count, entry/exit alignment error, tension limit, and no-tear pass
 - stress success rate and baseline-vs-feedback comparison
+- residual tactile policy correction pass and residual error reduction from fixed-seed perturbations
+- reproducibility audit pass, evidence file hashes, and MJCF body/joint/geom/site/sensor/actuator counts
 - object snap events: expected 0
 - average active fingers for dexterous grasps
 - average multi-side contact score for dexterous grasps
@@ -137,9 +142,9 @@ The main demo and evidence scripts report:
 - Reproducibility: fixed seed CLI, deterministic task suite, validator, stress evaluation.
 - MuJoCo depth: articulated hand MJCF, named geoms/sites, fingertip collision pads, five fingertip touch sensors, contact timeline, object state logs, cap hinge joint, vial/cap/sample/tray primitives, needle/thread/tissue-pad primitives, plug/socket collision geoms.
 - Task design: sphere, cube, cylinder, cap rotation, vial uncap/sample delivery, tactile microsuture threading, tactile combination lock, slip/load-hold, stylus checkpoint, button press.
-- Control: contact-aware verified grasp routine, minimum-jerk tactile-inspired segments, no-snap policy, no-crush force verification, blind tactile probing, confidence thresholding, tactile pose estimation, compliant insertion, jam detection, tactile detent verification, adaptive regrasp, closed-loop slip reflex benchmark.
+- Control: contact-aware verified grasp routine, minimum-jerk tactile-inspired segments, residual tactile correction audit, no-snap policy, no-crush force verification, blind tactile probing, confidence thresholding, tactile pose estimation, compliant insertion, jam detection, tactile detent verification, adaptive regrasp, closed-loop slip reflex benchmark.
 - Dexterity: thumb opposition, independent finger roles, multi-side contact, cylinder rotation, cap twist, vial body stabilization with cap removal, microsuture needle guidance/thread-loop pull, combination dial/latch manipulation, multi-finger active perception.
-- Engineering quality: JSON/CSV evidence pack, validator, manifest, final report, structured modules.
+- Engineering quality: JSON/CSV evidence pack, validator, manifest, final report, structured modules, evidence-hash manifest, reproducibility audit, and MJCF depth counts.
 - Presentation: long demo video, time-anchored replay index, keyframes, narration SRT, final evidence report.
 - Innovation: blind tactile active perception arena, no-ground-truth tactile pose estimation, precision assembly with jam recovery, no-crush vial uncap/sample delivery, tactile microsuture threading, tactile combination lock, cap/knob 224-degree marker task, tactile proxy audit, adaptive regrasp, hardware replay safety audit.
 
@@ -159,7 +164,7 @@ The tactile pose estimator is deterministic and contact/proxy based. In `--no-gr
 - `object_classifier.py`: simulation-native affordance classifier.
 - `minimum_jerk_controller.py`: tactile-inspired trajectory evidence.
 - `contact_feedback_audit.py`: five-fingertip tactile evidence.
-- `arena_task_suite.py`: 45-gate verification suite.
+- `arena_task_suite.py`: 47-gate verification suite.
 - `contact_causality_audit.py`: no-snap/contact-gated manipulation audit.
 - `judge_replay_index.py`: time-anchored video and rubric evidence replay index.
 - `closed_loop_reflex_benchmark.py`: slip response, pressure correction, and load-hold reflex audit.
@@ -174,3 +179,5 @@ The tactile pose estimator is deterministic and contact/proxy based. In `--no-gr
 - `tactile_pose_estimator.py`: no-ground-truth tactile pose estimator and audit.
 - `precision_assembly_controller.py`: plug/socket assembly, compliant insertion, jam recovery, and assembly stress evidence.
 - `combination_lock_controller.py`: tactile combination lock sequence, detent verification, latch pull, and micro-door evidence.
+- `residual_tactile_policy.py`: residual tactile feedback audit over fixed-seed perturbations.
+- `reproducibility_audit.py`: evidence hash manifest, output presence audit, and MJCF depth counts.

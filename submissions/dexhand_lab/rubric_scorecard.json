@@ -8,12 +8,15 @@
         "python submissions/dexhand_lab/run_demo.py",
         "python submissions/dexhand_lab/run_demo.py --episodes 3 --seed 42 --no-video --difficulty medium",
         "python submissions/dexhand_lab/run_stress_eval.py --seeds 32",
-        "python submissions/dexhand_lab/validate_submission.py"
+        "python submissions/dexhand_lab/validate_submission.py",
+        "evidence file hashes and MJCF depth counts in reproducibility_audit.json"
       ],
       "files": [
         "outputs/summary.json",
         "outputs/final_report.txt",
-        "dataset/task_suite_report.json"
+        "dataset/task_suite_report.json",
+        "dataset/reproducibility_audit.json",
+        "outputs/reproducibility_scorecard.json"
       ]
     },
     "mujoco_depth": {
@@ -67,6 +70,7 @@
         "no-snap verified grasp routine",
         "object motion only after contact verification",
         "minimum-jerk tactile-inspired trajectory segments",
+        "residual tactile correction audit over fixed-seed perturbations",
         "baseline vs feedback stress comparison",
         "blind tactile probing, confidence thresholding, and adaptive regrasp",
         "tactile pose estimation with exact pose hidden from controller",
@@ -81,6 +85,8 @@
         "tactile_active_perception.py",
         "adaptive_regrasp_policy.py",
         "dataset/minimum_jerk_report.json",
+        "dataset/residual_tactile_policy_report.json",
+        "dataset/residual_tactile_policy_trace.csv",
         "dataset/tactile_classifier_report.json",
         "dataset/adaptive_regrasp_report.json",
         "dataset/no_ground_truth_control_audit.json",
@@ -125,6 +131,8 @@
         "closed-loop reflex trace links slip detection, pressure correction, and load hold",
         "vial uncap-delivery trace links force margin, cap removal, and sample delivery",
         "microsuture trace links contact verification, pass count, tension, and no-tear threshold",
+        "residual tactile policy report links perturbation magnitude to corrected residual error",
+        "reproducibility audit hashes evidence files and reports MJCF body/joint/geom/site/sensor/actuator counts",
         "JSON/CSV evidence pack",
         "validator checks core files and metrics"
       ],
@@ -132,7 +140,8 @@
         "object_classifier.py",
         "human_grasp_library.py",
         "validate_submission.py",
-        "submission_manifest.json"
+        "submission_manifest.json",
+        "reproducibility_audit.py"
       ]
     },
     "presentation": {

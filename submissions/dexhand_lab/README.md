@@ -92,6 +92,14 @@ Five fingertip channels are logged: thumb, index, middle, ring, and little. The 
 
 `minimum_jerk_controller.py` generates deterministic tactile-inspired minimum-jerk segments for approach, preshape, contact seek, grasp closure, cap twist, slip recovery, load hold, and release. It writes `dataset/minimum_jerk_report.json` and `dataset/minimum_jerk_trace.csv`.
 
+## Residual Tactile Policy Audit
+
+`residual_tactile_policy.py` audits the stress-evaluation perturbations as an open-loop-vs-feedback residual correction problem. It does not claim learned RL; it reports how much the contact-aware feedback routine reduces residual slip/contact/rotation error compared with an open-loop perturbation proxy. Evidence is written to `dataset/residual_tactile_policy_report.json` and `dataset/residual_tactile_policy_trace.csv`.
+
+## Reproducibility Audit
+
+`reproducibility_audit.py` hashes the judge-facing evidence files, checks the expected command/output set, and parses the MJCF scene for body, joint, geom, site, sensor, and actuator counts. It writes `dataset/reproducibility_audit.json`, `dataset/evidence_file_manifest.csv`, and `outputs/reproducibility_scorecard.json` so the submission has a concrete runability/engineering-quality audit rather than only prose.
+
 ## No-Snap Verified Grasp Routine
 
 Objects are not attached or moved until the required finger contacts are active and stable verification passes. Hybrid carry/rotation preserves the relative transform from the verified contact moment and moves objects gradually.
@@ -118,7 +126,7 @@ The button task uses the index fingertip only. Non-index button contacts and pal
 
 ## Judge Evidence Pack
 
-The project includes `JUDGE_BRIEF.md`, `rubric_scorecard.json`, `submission_manifest.json`, `outputs/submission_readiness_report.json`, `outputs/rubric_readiness_report.json`, `dataset/code_quality_report.json`, `dataset/unit_test_report.json`, `dataset/judge_video_replay_index.json`, `outputs/video_replay_scorecard.json`, `media/keyframes.png`, `media/demo.mp4`, `outputs/narration.srt`, tactile reports, task-gate reports, stress reports, and hardware replay audit files.
+The project includes `JUDGE_BRIEF.md`, `rubric_scorecard.json`, `submission_manifest.json`, `outputs/submission_readiness_report.json`, `outputs/rubric_readiness_report.json`, `dataset/code_quality_report.json`, `dataset/unit_test_report.json`, `dataset/judge_video_replay_index.json`, `outputs/video_replay_scorecard.json`, `dataset/residual_tactile_policy_report.json`, `dataset/reproducibility_audit.json`, `outputs/reproducibility_scorecard.json`, `media/keyframes.png`, `media/demo.mp4`, `outputs/narration.srt`, tactile reports, task-gate reports, stress reports, and hardware replay audit files.
 
 ## Judge Replay Index
 
@@ -153,6 +161,8 @@ python submissions/dexhand_lab/contact_feedback_audit.py
 python submissions/dexhand_lab/vial_uncap_delivery_benchmark.py
 python submissions/dexhand_lab/microsuture_benchmark.py
 python submissions/dexhand_lab/hardware_adaptation_audit.py
+python submissions/dexhand_lab/residual_tactile_policy.py
+python submissions/dexhand_lab/reproducibility_audit.py
 python submissions/dexhand_lab/quality_gate.py --run-tests
 python -m unittest discover -s submissions/dexhand_lab/tests -p "test_*.py"
 python submissions/dexhand_lab/run_demo.py --episodes 1 --seed 42 --difficulty medium --blind-tactile
@@ -173,7 +183,7 @@ python submissions/dexhand_lab/validate_submission.py
 
 ## Outputs
 
-Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `media/blind_tactile_keyframes.png`, `media/tactile_classifier_panel.png`, `media/assembly_keyframes.png`, `media/tactile_pose_estimation_panel.png`, `media/combination_lock_keyframes.png`, `outputs/event_rules_report.json`, `outputs/submission_readiness_report.json`, `outputs/rubric_readiness_report.json`, `outputs/rubric_readiness_scorecard.csv`, `outputs/judge_summary.json`, `outputs/video_replay_scorecard.json`, `outputs/closed_loop_reflex_scorecard.json`, `outputs/vial_uncap_delivery_scorecard.json`, `outputs/microsuture_scorecard.json`, `outputs/blind_tactile_summary.json`, `outputs/assembly_summary.json`, `outputs/combination_lock_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/judge_video_replay_index.json`, `dataset/judge_video_replay_index.csv`, `dataset/closed_loop_reflex_report.json`, `dataset/closed_loop_reflex_trace.csv`, `dataset/vial_uncap_delivery_report.json`, `dataset/vial_uncap_delivery_trace.csv`, `dataset/microsuture_threading_report.json`, `dataset/microsuture_threading_trace.csv`, `dataset/code_quality_report.json`, `dataset/unit_test_report.json`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, `dataset/unknown_arena_report.json`, `dataset/tactile_pose_estimator_report.json`, `dataset/precision_assembly_report.json`, `dataset/jam_recovery_report.json`, `dataset/combination_lock_report.json`, `dataset/combination_lock_trace.csv`, `dataset/no_ground_truth_control_audit.json`, `dataset/minimum_jerk_report.json`, `dataset/stress_eval.json`, `dataset/blind_tactile_stress_eval.json`, `dataset/assembly_stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
+Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `media/blind_tactile_keyframes.png`, `media/tactile_classifier_panel.png`, `media/assembly_keyframes.png`, `media/tactile_pose_estimation_panel.png`, `media/combination_lock_keyframes.png`, `outputs/event_rules_report.json`, `outputs/submission_readiness_report.json`, `outputs/rubric_readiness_report.json`, `outputs/rubric_readiness_scorecard.csv`, `outputs/reproducibility_scorecard.json`, `outputs/judge_summary.json`, `outputs/video_replay_scorecard.json`, `outputs/closed_loop_reflex_scorecard.json`, `outputs/vial_uncap_delivery_scorecard.json`, `outputs/microsuture_scorecard.json`, `outputs/blind_tactile_summary.json`, `outputs/assembly_summary.json`, `outputs/combination_lock_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/judge_video_replay_index.json`, `dataset/judge_video_replay_index.csv`, `dataset/closed_loop_reflex_report.json`, `dataset/closed_loop_reflex_trace.csv`, `dataset/vial_uncap_delivery_report.json`, `dataset/vial_uncap_delivery_trace.csv`, `dataset/microsuture_threading_report.json`, `dataset/microsuture_threading_trace.csv`, `dataset/code_quality_report.json`, `dataset/unit_test_report.json`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, `dataset/unknown_arena_report.json`, `dataset/tactile_pose_estimator_report.json`, `dataset/precision_assembly_report.json`, `dataset/jam_recovery_report.json`, `dataset/combination_lock_report.json`, `dataset/combination_lock_trace.csv`, `dataset/no_ground_truth_control_audit.json`, `dataset/minimum_jerk_report.json`, `dataset/residual_tactile_policy_report.json`, `dataset/residual_tactile_policy_trace.csv`, `dataset/reproducibility_audit.json`, `dataset/evidence_file_manifest.csv`, `dataset/stress_eval.json`, `dataset/blind_tactile_stress_eval.json`, `dataset/assembly_stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
 
 ## Limitations
 

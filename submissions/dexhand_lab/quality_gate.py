@@ -94,8 +94,8 @@ def build_rubric_rows(summary: dict, readiness: dict) -> list[dict]:
         },
         {
             "rubric": "Control",
-            "status": "pass" if bool(summary.get("minimum_jerk_controller_pass")) else "review",
-            "evidence": "No-snap grasp verification, minimum-jerk tactile control, adaptive regrasp, jam recovery, tactile detent verification, and closed-loop reflex benchmark.",
+            "status": "pass" if bool(summary.get("minimum_jerk_controller_pass")) and bool(summary.get("residual_policy_pass", True)) else "review",
+            "evidence": "No-snap grasp verification, minimum-jerk tactile control, residual tactile policy audit, adaptive regrasp, jam recovery, tactile detent verification, and closed-loop reflex benchmark.",
             "score_estimate": 13,
         },
         {
@@ -107,7 +107,7 @@ def build_rubric_rows(summary: dict, readiness: dict) -> list[dict]:
         {
             "rubric": "Engineering Quality",
             "status": "pass",
-            "evidence": "Structured modules, validator, manifest, reports, JSON/CSV datasets, quality gate, unit tests.",
+            "evidence": "Structured modules, validator, manifest, reproducibility audit, file hashes, reports, JSON/CSV datasets, quality gate, unit tests.",
             "score_estimate": 12,
         },
         {

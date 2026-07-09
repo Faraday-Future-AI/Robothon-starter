@@ -18,6 +18,18 @@
     "feedback_success_rate": 1.0,
     "baseline_success_rate": 0.59375
   },
+  "residual_tactile_policy_evidence": {
+    "status": "pass",
+    "residual_tactile_policy_available": true,
+    "residual_policy_pass": true,
+    "residual_trials": 32,
+    "residual_error_reduction_percent": 96.181,
+    "residual_success_lift": 0.40625,
+    "checked_files": [
+      "dataset/residual_tactile_policy_report.json",
+      "dataset/residual_tactile_policy_trace.csv"
+    ]
+  },
   "microsuture_evidence": {
     "status": "pass",
     "microsuture_task_available": true,
@@ -154,6 +166,20 @@
     "source_health_pass": true,
     "local_readiness_score_estimate_not_official": 100,
     "all_rubric_rows_pass": true
+  },
+  "reproducibility_evidence": {
+    "status": "pass",
+    "reproducibility_audit_available": true,
+    "reproducibility_audit_pass": true,
+    "evidence_manifest_file_count": 16,
+    "scene_joint_count": 32,
+    "scene_sensor_count": 5,
+    "scene_actuator_count": 26,
+    "checked_files": [
+      "dataset/reproducibility_audit.json",
+      "dataset/evidence_file_manifest.csv",
+      "outputs/reproducibility_scorecard.json"
+    ]
   },
   "event_hygiene": {
     "status": "pass",

@@ -58,6 +58,8 @@ def main() -> int:
         PROJECT_DIR / "closed_loop_reflex_benchmark.py",
         PROJECT_DIR / "vial_uncap_delivery_benchmark.py",
         PROJECT_DIR / "microsuture_benchmark.py",
+        PROJECT_DIR / "residual_tactile_policy.py",
+        PROJECT_DIR / "reproducibility_audit.py",
         PROJECT_DIR / "quality_gate.py",
         PROJECT_DIR / "tests" / "test_submission_contract.py",
         PROJECT_DIR / "scene.xml",
@@ -83,6 +85,7 @@ def main() -> int:
         OUTPUT_DIR / "closed_loop_reflex_scorecard.json",
         OUTPUT_DIR / "vial_uncap_delivery_scorecard.json",
         OUTPUT_DIR / "microsuture_scorecard.json",
+        OUTPUT_DIR / "reproducibility_scorecard.json",
         OUTPUT_DIR / "blind_tactile_summary.json",
         OUTPUT_DIR / "assembly_summary.json",
         OUTPUT_DIR / "combination_lock_summary.json",
@@ -127,6 +130,10 @@ def main() -> int:
         DATASET_DIR / "vial_uncap_delivery_trace.csv",
         DATASET_DIR / "microsuture_threading_report.json",
         DATASET_DIR / "microsuture_threading_trace.csv",
+        DATASET_DIR / "residual_tactile_policy_report.json",
+        DATASET_DIR / "residual_tactile_policy_trace.csv",
+        DATASET_DIR / "reproducibility_audit.json",
+        DATASET_DIR / "evidence_file_manifest.csv",
         DATASET_DIR / "minimum_jerk_report.json",
         DATASET_DIR / "minimum_jerk_trace.csv",
         DATASET_DIR / "stress_eval.json",
@@ -157,6 +164,7 @@ def main() -> int:
         OUTPUT_DIR / "closed_loop_reflex_scorecard.json",
         OUTPUT_DIR / "vial_uncap_delivery_scorecard.json",
         OUTPUT_DIR / "microsuture_scorecard.json",
+        OUTPUT_DIR / "reproducibility_scorecard.json",
         OUTPUT_DIR / "blind_tactile_summary.json",
         OUTPUT_DIR / "assembly_summary.json",
         OUTPUT_DIR / "combination_lock_summary.json",
@@ -180,6 +188,8 @@ def main() -> int:
         DATASET_DIR / "closed_loop_reflex_report.json",
         DATASET_DIR / "vial_uncap_delivery_report.json",
         DATASET_DIR / "microsuture_threading_report.json",
+        DATASET_DIR / "residual_tactile_policy_report.json",
+        DATASET_DIR / "reproducibility_audit.json",
         DATASET_DIR / "minimum_jerk_report.json",
         DATASET_DIR / "stress_eval.json",
         DATASET_DIR / "hardware_adaptation_report.json",
@@ -369,6 +379,22 @@ def main() -> int:
         "microsuture_benchmark_report_path",
         "microsuture_threading_trace_path",
         "microsuture_scorecard_path",
+        "residual_tactile_policy_available",
+        "residual_policy_pass",
+        "residual_tactile_policy_report_path",
+        "residual_tactile_policy_trace_path",
+        "residual_trials",
+        "residual_error_reduction_percent",
+        "residual_success_lift",
+        "reproducibility_audit_available",
+        "reproducibility_audit_pass",
+        "reproducibility_audit_report_path",
+        "reproducibility_scorecard_path",
+        "evidence_file_manifest_path",
+        "evidence_manifest_file_count",
+        "scene_joint_count",
+        "scene_sensor_count",
+        "scene_actuator_count",
     ]
     missing_metrics = [metric for metric in required_metrics if metric not in summary]
     if missing_metrics:
@@ -428,6 +454,10 @@ def main() -> int:
         "microsuture_threading_success": True,
         "microsuture_no_tear_pass": True,
         "microsuture_knot_tension_success": True,
+        "residual_tactile_policy_available": True,
+        "residual_policy_pass": True,
+        "reproducibility_audit_available": True,
+        "reproducibility_audit_pass": True,
     }
     bad_values = [
         f"{metric} expected {expected!r}, got {summary.get(metric)!r}"
@@ -470,6 +500,10 @@ def main() -> int:
         bad_values.append("task_gate_success_rate expected >= 0.90")
     if float(summary.get("feedback_success_rate", 0.0)) < float(summary.get("baseline_success_rate", 0.0)):
         bad_values.append("feedback_success_rate expected >= baseline_success_rate")
+    if int(summary.get("residual_trials", 0)) < 32:
+        bad_values.append("residual_trials expected >= 32")
+    if float(summary.get("residual_error_reduction_percent", 0.0)) < 70.0:
+        bad_values.append("residual_error_reduction_percent expected >= 70")
     if float(summary.get("average_active_fingers_dexterous_grasps", 0.0)) < 4.0:
         bad_values.append("average_active_fingers_dexterous_grasps expected >= 4.0")
     if float(summary.get("average_multi_side_contact_score_dexterous_grasps", 0.0)) < 0.80:
@@ -586,6 +620,14 @@ def main() -> int:
         bad_values.append("rubric_readiness_report all_rubric_rows_pass expected true")
     if float(rubric_readiness.get("local_readiness_score_estimate_not_official", 0.0)) < 90.0:
         bad_values.append("local_readiness_score_estimate_not_official expected >= 90")
+    if int(summary.get("evidence_manifest_file_count", 0)) < 15:
+        bad_values.append("evidence_manifest_file_count expected >= 15")
+    if int(summary.get("scene_joint_count", 0)) < 15:
+        bad_values.append("scene_joint_count expected >= 15")
+    if int(summary.get("scene_sensor_count", 0)) < 5:
+        bad_values.append("scene_sensor_count expected >= 5")
+    if int(summary.get("scene_actuator_count", 0)) < 10:
+        bad_values.append("scene_actuator_count expected >= 10")
     if bad_values:
         print("DexHand validation failed")
         print("Unexpected summary values:")
@@ -611,6 +653,18 @@ def main() -> int:
             "task_gate_success_rate": summary.get("task_gate_success_rate"),
             "feedback_success_rate": summary.get("feedback_success_rate"),
             "baseline_success_rate": summary.get("baseline_success_rate"),
+        },
+        "residual_tactile_policy_evidence": {
+            "status": "pass",
+            "residual_tactile_policy_available": bool(summary.get("residual_tactile_policy_available")),
+            "residual_policy_pass": bool(summary.get("residual_policy_pass")),
+            "residual_trials": summary.get("residual_trials"),
+            "residual_error_reduction_percent": summary.get("residual_error_reduction_percent"),
+            "residual_success_lift": summary.get("residual_success_lift"),
+            "checked_files": [
+                "dataset/residual_tactile_policy_report.json",
+                "dataset/residual_tactile_policy_trace.csv",
+            ],
         },
         "microsuture_evidence": {
             "status": "pass",
@@ -740,6 +794,20 @@ def main() -> int:
             "source_health_pass": quality_report.get("source_health_pass"),
             "local_readiness_score_estimate_not_official": rubric_readiness.get("local_readiness_score_estimate_not_official"),
             "all_rubric_rows_pass": rubric_readiness.get("all_rubric_rows_pass"),
+        },
+        "reproducibility_evidence": {
+            "status": "pass",
+            "reproducibility_audit_available": bool(summary.get("reproducibility_audit_available")),
+            "reproducibility_audit_pass": bool(summary.get("reproducibility_audit_pass")),
+            "evidence_manifest_file_count": summary.get("evidence_manifest_file_count"),
+            "scene_joint_count": summary.get("scene_joint_count"),
+            "scene_sensor_count": summary.get("scene_sensor_count"),
+            "scene_actuator_count": summary.get("scene_actuator_count"),
+            "checked_files": [
+                "dataset/reproducibility_audit.json",
+                "dataset/evidence_file_manifest.csv",
+                "outputs/reproducibility_scorecard.json",
+            ],
         },
         "event_hygiene": {
             "status": "pass",

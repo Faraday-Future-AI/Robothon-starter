@@ -40,6 +40,8 @@ DexHand Lab is a custom MuJoCo benchmark centered on a skeletal five-finger hand
 - 224-degree cap/knob rotation with visible marker.
 - Five fingertip tactile channels and five MuJoCo touch sensors.
 - Minimum-jerk tactile-inspired control.
+- Residual tactile policy audit over fixed-seed stress perturbations.
+- Evidence-hash reproducibility audit with MJCF body/joint/geom/site/sensor/actuator counts.
 - Slip detection and recovery.
 - 9x load-hold evidence.
 - Blind tactile active perception and tactile shape classification.
@@ -92,6 +94,9 @@ python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --arena assembly --
 - `submissions/dexhand_lab/outputs/contact_timeline.json`
 - `submissions/dexhand_lab/outputs/event_rules_report.json`
 - `submissions/dexhand_lab/dataset/task_suite_report.json`
+- `submissions/dexhand_lab/dataset/residual_tactile_policy_report.json`
+- `submissions/dexhand_lab/dataset/reproducibility_audit.json`
+- `submissions/dexhand_lab/outputs/reproducibility_scorecard.json`
 - `submissions/dexhand_lab/dataset/contact_causality_report.json`
 - `submissions/dexhand_lab/dataset/tactile_feedback_report.json`
 - `submissions/dexhand_lab/dataset/tactile_classifier_report.json`
@@ -117,8 +122,11 @@ python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --arena assembly --
 - Demo duration: 85.25 seconds
 - Object snap events: 0
 - Attach-before-verification count: 0
-- Task gates: 45/45
+- Task gates: 47/47
 - Contact causality: pass
+- Residual tactile policy: pass
+- Residual error reduction: 96.2%
+- Reproducibility audit: pass
 - Cap rotation target/achieved: 224/224 degrees
 - Load hold: 9.0x
 - Tactile channels: 5

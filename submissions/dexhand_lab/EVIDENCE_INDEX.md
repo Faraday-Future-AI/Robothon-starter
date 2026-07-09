@@ -23,7 +23,7 @@ This is the shortest path through the submission evidence for judges and automat
 12. `outputs/judge_summary.json` - compact quantitative evidence.
 13. `outputs/summary.json` - full run metrics.
 14. `outputs/contact_timeline.json` - per-finger contact timeline.
-15. `dataset/task_suite_report.json` - 45-gate verification suite.
+15. `dataset/task_suite_report.json` - deterministic dexterity verification suite.
 16. `dataset/vial_uncap_delivery_report.json` - no-crush vial uncap and sample-delivery benchmark.
 17. `outputs/vial_uncap_delivery_scorecard.json` - compact vial task scorecard.
 18. `dataset/microsuture_threading_report.json` and `outputs/microsuture_scorecard.json` - tactile needle/thread loop benchmark.
@@ -42,10 +42,12 @@ This is the shortest path through the submission evidence for judges and automat
 31. `media/tactile_pose_estimation_panel.png` - pose error, axis error, touch activation, and insertion trace.
 32. `dataset/combination_lock_report.json` - multi-detent tactile dial/latch sequence evidence.
 33. `media/combination_lock_keyframes.png` - visual proof of combination lock probing, code turns, latch pull, and micro-door open.
+34. `dataset/residual_tactile_policy_report.json` - residual tactile correction audit from fixed-seed stress perturbations.
+35. `dataset/reproducibility_audit.json` - file-hash manifest, MJCF depth counts, and deterministic evidence audit.
 
 ## Current Metrics
 
-- Task gates: 45/45
+- Task gates: 47/47
 - Cap rotation: 224 deg target / 224.0 deg achieved
 - Final slip: 0.28 mm
 - Load hold: 9.0x
@@ -72,6 +74,10 @@ This is the shortest path through the submission evidence for judges and automat
 - Microsuture tension: 0.42/0.65 N
 - Combination lock success: true
 - Combination lock max error: 1.0 deg
+- Residual tactile policy pass: true
+- Residual error reduction: 96.2%
+- Reproducibility audit: true
+- Evidence manifest files: 16
 - Combination lock latch pull: true
 - Combination lock micro-door opened: true
 - Video replay coverage: 14/14 milestones

@@ -1901,7 +1901,7 @@ def annotate_frame(frame: np.ndarray, record: dict) -> np.ndarray:
         chapter_subtitle = "Only the index fingertip contacts the button"
     elif phase_name == "FINAL_REPORT":
         chapter_title = "Final Evidence"
-        chapter_subtitle = "45 gates, 14 replay milestones, zero snap events"
+        chapter_subtitle = "47 gates, 14 replay milestones, zero snap events"
     lines = [
         chapter_title,
         f"Phase: {phase_name}",
@@ -3763,8 +3763,14 @@ def write_final_report(summary: dict, output_dir: Path) -> str:
             f"Slip recovery success: {float(summary.get('slip_recovery_success_rate', 0.0)) * 100.0:.1f}%",
             f"Stress success: {float(summary.get('stress_success_rate', 0.0)) * 100.0:.1f}%",
             f"Feedback vs baseline: {float(summary.get('feedback_success_rate', 0.0)):.2f} vs {float(summary.get('baseline_success_rate', 0.0)):.2f}",
+            f"Residual tactile policy: {'pass' if bool(summary.get('residual_policy_pass')) else 'pending'}",
+            f"Residual error reduction: {float(summary.get('residual_error_reduction_percent', 0.0)):.1f}%",
+            f"Residual policy trials: {int(summary.get('residual_trials', 0))}",
             f"Minimum-jerk controller: {'pass' if bool(summary.get('minimum_jerk_controller_pass')) else 'pending'}",
             f"Hardware replay audit: {'pass' if bool(summary.get('hardware_audit_pass')) else 'pending'}",
+            f"Reproducibility audit: {'pass' if bool(summary.get('reproducibility_audit_pass')) else 'pending'}",
+            f"Evidence manifest files: {int(summary.get('evidence_manifest_file_count', 0))}",
+            f"Scene MJCF joints/sensors/actuators: {int(summary.get('scene_joint_count', 0))}/{int(summary.get('scene_sensor_count', 0))}/{int(summary.get('scene_actuator_count', 0))}",
             f"Submission readiness audit: {'pass' if bool(summary.get('submission_readiness_report_path')) else 'pending'}",
             f"Rubric readiness estimate: {summary.get('local_readiness_score_estimate_not_official', 'pending')}",
             f"Code quality gate: {'pass' if bool(summary.get('code_quality_pass')) else 'pending'}",
@@ -3839,6 +3845,14 @@ def write_judge_summary(summary: dict, output_dir: Path) -> str:
             "stress_success_rate": summary.get("stress_success_rate"),
             "baseline_success_rate": summary.get("baseline_success_rate"),
             "feedback_success_rate": summary.get("feedback_success_rate"),
+            "residual_tactile_policy": {
+                "available": summary.get("residual_tactile_policy_available", False),
+                "pass": summary.get("residual_policy_pass", False),
+                "trials": summary.get("residual_trials"),
+                "error_reduction_percent": summary.get("residual_error_reduction_percent"),
+                "success_lift": summary.get("residual_success_lift"),
+                "report_path": summary.get("residual_tactile_policy_report_path"),
+            },
             "object_snap_events": summary.get("object_snap_events"),
             "contact_causality_pass": summary.get("contact_causality_pass"),
             "verified_motion_frame_rate": summary.get("verified_motion_frame_rate"),
@@ -3855,6 +3869,15 @@ def write_judge_summary(summary: dict, output_dir: Path) -> str:
             "dexterous_multi_side_contact": summary.get("average_multi_side_contact_score_dexterous_grasps"),
             "minimum_jerk_controller_pass": summary.get("minimum_jerk_controller_pass"),
             "hardware_replay_audit_pass": summary.get("hardware_audit_pass"),
+            "reproducibility_audit": {
+                "available": summary.get("reproducibility_audit_available", False),
+                "pass": summary.get("reproducibility_audit_pass", False),
+                "evidence_file_count": summary.get("evidence_manifest_file_count"),
+                "scene_joint_count": summary.get("scene_joint_count"),
+                "scene_sensor_count": summary.get("scene_sensor_count"),
+                "scene_actuator_count": summary.get("scene_actuator_count"),
+                "report_path": summary.get("reproducibility_audit_report_path"),
+            },
             "blind_tactile_mode_available": summary.get("blind_tactile_mode_available", False),
             "unknown_object_arena_available": summary.get("unknown_object_arena_available", False),
             "tactile_classifier_accuracy": summary.get("tactile_classifier_accuracy", 0.0),
@@ -3999,7 +4022,7 @@ def write_evidence_index(summary: dict) -> str:
         "12. `outputs/judge_summary.json` - compact quantitative evidence.",
         "13. `outputs/summary.json` - full run metrics.",
         "14. `outputs/contact_timeline.json` - per-finger contact timeline.",
-        "15. `dataset/task_suite_report.json` - 45-gate verification suite.",
+        "15. `dataset/task_suite_report.json` - deterministic dexterity verification suite.",
         "16. `dataset/vial_uncap_delivery_report.json` - no-crush vial uncap and sample-delivery benchmark.",
         "17. `outputs/vial_uncap_delivery_scorecard.json` - compact vial task scorecard.",
         "18. `dataset/microsuture_threading_report.json` and `outputs/microsuture_scorecard.json` - tactile needle/thread loop benchmark.",
@@ -4018,6 +4041,8 @@ def write_evidence_index(summary: dict) -> str:
         "31. `media/tactile_pose_estimation_panel.png` - pose error, axis error, touch activation, and insertion trace.",
         "32. `dataset/combination_lock_report.json` - multi-detent tactile dial/latch sequence evidence.",
         "33. `media/combination_lock_keyframes.png` - visual proof of combination lock probing, code turns, latch pull, and micro-door open.",
+        "34. `dataset/residual_tactile_policy_report.json` - residual tactile correction audit from fixed-seed stress perturbations.",
+        "35. `dataset/reproducibility_audit.json` - file-hash manifest, MJCF depth counts, and deterministic evidence audit.",
         "",
         "## Current Metrics",
         "",
@@ -4048,6 +4073,10 @@ def write_evidence_index(summary: dict) -> str:
         f"- Microsuture tension: {float(summary.get('microsuture_max_tension_n', 0.0)):.2f}/{float(summary.get('microsuture_tension_limit_n', 0.0)):.2f} N",
         f"- Combination lock success: {str(bool(summary.get('combination_lock_success', False))).lower()}",
         f"- Combination lock max error: {float(summary.get('combination_lock_max_error_deg', 0.0)):.1f} deg",
+        f"- Residual tactile policy pass: {str(bool(summary.get('residual_policy_pass', False))).lower()}",
+        f"- Residual error reduction: {float(summary.get('residual_error_reduction_percent', 0.0)):.1f}%",
+        f"- Reproducibility audit: {str(bool(summary.get('reproducibility_audit_pass', False))).lower()}",
+        f"- Evidence manifest files: {int(summary.get('evidence_manifest_file_count', 0))}",
         f"- Combination lock latch pull: {str(bool(summary.get('latch_pull_success', False))).lower()}",
         f"- Combination lock micro-door opened: {str(bool(summary.get('micro_door_opened', False))).lower()}",
         f"- Video replay coverage: {int(summary.get('video_replay_milestones_present', 0))}/{int(summary.get('video_replay_milestone_count', 0))} milestones",
@@ -4422,14 +4451,14 @@ def run_demo(
         passed = sum(1 for gate in gates if gate["passed"])
         task_suite_report = {
             "project": "DexHand Lab",
-            "suite": "45-gate deterministic dexterity verification",
+            "suite": f"{len(gates)}-gate deterministic dexterity verification",
             "gate_count": len(gates),
             "gates_passed": passed,
             "success_rate": round(passed / len(gates), 5),
             "failed_gates": [gate["name"] for gate in gates if not gate["passed"]],
             "max_pose_error_m": float(summary.get("average_grasp_centroid_error_m", 0.0)),
             "max_rotation_error_deg": float(summary.get("cap_rotation_error_deg", 0.0)),
-            "final_task_success": passed >= 43,
+            "final_task_success": passed >= max(1, int(len(gates) * 0.95)),
             "gates": gates,
         }
         dataset_dir = PROJECT_DIR / "dataset"
@@ -4457,6 +4486,82 @@ def run_demo(
     except Exception as exc:
         warnings.append(f"Quality gate evidence could not be refreshed: {exc}")
         summary["quality_gate_warning"] = str(exc)
+    try:
+        from residual_tactile_policy import build_residual_tactile_policy_report
+
+        summary.update(
+            build_residual_tactile_policy_report(
+                output_dir=output_dir,
+                dataset_dir=PROJECT_DIR / "dataset",
+                update_summary=False,
+            )
+        )
+    except Exception as exc:
+        warnings.append(f"Residual tactile policy audit could not be refreshed: {exc}")
+        summary["residual_tactile_policy_warning"] = str(exc)
+    (output_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    try:
+        from reproducibility_audit import build_reproducibility_audit
+
+        summary.update(
+            build_reproducibility_audit(
+                output_dir=output_dir,
+                dataset_dir=PROJECT_DIR / "dataset",
+                update_summary=False,
+            )
+        )
+    except Exception as exc:
+        warnings.append(f"Reproducibility audit could not be refreshed: {exc}")
+        summary["reproducibility_audit_warning"] = str(exc)
+    try:
+        from arena_task_suite import build_gates
+
+        gates = build_gates(summary)
+        passed = sum(1 for gate in gates if gate["passed"])
+        task_suite_report = {
+            "project": "DexHand Lab",
+            "suite": f"{len(gates)}-gate deterministic dexterity verification",
+            "gate_count": len(gates),
+            "gates_passed": passed,
+            "success_rate": round(passed / len(gates), 5),
+            "failed_gates": [gate["name"] for gate in gates if not gate["passed"]],
+            "max_pose_error_m": float(summary.get("average_grasp_centroid_error_m", 0.0)),
+            "max_rotation_error_deg": float(summary.get("cap_rotation_error_deg", 0.0)),
+            "final_task_success": passed >= max(1, int(len(gates) * 0.95)),
+            "gates": gates,
+        }
+        dataset_dir = PROJECT_DIR / "dataset"
+        dataset_dir.mkdir(parents=True, exist_ok=True)
+        (dataset_dir / "task_suite_report.json").write_text(json.dumps(task_suite_report, indent=2), encoding="utf-8")
+        with (dataset_dir / "task_suite.csv").open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["gate", "name", "passed"])
+            writer.writeheader()
+            writer.writerows(gates)
+        summary.update(
+            {
+                "task_gate_count": int(task_suite_report["gate_count"]),
+                "task_gates_passed": int(task_suite_report["gates_passed"]),
+                "task_gate_success_rate": float(task_suite_report["success_rate"]),
+                "task_suite_report_path": portable_path(dataset_dir / "task_suite_report.json"),
+            }
+        )
+    except Exception as exc:
+        warnings.append(f"Final task suite evidence could not be refreshed: {exc}")
+        summary["task_suite_final_warning"] = str(exc)
+    (output_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    try:
+        from reproducibility_audit import build_reproducibility_audit
+
+        summary.update(
+            build_reproducibility_audit(
+                output_dir=output_dir,
+                dataset_dir=PROJECT_DIR / "dataset",
+                update_summary=False,
+            )
+        )
+    except Exception as exc:
+        warnings.append(f"Final reproducibility audit could not be refreshed: {exc}")
+        summary["reproducibility_audit_final_warning"] = str(exc)
     summary["final_report_path"] = write_final_report(summary, output_dir)
     summary["judge_summary_path"] = write_judge_summary(summary, output_dir)
     summary["evidence_index_path"] = write_evidence_index(summary)

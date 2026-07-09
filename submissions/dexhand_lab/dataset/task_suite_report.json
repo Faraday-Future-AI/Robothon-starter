@@ -1,8 +1,8 @@
 {
   "project": "DexHand Lab",
-  "suite": "45-gate deterministic dexterity verification",
-  "gate_count": 45,
-  "gates_passed": 45,
+  "suite": "47-gate deterministic dexterity verification",
+  "gate_count": 47,
+  "gates_passed": 47,
   "success_rate": 1.0,
   "failed_gates": [],
   "max_pose_error_m": 0.02439,
@@ -232,6 +232,16 @@
     {
       "gate": 45,
       "name": "microsuture_precision_error_pass",
+      "passed": true
+    },
+    {
+      "gate": 46,
+      "name": "residual_tactile_policy_pass",
+      "passed": true
+    },
+    {
+      "gate": 47,
+      "name": "reproducibility_audit_pass",
       "passed": true
     }
   ]

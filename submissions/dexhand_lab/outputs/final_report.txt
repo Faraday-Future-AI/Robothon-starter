@@ -1,6 +1,6 @@
 ## DexHand Lab 95+ Evidence Report
 
-Task gates: 45/45
+Task gates: 47/47
 Hand skeleton valid: true
 All five fingers visible: true
 Thumb opposition visible: true
@@ -69,8 +69,14 @@ Slip events: 0
 Slip recovery success: 100.0%
 Stress success: 100.0%
 Feedback vs baseline: 1.00 vs 0.59
+Residual tactile policy: pass
+Residual error reduction: 96.2%
+Residual policy trials: 32
 Minimum-jerk controller: pass
 Hardware replay audit: pass
+Reproducibility audit: pass
+Evidence manifest files: 16
+Scene MJCF joints/sensors/actuators: 32/5/26
 Submission readiness audit: pass
 Rubric readiness estimate: 100
 Code quality gate: pass
