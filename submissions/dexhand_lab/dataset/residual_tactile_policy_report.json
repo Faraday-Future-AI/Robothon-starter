@@ -1,0 +1,24 @@
+{
+  "project": "DexHand Lab",
+  "controller": "residual tactile policy audit",
+  "residual_tactile_policy_available": true,
+  "residual_policy_pass": true,
+  "residual_trials": 32,
+  "residual_feedback_success_rate": 1.0,
+  "residual_baseline_success_rate": 0.59375,
+  "residual_success_lift": 0.40625,
+  "residual_mean_open_loop_proxy": 12.53883,
+  "residual_mean_feedback_proxy": 0.47886,
+  "residual_error_reduction_percent": 96.181,
+  "residual_min_error_reduction_percent": 89.313,
+  "residual_contact_sources": [
+    "MuJoCo fingertip touch sensors",
+    "per-finger contact timeline",
+    "pressure/shear/friction proxies",
+    "verified grasp and no-snap audit",
+    "fixed-seed stress perturbations"
+  ],
+  "object_snap_events": 0,
+  "honest_scope": "Deterministic residual audit computed from generated MuJoCo stress traces; not learned RL and not physical hardware data.",
+  "trace_path": "submissions/dexhand_lab/dataset/residual_tactile_policy_trace.csv"
+}

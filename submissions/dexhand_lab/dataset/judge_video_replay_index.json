@@ -1,0 +1,468 @@
+{
+  "project": "DexHand Lab",
+  "report_type": "judge_video_replay_index",
+  "purpose": "Time-anchored evidence map for the generated demo and machine-readable judge review.",
+  "video_path": "submissions/dexhand_lab/outputs/demo.mp4",
+  "media_video_path": "submissions/dexhand_lab/media/demo.mp4",
+  "duration_s": 85.25,
+  "fps_assumed_for_frame_index": 4,
+  "milestone_count": 14,
+  "milestones_present": 14,
+  "coverage_rate": 1.0,
+  "rubric_categories_covered": [
+    "Control",
+    "Dexterous Manipulation",
+    "Embodiment",
+    "Engineering Quality",
+    "Innovation",
+    "MuJoCo Depth",
+    "Presentation",
+    "Runability",
+    "Task Design"
+  ],
+  "rubric_category_count": 9,
+  "all_rubric_categories_present": true,
+  "no_snap_evidence": {
+    "object_snap_events": 0,
+    "attach_before_verification_count": 0,
+    "contact_causality_pass": true,
+    "verified_motion_frame_rate": 1.0
+  },
+  "contact_summary": {
+    "average_active_fingers": 3.41578,
+    "max_active_fingers": 5,
+    "average_multi_side_contact_score": 0.76068
+  },
+  "milestones": [
+    {
+      "order": 1,
+      "milestone_id": "five_finger_skeleton",
+      "label": "Five-finger hand skeleton and thumb opposition",
+      "present_in_trajectory": true,
+      "video_time_start_s": 0.09,
+      "video_time_end_s": 1.1,
+      "video_frame_start": 0,
+      "video_frame_end": 4,
+      "rubric_categories": [
+        "Embodiment",
+        "Dexterous Manipulation",
+        "Presentation"
+      ],
+      "phase_names": [
+        "SHOW_FINGER_SPREAD",
+        "SHOW_HAND_OPEN_CLOSE",
+        "SHOW_THUMB_OPPOSITION"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "five_fingers_present": true,
+        "thumb_opposition_visible": true,
+        "hand_skeleton_valid": true
+      }
+    },
+    {
+      "order": 2,
+      "milestone_id": "sphere_enclosure",
+      "label": "Sphere enclosure grasp with multi-side cage contact",
+      "present_in_trajectory": true,
+      "video_time_start_s": 1.11,
+      "video_time_end_s": 2.36,
+      "video_frame_start": 4,
+      "video_frame_end": 9,
+      "rubric_categories": [
+        "Task Design",
+        "Control",
+        "Dexterous Manipulation"
+      ],
+      "phase_names": [
+        "APPROACH_OBJECT",
+        "HAND_PRESHAPE",
+        "SECURE_OBJECT",
+        "STABLE_GRASP_VERIFY"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "sphere_enclosure_grasp_success": true,
+        "object_center_between_fingers_rate": 1.0
+      }
+    },
+    {
+      "order": 3,
+      "milestone_id": "cube_opposing_face",
+      "label": "Cube opposing-face grasp, not corner or one-face contact",
+      "present_in_trajectory": true,
+      "video_time_start_s": 2.72,
+      "video_time_end_s": 3.87,
+      "video_frame_start": 11,
+      "video_frame_end": 15,
+      "rubric_categories": [
+        "Task Design",
+        "Control",
+        "Dexterous Manipulation"
+      ],
+      "phase_names": [
+        "APPROACH_OBJECT",
+        "HAND_PRESHAPE",
+        "SECURE_OBJECT",
+        "STABLE_GRASP_VERIFY"
+      ],
+      "max_active_fingers": 4,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 0.95,
+      "evidence_values": {
+        "cube_opposing_face_grasp_success": true,
+        "average_multi_side_contact_score_dexterous_grasps": 0.92919
+      }
+    },
+    {
+      "order": 4,
+      "milestone_id": "cylinder_side_body_rotation",
+      "label": "Cylinder side-body grasp and in-hand rotation",
+      "present_in_trajectory": true,
+      "video_time_start_s": 5.35,
+      "video_time_end_s": 5.86,
+      "video_frame_start": 21,
+      "video_frame_end": 23,
+      "rubric_categories": [
+        "Task Design",
+        "Dexterous Manipulation",
+        "Control"
+      ],
+      "phase_names": [
+        "IN_HAND_ROTATION",
+        "IN_HAND_ROTATION_PREPARE",
+        "ROTATION_VERIFY"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "cylinder_side_body_grasp_success": true,
+        "in_hand_rotation_success": true,
+        "top_down_cylinder_grasp_count": 0
+      }
+    },
+    {
+      "order": 5,
+      "milestone_id": "blind_tactile_classification",
+      "label": "Blind tactile probing and shape classification",
+      "present_in_trajectory": true,
+      "video_time_start_s": 6.0,
+      "video_time_end_s": 7.4,
+      "video_frame_start": 24,
+      "video_frame_end": 30,
+      "rubric_categories": [
+        "Control",
+        "Innovation",
+        "MuJoCo Depth"
+      ],
+      "phase_names": [
+        "BLIND_TACTILE_ARENA_INTRO",
+        "CLASSIFICATION_CONFIDENCE_CHECK",
+        "EXPLORATION_START",
+        "INDEX_PROBE_FRONT",
+        "INDEX_PROBE_SIDE",
+        "MIDDLE_SUPPORT_PROBE",
+        "SHAPE_HYPOTHESIS_UPDATE",
+        "THUMB_COUNTER_PROBE"
+      ],
+      "max_active_fingers": 4,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 0.8,
+      "evidence_values": {
+        "blind_tactile_mode_available": true,
+        "tactile_classifier_accuracy": 1.0,
+        "average_probes_per_object": 5.33333
+      }
+    },
+    {
+      "order": 6,
+      "milestone_id": "cap_224_load_hold",
+      "label": "224-degree cap twist, slip recovery, and 9x load hold",
+      "present_in_trajectory": true,
+      "video_time_start_s": 7.7,
+      "video_time_end_s": 9.86,
+      "video_frame_start": 31,
+      "video_frame_end": 39,
+      "rubric_categories": [
+        "Task Design",
+        "Control",
+        "Dexterous Manipulation",
+        "Innovation"
+      ],
+      "phase_names": [
+        "CAP_ANGLE_VERIFY",
+        "CLASSIFY_CAP_OBJECT",
+        "FIVE_FINGER_CONTACT_VERIFY",
+        "LOAD_HOLD_9X",
+        "MINIMUM_JERK_CAP_TWIST",
+        "SLIP_MONITOR"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "cap_rotation_success": true,
+        "cap_rotation_achieved_deg": 224.0,
+        "load_hold_success": true,
+        "final_slip_mm": 0.28
+      }
+    },
+    {
+      "order": 7,
+      "milestone_id": "combination_lock",
+      "label": "Tactile combination lock detents, latch pull, and micro-door open",
+      "present_in_trajectory": true,
+      "video_time_start_s": 12.56,
+      "video_time_end_s": 13.67,
+      "video_frame_start": 50,
+      "video_frame_end": 55,
+      "rubric_categories": [
+        "Task Design",
+        "Control",
+        "Innovation",
+        "Presentation"
+      ],
+      "phase_names": [
+        "LOCK_LATCH_PULL",
+        "LOCK_MICRO_DOOR_OPEN",
+        "LOCK_ROTATE_CODE_1",
+        "LOCK_ROTATE_CODE_2",
+        "LOCK_ROTATE_CODE_3",
+        "LOCK_TACTILE_PROBE",
+        "LOCK_THUMB_MIDDLE_COUNTERHOLD",
+        "LOCK_VERIFY"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "combination_lock_success": true,
+        "detent_detection_success": true,
+        "micro_door_opened": true
+      }
+    },
+    {
+      "order": 8,
+      "milestone_id": "vial_uncap_deliver",
+      "label": "No-crush vial grasp, cap removal, and sample delivery into tray",
+      "present_in_trajectory": true,
+      "video_time_start_s": 10.0,
+      "video_time_end_s": 11.35,
+      "video_frame_start": 40,
+      "video_frame_end": 45,
+      "rubric_categories": [
+        "MuJoCo Depth",
+        "Task Design",
+        "Control",
+        "Dexterous Manipulation",
+        "Presentation"
+      ],
+      "phase_names": [
+        "VIAL_BODY_POWER_GRASP",
+        "VIAL_CAP_COUNTER_TWIST",
+        "VIAL_CAP_LIFT_CLEAR",
+        "VIAL_DELIVERY_VERIFY",
+        "VIAL_FIVE_FINGER_FORCE_VERIFY",
+        "VIAL_SAMPLE_DELIVERY",
+        "VIAL_SCAN_ALIGN",
+        "VIAL_TILT_TO_TRAY"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "vial_uncap_deliver_success": true,
+        "vial_cap_removed": true,
+        "pill_delivery_success": true,
+        "vial_no_crush_force_pass": true
+      }
+    },
+    {
+      "order": 9,
+      "milestone_id": "microsuture_threading",
+      "label": "Tactile microsuture threading with two needle passes and tension-limited closure",
+      "present_in_trajectory": true,
+      "video_time_start_s": 11.36,
+      "video_time_end_s": 12.55,
+      "video_frame_start": 45,
+      "video_frame_end": 50,
+      "rubric_categories": [
+        "MuJoCo Depth",
+        "Task Design",
+        "Control",
+        "Dexterous Manipulation",
+        "Innovation",
+        "Presentation"
+      ],
+      "phase_names": [
+        "SUTURE_ENTRY_ALIGN",
+        "SUTURE_FIRST_PASS",
+        "SUTURE_LOOP_PULL",
+        "SUTURE_NEEDLE_PROBE",
+        "SUTURE_RELEASE_RETRACT",
+        "SUTURE_SECOND_PASS",
+        "SUTURE_TENSION_VERIFY",
+        "SUTURE_TRIPOD_PINCH_VERIFY"
+      ],
+      "max_active_fingers": 4,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 0.8,
+      "evidence_values": {
+        "microsuture_threading_success": true,
+        "microsuture_pass_count": 2,
+        "microsuture_no_tear_pass": true
+      }
+    },
+    {
+      "order": 10,
+      "milestone_id": "precision_assembly",
+      "label": "No-ground-truth tactile pose estimate and compliant plug/socket insertion",
+      "present_in_trajectory": true,
+      "video_time_start_s": 13.68,
+      "video_time_end_s": 15.14,
+      "video_frame_start": 55,
+      "video_frame_end": 61,
+      "rubric_categories": [
+        "MuJoCo Depth",
+        "Task Design",
+        "Control",
+        "Innovation"
+      ],
+      "phase_names": [
+        "ASSEMBLY_ALIGN_TO_SOCKET",
+        "ASSEMBLY_COMPLIANT_INSERT",
+        "ASSEMBLY_INSERT_VERIFY",
+        "ASSEMBLY_IN_HAND_ORIENT",
+        "ASSEMBLY_JAM_CHECK_CORRECT",
+        "ASSEMBLY_PRECISION_GRASP",
+        "ASSEMBLY_RELEASE_RETRACT",
+        "ASSEMBLY_TACTILE_POSE_LOCK",
+        "ASSEMBLY_THUMB_MIDDLE_COUNTER_PROBE",
+        "ASSEMBLY_UNKNOWN_PROBE"
+      ],
+      "max_active_fingers": 4,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "assembly_success": true,
+        "pose_estimation_success": true,
+        "insertion_depth_ratio": 0.92,
+        "jam_detection_available": true
+      }
+    },
+    {
+      "order": 11,
+      "milestone_id": "stylus_tripod",
+      "label": "Stylus tripod grasp and checkpoint touch",
+      "present_in_trajectory": true,
+      "video_time_start_s": 15.15,
+      "video_time_end_s": 16.38,
+      "video_frame_start": 61,
+      "video_frame_end": 66,
+      "rubric_categories": [
+        "Task Design",
+        "Dexterous Manipulation",
+        "Presentation"
+      ],
+      "phase_names": [
+        "CHECKPOINT_APPROACH",
+        "CHECKPOINT_TOUCH",
+        "TOOL_APPROACH",
+        "TOOL_PRESHAPE"
+      ],
+      "max_active_fingers": 4,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "stylus_tripod_success": true,
+        "checkpoint_touch_success": true
+      }
+    },
+    {
+      "order": 12,
+      "milestone_id": "index_only_button",
+      "label": "Index-only button press with non-index contacts clear",
+      "present_in_trajectory": true,
+      "video_time_start_s": 16.39,
+      "video_time_end_s": 16.77,
+      "video_frame_start": 66,
+      "video_frame_end": 67,
+      "rubric_categories": [
+        "Control",
+        "Dexterous Manipulation",
+        "Presentation"
+      ],
+      "phase_names": [
+        "BUTTON_APPROACH",
+        "BUTTON_PRESS",
+        "BUTTON_RETRACT"
+      ],
+      "max_active_fingers": 1,
+      "max_contact_balance_score": 0.4,
+      "max_multi_side_contact_score": 0.2,
+      "evidence_values": {
+        "index_only_button_press_success": true,
+        "non_index_button_contact_count": 0
+      }
+    },
+    {
+      "order": 13,
+      "milestone_id": "contact_causality_no_snap",
+      "label": "Contact-causal no-snap audit and verified motion",
+      "present_in_trajectory": true,
+      "video_time_start_s": 2.19,
+      "video_time_end_s": 16.03,
+      "video_frame_start": 9,
+      "video_frame_end": 64,
+      "rubric_categories": [
+        "Control",
+        "Engineering Quality",
+        "MuJoCo Depth"
+      ],
+      "phase_names": [
+        "FIVE_FINGER_CONTACT_VERIFY",
+        "SECURE_OBJECT",
+        "STABLE_GRASP_VERIFY"
+      ],
+      "max_active_fingers": 5,
+      "max_contact_balance_score": 1.0,
+      "max_multi_side_contact_score": 1.0,
+      "evidence_values": {
+        "contact_causality_pass": true,
+        "verified_motion_frame_rate": 1.0,
+        "object_snap_events": 0
+      }
+    },
+    {
+      "order": 14,
+      "milestone_id": "final_evidence_banner",
+      "label": "Final generated report, task gates, and validator evidence",
+      "present_in_trajectory": true,
+      "video_time_start_s": 16.78,
+      "video_time_end_s": 17.01,
+      "video_frame_start": 67,
+      "video_frame_end": 68,
+      "rubric_categories": [
+        "Runability",
+        "Engineering Quality",
+        "Presentation"
+      ],
+      "phase_names": [
+        "FINAL_REPORT"
+      ],
+      "max_active_fingers": 0,
+      "max_contact_balance_score": 0.2,
+      "max_multi_side_contact_score": 0.0,
+      "evidence_values": {
+        "validation_passed": null,
+        "task_gates_passed": 47,
+        "task_gate_count": 47
+      }
+    }
+  ]
+}
