@@ -1,0 +1,191 @@
+{
+  "project": "DexHand Lab",
+  "mode": "blind_tactile_active_perception",
+  "blind_tactile_mode_available": true,
+  "unknown_object_arena_available": true,
+  "arena": "unknown",
+  "difficulty": "medium",
+  "episodes": 1,
+  "object_labels_hidden_from_controller": true,
+  "ground_truth_used_for_evaluation_only": true,
+  "objects_explored": 4,
+  "object_order_randomized": true,
+  "tactile_classifier_accuracy": 1.0,
+  "global_classifier_accuracy_32_seed": 1.0,
+  "classification_confidence_mean": 0.83672,
+  "average_probes_per_object": 5.5,
+  "tactile_classifier_latency_steps": 5,
+  "blind_tactile_success_rate": 1.0,
+  "unknown_arena_success_rate": 1.0,
+  "adaptive_regrasp_success_rate": 1.0,
+  "misclassification_count": 0,
+  "correction_after_misclassification_count": 0,
+  "object_drop_count": 0,
+  "object_snap_events": 0,
+  "exploration_disturbed_object_count": 0,
+  "strategy_selected_from_tactile_perception": true,
+  "classifications": [
+    {
+      "unknown_object_id": "unknown_00",
+      "ground_truth_object_type": "cap",
+      "predicted_object_type": "cap",
+      "confidence_score": 0.79305,
+      "top_3_hypotheses": [
+        {
+          "object_type": "cap",
+          "score": 0.79255
+        },
+        {
+          "object_type": "sphere",
+          "score": 0.72019
+        },
+        {
+          "object_type": "cylinder",
+          "score": 0.63585
+        }
+      ],
+      "classification_reason": "cylindrical response plus strong twist affordance",
+      "required_next_probe": "EDGE_OR_CURVATURE_TEST",
+      "selected_grasp_strategy": "CAP_KNOB_ROTATION_224_GRASP",
+      "strategy_selected_from_tactile_perception": true,
+      "prediction_correct": true,
+      "fallback_used": true,
+      "uncertainty_handling_used": true,
+      "probe_count_before_classification": 6
+    },
+    {
+      "unknown_object_id": "unknown_01",
+      "ground_truth_object_type": "cylinder",
+      "predicted_object_type": "cylinder",
+      "confidence_score": 0.79961,
+      "top_3_hypotheses": [
+        {
+          "object_type": "cylinder",
+          "score": 0.7797
+        },
+        {
+          "object_type": "sphere",
+          "score": 0.68621
+        },
+        {
+          "object_type": "stylus",
+          "score": 0.60417
+        }
+      ],
+      "classification_reason": "curvature plus long-axis response without strong twist affordance",
+      "required_next_probe": "EDGE_OR_CURVATURE_TEST",
+      "selected_grasp_strategy": "LATERAL_CYLINDER_BODY_GRASP",
+      "strategy_selected_from_tactile_perception": true,
+      "prediction_correct": true,
+      "fallback_used": true,
+      "uncertainty_handling_used": true,
+      "probe_count_before_classification": 6
+    },
+    {
+      "unknown_object_id": "unknown_02",
+      "ground_truth_object_type": "button",
+      "predicted_object_type": "button",
+      "confidence_score": 0.91459,
+      "top_3_hypotheses": [
+        {
+          "object_type": "button",
+          "score": 0.93912
+        },
+        {
+          "object_type": "cube",
+          "score": 0.6402
+        },
+        {
+          "object_type": "sphere",
+          "score": 0.42018
+        }
+      ],
+      "classification_reason": "fixed pressable flat surface with displacement affordance",
+      "required_next_probe": null,
+      "selected_grasp_strategy": "INDEX_FINGERTIP_PRESS",
+      "strategy_selected_from_tactile_perception": true,
+      "prediction_correct": true,
+      "fallback_used": false,
+      "uncertainty_handling_used": false,
+      "probe_count_before_classification": 5
+    },
+    {
+      "unknown_object_id": "unknown_03",
+      "ground_truth_object_type": "stylus",
+      "predicted_object_type": "stylus",
+      "confidence_score": 0.83963,
+      "top_3_hypotheses": [
+        {
+          "object_type": "stylus",
+          "score": 0.92543
+        },
+        {
+          "object_type": "cylinder",
+          "score": 0.79911
+        },
+        {
+          "object_type": "sphere",
+          "score": 0.60455
+        }
+      ],
+      "classification_reason": "thin high-slenderness long-axis response",
+      "required_next_probe": null,
+      "selected_grasp_strategy": "TRIPOD_PRECISION_GRASP",
+      "strategy_selected_from_tactile_perception": true,
+      "prediction_correct": true,
+      "fallback_used": false,
+      "uncertainty_handling_used": false,
+      "probe_count_before_classification": 5
+    }
+  ],
+  "feature_snapshots": {
+    "unknown_00": {
+      "curvature_proxy": 0.81985,
+      "edge_response": 0.27726,
+      "flat_face_response": 0.38171,
+      "long_axis_proxy": 0.54833,
+      "slenderness_proxy": 0.31168,
+      "twist_affordance": 0.96107,
+      "press_displacement_proxy": 0.02506,
+      "fixed_surface_proxy": 0.39526
+    },
+    "unknown_01": {
+      "curvature_proxy": 0.79117,
+      "edge_response": 0.26183,
+      "flat_face_response": 0.2726,
+      "long_axis_proxy": 0.77771,
+      "slenderness_proxy": 0.4643,
+      "twist_affordance": 0.20358,
+      "press_displacement_proxy": 0.04492,
+      "fixed_surface_proxy": 0.03677
+    },
+    "unknown_02": {
+      "curvature_proxy": 0.19356,
+      "edge_response": 0.32163,
+      "flat_face_response": 0.82971,
+      "long_axis_proxy": 0.08816,
+      "slenderness_proxy": 0.08622,
+      "twist_affordance": 0.0046,
+      "press_displacement_proxy": 0.94326,
+      "fixed_surface_proxy": 0.98116
+    },
+    "unknown_03": {
+      "curvature_proxy": 0.57335,
+      "edge_response": 0.0826,
+      "flat_face_response": 0.11638,
+      "long_axis_proxy": 0.99892,
+      "slenderness_proxy": 0.95316,
+      "twist_affordance": 0.09764,
+      "press_displacement_proxy": 0.00361,
+      "fixed_surface_proxy": 0.02676
+    }
+  },
+  "adaptive_regrasp_report_path": "submissions/dexhand_lab/dataset/adaptive_regrasp_report.json",
+  "tactile_exploration_trace_path": "submissions/dexhand_lab/dataset/tactile_exploration_trace.csv",
+  "tactile_classifier_report_path": "submissions/dexhand_lab/dataset/tactile_classifier_report.json",
+  "tactile_confusion_matrix_path": "submissions/dexhand_lab/dataset/tactile_confusion_matrix.json",
+  "unknown_arena_report_path": "submissions/dexhand_lab/dataset/unknown_arena_report.json",
+  "honest_note": "Blind tactile mode hides object labels from controller decision logic and uses deterministic contact-feature classification. Ground truth labels are used only for evaluation.",
+  "blind_tactile_keyframes_path": "submissions/dexhand_lab/media/blind_tactile_keyframes.png",
+  "tactile_classifier_panel_path": "submissions/dexhand_lab/media/tactile_classifier_panel.png"
+}

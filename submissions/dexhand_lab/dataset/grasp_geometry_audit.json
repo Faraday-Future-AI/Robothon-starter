@@ -1,0 +1,92 @@
+{
+  "project": "DexHand Lab",
+  "report_type": "grasp_contact_geometry_audit",
+  "honest_scope": "Simulation-native fingertip/site geometry audit; verifies contact layout and preshape aperture from generated MuJoCo evidence.",
+  "grasp_geometry_audit_pass": true,
+  "contact_geometry_success": true,
+  "contact_enclosure_score": 0.99748,
+  "preshape_aperture_success_rate": 1.0,
+  "average_preshape_aperture_ratio": 3.11994,
+  "sphere": {
+    "object_name": "sphere_object",
+    "grasp_type": "SPHERICAL_ENCLOSURE_GRASP",
+    "active_contact_fingers": [
+      "index",
+      "little",
+      "middle",
+      "ring",
+      "thumb"
+    ],
+    "max_pairwise_contact_angle_deg": 145.147,
+    "estimated_enclosure_coverage_deg": 231.948,
+    "two_thirds_enclosure_success": true,
+    "thumb_opposition_contact": true,
+    "lower_support_contact": true,
+    "contact_geometry_score": 0.98993
+  },
+  "cube": {
+    "object_name": "cube_object",
+    "grasp_type": "OPPOSING_FACE_CUBE_GRASP",
+    "selected_opposition_axis": "y",
+    "opposing_face_contact_count": 3,
+    "thumb_contact_present": true,
+    "face_center_alignment_error_m": 0.0,
+    "corner_contact_penalty": 0.0,
+    "opposing_face_geometry_success": true,
+    "contact_geometry_score": 1.0
+  },
+  "cylinder": {
+    "object_name": "cylinder_object",
+    "grasp_type": "LATERAL_CYLINDER_BODY_GRASP",
+    "opposing_body_contact_count": 3,
+    "body_midpoint_error_m": 0.04609,
+    "half_length_m": 0.06,
+    "near_body_midpoint": true,
+    "top_down_grasp_used": false,
+    "lateral_body_wrap_geometry_success": true,
+    "contact_geometry_score": 1.0
+  },
+  "stylus": {
+    "object_name": "stylus_tool",
+    "grasp_type": "TRIPOD_PRECISION_GRASP",
+    "tripod_contacts": [
+      "index",
+      "middle",
+      "thumb"
+    ],
+    "ring_little_clearance_ok": true,
+    "tripod_geometry_success": true,
+    "contact_geometry_score": 1.0
+  },
+  "preshape_apertures": [
+    {
+      "object_name": "sphere_object",
+      "preshape_aperture_m": 0.11838,
+      "object_width_proxy_m": 0.104,
+      "preshape_aperture_ratio": 1.13823,
+      "preshape_aperture_success": true
+    },
+    {
+      "object_name": "cube_object",
+      "preshape_aperture_m": 0.11559,
+      "object_width_proxy_m": 0.045,
+      "preshape_aperture_ratio": 2.56876,
+      "preshape_aperture_success": true
+    },
+    {
+      "object_name": "cylinder_object",
+      "preshape_aperture_m": 0.11815,
+      "object_width_proxy_m": 0.086,
+      "preshape_aperture_ratio": 1.37384,
+      "preshape_aperture_success": true
+    },
+    {
+      "object_name": "stylus_tool",
+      "preshape_aperture_m": 0.11838,
+      "object_width_proxy_m": 0.016,
+      "preshape_aperture_ratio": 7.39894,
+      "preshape_aperture_success": true
+    }
+  ],
+  "grasp_geometry_panel_path": "submissions/dexhand_lab/media/grasp_geometry_panel.png"
+}

@@ -1,0 +1,32 @@
+{
+  "project": "DexHand Lab",
+  "reproducibility_audit_available": true,
+  "reproducibility_audit_pass": true,
+  "registration_uuid": "2555924c-74a4-4788-be61-1f1e65bf3f44",
+  "uuid_consistency_pass": true,
+  "python_version": "3.10.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "command_manifest": [
+    "python submissions/dexhand_lab/run_demo.py",
+    "python submissions/dexhand_lab/run_demo.py --episodes 3 --seed 42 --no-video --difficulty medium",
+    "python submissions/dexhand_lab/run_stress_eval.py --seeds 32",
+    "python submissions/dexhand_lab/validate_submission.py"
+  ],
+  "validator_status_at_audit_time": true,
+  "missing_summary_fields": [],
+  "missing_evidence_files": [],
+  "evidence_file_count": 16,
+  "evidence_manifest_path": "submissions/dexhand_lab/dataset/evidence_file_manifest.csv",
+  "scene_mjcf_counts": {
+    "body_count": 39,
+    "joint_count": 32,
+    "geom_count": 102,
+    "site_count": 31,
+    "sensor_count": 5,
+    "actuator_count": 26
+  },
+  "asset_dependency_mode": "self-contained MJCF primitives plus generated local evidence; no runtime network asset download",
+  "summary_sha256": "a24fb6072a2155efd1aad475b6e4424c9632c7daa7c9e1387285648703cecd31",
+  "demo_sha256": "5f862de28afff44270393d4aec95a992b9e976eb1cec9628212e2845a21d94bf",
+  "honest_scope": "Reproducibility audit verifies local files, hashes, schemas, and MJCF counts; it is not an official event score."
+}

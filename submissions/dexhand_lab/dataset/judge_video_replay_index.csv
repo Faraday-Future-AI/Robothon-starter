@@ -1,0 +1,15 @@
+order,milestone_id,label,present_in_trajectory,video_time_start_s,video_time_end_s,video_frame_start,video_frame_end,rubric_categories,max_active_fingers,max_contact_balance_score,max_multi_side_contact_score
+1,five_finger_skeleton,Five-finger hand skeleton and thumb opposition,True,0.09,0.95,1,10,Embodiment;Dexterous Manipulation;Presentation,5,1.0,1.0
+2,sphere_enclosure,Sphere enclosure grasp with multi-side cage contact,True,1.11,2.28,11,23,Task Design;Control;Dexterous Manipulation,5,1.0,1.0
+3,cube_opposing_face,"Cube opposing-face grasp, not corner or one-face contact",True,2.72,3.8,27,38,Task Design;Control;Dexterous Manipulation,4,1.0,0.95
+4,cylinder_side_body_rotation,Cylinder side-body grasp and in-hand rotation,True,5.35,5.76,54,58,Task Design;Dexterous Manipulation;Control,5,1.0,1.0
+5,blind_tactile_classification,Blind tactile probing and shape classification,True,6.0,7.29,60,73,Control;Innovation;MuJoCo Depth,4,1.0,0.8
+6,cap_224_load_hold,"224-degree cap twist, slip recovery, and 9x load hold",True,7.7,9.73,77,97,Task Design;Control;Dexterous Manipulation;Innovation,5,1.0,1.0
+7,combination_lock,"Tactile combination lock detents, latch pull, and micro-door open",True,12.56,13.57,126,136,Task Design;Control;Innovation;Presentation,5,1.0,1.0
+8,vial_uncap_deliver,"No-crush vial grasp, cap removal, and sample delivery into tray",True,10.0,11.23,100,112,MuJoCo Depth;Task Design;Control;Dexterous Manipulation;Presentation,5,1.0,1.0
+9,microsuture_threading,Tactile microsuture threading with two needle passes and tension-limited closure,True,11.36,12.45,114,124,MuJoCo Depth;Task Design;Control;Dexterous Manipulation;Innovation;Presentation,4,1.0,0.8
+10,precision_assembly,No-ground-truth tactile pose estimate and compliant plug/socket insertion,True,13.68,15.04,137,150,MuJoCo Depth;Task Design;Control;Innovation,4,1.0,1.0
+11,stylus_tripod,Stylus tripod grasp and checkpoint touch,True,15.15,16.24,152,162,Task Design;Dexterous Manipulation;Presentation,4,1.0,1.0
+12,index_only_button,Index-only button press with non-index contacts clear,True,16.39,16.67,164,167,Control;Dexterous Manipulation;Presentation,1,0.4,0.2
+13,contact_causality_no_snap,Contact-causal no-snap audit and verified motion,True,2.19,15.95,22,160,Control;Engineering Quality;MuJoCo Depth,5,1.0,1.0
+14,final_evidence_banner,"Final generated report, task gates, and validator evidence",True,16.78,17.01,168,170,Runability;Engineering Quality;Presentation,0,0.2,0.0

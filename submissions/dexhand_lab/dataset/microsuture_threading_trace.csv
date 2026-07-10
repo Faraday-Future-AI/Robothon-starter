@@ -1,0 +1,10 @@
+time,phase_name,target_object,microsuture_pass_count,microsuture_pass_progress,microsuture_entry_error_m,microsuture_exit_error_m,microsuture_tension_n,active_finger_count,mean_contact_confidence
+11.36,SUTURE_NEEDLE_PROBE,microsuture_needle,0,0.0,0.0,0.0,0.0,1,0.156
+11.5,SUTURE_TRIPOD_PINCH_VERIFY,microsuture_needle,0,0.1,0.0,0.0,0.08,4,0.72
+11.66,SUTURE_ENTRY_ALIGN,microsuture_needle,0,0.25,0.0034,0.0,0.14,4,0.728
+11.79,SUTURE_FIRST_PASS,microsuture_needle,1,0.52,0.0026,0.006,0.22,4,0.744
+11.97,SUTURE_SECOND_PASS,microsuture_needle,2,0.82,0.0024,0.0029,0.3,4,0.752
+12.15,SUTURE_LOOP_PULL,suture_thread,2,1.0,0.0024,0.0028,0.38,4,0.752
+12.31,SUTURE_TENSION_VERIFY,suture_thread,2,1.0,0.0024,0.0028,0.42,4,0.76
+12.32,SUTURE_TENSION_VERIFY,suture_thread,2,1.0,0.0024,0.0028,0.42,4,0.76
+12.45,SUTURE_RELEASE_RETRACT,suture_thread,2,1.0,0.0024,0.0028,0.18,4,0.656
