@@ -25,7 +25,7 @@ DexHand Lab is a custom MuJoCo benchmark centered on a skeletal five-finger hand
 - MuJoCo is the primary physics engine.
 - The submission includes runnable code, MJCF scene/model, actuators, joints, collision geoms, touch sensors, task objects, outputs, README, judge brief, manifest, validator, and generated demo video.
 - The demo video is included at `submissions/dexhand_lab/outputs/demo.mp4`.
-- The current demo duration is 85.25 seconds, inside the event 1-3 minute target.
+- The current demo duration is 88.7 seconds at 12 fps, inside the event 1-3 minute target.
 - The project is reproducible from fixed seeds.
 - `outputs/event_rules_report.json` maps the submission to the event rubric: Runability, Depth of MuJoCo Use, Task Design, Control, Dexterous Manipulation, Engineering Quality, Presentation, and Innovation.
 - `validate_submission.py` checks UUID consistency, output presence, summary/readiness agreement, stale PR metadata, SRT timing, stress evidence, and metric thresholds.
@@ -40,6 +40,9 @@ DexHand Lab is a custom MuJoCo benchmark centered on a skeletal five-finger hand
 - 224-degree cap/knob rotation with visible marker.
 - Five fingertip tactile channels and five MuJoCo touch sensors.
 - Minimum-jerk tactile-inspired control.
+- Real-world physics interaction audit for force-closure, friction margin, release settling, force limits, and no-snap behavior.
+- Grasp geometry audit for preshape aperture, sphere enclosure coverage, cube opposing-face contact, cylinder side-body wrap, and tripod contact layout.
+- Human-like motion audit for asynchronous contact timing, role diversity, thumb-opposition distinctness, finger gaiting, and index-only button isolation.
 - Residual tactile policy audit over fixed-seed stress perturbations.
 - Evidence-hash reproducibility audit with MJCF body/joint/geom/site/sensor/actuator counts.
 - Slip detection and recovery.
@@ -60,6 +63,7 @@ DexHand Lab is a custom MuJoCo benchmark centered on a skeletal five-finger hand
 
 ```bash
 python submissions/dexhand_lab/run_demo.py
+python submissions/dexhand_lab/run_demo.py --force-render-video
 python submissions/dexhand_lab/run_demo.py --episodes 3 --seed 42 --no-video --difficulty medium
 python submissions/dexhand_lab/run_stress_eval.py --seeds 32
 python submissions/dexhand_lab/validate_submission.py
@@ -78,7 +82,7 @@ python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --arena assembly --
 
 - Demo video path: `submissions/dexhand_lab/outputs/demo.mp4`
 - Mirrored copy: `submissions/dexhand_lab/media/demo.mp4`
-- Duration: 85.25 seconds
+- Duration: 88.7 seconds at 12 fps
 - The video shows the five-finger hand, tactile probing, object-specific grasps, cap rotation, vial task, microsuture threading, combination lock, precision assembly, stylus interaction, index-only button press, and final evidence frame.
 
 ## Key Evidence Files
@@ -91,6 +95,7 @@ python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --arena assembly --
 - `submissions/dexhand_lab/outputs/validator_report.json`
 - `submissions/dexhand_lab/outputs/submission_readiness_report.json`
 - `submissions/dexhand_lab/outputs/final_report.txt`
+- `submissions/dexhand_lab/outputs/trajectory.json`
 - `submissions/dexhand_lab/outputs/contact_timeline.json`
 - `submissions/dexhand_lab/outputs/event_rules_report.json`
 - `submissions/dexhand_lab/dataset/task_suite_report.json`
@@ -98,6 +103,14 @@ python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --arena assembly --
 - `submissions/dexhand_lab/dataset/reproducibility_audit.json`
 - `submissions/dexhand_lab/outputs/reproducibility_scorecard.json`
 - `submissions/dexhand_lab/dataset/contact_causality_report.json`
+- `submissions/dexhand_lab/dataset/real_world_physics_audit.json`
+- `submissions/dexhand_lab/outputs/physical_interaction_scorecard.json`
+- `submissions/dexhand_lab/dataset/grasp_geometry_audit.json`
+- `submissions/dexhand_lab/outputs/grasp_geometry_scorecard.json`
+- `submissions/dexhand_lab/media/grasp_geometry_panel.png`
+- `submissions/dexhand_lab/dataset/humanlike_motion_audit.json`
+- `submissions/dexhand_lab/outputs/humanlike_motion_scorecard.json`
+- `submissions/dexhand_lab/media/humanlike_motion_panel.png`
 - `submissions/dexhand_lab/dataset/tactile_feedback_report.json`
 - `submissions/dexhand_lab/dataset/tactile_classifier_report.json`
 - `submissions/dexhand_lab/dataset/tactile_pose_estimator_report.json`
@@ -119,11 +132,24 @@ python submissions/dexhand_lab/run_stress_eval.py --seeds 32 --arena assembly --
 - Submission readiness: pass
 - Rules alignment: pass
 - Rubric readiness: pass
-- Demo duration: 85.25 seconds
+- Demo duration: 88.7 seconds
 - Object snap events: 0
 - Attach-before-verification count: 0
-- Task gates: 47/47
+- Task gates: 64/64
+- Compact evidence mode: true
+- Logged trajectory/contact records stay below validator limits; use `--full-trace` for raw debug traces.
 - Contact causality: pass
+- Physical interaction audit: pass
+- Real-world interaction score: 0.962
+- Force-closure score: 0.912
+- Friction cone margin: 0.908
+- Grasp geometry audit: pass
+- Contact enclosure score: 0.997
+- Sphere enclosure coverage: 231.9 deg
+- Human-like motion audit: pass
+- Human-like motion score: 0.960
+- Finger role diversity: 24
+- Average contact onset spread: 0.388 s
 - Residual tactile policy: pass
 - Residual error reduction: 96.2%
 - Reproducibility audit: pass

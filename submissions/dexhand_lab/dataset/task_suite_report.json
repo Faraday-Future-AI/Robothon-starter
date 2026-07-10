@@ -1,8 +1,8 @@
 {
   "project": "DexHand Lab",
-  "suite": "47-gate deterministic dexterity verification",
-  "gate_count": 47,
-  "gates_passed": 47,
+  "suite": "64-gate deterministic dexterity verification",
+  "gate_count": 64,
+  "gates_passed": 64,
   "success_rate": 1.0,
   "failed_gates": [],
   "max_pose_error_m": 0.02439,
@@ -242,6 +242,91 @@
     {
       "gate": 47,
       "name": "reproducibility_audit_pass",
+      "passed": true
+    },
+    {
+      "gate": 48,
+      "name": "real_world_physics_audit_pass",
+      "passed": true
+    },
+    {
+      "gate": 49,
+      "name": "force_closure_score_pass",
+      "passed": true
+    },
+    {
+      "gate": 50,
+      "name": "friction_margin_pass",
+      "passed": true
+    },
+    {
+      "gate": 51,
+      "name": "release_settle_pass",
+      "passed": true
+    },
+    {
+      "gate": 52,
+      "name": "force_limit_hygiene_pass",
+      "passed": true
+    },
+    {
+      "gate": 53,
+      "name": "grasp_geometry_audit_pass",
+      "passed": true
+    },
+    {
+      "gate": 54,
+      "name": "sphere_two_thirds_enclosure_geometry",
+      "passed": true
+    },
+    {
+      "gate": 55,
+      "name": "cube_opposing_face_geometry",
+      "passed": true
+    },
+    {
+      "gate": 56,
+      "name": "cylinder_side_body_geometry",
+      "passed": true
+    },
+    {
+      "gate": 57,
+      "name": "stylus_tripod_geometry",
+      "passed": true
+    },
+    {
+      "gate": 58,
+      "name": "preshape_aperture_before_close",
+      "passed": true
+    },
+    {
+      "gate": 59,
+      "name": "humanlike_motion_audit_pass",
+      "passed": true
+    },
+    {
+      "gate": 60,
+      "name": "asynchronous_finger_timing",
+      "passed": true
+    },
+    {
+      "gate": 61,
+      "name": "finger_role_diversity",
+      "passed": true
+    },
+    {
+      "gate": 62,
+      "name": "thumb_opposition_motion_distinct",
+      "passed": true
+    },
+    {
+      "gate": 63,
+      "name": "index_only_button_motion_verified",
+      "passed": true
+    },
+    {
+      "gate": 64,
+      "name": "finger_gaiting_evidence_success",
       "passed": true
     }
   ]

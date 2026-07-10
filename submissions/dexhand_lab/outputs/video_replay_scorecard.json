@@ -4,8 +4,8 @@
   "purpose": "Time-anchored evidence map for the generated demo and machine-readable judge review.",
   "video_path": "submissions/dexhand_lab/outputs/demo.mp4",
   "media_video_path": "submissions/dexhand_lab/media/demo.mp4",
-  "duration_s": 85.25,
-  "fps_assumed_for_frame_index": 4,
+  "duration_s": 88.67,
+  "fps_assumed_for_frame_index": 10,
   "milestone_count": 14,
   "milestones_present": 14,
   "coverage_rate": 1.0,
@@ -40,9 +40,9 @@
       "label": "Five-finger hand skeleton and thumb opposition",
       "present_in_trajectory": true,
       "video_time_start_s": 0.09,
-      "video_time_end_s": 1.1,
-      "video_frame_start": 0,
-      "video_frame_end": 4,
+      "video_time_end_s": 0.95,
+      "video_frame_start": 1,
+      "video_frame_end": 10,
       "rubric_categories": [
         "Embodiment",
         "Dexterous Manipulation",
@@ -68,9 +68,9 @@
       "label": "Sphere enclosure grasp with multi-side cage contact",
       "present_in_trajectory": true,
       "video_time_start_s": 1.11,
-      "video_time_end_s": 2.36,
-      "video_frame_start": 4,
-      "video_frame_end": 9,
+      "video_time_end_s": 2.28,
+      "video_frame_start": 11,
+      "video_frame_end": 23,
       "rubric_categories": [
         "Task Design",
         "Control",
@@ -96,9 +96,9 @@
       "label": "Cube opposing-face grasp, not corner or one-face contact",
       "present_in_trajectory": true,
       "video_time_start_s": 2.72,
-      "video_time_end_s": 3.87,
-      "video_frame_start": 11,
-      "video_frame_end": 15,
+      "video_time_end_s": 3.8,
+      "video_frame_start": 27,
+      "video_frame_end": 38,
       "rubric_categories": [
         "Task Design",
         "Control",
@@ -124,9 +124,9 @@
       "label": "Cylinder side-body grasp and in-hand rotation",
       "present_in_trajectory": true,
       "video_time_start_s": 5.35,
-      "video_time_end_s": 5.86,
-      "video_frame_start": 21,
-      "video_frame_end": 23,
+      "video_time_end_s": 5.76,
+      "video_frame_start": 54,
+      "video_frame_end": 58,
       "rubric_categories": [
         "Task Design",
         "Dexterous Manipulation",
@@ -152,9 +152,9 @@
       "label": "Blind tactile probing and shape classification",
       "present_in_trajectory": true,
       "video_time_start_s": 6.0,
-      "video_time_end_s": 7.4,
-      "video_frame_start": 24,
-      "video_frame_end": 30,
+      "video_time_end_s": 7.29,
+      "video_frame_start": 60,
+      "video_frame_end": 73,
       "rubric_categories": [
         "Control",
         "Innovation",
@@ -176,7 +176,7 @@
       "evidence_values": {
         "blind_tactile_mode_available": true,
         "tactile_classifier_accuracy": 1.0,
-        "average_probes_per_object": 5.33333
+        "average_probes_per_object": 5.5
       }
     },
     {
@@ -185,9 +185,9 @@
       "label": "224-degree cap twist, slip recovery, and 9x load hold",
       "present_in_trajectory": true,
       "video_time_start_s": 7.7,
-      "video_time_end_s": 9.86,
-      "video_frame_start": 31,
-      "video_frame_end": 39,
+      "video_time_end_s": 9.73,
+      "video_frame_start": 77,
+      "video_frame_end": 97,
       "rubric_categories": [
         "Task Design",
         "Control",
@@ -218,9 +218,9 @@
       "label": "Tactile combination lock detents, latch pull, and micro-door open",
       "present_in_trajectory": true,
       "video_time_start_s": 12.56,
-      "video_time_end_s": 13.67,
-      "video_frame_start": 50,
-      "video_frame_end": 55,
+      "video_time_end_s": 13.57,
+      "video_frame_start": 126,
+      "video_frame_end": 136,
       "rubric_categories": [
         "Task Design",
         "Control",
@@ -252,9 +252,9 @@
       "label": "No-crush vial grasp, cap removal, and sample delivery into tray",
       "present_in_trajectory": true,
       "video_time_start_s": 10.0,
-      "video_time_end_s": 11.35,
-      "video_frame_start": 40,
-      "video_frame_end": 45,
+      "video_time_end_s": 11.23,
+      "video_frame_start": 100,
+      "video_frame_end": 112,
       "rubric_categories": [
         "MuJoCo Depth",
         "Task Design",
@@ -288,9 +288,9 @@
       "label": "Tactile microsuture threading with two needle passes and tension-limited closure",
       "present_in_trajectory": true,
       "video_time_start_s": 11.36,
-      "video_time_end_s": 12.55,
-      "video_frame_start": 45,
-      "video_frame_end": 50,
+      "video_time_end_s": 12.45,
+      "video_frame_start": 114,
+      "video_frame_end": 124,
       "rubric_categories": [
         "MuJoCo Depth",
         "Task Design",
@@ -324,9 +324,9 @@
       "label": "No-ground-truth tactile pose estimate and compliant plug/socket insertion",
       "present_in_trajectory": true,
       "video_time_start_s": 13.68,
-      "video_time_end_s": 15.14,
-      "video_frame_start": 55,
-      "video_frame_end": 61,
+      "video_time_end_s": 15.04,
+      "video_frame_start": 137,
+      "video_frame_end": 150,
       "rubric_categories": [
         "MuJoCo Depth",
         "Task Design",
@@ -361,9 +361,9 @@
       "label": "Stylus tripod grasp and checkpoint touch",
       "present_in_trajectory": true,
       "video_time_start_s": 15.15,
-      "video_time_end_s": 16.38,
-      "video_frame_start": 61,
-      "video_frame_end": 66,
+      "video_time_end_s": 16.24,
+      "video_frame_start": 152,
+      "video_frame_end": 162,
       "rubric_categories": [
         "Task Design",
         "Dexterous Manipulation",
@@ -389,9 +389,9 @@
       "label": "Index-only button press with non-index contacts clear",
       "present_in_trajectory": true,
       "video_time_start_s": 16.39,
-      "video_time_end_s": 16.77,
-      "video_frame_start": 66,
-      "video_frame_end": 67,
+      "video_time_end_s": 16.67,
+      "video_frame_start": 164,
+      "video_frame_end": 167,
       "rubric_categories": [
         "Control",
         "Dexterous Manipulation",
@@ -416,9 +416,9 @@
       "label": "Contact-causal no-snap audit and verified motion",
       "present_in_trajectory": true,
       "video_time_start_s": 2.19,
-      "video_time_end_s": 16.03,
-      "video_frame_start": 9,
-      "video_frame_end": 64,
+      "video_time_end_s": 15.95,
+      "video_frame_start": 22,
+      "video_frame_end": 160,
       "rubric_categories": [
         "Control",
         "Engineering Quality",
@@ -445,8 +445,8 @@
       "present_in_trajectory": true,
       "video_time_start_s": 16.78,
       "video_time_end_s": 17.01,
-      "video_frame_start": 67,
-      "video_frame_end": 68,
+      "video_frame_start": 168,
+      "video_frame_end": 170,
       "rubric_categories": [
         "Runability",
         "Engineering Quality",
@@ -459,9 +459,9 @@
       "max_contact_balance_score": 0.2,
       "max_multi_side_contact_score": 0.0,
       "evidence_values": {
-        "validation_passed": null,
-        "task_gates_passed": 47,
-        "task_gate_count": 47
+        "validation_passed": true,
+        "task_gates_passed": 64,
+        "task_gate_count": 64
       }
     }
   ]

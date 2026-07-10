@@ -29,7 +29,11 @@
         "microsuture needle, visible thread loop, tissue pad, and eyelet marker primitives",
         "combination lock dial hinge, latch slide, and micro-door hinge geoms",
         "plug/socket assembly collision geoms and insertion guide",
-        "MuJoCo state/contact plus pressure-proxy logging"
+        "MuJoCo state/contact plus pressure-proxy logging",
+        "real-world physics interaction audit computes force-closure, friction margin, release settling, and force-limit evidence from generated MuJoCo/contact logs"
+        ,
+        "grasp geometry audit computes fingertip aperture, object enclosure, opposing-face, side-body wrap, and tripod contact layout from MuJoCo fingertip sites",
+        "human-like motion audit checks asynchronous contact onset timing, thumb-opposition distinctness, role diversity, and finger gaiting from MuJoCo/contact timeline evidence"
       ],
       "files": [
         "scene.xml",
@@ -39,7 +43,14 @@
         "dataset/vial_uncap_delivery_report.json",
         "dataset/microsuture_threading_report.json",
         "dataset/precision_assembly_report.json",
-        "dataset/tactile_pose_estimator_report.json"
+        "dataset/tactile_pose_estimator_report.json",
+        "dataset/real_world_physics_audit.json",
+        "outputs/physical_interaction_scorecard.json"
+        ,
+        "dataset/grasp_geometry_audit.json",
+        "media/grasp_geometry_panel.png",
+        "dataset/humanlike_motion_audit.json",
+        "media/humanlike_motion_panel.png"
       ]
     },
     "task_design": {
@@ -76,6 +87,9 @@
         "tactile pose estimation with exact pose hidden from controller",
         "compliant insertion with jam detection and withdraw/correct retry",
         "closed-loop slip reflex benchmark with latency and pressure-boost evidence",
+        "force-closure/friction/release-settle audit over the generated contact timeline",
+        "fingertip contact geometry audit verifies preshape aperture and multi-side object enclosure",
+        "human-like motion audit verifies that fingers do not close synchronously and that thumb/index/ring/little roles differ by task",
         "vial uncap/sample delivery after verified contact and force-margin check",
         "microsuture thread motion only after verified fingertip contact",
         "tactile detent verification before latch pull"
@@ -93,6 +107,12 @@
         "dataset/precision_assembly_trace.csv",
         "dataset/jam_recovery_report.json",
         "dataset/closed_loop_reflex_report.json",
+        "dataset/real_world_physics_audit.json",
+        "dataset/real_world_physics_trace.csv",
+        "dataset/grasp_geometry_audit.json",
+        "outputs/grasp_geometry_scorecard.json",
+        "dataset/humanlike_motion_audit.json",
+        "outputs/humanlike_motion_scorecard.json",
         "dataset/vial_uncap_delivery_trace.csv",
         "dataset/microsuture_threading_trace.csv",
         "outputs/baseline_vs_feedback.json"
@@ -108,6 +128,8 @@
         "vial stabilization while cap is twisted and removed",
         "microsuture needle guidance and thread-loop pull with tripod pinch",
         "five-fingertip tactile evidence",
+        "sphere enclosure, cube opposing-face, cylinder side-body, and tripod geometry are validated from fingertip positions",
+        "asynchronous finger contact onset, thumb opposition distinctness, role diversity, and index-only button press are validated in a dedicated motion audit",
         "active tactile exploration of unknown objects",
         "precision pinch/tripod assembly grasp with in-hand orientation correction"
       ],
@@ -119,7 +141,9 @@
         "dataset/tactile_pose_trace.csv",
         "dataset/vial_uncap_delivery_report.json",
         "dataset/microsuture_threading_report.json",
-        "dataset/precision_assembly_report.json"
+        "dataset/precision_assembly_report.json",
+        "dataset/humanlike_motion_audit.json",
+        "media/humanlike_motion_panel.png"
       ]
     },
     "engineering_quality": {
@@ -127,11 +151,15 @@
         "modular classifier, grasp library, controller, stress eval, audits",
         "separate tactile pose estimator and precision assembly controller",
         "contact-causality audit verifies no snap and contact-gated manipulation",
+        "real-world physics interaction audit verifies force-closure support, friction margin, release settling, and force-limit hygiene",
+        "grasp geometry scorecard checks that object contacts are not one-sided or claw-like",
+        "human-like motion scorecard checks asynchronous finger timing and role-specific motion rather than synchronized claw closure",
         "judge replay index maps generated video timestamps to rubric evidence",
         "closed-loop reflex trace links slip detection, pressure correction, and load hold",
         "vial uncap-delivery trace links force margin, cap removal, and sample delivery",
         "microsuture trace links contact verification, pass count, tension, and no-tear threshold",
         "residual tactile policy report links perturbation magnitude to corrected residual error",
+        "compact judge evidence mode keeps trajectory/contact logs reviewable while preserving phase transitions and tactile events",
         "reproducibility audit hashes evidence files and reports MJCF body/joint/geom/site/sensor/actuator counts",
         "JSON/CSV evidence pack",
         "validator checks core files and metrics"
@@ -146,7 +174,7 @@
     },
     "presentation": {
       "evidence": [
-        "about 85-second generated demo video inside the 1-3 minute event window",
+        "about 88.7-second 12 fps generated demo video inside the 1-3 minute event window",
         "main demo includes blind tactile probing/classification before cap rotation",
         "main demo now includes tactile combination lock and precision assembly highlights",
         "main demo includes no-crush vial uncap and sample delivery chapter",
@@ -157,8 +185,11 @@
         "dataset/judge_video_replay_index.json",
         "outputs/video_replay_scorecard.json",
         "outputs/closed_loop_reflex_scorecard.json",
+        "outputs/physical_interaction_scorecard.json",
         "outputs/vial_uncap_delivery_scorecard.json",
         "outputs/microsuture_scorecard.json",
+        "outputs/humanlike_motion_scorecard.json",
+        "media/humanlike_motion_panel.png",
         "EVIDENCE_INDEX.md",
         "media/blind_tactile_keyframes.png",
         "media/tactile_classifier_panel.png",
@@ -170,7 +201,7 @@
       "files": [
         "outputs/demo.mp4",
         "media/demo.mp4",
-        "media/keyframes.png",
+        "media/keyframes.png regenerated from the current demo video",
         "dataset/judge_video_replay_index.json",
         "outputs/final_report.txt"
       ]

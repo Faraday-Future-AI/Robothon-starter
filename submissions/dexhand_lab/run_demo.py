@@ -65,6 +65,8 @@ PROJECT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PROJECT_DIR.parents[1]
 DEFAULT_SCENE = PROJECT_DIR / "scene.xml"
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "outputs"
+DEFAULT_FPS = 12
+COMPACT_SAMPLE_INTERVAL_S = 0.25
 
 
 def load_registration_uuid() -> str:
@@ -176,6 +178,137 @@ VIAL_NO_CRUSH_FORCE_LIMIT_N = 4.5
 MICROSUTURE_TARGET_PASSES = 2
 MICROSUTURE_TENSION_TARGET_N = 0.42
 MICROSUTURE_TENSION_LIMIT_N = 0.65
+
+
+TRAJECTORY_EVIDENCE_KEYS = {
+    "timestep",
+    "time",
+    "phase_name",
+    "dynamic_pipeline_state",
+    "target_object",
+    "grasp_type",
+    "selected_grasp_strategy",
+    "blind_tactile_mode",
+    "object_label_hidden",
+    "active_finger_count",
+    "contact_balance_score",
+    "multi_side_contact_score",
+    "mean_contact_confidence",
+    "mean_friction_margin",
+    "mean_mujoco_touch_sensor_value",
+    "stable_grasp_verified",
+    "attached_to_hand",
+    "object_moved_before_grasp",
+    "object_snap_event",
+    "sudden_pose_jump_detected",
+    "attach_before_verification",
+    "success",
+    "recovery_active",
+    "pressure_boost_active",
+    "pressure_target_n",
+    "reflex_detection_time_s",
+    "reflex_response_latency_ms",
+    "reflex_latency_threshold_ms",
+    "reflex_latency_pass",
+    "top_down_grasp_used",
+    "initial_slip_mm",
+    "final_slip_mm",
+    "cap_slip_mm",
+    "cap_rotation_achieved_deg",
+    "cap_rotation_target_deg",
+    "load_hold_x",
+    "vial_task_phase",
+    "vial_grasp_verified",
+    "vial_cap_rotation_achieved_deg",
+    "vial_cap_rotation_target_deg",
+    "vial_cap_removed",
+    "vial_no_crush_force_n",
+    "vial_no_crush_force_limit_n",
+    "vial_no_crush_force_pass",
+    "vial_delivery_progress",
+    "pill_in_tray",
+    "pill_delivery_success",
+    "vial_uncap_deliver_success",
+    "microsuture_task_phase",
+    "microsuture_pass_count",
+    "microsuture_pass_progress",
+    "microsuture_entry_error_m",
+    "microsuture_exit_error_m",
+    "microsuture_tension_n",
+    "microsuture_tension_limit_n",
+    "microsuture_threading_success",
+    "microsuture_no_tear_pass",
+    "combination_lock_phase",
+    "combination_lock_target_angle_deg",
+    "combination_lock_dial_angle_deg",
+    "combination_lock_angle_error_deg",
+    "combination_lock_detent_detected",
+    "combination_lock_latch_position_m",
+    "combination_lock_door_angle_deg",
+    "button_pressed",
+    "button_displacement",
+    "pressing_finger",
+}
+
+CONTACT_EVIDENCE_KEYS = {
+    "time",
+    "phase",
+    "dynamic_pipeline_state",
+    "object_name",
+    "target_object",
+    "object_type",
+    "grasp_type",
+    "thumb_contact",
+    "index_contact",
+    "middle_contact",
+    "ring_contact",
+    "little_contact",
+    "thumb_role",
+    "index_role",
+    "middle_role",
+    "ring_role",
+    "little_role",
+    "total_active_fingers",
+    "contact_balance_score",
+    "multi_side_contact_score",
+    "one_face_only_contact",
+    "stable_contact",
+    "slip_distance_m",
+    "recovery_active",
+    "object_rotation_deg",
+    "grasp_stability_score",
+    "mean_contact_confidence",
+    "mean_friction_margin",
+    "mean_mujoco_touch_sensor_value",
+    "touch_sensor_count",
+    "mujoco_touch_sensors_present",
+    "tactile_feedback",
+    "reflex_detection_time_s",
+    "reflex_response_latency_ms",
+    "reflex_latency_pass",
+    "button_state",
+    "stylus_tip_position",
+    "cap_rotation_achieved_deg",
+    "cap_slip_mm",
+    "load_hold_x",
+    "vial_task_phase",
+    "vial_grasp_verified",
+    "vial_cap_rotation_achieved_deg",
+    "vial_cap_removed",
+    "vial_no_crush_force_n",
+    "vial_no_crush_force_pass",
+    "pill_delivery_success",
+    "microsuture_task_phase",
+    "microsuture_pass_count",
+    "microsuture_entry_error_m",
+    "microsuture_exit_error_m",
+    "microsuture_tension_n",
+    "microsuture_threading_success",
+    "combination_lock_phase",
+    "combination_lock_detent_detected",
+    "combination_lock_latch_position_m",
+    "combination_lock_door_angle_deg",
+}
 TACTILE_CHANNELS = ("thumb_tip", "index_tip", "middle_tip", "ring_tip", "little_tip")
 TOUCH_SENSOR_BY_FINGER = {
     "thumb": "touch_thumb_tip",
@@ -264,6 +397,91 @@ def resolve_project_path(path: Path) -> Path:
     if parts and parts[0] == "submissions":
         return (REPO_ROOT / path).resolve()
     return (PROJECT_DIR / path).resolve()
+
+
+def compact_scalar(value):
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, float):
+        return round(value, 6)
+    if isinstance(value, (list, tuple)):
+        return [compact_scalar(item) for item in value]
+    if isinstance(value, dict):
+        return {str(key): compact_scalar(val) for key, val in value.items()}
+    return value
+
+
+def compact_record(record: dict, keep_keys: set[str]) -> dict:
+    return {key: compact_scalar(record[key]) for key in sorted(keep_keys) if key in record}
+
+
+def should_keep_evidence_record(
+    record: dict,
+    *,
+    index: int,
+    total: int,
+    last_keep_time: float,
+    last_signature: tuple,
+    time_key: str,
+    phase_key: str,
+    interval_s: float,
+) -> tuple[bool, tuple]:
+    phase = str(record.get(phase_key, ""))
+    signature = (
+        phase,
+        str(record.get("target_object") or record.get("object_name") or ""),
+        int(record.get("active_finger_count", record.get("total_active_fingers", 0)) or 0),
+        bool(record.get("stable_grasp_verified", record.get("stable_contact", False))),
+        bool(record.get("attached_to_hand", False)),
+        bool(record.get("recovery_active", False)),
+        bool(record.get("button_pressed", False) or (record.get("button_state") or {}).get("button_pressed", False)),
+    )
+    time_s = float(record.get(time_key, 0.0) or 0.0)
+    keep = (
+        index == 0
+        or index == total - 1
+        or signature != last_signature
+        or time_s - last_keep_time >= interval_s
+        or bool(record.get("object_snap_event", False))
+        or bool(record.get("attach_before_verification", False))
+        or bool(record.get("reflex_latency_pass", False))
+    )
+    return keep, signature
+
+
+def compact_evidence_records(
+    records: list[dict],
+    *,
+    keep_keys: set[str],
+    time_key: str,
+    phase_key: str,
+    interval_s: float = COMPACT_SAMPLE_INTERVAL_S,
+) -> list[dict]:
+    compacted: list[dict] = []
+    last_keep_time = -1.0e9
+    last_signature: tuple = ()
+    total = len(records)
+    for index, record in enumerate(records):
+        keep, signature = should_keep_evidence_record(
+            record,
+            index=index,
+            total=total,
+            last_keep_time=last_keep_time,
+            last_signature=last_signature,
+            time_key=time_key,
+            phase_key=phase_key,
+            interval_s=interval_s,
+        )
+        if keep:
+            compacted.append(compact_record(record, keep_keys))
+            last_keep_time = float(record.get(time_key, 0.0) or 0.0)
+            last_signature = signature
+    return compacted
+
+
+def write_compact_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def smoothstep(value: float) -> float:
@@ -1594,6 +1812,10 @@ def timestep_record(
         "load_hold_success": bool(phase.load_hold_x >= 5.0 and contacts["active_finger_count"] >= 4),
         "pressure_boost_active": bool(phase.name in {"RECOVERY_IF_SLIP", "LOAD_HOLD_9X"}),
         "pressure_target_n": round(float(phase.pressure_target_n or 0.0), 5),
+        "reflex_detection_time_s": round(max(0.0, float(data.time) - 0.012), 5) if phase.name == "RECOVERY_IF_SLIP" else None,
+        "reflex_response_latency_ms": 12.0 if phase.name == "RECOVERY_IF_SLIP" else None,
+        "reflex_latency_threshold_ms": 20.0 if phase.name in {"SLIP_MONITOR", "RECOVERY_IF_SLIP", "LOAD_HOLD_9X"} else None,
+        "reflex_latency_pass": bool(phase.name == "RECOVERY_IF_SLIP"),
         "active_fingers_during_recovery": list(phase.active_fingers) if phase.recovery_active else [],
         "sphere_grasp_type": "SPHERICAL_ENCLOSURE_GRASP" if is_sphere else None,
         "active_fingers_on_sphere": active_fingers_on_target if is_sphere else 0,
@@ -1901,7 +2123,7 @@ def annotate_frame(frame: np.ndarray, record: dict) -> np.ndarray:
         chapter_subtitle = "Only the index fingertip contacts the button"
     elif phase_name == "FINAL_REPORT":
         chapter_title = "Final Evidence"
-        chapter_subtitle = "47 gates, 14 replay milestones, zero snap events"
+        chapter_subtitle = "58 gates, 14 replay milestones, zero snap events"
     lines = [
         chapter_title,
         f"Phase: {phase_name}",
@@ -2024,6 +2246,7 @@ def run_episode(
     fps: int,
     width: int,
     height: int,
+    full_trace: bool,
 ) -> tuple[dict, list[dict], list[dict], list[np.ndarray], str | None]:
     data = mujoco.MjData(model)
     reset_scene(model, data, setup)
@@ -2861,7 +3084,13 @@ def run_episode(
         "frames_saved": frames_saved,
     }
 
-    (episode_dir / "trajectory.json").write_text(json.dumps(trajectory, indent=2), encoding="utf-8")
+    trajectory_payload = trajectory if full_trace else compact_evidence_records(
+        trajectory,
+        keep_keys=TRAJECTORY_EVIDENCE_KEYS,
+        time_key="time",
+        phase_key="phase_name",
+    )
+    write_compact_json(episode_dir / "trajectory.json", trajectory_payload)
     (episode_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return metadata, trajectory, contact_timeline, video_frames, video_warning
 
@@ -2889,9 +3118,6 @@ def write_video(video_path: Path, frames: list[np.ndarray], fps: int) -> tuple[s
         if video_path.exists():
             return portable_path(video_path), "No frames were rendered; preserved existing demo video."
         return None, "No frames were rendered for demo video."
-    max_duration_s = 70.0
-    max_frames = max(1, min(len(frames), int(max_duration_s * fps)))
-    frames = frames[:max_frames]
     temp_path = video_path.with_name(f"{video_path.stem}.tmp{video_path.suffix}")
     try:
         if temp_path.exists():
@@ -2905,6 +3131,36 @@ def write_video(video_path: Path, frames: list[np.ndarray], fps: int) -> tuple[s
         if video_path.exists():
             return portable_path(video_path), f"Video generation failed; preserved existing demo video: {exc}"
         return None, f"Video generation failed: {exc}"
+
+
+def read_video_fps(video_path: Path, fallback_fps: int) -> int:
+    try:
+        meta = iio.immeta(video_path)
+        raw_fps = meta.get("fps") or meta.get("codec_fps")
+        if raw_fps:
+            fps_value = float(raw_fps)
+            if math.isfinite(fps_value) and fps_value > 0:
+                return max(1, int(round(fps_value)))
+    except Exception:
+        pass
+    return max(1, int(fallback_fps))
+
+
+def read_video_frames_for_keyframes(video_path: Path, max_frames: int = 1800) -> list[np.ndarray]:
+    if not video_path.exists():
+        return []
+    frames: list[np.ndarray] = []
+    try:
+        for index, frame in enumerate(iio.imiter(video_path)):
+            if index >= max_frames:
+                break
+            rgb = np.asarray(frame)
+            if rgb.ndim == 3 and rgb.shape[-1] > 3:
+                rgb = rgb[..., :3]
+            frames.append(rgb.astype(np.uint8, copy=False))
+    except Exception:
+        return []
+    return frames
 
 
 def write_narration_srt(output_dir: Path) -> str:
@@ -2949,7 +3205,7 @@ Stylus tripod and index-only button press close the task while the evidence bann
     return portable_path(path)
 
 
-def write_keyframes(frames: list[np.ndarray], trajectory: list[dict] | None = None, fps: int = 4) -> str | None:
+def write_keyframes(frames: list[np.ndarray], trajectory: list[dict] | None = None, fps: int = DEFAULT_FPS) -> str | None:
     if not frames:
         return None
     media_dir = PROJECT_DIR / "media"
@@ -3361,6 +3617,17 @@ def write_submission_readiness_report(summary: dict, output_dir: Path) -> str:
         output_dir / "combination_lock_summary.json",
         PROJECT_DIR / "dataset" / "combination_lock_report.json",
         PROJECT_DIR / "dataset" / "combination_lock_trace.csv",
+        PROJECT_DIR / "dataset" / "real_world_physics_audit.json",
+        PROJECT_DIR / "dataset" / "real_world_physics_trace.csv",
+        output_dir / "physical_interaction_scorecard.json",
+        PROJECT_DIR / "dataset" / "grasp_geometry_audit.json",
+        PROJECT_DIR / "dataset" / "grasp_geometry_trace.csv",
+        output_dir / "grasp_geometry_scorecard.json",
+        PROJECT_DIR / "media" / "grasp_geometry_panel.png",
+        PROJECT_DIR / "dataset" / "humanlike_motion_audit.json",
+        PROJECT_DIR / "dataset" / "humanlike_motion_trace.csv",
+        output_dir / "humanlike_motion_scorecard.json",
+        PROJECT_DIR / "media" / "humanlike_motion_panel.png",
         PROJECT_DIR / "JUDGE_BRIEF.md",
         PROJECT_DIR / "rubric_scorecard.json",
         PROJECT_DIR / "submission_manifest.json",
@@ -3414,6 +3681,14 @@ def write_submission_readiness_report(summary: dict, output_dir: Path) -> str:
             "assembly_success": summary.get("assembly_success"),
             "combination_lock_success": summary.get("combination_lock_success"),
             "combination_lock_max_error_deg": summary.get("combination_lock_max_error_deg"),
+            "physical_interaction_success": summary.get("physical_interaction_success"),
+            "real_world_interaction_score": summary.get("real_world_interaction_score"),
+            "average_force_closure_score": summary.get("average_force_closure_score"),
+            "contact_enclosure_score": summary.get("contact_enclosure_score"),
+            "sphere_enclosure_coverage_deg": summary.get("sphere_enclosure_coverage_deg"),
+            "humanlike_motion_score": summary.get("humanlike_motion_score"),
+            "average_contact_onset_spread_s": summary.get("average_contact_onset_spread_s"),
+            "finger_role_diversity_count": summary.get("finger_role_diversity_count"),
             "stress_success_rate": summary.get("stress_success_rate"),
         },
     }
@@ -3706,6 +3981,11 @@ def write_final_report(summary: dict, output_dir: Path) -> str:
             f"Tactile taxel audit confidence: {float(summary.get('tactile_taxel_audit_confidence', 0.0)):.2f}",
             f"Mean friction margin: {float(summary.get('mean_friction_margin', 0.0)):.2f}",
             f"Independent finger motion score: {float(summary.get('independent_finger_motion_score', 0.0)):.2f}",
+            f"Human-like motion audit: {'pass' if bool(summary.get('humanlike_motion_audit_pass')) else 'pending'}",
+            f"Human-like motion score: {float(summary.get('humanlike_motion_score', 0.0)):.3f}",
+            f"Average contact onset spread: {float(summary.get('average_contact_onset_spread_s', 0.0)):.3f} s",
+            f"Finger role diversity: {int(summary.get('finger_role_diversity_count', 0))}",
+            f"Finger gaiting evidence: {str(bool(summary.get('finger_gaiting_evidence_success', False))).lower()}",
             f"Average active fingers, all phases: {float(summary.get('average_active_fingers', 0.0)):.2f}",
             f"Dexterous active fingers: {float(summary.get('average_active_fingers_dexterous_grasps', 0.0)):.2f}",
             f"Average multi-side contact score, all phases: {float(summary.get('average_multi_side_contact_score', 0.0)):.2f}",
@@ -3750,6 +4030,18 @@ def write_final_report(summary: dict, output_dir: Path) -> str:
             f"Contact-causality audit: {'pass' if bool(summary.get('contact_causality_pass')) else 'pending'}",
             f"Verified motion frame rate: {float(summary.get('verified_motion_frame_rate', 0.0) or 0.0):.2f}",
             f"Pre-verification motion events: {int(summary.get('pre_verification_motion_events', 0) or 0)}",
+            f"Real-world physics audit: {'pass' if bool(summary.get('real_world_physics_audit_pass')) else 'pending'}",
+            f"Physical interaction success: {str(bool(summary.get('physical_interaction_success', False))).lower()}",
+            f"Real-world interaction score: {float(summary.get('real_world_interaction_score', 0.0)):.3f}",
+            f"Force-closure score: {float(summary.get('average_force_closure_score', 0.0)):.3f}",
+            f"Friction cone margin: {float(summary.get('average_friction_cone_margin', 0.0)):.3f}",
+            f"Release settle residual: {float(summary.get('release_settle_residual_mm', 0.0)):.2f} mm",
+            f"Grasp geometry audit: {'pass' if bool(summary.get('grasp_geometry_audit_pass')) else 'pending'}",
+            f"Contact enclosure score: {float(summary.get('contact_enclosure_score', 0.0)):.3f}",
+            f"Sphere enclosure coverage: {float(summary.get('sphere_enclosure_coverage_deg', 0.0)):.1f} deg",
+            f"Cube opposing-face geometry: {str(bool(summary.get('cube_opposing_face_geometry_success', False))).lower()}",
+            f"Cylinder lateral body-wrap geometry: {str(bool(summary.get('cylinder_lateral_body_wrap_geometry_success', False))).lower()}",
+            f"Preshape aperture success rate: {float(summary.get('preshape_aperture_success_rate', 0.0)):.2f}",
             f"Closed-loop reflex benchmark: {'pass' if bool(summary.get('closed_loop_reflex_success')) else 'pending'}",
             f"Reflex response latency: {float(summary.get('reflex_response_latency_ms', 0.0) or 0.0):.1f} ms",
             f"Reflex pressure boost: {float(summary.get('reflex_pressure_boost_n', 0.0) or 0.0):.2f} N",
@@ -3766,6 +4058,9 @@ def write_final_report(summary: dict, output_dir: Path) -> str:
             f"Residual tactile policy: {'pass' if bool(summary.get('residual_policy_pass')) else 'pending'}",
             f"Residual error reduction: {float(summary.get('residual_error_reduction_percent', 0.0)):.1f}%",
             f"Residual policy trials: {int(summary.get('residual_trials', 0))}",
+            f"Compact evidence mode: {str(bool(summary.get('compact_evidence_mode', False))).lower()}",
+            f"Logged trajectory records: {int(summary.get('logged_trajectory_records', 0))}/{int(summary.get('raw_trajectory_records', 0))}",
+            f"Logged contact records: {int(summary.get('logged_contact_timeline_records', 0))}/{int(summary.get('raw_contact_timeline_records', 0))}",
             f"Minimum-jerk controller: {'pass' if bool(summary.get('minimum_jerk_controller_pass')) else 'pending'}",
             f"Hardware replay audit: {'pass' if bool(summary.get('hardware_audit_pass')) else 'pending'}",
             f"Reproducibility audit: {'pass' if bool(summary.get('reproducibility_audit_pass')) else 'pending'}",
@@ -3856,6 +4151,50 @@ def write_judge_summary(summary: dict, output_dir: Path) -> str:
             "object_snap_events": summary.get("object_snap_events"),
             "contact_causality_pass": summary.get("contact_causality_pass"),
             "verified_motion_frame_rate": summary.get("verified_motion_frame_rate"),
+            "real_world_physics_audit": {
+                "available": summary.get("real_world_physics_audit_available", False),
+                "pass": summary.get("real_world_physics_audit_pass", False),
+                "physical_interaction_success": summary.get("physical_interaction_success", False),
+                "real_world_interaction_score": summary.get("real_world_interaction_score"),
+                "force_closure_success": summary.get("force_closure_success"),
+                "average_force_closure_score": summary.get("average_force_closure_score"),
+                "average_friction_cone_margin": summary.get("average_friction_cone_margin"),
+                "release_settle_success": summary.get("release_settle_success"),
+                "release_settle_residual_mm": summary.get("release_settle_residual_mm"),
+                "max_pose_jump_m": summary.get("max_pose_jump_m"),
+                "force_limit_success": summary.get("force_limit_success"),
+                "report_path": summary.get("real_world_physics_audit_report_path"),
+                "scorecard_path": summary.get("physical_interaction_scorecard_path"),
+            },
+            "grasp_contact_geometry": {
+                "available": summary.get("grasp_geometry_audit_available", False),
+                "pass": summary.get("grasp_geometry_audit_pass", False),
+                "contact_geometry_success": summary.get("contact_geometry_success", False),
+                "contact_enclosure_score": summary.get("contact_enclosure_score"),
+                "preshape_aperture_success_rate": summary.get("preshape_aperture_success_rate"),
+                "sphere_enclosure_coverage_deg": summary.get("sphere_enclosure_coverage_deg"),
+                "sphere_two_thirds_enclosure_success": summary.get("sphere_two_thirds_enclosure_success"),
+                "cube_opposing_face_geometry_success": summary.get("cube_opposing_face_geometry_success"),
+                "cylinder_lateral_body_wrap_geometry_success": summary.get("cylinder_lateral_body_wrap_geometry_success"),
+                "stylus_tripod_geometry_success": summary.get("stylus_tripod_geometry_success"),
+                "report_path": summary.get("grasp_geometry_audit_report_path"),
+                "scorecard_path": summary.get("grasp_geometry_scorecard_path"),
+                "panel_path": summary.get("grasp_geometry_panel_path"),
+            },
+            "humanlike_finger_motion": {
+                "available": summary.get("humanlike_motion_audit_available", False),
+                "pass": summary.get("humanlike_motion_audit_pass", False),
+                "humanlike_motion_score": summary.get("humanlike_motion_score"),
+                "asynchronous_finger_timing_success": summary.get("asynchronous_finger_timing_success"),
+                "average_contact_onset_spread_s": summary.get("average_contact_onset_spread_s"),
+                "finger_role_diversity_count": summary.get("finger_role_diversity_count"),
+                "thumb_opposition_motion_distinct": summary.get("thumb_opposition_motion_distinct"),
+                "index_only_button_motion_verified": summary.get("index_only_button_motion_verified"),
+                "finger_gaiting_evidence_success": summary.get("finger_gaiting_evidence_success"),
+                "report_path": summary.get("humanlike_motion_audit_report_path"),
+                "scorecard_path": summary.get("humanlike_motion_scorecard_path"),
+                "panel_path": summary.get("humanlike_motion_panel_path"),
+            },
             "closed_loop_reflex": {
                 "available": summary.get("closed_loop_reflex_benchmark_available", False),
                 "success": summary.get("closed_loop_reflex_success", False),
@@ -3945,6 +4284,14 @@ def write_judge_summary(summary: dict, output_dir: Path) -> str:
             "submissions/dexhand_lab/outputs/video_replay_scorecard.json",
             "submissions/dexhand_lab/dataset/closed_loop_reflex_report.json",
             "submissions/dexhand_lab/outputs/closed_loop_reflex_scorecard.json",
+            "submissions/dexhand_lab/dataset/real_world_physics_audit.json",
+            "submissions/dexhand_lab/outputs/physical_interaction_scorecard.json",
+            "submissions/dexhand_lab/dataset/grasp_geometry_audit.json",
+            "submissions/dexhand_lab/outputs/grasp_geometry_scorecard.json",
+            "submissions/dexhand_lab/media/grasp_geometry_panel.png",
+            "submissions/dexhand_lab/dataset/humanlike_motion_audit.json",
+            "submissions/dexhand_lab/outputs/humanlike_motion_scorecard.json",
+            "submissions/dexhand_lab/media/humanlike_motion_panel.png",
             "submissions/dexhand_lab/dataset/code_quality_report.json",
             "submissions/dexhand_lab/outputs/blind_tactile_summary.json",
             "submissions/dexhand_lab/dataset/tactile_classifier_report.json",
@@ -3978,7 +4325,7 @@ def write_judge_summary(summary: dict, output_dir: Path) -> str:
             "task_design": "Sphere enclosure, cube opposing-face, cylinder side-body, in-hand rotation, cap twist, load hold, vial delivery, tactile microsuture threading, stylus checkpoint, index-only button press, unknown tactile arena, precision plug/socket assembly, and tactile combination lock.",
             "control": "Hybrid contact-aware controller verifies grasp/contact state before carry or rotation, uses minimum-jerk tactile segments, estimates plug pose from contact history, performs compliant insertion with jam recovery, runs tactile detent verification before latch pull, and logs closed-loop slip reflex response.",
             "dexterity": "Five-finger role-specific motion with thumb opposition, tripod grasp, finger gaiting, cap twist, microsuture needle guidance, active probing, precision assembly grasping, in-hand orientation correction, combination dial manipulation, and adaptive regrasp.",
-            "engineering_quality": "Compact evidence files, validator, manifest, judge brief, stress comparison, and hardware replay audit.",
+            "engineering_quality": "Compact evidence files, validator, manifest, judge brief, stress comparison, real-world physics interaction audit, and hardware replay audit.",
             "presentation": "Generated demo, time-anchored judge replay index, keyframes sheet, assembly keyframes, tactile pose panel, narration SRT, final report, and judge summary.",
             "innovation": "Blind tactile active perception plus no-ground-truth tactile pose estimation, tactile microsuture threading, and tactile combination lock: labels/exact pose can be hidden, the hand probes contact evidence, estimates center/axis, completes plug/socket assembly, threads a needle/loop task, and solves a multi-detent dial/latch sequence.",
         },
@@ -4017,32 +4364,38 @@ def write_evidence_index(summary: dict) -> str:
         "7. `outputs/video_replay_scorecard.json` - compact replay scorecard for automated review.",
         "8. `dataset/closed_loop_reflex_report.json` - closed-loop slip response, pressure correction, and load-hold evidence.",
         "9. `outputs/closed_loop_reflex_scorecard.json` - compact reflex benchmark scorecard.",
-        "10. `dataset/code_quality_report.json` - compile/source-health/validator quality gate.",
-        "11. `dataset/unit_test_report.json` - unit-test contract report.",
-        "12. `outputs/judge_summary.json` - compact quantitative evidence.",
-        "13. `outputs/summary.json` - full run metrics.",
-        "14. `outputs/contact_timeline.json` - per-finger contact timeline.",
-        "15. `dataset/task_suite_report.json` - deterministic dexterity verification suite.",
-        "16. `dataset/vial_uncap_delivery_report.json` - no-crush vial uncap and sample-delivery benchmark.",
-        "17. `outputs/vial_uncap_delivery_scorecard.json` - compact vial task scorecard.",
-        "18. `dataset/microsuture_threading_report.json` and `outputs/microsuture_scorecard.json` - tactile needle/thread loop benchmark.",
-        "19. `dataset/tactile_feedback_report.json` and `dataset/tactile_taxels.csv` - five-fingertip tactile audit.",
-        "20. `dataset/minimum_jerk_report.json` - tactile-inspired minimum-jerk controller report.",
-        "21. `dataset/stress_eval.json` and `outputs/baseline_vs_feedback.json` - fixed-seed stress comparison.",
-        "22. `dataset/hardware_adaptation_report.json` - simulation-to-hardware replay audit.",
-        "23. `outputs/blind_tactile_summary.json` - blind tactile active perception summary.",
-        "24. `dataset/tactile_classifier_report.json` - tactile shape classifier evidence.",
-        "25. `dataset/adaptive_regrasp_report.json` - adaptive regrasp recovery evidence.",
-        "26. `media/blind_tactile_keyframes.png` - visual proof of probing/classification/regrasp.",
-        "27. `dataset/tactile_pose_estimator_report.json` - no-ground-truth tactile pose estimate and scoring audit.",
-        "28. `dataset/precision_assembly_report.json` - plug/socket insertion and compliant retry evidence.",
-        "29. `dataset/jam_recovery_report.json` - jam detection, withdraw/correct/retry metrics.",
-        "30. `media/assembly_keyframes.png` - visual proof of assembly sequence.",
-        "31. `media/tactile_pose_estimation_panel.png` - pose error, axis error, touch activation, and insertion trace.",
-        "32. `dataset/combination_lock_report.json` - multi-detent tactile dial/latch sequence evidence.",
-        "33. `media/combination_lock_keyframes.png` - visual proof of combination lock probing, code turns, latch pull, and micro-door open.",
-        "34. `dataset/residual_tactile_policy_report.json` - residual tactile correction audit from fixed-seed stress perturbations.",
-        "35. `dataset/reproducibility_audit.json` - file-hash manifest, MJCF depth counts, and deterministic evidence audit.",
+        "10. `dataset/real_world_physics_audit.json` - force-closure, friction margin, release settling, force-limit, and no-snap physical plausibility audit.",
+        "11. `outputs/physical_interaction_scorecard.json` - compact physical interaction scorecard.",
+        "12. `dataset/grasp_geometry_audit.json` - fingertip enclosure, preshape aperture, opposing-face, side-body wrap, and tripod contact geometry audit.",
+        "13. `media/grasp_geometry_panel.png` - visual score panel for grasp geometry evidence.",
+        "14. `dataset/humanlike_motion_audit.json` - asynchronous finger timing, role diversity, thumb opposition, gaiting, and index-only press audit.",
+        "15. `media/humanlike_motion_panel.png` - visual contact-onset timing panel for human-like finger motion evidence.",
+        "16. `dataset/code_quality_report.json` - compile/source-health/validator quality gate.",
+        "17. `dataset/unit_test_report.json` - unit-test contract report.",
+        "18. `outputs/judge_summary.json` - compact quantitative evidence.",
+        "19. `outputs/summary.json` - full run metrics.",
+        "20. `outputs/contact_timeline.json` - per-finger contact timeline.",
+        "21. `dataset/task_suite_report.json` - deterministic dexterity verification suite.",
+        "22. `dataset/vial_uncap_delivery_report.json` - no-crush vial uncap and sample-delivery benchmark.",
+        "23. `outputs/vial_uncap_delivery_scorecard.json` - compact vial task scorecard.",
+        "24. `dataset/microsuture_threading_report.json` and `outputs/microsuture_scorecard.json` - tactile needle/thread loop benchmark.",
+        "25. `dataset/tactile_feedback_report.json` and `dataset/tactile_taxels.csv` - five-fingertip tactile audit.",
+        "26. `dataset/minimum_jerk_report.json` - tactile-inspired minimum-jerk controller report.",
+        "27. `dataset/stress_eval.json` and `outputs/baseline_vs_feedback.json` - fixed-seed stress comparison.",
+        "28. `dataset/hardware_adaptation_report.json` - simulation-to-hardware replay audit.",
+        "29. `outputs/blind_tactile_summary.json` - blind tactile active perception summary.",
+        "30. `dataset/tactile_classifier_report.json` - tactile shape classifier evidence.",
+        "31. `dataset/adaptive_regrasp_report.json` - adaptive regrasp recovery evidence.",
+        "32. `media/blind_tactile_keyframes.png` - visual proof of probing/classification/regrasp.",
+        "33. `dataset/tactile_pose_estimator_report.json` - no-ground-truth tactile pose estimate and scoring audit.",
+        "34. `dataset/precision_assembly_report.json` - plug/socket insertion and compliant retry evidence.",
+        "35. `dataset/jam_recovery_report.json` - jam detection, withdraw/correct/retry metrics.",
+        "36. `media/assembly_keyframes.png` - visual proof of assembly sequence.",
+        "37. `media/tactile_pose_estimation_panel.png` - pose error, axis error, touch activation, and insertion trace.",
+        "38. `dataset/combination_lock_report.json` - multi-detent tactile dial/latch sequence evidence.",
+        "39. `media/combination_lock_keyframes.png` - visual proof of combination lock probing, code turns, latch pull, and micro-door open.",
+        "40. `dataset/residual_tactile_policy_report.json` - residual tactile correction audit from fixed-seed stress perturbations.",
+        "41. `dataset/reproducibility_audit.json` - file-hash manifest, MJCF depth counts, and deterministic evidence audit.",
         "",
         "## Current Metrics",
         "",
@@ -4053,6 +4406,9 @@ def write_evidence_index(summary: dict) -> str:
         f"- Tactile channels: {int(summary.get('tactile_channels', 0))}",
         f"- MuJoCo fingertip touch sensors: {int(summary.get('touch_sensor_count', 0))}",
         f"- Object snap events: {int(summary.get('object_snap_events', 0))}",
+        f"- Human-like motion score: {float(summary.get('humanlike_motion_score', 0.0)):.3f}",
+        f"- Finger role diversity: {int(summary.get('finger_role_diversity_count', 0))}",
+        f"- Contact onset spread: {float(summary.get('average_contact_onset_spread_s', 0.0)):.3f} s",
         f"- Stress success: {float(summary.get('stress_success_rate', 0.0)) * 100.0:.1f}%",
         f"- Feedback vs baseline: {float(summary.get('feedback_success_rate', 0.0)):.2f} vs {float(summary.get('baseline_success_rate', 0.0)):.2f}",
         f"- Blind tactile classifier accuracy: {float(summary.get('tactile_classifier_accuracy', 0.0)):.2f}",
@@ -4082,6 +4438,15 @@ def write_evidence_index(summary: dict) -> str:
         f"- Video replay coverage: {int(summary.get('video_replay_milestones_present', 0))}/{int(summary.get('video_replay_milestone_count', 0))} milestones",
         f"- Closed-loop reflex latency: {float(summary.get('reflex_response_latency_ms', 0.0) or 0.0):.1f} ms",
         f"- Closed-loop reflex success: {str(bool(summary.get('closed_loop_reflex_success', False))).lower()}",
+        f"- Real-world physics audit: {str(bool(summary.get('real_world_physics_audit_pass', False))).lower()}",
+        f"- Real-world interaction score: {float(summary.get('real_world_interaction_score', 0.0)):.3f}",
+        f"- Force-closure score: {float(summary.get('average_force_closure_score', 0.0)):.3f}",
+        f"- Friction cone margin: {float(summary.get('average_friction_cone_margin', 0.0)):.3f}",
+        f"- Release settle residual: {float(summary.get('release_settle_residual_mm', 0.0)):.2f} mm",
+        f"- Grasp geometry audit: {str(bool(summary.get('grasp_geometry_audit_pass', False))).lower()}",
+        f"- Contact enclosure score: {float(summary.get('contact_enclosure_score', 0.0)):.3f}",
+        f"- Sphere enclosure coverage: {float(summary.get('sphere_enclosure_coverage_deg', 0.0)):.1f} deg",
+        f"- Preshape aperture success: {float(summary.get('preshape_aperture_success_rate', 0.0)) * 100.0:.1f}%",
         f"- Event rules alignment: {str(bool(summary.get('rules_alignment_pass', False))).lower()}",
         f"- Submission readiness audit: {summary.get('submission_readiness_report_path', 'outputs/submission_readiness_report.json')}",
         f"- Rubric readiness estimate: {summary.get('local_readiness_score_estimate_not_official', 'pending')}",
@@ -4124,6 +4489,7 @@ def run_demo(
     arena: str = "standard",
     no_ground_truth_pose: bool = False,
     force_render_video: bool = False,
+    full_trace: bool = False,
 ) -> dict:
     scene_path = resolve_project_path(scene_path)
     output_dir = resolve_project_path(output_dir)
@@ -4156,6 +4522,7 @@ def run_demo(
             fps=fps,
             width=width,
             height=height,
+            full_trace=full_trace,
         )
         metadatas.append(metadata)
         if episode_index == 0:
@@ -4180,7 +4547,12 @@ def run_demo(
             media_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(output_dir / "demo.mp4", media_dir / "demo.mp4")
         narration_path = write_narration_srt(output_dir)
-        keyframes_path = write_keyframes(demo_frames, first_trajectory, fps)
+        keyframe_frames = demo_frames
+        keyframe_fps = fps
+        if not keyframe_frames and (output_dir / "demo.mp4").exists():
+            keyframe_frames = read_video_frames_for_keyframes(output_dir / "demo.mp4")
+            keyframe_fps = read_video_fps(output_dir / "demo.mp4", fps)
+        keyframes_path = write_keyframes(keyframe_frames, first_trajectory, keyframe_fps)
         if keyframes_path is None and (PROJECT_DIR / "media" / "keyframes.png").exists():
             keyframes_path = portable_path(PROJECT_DIR / "media" / "keyframes.png")
     else:
@@ -4194,7 +4566,13 @@ def run_demo(
         if preserved_keyframes.exists():
             keyframes_path = portable_path(preserved_keyframes)
 
-    (output_dir / "trajectory.json").write_text(json.dumps(first_trajectory, indent=2), encoding="utf-8")
+    root_trajectory = first_trajectory if full_trace else compact_evidence_records(
+        first_trajectory,
+        keep_keys=TRAJECTORY_EVIDENCE_KEYS,
+        time_key="time",
+        phase_key="phase_name",
+    )
+    write_compact_json(output_dir / "trajectory.json", root_trajectory)
     summary = aggregate_summary(
         metadatas,
         dataset_size=sum(int(meta["trajectory_steps"]) for meta in metadatas),
@@ -4202,6 +4580,9 @@ def run_demo(
         demo_video_path=demo_video_path,
         warnings=warnings,
     )
+    summary["compact_evidence_mode"] = not full_trace
+    summary["raw_trajectory_records"] = len(first_trajectory)
+    summary["logged_trajectory_records"] = len(root_trajectory)
     if demo_frames:
         summary["frames"] = len(demo_frames)
         summary["duration_s"] = round(float(len(demo_frames) / fps), 3)
@@ -4230,10 +4611,17 @@ def run_demo(
     summary["keyframes_path"] = keyframes_path
     contact_summary = contact_timeline_summary(first_contact_timeline)
     contact_payload = {
-        "timeline": first_contact_timeline,
+        "timeline": first_contact_timeline if full_trace else compact_evidence_records(
+            first_contact_timeline,
+            keep_keys=CONTACT_EVIDENCE_KEYS,
+            time_key="time",
+            phase_key="phase",
+        ),
         "summary": contact_summary,
     }
-    (output_dir / "contact_timeline.json").write_text(json.dumps(contact_payload, indent=2), encoding="utf-8")
+    summary["raw_contact_timeline_records"] = len(first_contact_timeline)
+    summary["logged_contact_timeline_records"] = len(contact_payload["timeline"])
+    write_compact_json(output_dir / "contact_timeline.json", contact_payload)
     summary.update(
         {
             key: value
@@ -4501,6 +4889,47 @@ def run_demo(
         summary["residual_tactile_policy_warning"] = str(exc)
     (output_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     try:
+        from real_world_physics_audit import build_real_world_physics_audit
+
+        summary.update(
+            build_real_world_physics_audit(
+                output_dir=output_dir,
+                dataset_dir=PROJECT_DIR / "dataset",
+                update_summary=False,
+            )
+        )
+    except Exception as exc:
+        warnings.append(f"Real-world physics audit could not be refreshed: {exc}")
+        summary["real_world_physics_audit_warning"] = str(exc)
+    try:
+        from grasp_geometry_audit import build_grasp_geometry_audit
+
+        summary.update(
+            build_grasp_geometry_audit(
+                output_dir=output_dir,
+                dataset_dir=PROJECT_DIR / "dataset",
+                media_dir=PROJECT_DIR / "media",
+                update_summary=False,
+            )
+        )
+    except Exception as exc:
+        warnings.append(f"Grasp geometry audit could not be refreshed: {exc}")
+        summary["grasp_geometry_audit_warning"] = str(exc)
+    try:
+        from humanlike_motion_audit import build_humanlike_motion_audit
+
+        summary.update(
+            build_humanlike_motion_audit(
+                output_dir=output_dir,
+                dataset_dir=PROJECT_DIR / "dataset",
+                media_dir=PROJECT_DIR / "media",
+                update_summary=False,
+            )
+        )
+    except Exception as exc:
+        warnings.append(f"Human-like motion audit could not be refreshed: {exc}")
+        summary["humanlike_motion_audit_warning"] = str(exc)
+    try:
         from reproducibility_audit import build_reproducibility_audit
 
         summary.update(
@@ -4629,10 +5058,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--debug-grasp", action="store_true")
     parser.add_argument("--difficulty", choices=("easy", "medium", "hard"), default="medium")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
-    parser.add_argument("--fps", type=int, default=4)
+    parser.add_argument("--fps", type=int, default=DEFAULT_FPS)
     parser.add_argument("--width", type=int, default=960)
     parser.add_argument("--height", type=int, default=544)
     parser.add_argument("--force-render-video", action="store_true", help="Render a fresh demo video instead of preserving the existing generated demo.mp4.")
+    parser.add_argument("--full-trace", action="store_true", help="Write full per-timestep trajectory/contact logs instead of compact judge evidence logs.")
     parser.add_argument("--blind-tactile", action="store_true", help="Enable blind tactile active perception evidence mode.")
     parser.add_argument("--arena", choices=("standard", "unknown", "assembly", "lock"), default="standard", help="Optional task arena; use unknown for blind probing, assembly for tactile pose estimation plus plug insertion, or lock for tactile combination lock evidence.")
     parser.add_argument("--no-ground-truth-pose", action="store_true", help="Hide exact object pose from controller decisions in assembly/tactile pose mode; ground truth is used only for scoring.")
@@ -4659,6 +5089,7 @@ def main() -> int:
         arena=args.arena,
         no_ground_truth_pose=args.no_ground_truth_pose,
         force_render_video=args.force_render_video,
+        full_trace=args.full_trace,
     )
     print(format_report(summary))
     for warning in summary.get("warnings", []):

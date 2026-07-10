@@ -1,4 +1,9 @@
 outputs/
+!submissions/dexhand_lab/outputs/
+submissions/dexhand_lab/outputs/*
+!submissions/dexhand_lab/outputs/physical_interaction_scorecard.json
+!submissions/dexhand_lab/outputs/grasp_geometry_scorecard.json
+!submissions/dexhand_lab/outputs/humanlike_motion_scorecard.json
 __pycache__/
 *.pyc
 .DS_Store

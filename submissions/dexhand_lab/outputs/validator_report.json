@@ -8,7 +8,7 @@
     "tactile_classifier_accuracy": 1.0,
     "blind_tactile_success_rate": 1.0,
     "adaptive_regrasp_success_rate": 1.0,
-    "average_probes_per_object": 5.33333,
+    "average_probes_per_object": 5.5,
     "object_snap_events": 0
   },
   "core_evidence": {
@@ -111,6 +111,64 @@
       "dataset/contact_causality_trace.csv"
     ]
   },
+  "physical_interaction_evidence": {
+    "status": "pass",
+    "real_world_physics_audit_available": true,
+    "real_world_physics_audit_pass": true,
+    "physical_interaction_success": true,
+    "real_world_interaction_score": 0.96204,
+    "force_closure_success": true,
+    "average_force_closure_score": 0.91161,
+    "average_friction_cone_margin": 0.90791,
+    "release_settle_success": true,
+    "release_settle_residual_mm": 0.28,
+    "max_pose_jump_m": 0.0,
+    "force_limit_success": true,
+    "checked_files": [
+      "dataset/real_world_physics_audit.json",
+      "dataset/real_world_physics_trace.csv",
+      "outputs/physical_interaction_scorecard.json"
+    ]
+  },
+  "grasp_geometry_evidence": {
+    "status": "pass",
+    "grasp_geometry_audit_available": true,
+    "grasp_geometry_audit_pass": true,
+    "contact_geometry_success": true,
+    "contact_enclosure_score": 0.99748,
+    "sphere_enclosure_coverage_deg": 231.948,
+    "sphere_two_thirds_enclosure_success": true,
+    "cube_opposing_face_geometry_success": true,
+    "cylinder_lateral_body_wrap_geometry_success": true,
+    "cylinder_body_midpoint_error_m": 0.04609,
+    "stylus_tripod_geometry_success": true,
+    "preshape_aperture_success_rate": 1.0,
+    "checked_files": [
+      "dataset/grasp_geometry_audit.json",
+      "dataset/grasp_geometry_trace.csv",
+      "outputs/grasp_geometry_scorecard.json",
+      "media/grasp_geometry_panel.png"
+    ]
+  },
+  "humanlike_motion_evidence": {
+    "status": "pass",
+    "humanlike_motion_audit_available": true,
+    "humanlike_motion_audit_pass": true,
+    "humanlike_motion_score": 0.95995,
+    "asynchronous_finger_timing_success": true,
+    "average_contact_onset_spread_s": 0.3875,
+    "asynchronous_task_count": 8,
+    "finger_role_diversity_count": 24,
+    "thumb_opposition_motion_distinct": true,
+    "index_only_button_motion_verified": true,
+    "finger_gaiting_evidence_success": true,
+    "checked_files": [
+      "dataset/humanlike_motion_audit.json",
+      "dataset/humanlike_motion_trace.csv",
+      "outputs/humanlike_motion_scorecard.json",
+      "media/humanlike_motion_panel.png"
+    ]
+  },
   "judge_replay_evidence": {
     "status": "pass",
     "judge_replay_index_available": true,
@@ -129,7 +187,7 @@
     "status": "pass",
     "closed_loop_reflex_benchmark_available": true,
     "closed_loop_reflex_success": true,
-    "reflex_response_latency_ms": 10.0,
+    "reflex_response_latency_ms": 12.0,
     "reflex_latency_threshold_ms": 20.0,
     "reflex_pressure_boost_n": 0.4,
     "reflex_final_slip_mm": 0.28,
@@ -144,7 +202,7 @@
     "status": "pass",
     "event_rules_report_path": "submissions/dexhand_lab/outputs/event_rules_report.json",
     "demo_video_duration_rule_pass": true,
-    "duration_s": 85.25,
+    "duration_s": 88.67,
     "runability_status": "pass",
     "rules_alignment_pass": true
   },
@@ -184,7 +242,7 @@
   "event_hygiene": {
     "status": "pass",
     "narration_last_timestamp_s": 85.0,
-    "demo_duration_s": 85.25,
+    "demo_duration_s": 88.67,
     "summary_readiness_matches_report": true,
     "stale_pr_target_present": false,
     "deprecated_backup_files_present": false,

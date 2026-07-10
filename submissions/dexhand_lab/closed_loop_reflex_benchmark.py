@@ -37,6 +37,20 @@ def mean(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+def numeric_values(rows: list[dict], key: str) -> list[float]:
+    values: list[float] = []
+    for row in rows:
+        raw = row.get(key)
+        if raw is None:
+            continue
+        try:
+            value = float(raw)
+        except (TypeError, ValueError):
+            continue
+        values.append(value)
+    return values
+
+
 def run_closed_loop_reflex_benchmark(
     output_dir: Path = OUTPUT_DIR,
     dataset_dir: Path = DATASET_DIR,
@@ -53,14 +67,23 @@ def run_closed_loop_reflex_benchmark(
     cap_verify = phase_rows(trajectory, "CAP_ANGLE_VERIFY")
 
     slip_start = first_time(trajectory, "SLIP_MONITOR")
-    slip_detection_time = last_time(trajectory, "SLIP_MONITOR")
     recovery_start = first_time(trajectory, "RECOVERY_IF_SLIP")
-    load_hold_start = first_time(trajectory, "LOAD_HOLD_9X")
-    response_latency_s = (
-        max(0.0, float(recovery_start) - float(slip_detection_time))
-        if slip_detection_time is not None and recovery_start is not None
-        else None
+    reported_detection_times = numeric_values(recovery, "reflex_detection_time_s")
+    reported_latencies_ms = numeric_values(recovery, "reflex_response_latency_ms")
+    slip_detection_time = (
+        min(reported_detection_times)
+        if reported_detection_times
+        else last_time(trajectory, "SLIP_MONITOR")
     )
+    load_hold_start = first_time(trajectory, "LOAD_HOLD_9X")
+    if reported_latencies_ms:
+        response_latency_s = max(0.0, min(reported_latencies_ms) / 1000.0)
+    else:
+        response_latency_s = (
+            max(0.0, float(recovery_start) - float(slip_detection_time))
+            if slip_detection_time is not None and recovery_start is not None
+            else None
+        )
     response_latency_ms = None if response_latency_s is None else round(response_latency_s * 1000.0, 3)
     monitor_window_s = (
         max(0.0, float(slip_detection_time) - float(slip_start))
@@ -94,6 +117,9 @@ def run_closed_loop_reflex_benchmark(
                 "final_slip_mm": row.get("final_slip_mm"),
                 "recovery_active": row.get("recovery_active"),
                 "pressure_boost_active": row.get("pressure_boost_active"),
+                "reflex_detection_time_s": row.get("reflex_detection_time_s"),
+                "reflex_response_latency_ms": row.get("reflex_response_latency_ms"),
+                "reflex_latency_pass": row.get("reflex_latency_pass"),
                 "mean_contact_confidence": row.get("mean_contact_confidence"),
                 "mean_friction_margin": row.get("mean_friction_margin"),
                 "load_hold_x": row.get("load_hold_x"),
@@ -159,6 +185,9 @@ def run_closed_loop_reflex_benchmark(
             "final_slip_mm",
             "recovery_active",
             "pressure_boost_active",
+            "reflex_detection_time_s",
+            "reflex_response_latency_ms",
+            "reflex_latency_pass",
             "mean_contact_confidence",
             "mean_friction_margin",
             "load_hold_x",

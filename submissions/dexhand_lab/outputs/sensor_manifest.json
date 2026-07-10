@@ -140,7 +140,11 @@
     "rubric_replay_category_count",
     "reflex_response_latency_ms",
     "reflex_pressure_boost_n",
-    "closed_loop_reflex_success"
+    "closed_loop_reflex_success",
+    "normal_force_proxy",
+    "shear_slip_proxy",
+    "friction_margin",
+    "contact_confidence"
   ],
   "not_included": [
     "real camera images used for perception",

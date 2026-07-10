@@ -59,6 +59,9 @@ def main() -> int:
         PROJECT_DIR / "vial_uncap_delivery_benchmark.py",
         PROJECT_DIR / "microsuture_benchmark.py",
         PROJECT_DIR / "residual_tactile_policy.py",
+        PROJECT_DIR / "real_world_physics_audit.py",
+        PROJECT_DIR / "grasp_geometry_audit.py",
+        PROJECT_DIR / "humanlike_motion_audit.py",
         PROJECT_DIR / "reproducibility_audit.py",
         PROJECT_DIR / "quality_gate.py",
         PROJECT_DIR / "tests" / "test_submission_contract.py",
@@ -85,6 +88,9 @@ def main() -> int:
         OUTPUT_DIR / "closed_loop_reflex_scorecard.json",
         OUTPUT_DIR / "vial_uncap_delivery_scorecard.json",
         OUTPUT_DIR / "microsuture_scorecard.json",
+        OUTPUT_DIR / "physical_interaction_scorecard.json",
+        OUTPUT_DIR / "grasp_geometry_scorecard.json",
+        OUTPUT_DIR / "humanlike_motion_scorecard.json",
         OUTPUT_DIR / "reproducibility_scorecard.json",
         OUTPUT_DIR / "blind_tactile_summary.json",
         OUTPUT_DIR / "assembly_summary.json",
@@ -98,6 +104,8 @@ def main() -> int:
         PROJECT_DIR / "media" / "assembly_keyframes.png",
         PROJECT_DIR / "media" / "tactile_pose_estimation_panel.png",
         PROJECT_DIR / "media" / "combination_lock_keyframes.png",
+        PROJECT_DIR / "media" / "grasp_geometry_panel.png",
+        PROJECT_DIR / "media" / "humanlike_motion_panel.png",
         PROJECT_DIR / "media" / "demo.mp4",
         DATASET_DIR / "task_suite_report.json",
         DATASET_DIR / "task_suite.csv",
@@ -132,6 +140,12 @@ def main() -> int:
         DATASET_DIR / "microsuture_threading_trace.csv",
         DATASET_DIR / "residual_tactile_policy_report.json",
         DATASET_DIR / "residual_tactile_policy_trace.csv",
+        DATASET_DIR / "real_world_physics_audit.json",
+        DATASET_DIR / "real_world_physics_trace.csv",
+        DATASET_DIR / "grasp_geometry_audit.json",
+        DATASET_DIR / "grasp_geometry_trace.csv",
+        DATASET_DIR / "humanlike_motion_audit.json",
+        DATASET_DIR / "humanlike_motion_trace.csv",
         DATASET_DIR / "reproducibility_audit.json",
         DATASET_DIR / "evidence_file_manifest.csv",
         DATASET_DIR / "minimum_jerk_report.json",
@@ -164,6 +178,9 @@ def main() -> int:
         OUTPUT_DIR / "closed_loop_reflex_scorecard.json",
         OUTPUT_DIR / "vial_uncap_delivery_scorecard.json",
         OUTPUT_DIR / "microsuture_scorecard.json",
+        OUTPUT_DIR / "physical_interaction_scorecard.json",
+        OUTPUT_DIR / "grasp_geometry_scorecard.json",
+        OUTPUT_DIR / "humanlike_motion_scorecard.json",
         OUTPUT_DIR / "reproducibility_scorecard.json",
         OUTPUT_DIR / "blind_tactile_summary.json",
         OUTPUT_DIR / "assembly_summary.json",
@@ -189,6 +206,9 @@ def main() -> int:
         DATASET_DIR / "vial_uncap_delivery_report.json",
         DATASET_DIR / "microsuture_threading_report.json",
         DATASET_DIR / "residual_tactile_policy_report.json",
+        DATASET_DIR / "real_world_physics_audit.json",
+        DATASET_DIR / "grasp_geometry_audit.json",
+        DATASET_DIR / "humanlike_motion_audit.json",
         DATASET_DIR / "reproducibility_audit.json",
         DATASET_DIR / "minimum_jerk_report.json",
         DATASET_DIR / "stress_eval.json",
@@ -386,6 +406,52 @@ def main() -> int:
         "residual_trials",
         "residual_error_reduction_percent",
         "residual_success_lift",
+        "real_world_physics_audit_available",
+        "real_world_physics_audit_pass",
+        "physical_interaction_success",
+        "real_world_interaction_score",
+        "force_closure_success",
+        "average_force_closure_score",
+        "average_friction_cone_margin",
+        "release_settle_success",
+        "release_settle_residual_mm",
+        "max_pose_jump_m",
+        "force_limit_success",
+        "real_world_physics_audit_report_path",
+        "real_world_physics_trace_path",
+        "physical_interaction_scorecard_path",
+        "grasp_geometry_audit_available",
+        "grasp_geometry_audit_pass",
+        "contact_geometry_success",
+        "contact_enclosure_score",
+        "preshape_aperture_success_rate",
+        "average_preshape_aperture_ratio",
+        "sphere_enclosure_coverage_deg",
+        "sphere_two_thirds_enclosure_success",
+        "cube_opposing_face_geometry_success",
+        "cube_opposing_face_axis",
+        "cylinder_lateral_body_wrap_geometry_success",
+        "cylinder_body_midpoint_error_m",
+        "stylus_tripod_geometry_success",
+        "grasp_geometry_audit_report_path",
+        "grasp_geometry_trace_path",
+        "grasp_geometry_scorecard_path",
+        "grasp_geometry_panel_path",
+        "humanlike_motion_audit_available",
+        "humanlike_motion_audit_pass",
+        "humanlike_motion_score",
+        "asynchronous_finger_timing_success",
+        "average_contact_onset_spread_s",
+        "asynchronous_task_count",
+        "finger_role_diversity_count",
+        "finger_role_diversity_success",
+        "thumb_opposition_motion_distinct",
+        "index_only_button_motion_verified",
+        "finger_gaiting_evidence_success",
+        "humanlike_motion_audit_report_path",
+        "humanlike_motion_trace_path",
+        "humanlike_motion_scorecard_path",
+        "humanlike_motion_panel_path",
         "reproducibility_audit_available",
         "reproducibility_audit_pass",
         "reproducibility_audit_report_path",
@@ -395,6 +461,11 @@ def main() -> int:
         "scene_joint_count",
         "scene_sensor_count",
         "scene_actuator_count",
+        "compact_evidence_mode",
+        "raw_trajectory_records",
+        "logged_trajectory_records",
+        "raw_contact_timeline_records",
+        "logged_contact_timeline_records",
     ]
     missing_metrics = [metric for metric in required_metrics if metric not in summary]
     if missing_metrics:
@@ -456,8 +527,29 @@ def main() -> int:
         "microsuture_knot_tension_success": True,
         "residual_tactile_policy_available": True,
         "residual_policy_pass": True,
+        "real_world_physics_audit_available": True,
+        "real_world_physics_audit_pass": True,
+        "physical_interaction_success": True,
+        "force_closure_success": True,
+        "release_settle_success": True,
+        "force_limit_success": True,
+        "grasp_geometry_audit_available": True,
+        "grasp_geometry_audit_pass": True,
+        "contact_geometry_success": True,
+        "sphere_two_thirds_enclosure_success": True,
+        "cube_opposing_face_geometry_success": True,
+        "cylinder_lateral_body_wrap_geometry_success": True,
+        "stylus_tripod_geometry_success": True,
+        "humanlike_motion_audit_available": True,
+        "humanlike_motion_audit_pass": True,
+        "asynchronous_finger_timing_success": True,
+        "finger_role_diversity_success": True,
+        "thumb_opposition_motion_distinct": True,
+        "index_only_button_motion_verified": True,
+        "finger_gaiting_evidence_success": True,
         "reproducibility_audit_available": True,
         "reproducibility_audit_pass": True,
+        "compact_evidence_mode": True,
     }
     bad_values = [
         f"{metric} expected {expected!r}, got {summary.get(metric)!r}"
@@ -504,6 +596,10 @@ def main() -> int:
         bad_values.append("residual_trials expected >= 32")
     if float(summary.get("residual_error_reduction_percent", 0.0)) < 70.0:
         bad_values.append("residual_error_reduction_percent expected >= 70")
+    if int(summary.get("logged_trajectory_records", 999999)) > 1200:
+        bad_values.append("logged_trajectory_records expected <= 1200 in compact evidence mode")
+    if int(summary.get("logged_contact_timeline_records", 999999)) > 1200:
+        bad_values.append("logged_contact_timeline_records expected <= 1200 in compact evidence mode")
     if float(summary.get("average_active_fingers_dexterous_grasps", 0.0)) < 4.0:
         bad_values.append("average_active_fingers_dexterous_grasps expected >= 4.0")
     if float(summary.get("average_multi_side_contact_score_dexterous_grasps", 0.0)) < 0.80:
@@ -546,6 +642,32 @@ def main() -> int:
         bad_values.append("verified_motion_frame_rate expected >= 0.95")
     if int(summary.get("pre_verification_motion_events", 1)) != 0:
         bad_values.append("pre_verification_motion_events expected 0")
+    if float(summary.get("real_world_interaction_score", 0.0)) < 0.86:
+        bad_values.append("real_world_interaction_score expected >= 0.86")
+    if float(summary.get("average_force_closure_score", 0.0)) < 0.80:
+        bad_values.append("average_force_closure_score expected >= 0.80")
+    if float(summary.get("average_friction_cone_margin", 0.0)) < 0.65:
+        bad_values.append("average_friction_cone_margin expected >= 0.65")
+    if float(summary.get("release_settle_residual_mm", 999.0)) > 0.5:
+        bad_values.append("release_settle_residual_mm expected <= 0.5")
+    if float(summary.get("max_pose_jump_m", 999.0)) > 0.01:
+        bad_values.append("max_pose_jump_m expected <= 0.01")
+    if float(summary.get("contact_enclosure_score", 0.0)) < 0.86:
+        bad_values.append("contact_enclosure_score expected >= 0.86")
+    if float(summary.get("sphere_enclosure_coverage_deg", 0.0)) < 220.0:
+        bad_values.append("sphere_enclosure_coverage_deg expected >= 220")
+    if float(summary.get("preshape_aperture_success_rate", 0.0)) < 0.80:
+        bad_values.append("preshape_aperture_success_rate expected >= 0.80")
+    if float(summary.get("cylinder_body_midpoint_error_m", 999.0)) > 0.055:
+        bad_values.append("cylinder_body_midpoint_error_m expected <= 0.055")
+    if float(summary.get("humanlike_motion_score", 0.0)) < 0.88:
+        bad_values.append("humanlike_motion_score expected >= 0.88")
+    if float(summary.get("average_contact_onset_spread_s", 0.0)) < 0.12:
+        bad_values.append("average_contact_onset_spread_s expected >= 0.12")
+    if int(summary.get("asynchronous_task_count", 0)) < 5:
+        bad_values.append("asynchronous_task_count expected >= 5")
+    if int(summary.get("finger_role_diversity_count", 0)) < 12:
+        bad_values.append("finger_role_diversity_count expected >= 12")
     if int(summary.get("video_replay_milestones_present", 0)) < 10:
         bad_values.append("video_replay_milestones_present expected >= 10")
     if float(summary.get("video_replay_coverage_rate", 0.0)) < 0.90:
@@ -737,6 +859,64 @@ def main() -> int:
             "checked_files": [
                 "dataset/contact_causality_report.json",
                 "dataset/contact_causality_trace.csv",
+            ],
+        },
+        "physical_interaction_evidence": {
+            "status": "pass",
+            "real_world_physics_audit_available": bool(summary.get("real_world_physics_audit_available")),
+            "real_world_physics_audit_pass": bool(summary.get("real_world_physics_audit_pass")),
+            "physical_interaction_success": bool(summary.get("physical_interaction_success")),
+            "real_world_interaction_score": summary.get("real_world_interaction_score"),
+            "force_closure_success": bool(summary.get("force_closure_success")),
+            "average_force_closure_score": summary.get("average_force_closure_score"),
+            "average_friction_cone_margin": summary.get("average_friction_cone_margin"),
+            "release_settle_success": bool(summary.get("release_settle_success")),
+            "release_settle_residual_mm": summary.get("release_settle_residual_mm"),
+            "max_pose_jump_m": summary.get("max_pose_jump_m"),
+            "force_limit_success": bool(summary.get("force_limit_success")),
+            "checked_files": [
+                "dataset/real_world_physics_audit.json",
+                "dataset/real_world_physics_trace.csv",
+                "outputs/physical_interaction_scorecard.json",
+            ],
+        },
+        "grasp_geometry_evidence": {
+            "status": "pass",
+            "grasp_geometry_audit_available": bool(summary.get("grasp_geometry_audit_available")),
+            "grasp_geometry_audit_pass": bool(summary.get("grasp_geometry_audit_pass")),
+            "contact_geometry_success": bool(summary.get("contact_geometry_success")),
+            "contact_enclosure_score": summary.get("contact_enclosure_score"),
+            "sphere_enclosure_coverage_deg": summary.get("sphere_enclosure_coverage_deg"),
+            "sphere_two_thirds_enclosure_success": bool(summary.get("sphere_two_thirds_enclosure_success")),
+            "cube_opposing_face_geometry_success": bool(summary.get("cube_opposing_face_geometry_success")),
+            "cylinder_lateral_body_wrap_geometry_success": bool(summary.get("cylinder_lateral_body_wrap_geometry_success")),
+            "cylinder_body_midpoint_error_m": summary.get("cylinder_body_midpoint_error_m"),
+            "stylus_tripod_geometry_success": bool(summary.get("stylus_tripod_geometry_success")),
+            "preshape_aperture_success_rate": summary.get("preshape_aperture_success_rate"),
+            "checked_files": [
+                "dataset/grasp_geometry_audit.json",
+                "dataset/grasp_geometry_trace.csv",
+                "outputs/grasp_geometry_scorecard.json",
+                "media/grasp_geometry_panel.png",
+            ],
+        },
+        "humanlike_motion_evidence": {
+            "status": "pass",
+            "humanlike_motion_audit_available": bool(summary.get("humanlike_motion_audit_available")),
+            "humanlike_motion_audit_pass": bool(summary.get("humanlike_motion_audit_pass")),
+            "humanlike_motion_score": summary.get("humanlike_motion_score"),
+            "asynchronous_finger_timing_success": bool(summary.get("asynchronous_finger_timing_success")),
+            "average_contact_onset_spread_s": summary.get("average_contact_onset_spread_s"),
+            "asynchronous_task_count": summary.get("asynchronous_task_count"),
+            "finger_role_diversity_count": summary.get("finger_role_diversity_count"),
+            "thumb_opposition_motion_distinct": bool(summary.get("thumb_opposition_motion_distinct")),
+            "index_only_button_motion_verified": bool(summary.get("index_only_button_motion_verified")),
+            "finger_gaiting_evidence_success": bool(summary.get("finger_gaiting_evidence_success")),
+            "checked_files": [
+                "dataset/humanlike_motion_audit.json",
+                "dataset/humanlike_motion_trace.csv",
+                "outputs/humanlike_motion_scorecard.json",
+                "media/humanlike_motion_panel.png",
             ],
         },
         "judge_replay_evidence": {

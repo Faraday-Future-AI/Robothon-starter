@@ -8,7 +8,7 @@ DexHand Lab focuses on dexterous hand manipulation rather than a full robot arm.
 
 ## Event Rule Alignment
 
-This submission is designed around the Robothon requirements: MuJoCo is the primary physics engine, the MJCF scene includes the robot hand, joints, collision geoms, touch sensors, actuators, task objects, and cameras, and the demo video is produced by running the submitted code. The generated `outputs/demo.mp4` is about 85 seconds in the current validation run, inside the 1-3 minute demo window.
+This submission is designed around the Robothon requirements: MuJoCo is the primary physics engine, the MJCF scene includes the robot hand, joints, collision geoms, touch sensors, actuators, task objects, and cameras, and the demo video is produced by running the submitted code. The generated `outputs/demo.mp4` is about 88.7 seconds at 12 fps in the current validation run, inside the 1-3 minute demo window.
 
 The generated `outputs/event_rules_report.json` maps the submission to the event deliverables and scoring rubric: Runability, Depth of MuJoCo Use, Task Design, Control, Dexterous Manipulation, Engineering Quality, Presentation, and Innovation. `outputs/submission_readiness_report.json` adds a submission-facing audit for UUID consistency, current-branch PR metadata, required commands, required outputs, and the same rubric evidence. `outputs/rubric_readiness_report.json` and `dataset/code_quality_report.json` add a local, non-official quality gate that checks compile health, source hygiene, validator status, and rubric coverage before submission. `validate_submission.py` also checks event hygiene: summary/readiness consistency, no stale PR target, no deprecated score backup files, an SRT timeline inside the generated demo duration, and an embedded stress-evaluation summary. `dataset/judge_video_replay_index.json` adds a time-anchored map from demo moments to the evidence files and rubric categories so the generated video is easier to inspect.
 
@@ -88,6 +88,24 @@ The assembly routine uses a tripod/pinch grasp, in-hand orientation correction, 
 
 Five fingertip channels are logged: thumb, index, middle, ring, and little. The MJCF scene includes one MuJoCo touch sensor per fingertip pad, and each logged channel includes the touch sensor value, contact active flag, contact object, normal force proxy, shear slip proxy, friction margin, contact confidence, pressure target, fingertip position, and role. The force fields are still simulation/controller evidence, not physical hardware tactile readings.
 
+## Real-World Physics Interaction Audit
+
+`real_world_physics_audit.py` adds a physical-plausibility layer over the generated contact and trajectory logs. It checks force-closure-style multi-finger support, thumb/opposing-finger opposition, lower support from ring/little fingers, friction-cone margin, no-snap/no-attach-before-verification behavior, release settling, no-crush vial force, microsuture no-tear tension, and the closed-loop reflex response. It writes `dataset/real_world_physics_audit.json`, `dataset/real_world_physics_trace.csv`, and `outputs/physical_interaction_scorecard.json`.
+
+This is intentionally described as a simulation-native MuJoCo/contact proxy audit, not a hardware proof. Its purpose is to make the manipulation evidence look less like scripted animation and more like physically constrained interaction: objects move only after verified contact, contact forces stay inside task limits, and releases settle without visible snap or residual drift.
+
+## Grasp Geometry and Enclosure Audit
+
+`grasp_geometry_audit.py` checks the part of dexterous grasping that is easiest to judge visually: whether the fingertips actually surround the object before lift. It uses fingertip site positions and object metadata from the generated MuJoCo run to verify preshape aperture before closing, sphere enclosure coverage, cube opposing-face contact, cylinder side-body midpoint contact, and stylus tripod geometry. It writes `dataset/grasp_geometry_audit.json`, `dataset/grasp_geometry_trace.csv`, `outputs/grasp_geometry_scorecard.json`, and `media/grasp_geometry_panel.png`.
+
+This audit was added specifically to avoid claw-like or one-sided grasps. The intended default evidence is a sphere cage covering more than two-thirds of the object, cube contacts on opposing faces instead of corners, cylinder contacts around the body rather than top-down/end contact, and a tripod stylus grasp with ring/little clear.
+
+## Human-Like Finger Motion Audit
+
+`humanlike_motion_audit.py` checks whether the generated hand motion looks like five role-specific fingers instead of a synchronized claw. It measures contact onset timing for each finger, role diversity across tasks, thumb-opposition distinctness, finger gaiting during rotation/dial tasks, and index-only button press isolation from the generated contact timeline.
+
+The audit writes `dataset/humanlike_motion_audit.json`, `dataset/humanlike_motion_trace.csv`, `outputs/humanlike_motion_scorecard.json`, and `media/humanlike_motion_panel.png`. It is a deterministic MuJoCo/contact-timeline audit, not a learned biomechanical model. Its purpose is to make the evidence for independent finger timing and human-like roles directly inspectable.
+
 ## Minimum-Jerk Tactile Control
 
 `minimum_jerk_controller.py` generates deterministic tactile-inspired minimum-jerk segments for approach, preshape, contact seek, grasp closure, cap twist, slip recovery, load hold, and release. It writes `dataset/minimum_jerk_report.json` and `dataset/minimum_jerk_trace.csv`.
@@ -120,6 +138,8 @@ The button task uses the index fingertip only. Non-index button contacts and pal
 
 `outputs/contact_timeline.json` records phase, target object, grasp type, per-finger contacts, per-finger roles, contact points, active finger count, balance score, multi-side score, tactile proxies, cap angle, slip, load hold, and button state.
 
+By default, `run_demo.py` writes compact judge evidence logs instead of a raw per-frame dump. Phase transitions, contact state changes, recovery events, tactile benchmark states, and representative samples are preserved, while repeated frames are sampled down so `outputs/trajectory.json` and `outputs/contact_timeline.json` stay reviewable. Use `--full-trace` when a raw per-timestep debug trace is needed.
+
 ## Stress Evaluation
 
 `run_stress_eval.py --seeds 32` runs deterministic perturbations over object pose, mass, friction, lateral shove, cap angle, cap friction, contact loss, and rotation target. It writes `outputs/stress_eval.json`, `dataset/stress_eval.json`, `outputs/baseline_vs_feedback.json`, and `outputs/stress_eval_summary.csv`.
@@ -142,9 +162,9 @@ The hardware audit maps simulated joints to LEAP/Shadow-style channels and gener
 
 ## Demo Video
 
-The default demo is intended to be judge-readable and inside the event's 1-3 minute demo window. The validation render is about 85 seconds. It shows the hand skeleton, sphere enclosure, cube opposing-face grasp, cylinder side-body grasp, cylinder in-hand rotation, blind tactile probing/classification, cap 224-degree twist, slip/load-hold evidence, vial uncap/sample delivery, tactile microsuture threading, tactile combination lock manipulation, visible precision assembly insertion, stylus tripod grasp, index-only button press, and final evidence pose.
+The default demo is intended to be judge-readable and inside the event's 1-3 minute demo window. The validation render is about 88.7 seconds at 12 fps. It shows the hand skeleton, sphere enclosure, cube opposing-face grasp, cylinder side-body grasp, cylinder in-hand rotation, blind tactile probing/classification, cap 224-degree twist, slip/load-hold evidence, vial uncap/sample delivery, tactile microsuture threading, tactile combination lock manipulation, visible precision assembly insertion, stylus tripod grasp, index-only button press, and final evidence pose.
 
-The latest presentation pass widens the cameras and aligns the HUD, keyframes, and narration to the actual 85-second video so the main video shows the strongest evidence directly: blind tactile probing, contact-verified cap twist, no-crush vial uncap/delivery, microsuture needle/thread passes, tactile lock detents, plug/socket insertion, jam correction, hardware replay audit status, and final success metrics.
+The latest presentation pass widens the cameras, raises the default video to 12 fps, and aligns the HUD, keyframes, and narration to the actual 88.7-second video so the main video shows the strongest evidence directly: blind tactile probing, contact-verified cap twist, no-crush vial uncap/delivery, microsuture needle/thread passes, tactile lock detents, plug/socket insertion, jam correction, hardware replay audit status, and final success metrics.
 
 For runability on headless or slow machines, the default command preserves the already generated `outputs/demo.mp4`/`media/demo.mp4` and refreshes the JSON/CSV evidence quickly. To render a replacement video from MuJoCo frames, run `python submissions/dexhand_lab/run_demo.py --force-render-video`.
 
@@ -153,6 +173,7 @@ For runability on headless or slow machines, the default command preserves the a
 ```bash
 python submissions/dexhand_lab/run_demo.py
 python submissions/dexhand_lab/run_demo.py --force-render-video
+python submissions/dexhand_lab/run_demo.py --full-trace
 python submissions/dexhand_lab/run_demo.py --episodes 3 --seed 42 --no-video --difficulty medium
 python submissions/dexhand_lab/run_stress_eval.py --seeds 32
 python submissions/dexhand_lab/arena_task_suite.py
@@ -162,6 +183,8 @@ python submissions/dexhand_lab/vial_uncap_delivery_benchmark.py
 python submissions/dexhand_lab/microsuture_benchmark.py
 python submissions/dexhand_lab/hardware_adaptation_audit.py
 python submissions/dexhand_lab/residual_tactile_policy.py
+python submissions/dexhand_lab/real_world_physics_audit.py
+python submissions/dexhand_lab/grasp_geometry_audit.py
 python submissions/dexhand_lab/reproducibility_audit.py
 python submissions/dexhand_lab/quality_gate.py --run-tests
 python -m unittest discover -s submissions/dexhand_lab/tests -p "test_*.py"
@@ -183,7 +206,7 @@ python submissions/dexhand_lab/validate_submission.py
 
 ## Outputs
 
-Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `media/blind_tactile_keyframes.png`, `media/tactile_classifier_panel.png`, `media/assembly_keyframes.png`, `media/tactile_pose_estimation_panel.png`, `media/combination_lock_keyframes.png`, `outputs/event_rules_report.json`, `outputs/submission_readiness_report.json`, `outputs/rubric_readiness_report.json`, `outputs/rubric_readiness_scorecard.csv`, `outputs/reproducibility_scorecard.json`, `outputs/judge_summary.json`, `outputs/video_replay_scorecard.json`, `outputs/closed_loop_reflex_scorecard.json`, `outputs/vial_uncap_delivery_scorecard.json`, `outputs/microsuture_scorecard.json`, `outputs/blind_tactile_summary.json`, `outputs/assembly_summary.json`, `outputs/combination_lock_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/judge_video_replay_index.json`, `dataset/judge_video_replay_index.csv`, `dataset/closed_loop_reflex_report.json`, `dataset/closed_loop_reflex_trace.csv`, `dataset/vial_uncap_delivery_report.json`, `dataset/vial_uncap_delivery_trace.csv`, `dataset/microsuture_threading_report.json`, `dataset/microsuture_threading_trace.csv`, `dataset/code_quality_report.json`, `dataset/unit_test_report.json`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, `dataset/unknown_arena_report.json`, `dataset/tactile_pose_estimator_report.json`, `dataset/precision_assembly_report.json`, `dataset/jam_recovery_report.json`, `dataset/combination_lock_report.json`, `dataset/combination_lock_trace.csv`, `dataset/no_ground_truth_control_audit.json`, `dataset/minimum_jerk_report.json`, `dataset/residual_tactile_policy_report.json`, `dataset/residual_tactile_policy_trace.csv`, `dataset/reproducibility_audit.json`, `dataset/evidence_file_manifest.csv`, `dataset/stress_eval.json`, `dataset/blind_tactile_stress_eval.json`, `dataset/assembly_stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
+Key outputs include `outputs/demo.mp4`, `media/demo.mp4`, `media/keyframes.png`, `media/blind_tactile_keyframes.png`, `media/tactile_classifier_panel.png`, `media/assembly_keyframes.png`, `media/tactile_pose_estimation_panel.png`, `media/combination_lock_keyframes.png`, `media/grasp_geometry_panel.png`, `media/humanlike_motion_panel.png`, `outputs/event_rules_report.json`, `outputs/submission_readiness_report.json`, `outputs/rubric_readiness_report.json`, `outputs/rubric_readiness_scorecard.csv`, `outputs/reproducibility_scorecard.json`, `outputs/judge_summary.json`, `outputs/video_replay_scorecard.json`, `outputs/closed_loop_reflex_scorecard.json`, `outputs/physical_interaction_scorecard.json`, `outputs/grasp_geometry_scorecard.json`, `outputs/humanlike_motion_scorecard.json`, `outputs/vial_uncap_delivery_scorecard.json`, `outputs/microsuture_scorecard.json`, `outputs/blind_tactile_summary.json`, `outputs/assembly_summary.json`, `outputs/combination_lock_summary.json`, `EVIDENCE_INDEX.md`, `outputs/summary.json`, `outputs/trajectory.json`, `outputs/contact_timeline.json`, `outputs/final_report.txt`, `dataset/judge_video_replay_index.json`, `dataset/judge_video_replay_index.csv`, `dataset/closed_loop_reflex_report.json`, `dataset/closed_loop_reflex_trace.csv`, `dataset/real_world_physics_audit.json`, `dataset/real_world_physics_trace.csv`, `dataset/grasp_geometry_audit.json`, `dataset/grasp_geometry_trace.csv`, `dataset/humanlike_motion_audit.json`, `dataset/humanlike_motion_trace.csv`, `dataset/vial_uncap_delivery_report.json`, `dataset/vial_uncap_delivery_trace.csv`, `dataset/microsuture_threading_report.json`, `dataset/microsuture_threading_trace.csv`, `dataset/code_quality_report.json`, `dataset/unit_test_report.json`, `dataset/task_suite_report.json`, `dataset/tactile_feedback_report.json`, `dataset/tactile_classifier_report.json`, `dataset/tactile_confusion_matrix.json`, `dataset/adaptive_regrasp_report.json`, `dataset/unknown_arena_report.json`, `dataset/tactile_pose_estimator_report.json`, `dataset/precision_assembly_report.json`, `dataset/jam_recovery_report.json`, `dataset/combination_lock_report.json`, `dataset/combination_lock_trace.csv`, `dataset/no_ground_truth_control_audit.json`, `dataset/minimum_jerk_report.json`, `dataset/residual_tactile_policy_report.json`, `dataset/residual_tactile_policy_trace.csv`, `dataset/reproducibility_audit.json`, `dataset/evidence_file_manifest.csv`, `dataset/stress_eval.json`, `dataset/blind_tactile_stress_eval.json`, `dataset/assembly_stress_eval.json`, and `dataset/hardware_adaptation_report.json`.
 
 ## Limitations
 

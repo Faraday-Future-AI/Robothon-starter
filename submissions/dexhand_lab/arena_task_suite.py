@@ -70,6 +70,23 @@ def build_gates(summary: dict) -> list[dict]:
         {"gate": 45, "name": "microsuture_precision_error_pass", "passed": float(summary.get("microsuture_entry_error_m", 99.0)) <= 0.004 and float(summary.get("microsuture_exit_error_m", 99.0)) <= 0.004},
         {"gate": 46, "name": "residual_tactile_policy_pass", "passed": bool_metric(summary, "residual_policy_pass") and float(summary.get("residual_error_reduction_percent", 0.0)) >= 70.0},
         {"gate": 47, "name": "reproducibility_audit_pass", "passed": bool_metric(summary, "reproducibility_audit_pass") and int(summary.get("evidence_manifest_file_count", 0)) >= 15},
+        {"gate": 48, "name": "real_world_physics_audit_pass", "passed": bool_metric(summary, "real_world_physics_audit_pass")},
+        {"gate": 49, "name": "force_closure_score_pass", "passed": bool_metric(summary, "force_closure_success") and float(summary.get("average_force_closure_score", 0.0)) >= 0.80},
+        {"gate": 50, "name": "friction_margin_pass", "passed": float(summary.get("average_friction_cone_margin", 0.0)) >= 0.65},
+        {"gate": 51, "name": "release_settle_pass", "passed": bool_metric(summary, "release_settle_success") and float(summary.get("release_settle_residual_mm", 999.0)) <= 0.5},
+        {"gate": 52, "name": "force_limit_hygiene_pass", "passed": bool_metric(summary, "force_limit_success") and float(summary.get("max_pose_jump_m", 999.0)) <= 0.01},
+        {"gate": 53, "name": "grasp_geometry_audit_pass", "passed": bool_metric(summary, "grasp_geometry_audit_pass")},
+        {"gate": 54, "name": "sphere_two_thirds_enclosure_geometry", "passed": bool_metric(summary, "sphere_two_thirds_enclosure_success") and float(summary.get("sphere_enclosure_coverage_deg", 0.0)) >= 220.0},
+        {"gate": 55, "name": "cube_opposing_face_geometry", "passed": bool_metric(summary, "cube_opposing_face_geometry_success")},
+        {"gate": 56, "name": "cylinder_side_body_geometry", "passed": bool_metric(summary, "cylinder_lateral_body_wrap_geometry_success") and float(summary.get("cylinder_body_midpoint_error_m", 999.0)) <= 0.055},
+        {"gate": 57, "name": "stylus_tripod_geometry", "passed": bool_metric(summary, "stylus_tripod_geometry_success")},
+        {"gate": 58, "name": "preshape_aperture_before_close", "passed": float(summary.get("preshape_aperture_success_rate", 0.0)) >= 0.80},
+        {"gate": 59, "name": "humanlike_motion_audit_pass", "passed": bool_metric(summary, "humanlike_motion_audit_pass") and float(summary.get("humanlike_motion_score", 0.0)) >= 0.88},
+        {"gate": 60, "name": "asynchronous_finger_timing", "passed": bool_metric(summary, "asynchronous_finger_timing_success") and float(summary.get("average_contact_onset_spread_s", 0.0)) >= 0.12},
+        {"gate": 61, "name": "finger_role_diversity", "passed": bool_metric(summary, "finger_role_diversity_success") and int(summary.get("finger_role_diversity_count", 0)) >= 12},
+        {"gate": 62, "name": "thumb_opposition_motion_distinct", "passed": bool_metric(summary, "thumb_opposition_motion_distinct")},
+        {"gate": 63, "name": "index_only_button_motion_verified", "passed": bool_metric(summary, "index_only_button_motion_verified")},
+        {"gate": 64, "name": "finger_gaiting_evidence_success", "passed": bool_metric(summary, "finger_gaiting_evidence_success")},
     ]
 
 
@@ -128,7 +145,7 @@ def main() -> int:
     print(f"Gates passed: {passed}/{len(gates)}")
     if report["failed_gates"]:
         print("Failed gates: " + ", ".join(report["failed_gates"]))
-    return 0 if passed >= 37 else 1
+    return 0 if report["final_task_success"] else 1
 
 
 if __name__ == "__main__":
