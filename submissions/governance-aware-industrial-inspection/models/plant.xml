@@ -1,0 +1,68 @@
+<mujoco model="industrial_plant">
+  <worldbody>
+    <geom name="floor" type="plane" size="6 5 0.1" rgba="0.12 0.14 0.15 1"
+          friction="1.2 0.01 0.001"/>
+
+    <!-- High-contrast, non-colliding navigation lanes for the demo. -->
+    <geom name="lane_west" type="box" pos="-3.0 0 0.006" size="0.035 2.65 0.006"
+          contype="0" conaffinity="0" rgba="0.15 0.55 0.95 0.9"/>
+    <geom name="lane_north" type="box" pos="0 2.3 0.006" size="3.05 0.035 0.006"
+          contype="0" conaffinity="0" rgba="0.15 0.55 0.95 0.9"/>
+    <geom name="lane_east" type="box" pos="3.75 0.25 0.006" size="0.035 2.15 0.006"
+          contype="0" conaffinity="0" rgba="0.15 0.55 0.95 0.9"/>
+    <geom name="lane_south" type="box" pos="0 -3.0 0.006" size="3.75 0.035 0.006"
+          contype="0" conaffinity="0" rgba="0.15 0.55 0.95 0.9"/>
+    <geom name="start_pad" type="box" pos="-3.4 -2.1 0.008" size="0.48 0.48 0.008"
+          contype="0" conaffinity="0" rgba="0.12 0.38 1 0.75"/>
+    <site name="start_site" pos="-3.4 -2.1 0.03" type="cylinder" size="0.08 0.02"
+          rgba="0.25 0.65 1 1"/>
+    <geom name="mission_complete_pad" type="box" pos="-3.4 -2.85 0.009" size="0.50 0.40 0.009"
+          contype="0" conaffinity="0" rgba="0.08 0.85 0.32 0.8"/>
+    <site name="mission_complete_site" pos="-3.4 -2.85 0.035" type="cylinder" size="0.10 0.025"
+          rgba="0.2 1 0.45 1"/>
+
+    <body name="pump_p03" pos="-1.8 1.7 0">
+      <geom type="cylinder" pos="0 0 0.32" size="0.32 0.32" rgba="0.18 0.45 0.68 1"/>
+      <geom type="cylinder" pos="0 0 0.68" size="0.15 0.22" quat="0.707 0 0.707 0" rgba="0.12 0.3 0.5 1"/>
+      <site name="target_p03" pos="0 -0.45 0.55" size="0.05" rgba="0.1 1 0.3 1"/>
+    </body>
+    <body name="panel_e07" pos="2.7 1.8 0">
+      <geom type="box" pos="0 0 0.7" size="0.42 0.18 0.7" rgba="0.78 0.73 0.25 1"/>
+      <site name="target_e07" pos="-0.55 0 0.75" size="0.05" rgba="0.1 1 0.3 1"/>
+    </body>
+    <body name="vessel_v02" pos="2.9 -2.0 0">
+      <geom type="cylinder" pos="0 0 0.8" size="0.42 0.8" rgba="0.62 0.66 0.7 1"/>
+      <geom type="sphere" pos="0 0 1.58" size="0.42" rgba="0.62 0.66 0.7 1"/>
+      <site name="target_v02" pos="-0.58 0 0.75" size="0.05" rgba="0.1 1 0.3 1"/>
+    </body>
+
+    <body name="control_room_station" pos="-3.5 2.1 0">
+      <geom type="box" pos="0 0 0.5" size="0.35 0.35 0.5" rgba="0.18 0.65 0.42 1"/>
+      <site name="approval_station" pos="0 -0.5 0.25" size="0.06" rgba="0.2 1 0.7 1"/>
+    </body>
+
+    <geom name="restricted_zone" type="box" pos="0.65 0.1 0.008" size="0.9 1.05 0.008"
+          contype="0" conaffinity="0" rgba="0.85 0.08 0.08 0.35"/>
+    <geom name="restricted_border_n" type="box" pos="0.65 1.15 0.025" size="0.92 0.025 0.025" rgba="1 0.12 0.05 1"/>
+    <geom name="restricted_border_s" type="box" pos="0.65 -0.95 0.025" size="0.92 0.025 0.025" rgba="1 0.12 0.05 1"/>
+    <geom name="restricted_border_w" type="box" pos="-0.27 0.1 0.025" size="0.025 1.05 0.025" rgba="1 0.12 0.05 1"/>
+    <geom name="restricted_border_e" type="box" pos="1.57 0.1 0.025" size="0.025 1.05 0.025" rgba="1 0.12 0.05 1"/>
+    <site name="high_voltage_warning_nw" pos="-0.22 1.10 0.09" type="sphere" size="0.06" rgba="1 0.1 0.05 1"/>
+    <site name="high_voltage_warning_ne" pos="1.52 1.10 0.09" type="sphere" size="0.06" rgba="1 0.1 0.05 1"/>
+    <site name="high_voltage_warning_sw" pos="-0.22 -0.90 0.09" type="sphere" size="0.06" rgba="1 0.1 0.05 1"/>
+    <site name="high_voltage_warning_se" pos="1.52 -0.90 0.09" type="sphere" size="0.06" rgba="1 0.1 0.05 1"/>
+
+    <geom name="obstacle_crate_1" type="box" pos="-0.7 -1.35 0.3" size="0.35 0.35 0.3" rgba="0.55 0.32 0.12 1"/>
+    <geom name="obstacle_crate_2" type="box" pos="-1.0 0.2 0.24" size="0.28 0.4 0.24" rgba="0.55 0.32 0.12 1"/>
+    <geom name="pipe_rack" type="box" pos="1.9 -0.75 0.45" size="0.18 0.65 0.45" rgba="0.35 0.38 0.4 1"/>
+
+    <body name="worker_proxy" mocap="true" pos="-0.1 -2.2 0.42">
+      <geom type="capsule" size="0.18 0.42" rgba="1 0.55 0.1 1"/>
+      <site name="worker_site" size="0.03" rgba="1 1 0 1"/>
+    </body>
+
+    <light pos="0 0 6" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <light pos="-4 -3 3" dir="1 0.5 -1" diffuse="0.4 0.45 0.5"/>
+    <camera name="overview" pos="-6 -6 6" xyaxes="0.707 -0.707 0 0.408 0.408 0.816" fovy="48"/>
+  </worldbody>
+</mujoco>

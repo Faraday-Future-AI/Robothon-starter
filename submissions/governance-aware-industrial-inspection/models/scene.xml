@@ -1,0 +1,13 @@
+<mujoco model="governance_aware_industrial_inspection">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.01" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic">
+    <flag contact="enable" energy="enable"/>
+  </option>
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight ambient="0.25 0.25 0.25" diffuse="0.65 0.65 0.65"/>
+  </visual>
+  <statistic center="0 0 0.5" extent="6"/>
+  <include file="plant.xml"/>
+  <include file="robot.xml"/>
+</mujoco>
