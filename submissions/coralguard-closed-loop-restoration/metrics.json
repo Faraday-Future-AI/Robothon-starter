@@ -1,0 +1,578 @@
+{
+  "showcase": {
+    "project": "CoralGuard: Closed-Loop Reef Restoration",
+    "success": true,
+    "current_scale": 1.0,
+    "placements_completed": 2,
+    "placement_errors_m": [
+      0.00158,
+      0.00158
+    ],
+    "peak_tactile_n": 8.877,
+    "peak_current_n": 26.476,
+    "max_tracking_error_m": 0.1633,
+    "weld_engaged_from_contact_pose": [
+      true,
+      true
+    ],
+    "weld_released": [
+      true,
+      true
+    ],
+    "phase_count": 17,
+    "final_positions": {
+      "live_coral": [
+        1.1972,
+        0.50001,
+        0.28499
+      ],
+      "damaged_coral": [
+        1.19842,
+        -0.49999,
+        0.31499
+      ]
+    },
+    "simulation_seconds": 19.200000000000003,
+    "physics_steps": 3840,
+    "controller": {
+      "type": "sensor-feedback finite-state machine",
+      "position_feedback": true,
+      "tactile_force_limiting": true,
+      "disturbance_rejection": true,
+      "qpos_teleportation": false
+    },
+    "video": "demo.mp4",
+    "video_frames": 576
+  },
+  "robustness_benchmark": {
+    "trials": 12,
+    "seed": 20260731,
+    "successes": 12,
+    "success_rate": 1.0,
+    "mean_placement_error_m": 0.00158,
+    "p95_placement_error_m": 0.0016,
+    "max_placement_error_m": 0.0016,
+    "current_scale_range": [
+      0.7,
+      1.3
+    ],
+    "episodes": [
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 1.2330494564996,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00159,
+          0.0016
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 32.647,
+        "max_tracking_error_m": 0.1629,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.1984,
+            -0.50001,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 0.7479615502492638,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00157,
+          0.00158
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 19.803,
+        "max_tracking_error_m": 0.1636,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19842,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 0.8785181695162343,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00157
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 23.26,
+        "max_tracking_error_m": 0.1634,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19843,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 0.8912174992201546,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00157
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 23.596,
+        "max_tracking_error_m": 0.1634,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19843,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 1.298686864342431,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00159
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 34.385,
+        "max_tracking_error_m": 0.1626,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19841,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 1.0123906664350848,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00158
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 26.804,
+        "max_tracking_error_m": 0.1633,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19842,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 0.8215235407391698,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00158
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 21.751,
+        "max_tracking_error_m": 0.1635,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19842,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 1.2678601864423575,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.0016
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 33.568,
+        "max_tracking_error_m": 0.1627,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.1984,
+            -0.50001,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 1.1349862267611983,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00159,
+          0.00157
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 30.05,
+        "max_tracking_error_m": 0.1632,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19843,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 1.003910367210488,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00158
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 26.58,
+        "max_tracking_error_m": 0.1633,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19842,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 0.9184685117305383,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00158
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 24.318,
+        "max_tracking_error_m": 0.1634,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19842,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      },
+      {
+        "project": "CoralGuard: Closed-Loop Reef Restoration",
+        "success": true,
+        "current_scale": 0.8120346866081124,
+        "placements_completed": 2,
+        "placement_errors_m": [
+          0.00158,
+          0.00158
+        ],
+        "peak_tactile_n": 8.877,
+        "peak_current_n": 21.5,
+        "max_tracking_error_m": 0.1635,
+        "weld_engaged_from_contact_pose": [
+          true,
+          true
+        ],
+        "weld_released": [
+          true,
+          true
+        ],
+        "phase_count": 17,
+        "final_positions": {
+          "live_coral": [
+            1.1972,
+            0.50001,
+            0.28499
+          ],
+          "damaged_coral": [
+            1.19842,
+            -0.49999,
+            0.31499
+          ]
+        },
+        "simulation_seconds": 19.200000000000003,
+        "physics_steps": 3840,
+        "controller": {
+          "type": "sensor-feedback finite-state machine",
+          "position_feedback": true,
+          "tactile_force_limiting": true,
+          "disturbance_rejection": true,
+          "qpos_teleportation": false
+        }
+      }
+    ]
+  }
+}
