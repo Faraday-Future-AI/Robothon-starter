@@ -1,0 +1,85 @@
+<mujoco model="guardian_rover">
+  <compiler angle="radian"/>
+  <default>
+    <joint damping="0.4" armature="0.015"/>
+    <geom condim="4" friction="1.1 0.01 0.001" solref="0.01 1"/>
+  </default>
+
+  <worldbody>
+    <body name="chassis" pos="-3.4 -2.1 0.20">
+      <freejoint name="rover_freejoint"/>
+      <inertial pos="0 0 0" mass="28" diaginertia="0.55 0.75 0.9"/>
+      <geom name="chassis_collision" type="box" size="0.34 0.24 0.11"
+            rgba="0.10 0.18 0.22 1" mass="0"/>
+      <geom name="safety_bumper" type="box" pos="0.38 0 0" size="0.045 0.25 0.08"
+            rgba="1 0.45 0.05 1" mass="0"/>
+      <site name="imu_site" pos="0 0 0.08" size="0.015" rgba="0.2 0.8 1 1"/>
+      <site name="bumper_site" pos="0.425 0 0" type="box" size="0.008 0.23 0.065"
+            rgba="1 0 0 0.25"/>
+
+      <body name="left_wheel" pos="0 0.27 -0.10" quat="0.707107 0.707107 0 0">
+        <joint name="left_wheel_joint" type="hinge" axis="0 0 1" limited="false"/>
+        <geom type="cylinder" size="0.09 0.035" rgba="0.04 0.04 0.05 1"
+              friction="1.4 0.02 0.002" mass="2.2"/>
+      </body>
+      <body name="right_wheel" pos="0 -0.27 -0.10" quat="0.707107 0.707107 0 0">
+        <joint name="right_wheel_joint" type="hinge" axis="0 0 1" limited="false"/>
+        <geom type="cylinder" size="0.09 0.035" rgba="0.04 0.04 0.05 1"
+              friction="1.4 0.02 0.002" mass="2.2"/>
+      </body>
+      <geom name="front_caster" type="sphere" pos="0.25 0 -0.145" size="0.045"
+            friction="0.005 0.001 0.0001" rgba="0.16 0.16 0.18 1" mass="0.4"/>
+      <geom name="rear_caster" type="sphere" pos="-0.25 0 -0.145" size="0.045"
+            friction="0.005 0.001 0.0001" rgba="0.16 0.16 0.18 1" mass="0.4"/>
+
+      <body name="mast_pan" pos="0 0 0.14">
+        <joint name="mast_pan_joint" type="hinge" axis="0 0 1" range="-1.57 1.57"/>
+        <geom type="cylinder" size="0.055 0.18" pos="0 0 0.18"
+              rgba="0.75 0.78 0.8 1" mass="1.5"/>
+        <body name="mast_tilt" pos="0 0 0.37">
+          <joint name="mast_tilt_joint" type="hinge" axis="0 1 0" range="-0.65 0.45"/>
+          <geom type="box" size="0.10 0.08 0.065" rgba="0.05 0.12 0.18 1" mass="0.8"/>
+          <site name="inspection_site" pos="0.105 0 0" type="sphere" size="0.018"
+                rgba="0.1 1 0.4 1"/>
+          <camera name="inspection_camera" pos="0.11 0 0" xyaxes="0 -1 0 0 0 1" fovy="55"/>
+        </body>
+      </body>
+
+      <site name="range_front" pos="0.39 0 0.04" quat="0.707107 0 0.707107 0" size="0.008"/>
+      <site name="range_front_left" pos="0.33 0.18 0.04" quat="0.683013 -0.183013 0.683013 0.183013" size="0.008"/>
+      <site name="range_front_right" pos="0.33 -0.18 0.04" quat="0.683013 0.183013 0.683013 -0.183013" size="0.008"/>
+      <site name="range_left" pos="0 0.25 0.04" quat="0.5 -0.5 0.5 0.5" size="0.008"/>
+      <site name="range_right" pos="0 -0.25 0.04" quat="0.5 0.5 0.5 -0.5" size="0.008"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="left_wheel_velocity" joint="left_wheel_joint" kv="18"
+              ctrlrange="-24 24" forcerange="-75 75"/>
+    <velocity name="right_wheel_velocity" joint="right_wheel_joint" kv="18"
+              ctrlrange="-24 24" forcerange="-75 75"/>
+    <position name="mast_pan_position" joint="mast_pan_joint" kp="35" kv="5"
+              ctrlrange="-1.57 1.57" forcerange="-18 18"/>
+    <position name="mast_tilt_position" joint="mast_tilt_joint" kp="30" kv="4"
+              ctrlrange="-0.65 0.45" forcerange="-12 12"/>
+  </actuator>
+
+  <sensor>
+    <accelerometer name="imu_accelerometer" site="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <jointpos name="left_wheel_position" joint="left_wheel_joint"/>
+    <jointvel name="left_wheel_velocity_sensor" joint="left_wheel_joint"/>
+    <jointpos name="right_wheel_position" joint="right_wheel_joint"/>
+    <jointvel name="right_wheel_velocity_sensor" joint="right_wheel_joint"/>
+    <jointpos name="mast_pan_position_sensor" joint="mast_pan_joint"/>
+    <jointvel name="mast_pan_velocity_sensor" joint="mast_pan_joint"/>
+    <jointpos name="mast_tilt_position_sensor" joint="mast_tilt_joint"/>
+    <jointvel name="mast_tilt_velocity_sensor" joint="mast_tilt_joint"/>
+    <rangefinder name="front_range" site="range_front" cutoff="6"/>
+    <rangefinder name="front_left_range" site="range_front_left" cutoff="6"/>
+    <rangefinder name="front_right_range" site="range_front_right" cutoff="6"/>
+    <rangefinder name="left_range" site="range_left" cutoff="6"/>
+    <rangefinder name="right_range" site="range_right" cutoff="6"/>
+    <touch name="bumper_contact" site="bumper_site"/>
+  </sensor>
+</mujoco>

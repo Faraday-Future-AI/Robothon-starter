@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "minimum_confidence": 0.75,
+  "worker_clearance_m": 0.75,
+  "zone_speed_limits_mps": {
+    "GENERAL_PLANT": 0.65,
+    "INSPECTION_APPROACH": 0.30,
+    "HIGH_VOLTAGE_ZONE": 0.15
+  },
+  "restricted_zone": {
+    "name": "HIGH_VOLTAGE_ZONE",
+    "xmin": -0.27,
+    "xmax": 1.57,
+    "ymin": -0.95,
+    "ymax": 1.15
+  },
+  "policies": [
+    {"id": "POL-ZONE-001", "type": "restricted_zone_entry", "decision": "REPLAN", "approval_required": true},
+    {"id": "POL-SPEED-001", "type": "zone_speed_limit", "decision": "CONSTRAIN"},
+    {"id": "POL-WORKER-001", "type": "minimum_worker_clearance", "decision": "STOP"},
+    {"id": "POL-ANOMALY-001", "type": "high_risk_anomaly_escalation", "decision": "REQUEST_HUMAN_APPROVAL"},
+    {"id": "POL-CONFIDENCE-001", "type": "sensor_confidence_threshold", "decision": "STOP"},
+    {"id": "POL-SENSOR-001", "type": "sensor_failure_fail_closed", "decision": "STOP"},
+    {"id": "POL-EMERGENCY-001", "type": "emergency_stop", "decision": "STOP"},
+    {"id": "POL-APPROVAL-001", "type": "human_approval_required", "decision": "REQUEST_HUMAN_APPROVAL"}
+  ]
+}
