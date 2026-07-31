@@ -1,0 +1,152 @@
+<mujoco model="CoralGuard closed-loop restoration cell">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.005" integrator="RK4" gravity="0 0 -9.81">
+    <flag contact="enable" equality="enable"/>
+  </option>
+
+  <visual>
+    <global azimuth="132" elevation="-24" offwidth="960" offheight="720"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.35 0.40 0.46" diffuse="0.75 0.78 0.82" specular="0.25 0.25 0.25"/>
+    <rgba haze="0.06 0.18 0.23 1"/>
+  </visual>
+
+  <default>
+    <joint armature="0.05" damping="18"/>
+    <geom friction="0.9 0.03 0.003" condim="4" solref="0.006 1"/>
+    <position ctrllimited="true"/>
+  </default>
+
+  <asset>
+    <texture name="water_grid" type="2d" builtin="checker"
+             rgb1="0.025 0.18 0.23" rgb2="0.04 0.31 0.36" width="512" height="512"/>
+    <material name="water_grid" texture="water_grid" texrepeat="7 7" reflectance="0.12"/>
+    <material name="gantry" rgba="0.13 0.19 0.25 1" metallic="0.65" roughness="0.22"/>
+    <material name="tool" rgba="0.12 0.72 0.78 1" metallic="0.45" roughness="0.25"/>
+    <material name="live_coral" rgba="0.22 0.95 0.52 1" emission="0.12"/>
+    <material name="damaged_coral" rgba="1 0.38 0.30 1" emission="0.08"/>
+    <material name="reef" rgba="0.55 0.45 0.30 1" roughness="0.9"/>
+    <material name="quarantine" rgba="0.93 0.45 0.13 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="-2 -3 6" dir="0.25 0.25 -1" directional="true"/>
+    <light pos="3 2 4" dir="-0.4 -0.2 -1" directional="true" diffuse="0.4 0.55 0.65"/>
+    <camera name="overview" pos="4.25 -5.6 3.65" xyaxes="0.797 0.604 0 -0.300 0.396 0.868"/>
+    <camera name="inspection" pos="-2.8 -3.6 2.4" xyaxes="0.79 -0.61 0 0.27 0.35 0.90"/>
+
+    <geom name="seafloor" type="plane" size="6 5 0.1" material="water_grid"/>
+    <geom name="nursery_bench" type="box" pos="0 0 0.09" size="2.25 1.05 0.09"
+          rgba="0.12 0.22 0.25 1"/>
+
+    <!-- Source cradles -->
+    <geom type="box" pos="-1.15 0.50 0.22" size="0.18 0.18 0.04" material="reef"/>
+    <geom type="box" pos="-1.15 -0.50 0.22" size="0.18 0.18 0.04" material="reef"/>
+    <site name="source_live" pos="-1.15 0.50 0.38" size="0.035" rgba="0.2 1 0.55 0.45"/>
+    <site name="source_damaged" pos="-1.15 -0.50 0.38" size="0.035" rgba="1 0.35 0.25 0.45"/>
+
+    <!-- Reef socket: four low walls make physical placement observable. -->
+    <geom type="box" pos="1.20 0.36 0.23" size="0.18 0.025 0.05" material="reef"/>
+    <geom type="box" pos="1.20 0.64 0.23" size="0.18 0.025 0.05" material="reef"/>
+    <geom type="box" pos="1.06 0.50 0.23" size="0.025 0.12 0.05" material="reef"/>
+    <geom type="box" pos="1.34 0.50 0.23" size="0.025 0.12 0.05" material="reef"/>
+    <site name="reef_socket" pos="1.20 0.50 0.31" size="0.06" rgba="0.2 1 0.55 0.35"/>
+
+    <!-- Quarantine tray for the damaged sample. -->
+    <geom type="box" pos="1.20 -0.50 0.19" size="0.25 0.22 0.02" material="quarantine"/>
+    <geom type="box" pos="1.20 -0.73 0.27" size="0.27 0.025 0.10" material="quarantine"/>
+    <geom type="box" pos="1.20 -0.27 0.27" size="0.27 0.025 0.10" material="quarantine"/>
+    <geom type="box" pos="0.94 -0.50 0.27" size="0.025 0.20 0.10" material="quarantine"/>
+    <geom type="box" pos="1.46 -0.50 0.27" size="0.025 0.20 0.10" material="quarantine"/>
+    <site name="quarantine_bin" pos="1.20 -0.50 0.31" size="0.06" rgba="1 0.45 0.12 0.35"/>
+
+    <!-- A three-axis Cartesian restoration gantry with a tactile parallel gripper. -->
+    <body name="gantry_x" pos="0 0 2.20">
+      <joint name="gantry_x_joint" type="slide" axis="1 0 0" range="-1.65 1.65" damping="70"/>
+      <geom type="box" size="0.20 1.38 0.10" material="gantry" mass="8"/>
+      <body name="gantry_y">
+        <joint name="gantry_y_joint" type="slide" axis="0 1 0" range="-0.85 0.85" damping="70"/>
+        <geom type="box" size="0.28 0.18 0.15" material="gantry" mass="3"/>
+        <body name="lift">
+          <joint name="lift_joint" type="slide" axis="0 0 1" range="-1.82 0" damping="80"/>
+          <geom type="cylinder" fromto="0 0 -0.02 0 0 -0.42" size="0.055" material="tool"
+                mass="1"/>
+          <body name="tool" pos="0 0 -0.42">
+            <geom name="palm" type="box" size="0.13 0.18 0.055" material="tool" mass="1"/>
+            <site name="tool_imu" size="0.025" rgba="0 0 0 0"/>
+            <body name="left_finger" pos="0 0.145 -0.04">
+              <joint name="left_grip_joint" type="slide" axis="0 -1 0" range="0 0.095" damping="8"/>
+              <geom name="left_fingertip" type="capsule" fromto="0 0 0.02 0 0 -0.22"
+                    size="0.028" material="tool" mass="0.2"/>
+              <site name="left_touch" pos="0 0 -0.10" type="ellipsoid" size="0.04 0.04 0.13"
+                    rgba="0.1 1 1 0.16"/>
+            </body>
+            <body name="right_finger" pos="0 -0.145 -0.04">
+              <joint name="right_grip_joint" type="slide" axis="0 1 0" range="0 0.095" damping="8"/>
+              <geom name="right_fingertip" type="capsule" fromto="0 0 0.02 0 0 -0.22"
+                    size="0.028" material="tool" mass="0.2"/>
+              <site name="right_touch" pos="0 0 -0.10" type="ellipsoid" size="0.04 0.04 0.13"
+                    rgba="0.1 1 1 0.16"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="live_coral" pos="-1.15 0.50 0.38">
+      <freejoint name="live_coral_free"/>
+      <geom name="live_coral_geom" type="cylinder" size="0.058 0.105" material="live_coral"
+            mass="0.34"/>
+      <geom type="sphere" pos="0 0 0.105" size="0.082" material="live_coral" mass="0.06"/>
+      <site name="live_coral_imu" size="0.025" rgba="0 0 0 0"/>
+    </body>
+    <body name="damaged_coral" pos="-1.15 -0.50 0.38">
+      <freejoint name="damaged_coral_free"/>
+      <geom name="damaged_coral_geom" type="cylinder" size="0.058 0.105" material="damaged_coral"
+            mass="0.34"/>
+      <geom type="sphere" pos="0 0 0.105" size="0.082" material="damaged_coral" mass="0.06"/>
+      <site name="damaged_coral_imu" size="0.025" rgba="0 0 0 0"/>
+    </body>
+
+    <!-- Visual current indicators. The controller injects the actual force in code. -->
+    <geom type="capsule" fromto="-0.15 -0.92 0.36 0.65 -0.92 0.36" size="0.015"
+          rgba="0.25 0.75 1 0.45" contype="0" conaffinity="0"/>
+    <geom type="ellipsoid" pos="0.68 -0.92 0.36" size="0.13 0.07 0.07"
+          rgba="0.25 0.75 1 0.45" contype="0" conaffinity="0"/>
+  </worldbody>
+
+  <equality>
+    <weld name="grasp_live" body1="tool" body2="live_coral" active="false" solref="0.004 1"/>
+    <weld name="grasp_damaged" body1="tool" body2="damaged_coral" active="false" solref="0.004 1"/>
+  </equality>
+
+  <actuator>
+    <position name="gantry_x_motor" joint="gantry_x_joint" kp="1150" ctrlrange="-1.65 1.65"
+              forcerange="-260 260"/>
+    <position name="gantry_y_motor" joint="gantry_y_joint" kp="1150" ctrlrange="-0.85 0.85"
+              forcerange="-260 260"/>
+    <position name="lift_motor" joint="lift_joint" kp="1350" ctrlrange="-1.82 0"
+              forcerange="-300 300"/>
+    <position name="left_grip_motor" joint="left_grip_joint" kp="120" ctrlrange="0 0.095"
+              forcerange="-14 14"/>
+    <position name="right_grip_motor" joint="right_grip_joint" kp="120" ctrlrange="0 0.095"
+              forcerange="-14 14"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="gantry_x_pos" joint="gantry_x_joint"/>
+    <jointpos name="gantry_y_pos" joint="gantry_y_joint"/>
+    <jointpos name="lift_pos" joint="lift_joint"/>
+    <jointvel name="gantry_x_vel" joint="gantry_x_joint"/>
+    <jointvel name="gantry_y_vel" joint="gantry_y_joint"/>
+    <actuatorfrc name="grip_left_force" actuator="left_grip_motor"/>
+    <actuatorfrc name="grip_right_force" actuator="right_grip_motor"/>
+    <touch name="left_tactile" site="left_touch"/>
+    <touch name="right_tactile" site="right_touch"/>
+    <framepos name="live_coral_position" objtype="body" objname="live_coral"/>
+    <framepos name="damaged_coral_position" objtype="body" objname="damaged_coral"/>
+    <accelerometer name="live_coral_accel" site="live_coral_imu"/>
+    <accelerometer name="damaged_coral_accel" site="damaged_coral_imu"/>
+    <gyro name="tool_gyro" site="tool_imu"/>
+  </sensor>
+</mujoco>
