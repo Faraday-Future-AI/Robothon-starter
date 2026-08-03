@@ -21,12 +21,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
 from physica import episode
 
 ROOT = Path(__file__).resolve().parent
+
+
+def _sanitize_nonfinite(obj):
+    """NaN/Infinity are valid Python floats but not valid JSON (RFC 8259). Recursively
+    replaces any non-finite float with None so the committed artifact is strict JSON."""
+    if isinstance(obj, dict):
+        return {k: _sanitize_nonfinite(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_nonfinite(v) for v in obj]
+    if isinstance(obj, float) and not math.isfinite(obj):
+        return None
+    return obj
 
 
 def run(n_seeds: int, start_seed: int, out_path: Path) -> tuple[list[dict], int, int]:
@@ -86,7 +99,7 @@ def run(n_seeds: int, start_seed: int, out_path: Path) -> tuple[list[dict], int,
           f"({skipped} seed(s) skipped: identification itself was invalid.)")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps({
+    payload = _sanitize_nonfinite({
         "requested_seeds": n_seeds,
         "start_seed": start_seed,
         "completed_cases": total,
@@ -94,7 +107,8 @@ def run(n_seeds: int, start_seed: int, out_path: Path) -> tuple[list[dict], int,
         "blocked_cases": caught,
         "rejection_rate": rejection_rate,
         "records": records,
-    }, indent=2))
+    })
+    out_path.write_text(json.dumps(payload, indent=2, allow_nan=False))
     print(f"Wrote {out_path}")
 
     return records, total, caught

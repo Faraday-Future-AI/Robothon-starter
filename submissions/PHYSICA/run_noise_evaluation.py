@@ -1,17 +1,37 @@
 """
-Noise-robustness check for identification: the README claims that under injected
-real-hardware-level sensor noise, mass identification stays accurate (median
-~0.2%) while friction identification degrades gracefully (median ~1.6%, p90
-~6%) thanks to the p90-of-slip-ratio estimator (see FRICTION_SIGNAL_FLOOR_N and
-its docstring in physica/episode.py) rather than a running maximum. That claim
-previously existed only as README prose from a one-off, uncommitted experiment.
-This script makes it independently runnable: it injects the Franka Emika Panda's
-documented Force noise (RMS): 0.035N (see FRANKA_FORCE_NOISE_RMS_N) onto every
+Force-measurement noise sensitivity check for identification: the README claims
+that under an injected force-reading perturbation modeled on real hardware,
+mass identification stays accurate (median ~0.15%) while friction identification
+degrades gracefully (median ~1.0%, p90 ~4.3%) thanks to the p90-of-slip-ratio
+estimator (see FRICTION_SIGNAL_FLOOR_N and its docstring in physica/episode.py)
+rather than a running maximum. That claim previously existed only as README
+prose from a one-off, uncommitted experiment. This script makes it independently
+runnable: it injects i.i.d. Gaussian noise, sigma = the Franka Emika Panda's
+documented Force noise (RMS): 0.035N (see FRANKA_FORCE_NOISE_RMS_N), onto every
 force reading the identification pipeline sees, by monkey-patching
 `physica.core.calibrated_box_force` -- the single choke point every mass/friction
 probe and the grip regulator read force through (verified: grep shows no other
 force-sensing entry point) -- for the duration of each episode, then runs the
 real, unmodified `identify_physics` and compares against ground truth.
+
+Scope and limits of this check, stated plainly rather than implied by the name:
+  - The injected vector-force and scalar-normal-force perturbations are drawn
+    independently in this script; on real hardware both derive from the same
+    underlying joint-torque wrench estimate, so they would be correlated, not
+    independent. This is a simplified sensitivity model, not a hardware-in-the-
+    loop noise replay.
+  - The one-time global slip-ratio calibration (`get_mu_calibration`, see
+    physica/episode.py) is not pre-warmed before the noise patch is applied, so
+    its own 24 calibration-seed simulations also see noisy force readings on a
+    fresh run -- the calibration factor itself is computed under the same
+    injected noise as the seeds being evaluated, not against a clean baseline.
+    The resulting factor is recorded in this script's own output
+    (`mu_calibration_factor_under_noise`) for exactly this reason.
+  - Only force-reading noise is modeled. Position/velocity sensing noise,
+    calibration drift, bias, latency, and colored (non-white) noise are not
+    modeled here.
+  - This is a sensitivity check on the identification pipeline in simulation,
+    not a validation of the real, physical Panda hardware.
 
 Usage:
     python run_noise_evaluation.py --seeds 30
@@ -20,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +48,18 @@ import numpy as np
 from physica import core, episode
 
 ROOT = Path(__file__).resolve().parent
+
+
+def _sanitize_nonfinite(obj):
+    """NaN/Infinity are valid Python floats but not valid JSON (RFC 8259). Recursively
+    replaces any non-finite float with None so the committed artifact is strict JSON."""
+    if isinstance(obj, dict):
+        return {k: _sanitize_nonfinite(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_nonfinite(v) for v in obj]
+    if isinstance(obj, (float, np.floating)) and not math.isfinite(obj):
+        return None
+    return obj
 
 
 class NoiseInjector:
@@ -83,6 +116,11 @@ def run(n_seeds: int, start_seed: int, out_path: Path, seed_rng: int) -> dict:
     summary = {
         "n_seeds": n_seeds,
         "force_noise_rms_n": episode.FRANKA_FORCE_NOISE_RMS_N,
+        # Computed lazily inside the noise-patched region above (not pre-warmed), so this is
+        # the calibration factor as seen under the same injected noise as the evaluated seeds --
+        # see the module docstring's "Scope and limits" for why that's disclosed rather than
+        # silently produced from a clean calibration run.
+        "mu_calibration_factor_under_noise": episode.get_mu_calibration(),
         "valid_count": len(valid_records),
         "valid_rate": len(valid_records) / n_seeds if n_seeds else 0.0,
         "mean_mass_rel_err": float(np.mean(mass_errs)) if mass_errs else None,
@@ -94,7 +132,8 @@ def run(n_seeds: int, start_seed: int, out_path: Path, seed_rng: int) -> dict:
     }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps({"summary": summary, "records": records}, indent=2))
+    payload = _sanitize_nonfinite({"summary": summary, "records": records})
+    out_path.write_text(json.dumps(payload, indent=2, allow_nan=False))
 
     print("\n=== NOISE EVALUATION SUMMARY ===")
     for k, v in summary.items():

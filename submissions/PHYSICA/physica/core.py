@@ -209,6 +209,40 @@ def calibrated_box_force(model, data, box_geom: int, finger_geoms: set[int], sig
     return force_world, total_normal
 
 
+class RawPeakTracker:
+    """Context manager that records the raw (pre-FORCE_SANITY_CAP_N) peak normal contact force
+    seen via every calibrated_box_force call while active, by temporarily rebinding the module-
+    level function -- the single choke point every force read in this codebase goes through
+    (verified: grep shows no other force-sensing entry point; the same mechanism
+    run_noise_evaluation.py's NoiseInjector already uses). Read-only: does not alter what any
+    caller receives, only observes and records the peak of the raw normal-force magnitude before
+    any downstream clipping. Damage classification is evaluated against this value (see
+    run_episode/run_controller call sites) rather than the FORCE_SANITY_CAP_N-clipped value used
+    for control -- see FORCE_SANITY_CAP_N's own docstring for why that clip, sized at 3x
+    HARD_FORCE_CEILING_N (itself an upper bound on every fragility limit and every commanded
+    target in this domain), can never actually change a damage verdict either way; using the raw
+    value for classification makes that property auditable rather than merely argued."""
+
+    def __init__(self):
+        self.peak_normal_raw_n = 0.0
+        self._real = calibrated_box_force
+
+    def _observed(self, model, data, box_geom, finger_geoms, sign):
+        f, n = self._real(model, data, box_geom, finger_geoms, sign)
+        self.peak_normal_raw_n = max(self.peak_normal_raw_n, n)
+        return f, n
+
+    def __enter__(self):
+        global calibrated_box_force
+        calibrated_box_force = self._observed
+        return self
+
+    def __exit__(self, *exc):
+        global calibrated_box_force
+        calibrated_box_force = self._real
+        return False
+
+
 def calibrate_sign(model, data) -> float:
     """With the box resting only on the table (gripper open), the table's contact force on the
     box must point +z and balance gravity. We use the same force-summation machinery against the

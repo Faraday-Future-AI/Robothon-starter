@@ -267,15 +267,18 @@ def run_episode_1_success(rec: Recorder, seed: int) -> None:
     rec.set_overlay(Overlay(phase_title="4. EXECUTE  —  minimum sufficient grip",
                              phase_detail=f"{n_final:.2f} N  (identified requirement x {core.SAFETY_FACTOR} safety margin)",
                              lines=[(f"Target grip: {n_final:.2f} N", WHITE)]))
-    adaptive = episode.run_controller(model, data, box_geom, finger_geoms, sign, base_targets, n_final)
+    with core.RawPeakTracker() as raw:
+        adaptive = episode.run_controller(model, data, box_geom, finger_geoms, sign, base_targets, n_final)
 
-    damaged = adaptive["peak_normal_n"] > gt.max_safe_force
+    # Damage evidence uses the raw (unclipped) peak, matching run_episode -- see
+    # core.RawPeakTracker's docstring.
+    damaged = raw.peak_normal_raw_n > gt.max_safe_force
     success = adaptive["success"] and not damaged
 
     ov_final = Overlay(
         phase_title="EPISODE 1 RESULT",
         lines=[(f"Task: {'SUCCESS' if success else 'FAILED'}", GREEN if success else RED),
-               (f"Peak grip force: {adaptive['peak_normal_n']:.2f} N  "
+               (f"Peak grip force: {raw.peak_normal_raw_n:.2f} N  "
                 f"(fragility limit: {gt.max_safe_force:.2f} N, never known to controller)", WHITE),
                (f"Identification error: mass {abs(mass_hat-gt.mass)/gt.mass*100:.2f}%, "
                 f"friction {abs(friction_hat-gt.friction)/gt.friction*100:.2f}%", WHITE),

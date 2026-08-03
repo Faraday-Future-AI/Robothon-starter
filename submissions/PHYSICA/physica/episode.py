@@ -579,8 +579,9 @@ def get_best_fixed_force() -> dict:
         successes = 0
         for seed in seeds:
             model, data, gt, sign, box_geom, finger_geoms, base_targets = _new_sim(seed)
-            res = run_controller(model, data, box_geom, finger_geoms, sign, base_targets, F)
-            damaged = res["peak_normal_n"] > gt.max_safe_force
+            with core.RawPeakTracker() as raw:
+                res = run_controller(model, data, box_geom, finger_geoms, sign, base_targets, F)
+            damaged = raw.peak_normal_raw_n > gt.max_safe_force
             if res["success"] and not damaged:
                 successes += 1
         rate = successes / len(seeds)
@@ -596,31 +597,36 @@ def get_best_fixed_force() -> dict:
 def run_episode(seed: int) -> EpisodeResult:
     # --- adaptive (PHYSICA) run ---
     model, data, gt, sign, box_geom, finger_geoms, base_targets = _new_sim(seed)
-    est = identify_physics(model, data, box_geom, finger_geoms, sign, base_targets)
-    adaptive_peak = est["identification_peak_normal_n"]
+    with core.RawPeakTracker() as raw_adaptive:
+        est = identify_physics(model, data, box_geom, finger_geoms, sign, base_targets)
+        adaptive_peak = est["identification_peak_normal_n"]
 
-    if not estimate_is_valid(est):
-        causal = {"causal_pass": False, "reason": "invalid_identification", "peak_normal_n": 0.0}
-        adaptive = {"grip_force_target_n": None, "success": False, "interlock_triggered": True,
-                     "reason": "invalid_identification", "peak_normal_n": 0.0}
-    else:
-        causal = falsification_test(model, data, box_geom, finger_geoms, sign, base_targets,
-                                     seed, est["mass_hat"], est["friction_hat"],
-                                     friction_source=est.get("friction_source", "slip_ratio"),
-                                     probe_peak_held_n=est.get("friction_probe_peak_n", 0.0))
-        adaptive_peak = max(adaptive_peak, causal["peak_normal_n"])
-        if causal["causal_pass"]:
-            core.resettle_box_at_pinch(model, data, box_geom)
-            n_final = core.SAFETY_FACTOR * est["mass_hat"] * core.GRAVITY / max(est["friction_hat"], 1e-3)
-            adaptive = run_controller(model, data, box_geom, finger_geoms, sign, base_targets, n_final)
-            adaptive["interlock_triggered"] = False
-            adaptive_peak = max(adaptive_peak, adaptive["peak_normal_n"])
-        else:
+        if not estimate_is_valid(est):
+            causal = {"causal_pass": False, "reason": "invalid_identification", "peak_normal_n": 0.0}
             adaptive = {"grip_force_target_n": None, "success": False, "interlock_triggered": True,
-                         "reason": "falsification_failed_abort", "peak_normal_n": 0.0}
+                         "reason": "invalid_identification", "peak_normal_n": 0.0}
+        else:
+            causal = falsification_test(model, data, box_geom, finger_geoms, sign, base_targets,
+                                         seed, est["mass_hat"], est["friction_hat"],
+                                         friction_source=est.get("friction_source", "slip_ratio"),
+                                         probe_peak_held_n=est.get("friction_probe_peak_n", 0.0))
+            adaptive_peak = max(adaptive_peak, causal["peak_normal_n"])
+            if causal["causal_pass"]:
+                core.resettle_box_at_pinch(model, data, box_geom)
+                n_final = core.SAFETY_FACTOR * est["mass_hat"] * core.GRAVITY / max(est["friction_hat"], 1e-3)
+                adaptive = run_controller(model, data, box_geom, finger_geoms, sign, base_targets, n_final)
+                adaptive["interlock_triggered"] = False
+                adaptive_peak = max(adaptive_peak, adaptive["peak_normal_n"])
+            else:
+                adaptive = {"grip_force_target_n": None, "success": False, "interlock_triggered": True,
+                             "reason": "falsification_failed_abort", "peak_normal_n": 0.0}
 
     adaptive["episode_peak_normal_n"] = adaptive_peak
-    adaptive["damaged"] = bool(adaptive_peak > gt.max_safe_force)
+    adaptive["episode_peak_normal_raw_n"] = raw_adaptive.peak_normal_raw_n
+    # Damage evidence is classified against the raw (unclipped) peak, not the FORCE_SANITY_CAP_N-
+    # clipped value -- see RawPeakTracker's docstring for why this is provably equivalent in this
+    # domain (the cap always exceeds every possible fragility limit) but no longer merely argued.
+    adaptive["damaged"] = bool(raw_adaptive.peak_normal_raw_n > gt.max_safe_force)
     if adaptive["damaged"]:
         adaptive["success"] = False
 
@@ -630,8 +636,10 @@ def run_episode(seed: int) -> EpisodeResult:
 
     def _run_fixed(force_n: float) -> dict:
         m, d, g, s, bg, fg, bt = _new_sim(seed)
-        res = run_controller(m, d, bg, fg, s, bt, force_n)
-        res["damaged"] = bool(res["peak_normal_n"] > g.max_safe_force)
+        with core.RawPeakTracker() as raw:
+            res = run_controller(m, d, bg, fg, s, bt, force_n)
+        res["peak_normal_raw_n"] = raw.peak_normal_raw_n
+        res["damaged"] = bool(raw.peak_normal_raw_n > g.max_safe_force)
         if res["damaged"]:
             res["success"] = False
         return res
@@ -642,8 +650,10 @@ def run_episode(seed: int) -> EpisodeResult:
 
     m, d, g, s, bg, fg, bt = _new_sim(seed)
     n_oracle = core.SAFETY_FACTOR * g.mass * core.GRAVITY / g.friction
-    parameter_oracle = run_controller(m, d, bg, fg, s, bt, n_oracle)
-    parameter_oracle["damaged"] = bool(parameter_oracle["peak_normal_n"] > g.max_safe_force)
+    with core.RawPeakTracker() as raw_oracle:
+        parameter_oracle = run_controller(m, d, bg, fg, s, bt, n_oracle)
+    parameter_oracle["peak_normal_raw_n"] = raw_oracle.peak_normal_raw_n
+    parameter_oracle["damaged"] = bool(raw_oracle.peak_normal_raw_n > g.max_safe_force)
     if parameter_oracle["damaged"]:
         parameter_oracle["success"] = False
 

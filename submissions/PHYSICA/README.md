@@ -9,9 +9,14 @@ MuJoCo via the official [Google DeepMind `mujoco_menagerie`](https://github.com/
 model (Apache-2.0 license; not committed in this submission, fetched at setup
 time per "How to run" below). The gripper's position-servo stiffness is
 retuned (documented under "Technical approach") to reach the grip forces this
-task requires; its native 100N force ceiling and the arm's documented joint
-torque limits (87 Nm joints 1-4, 12 Nm joints 5-7, taken directly from the
-menagerie model) are untouched.
+task requires; the model's actuator tendon-space `forcerange="-100 100"` on
+the gripper actuator (`actuator8`, `tendon="split"`) and the arm's documented
+joint torque limits (87 Nm joints 1-4, 12 Nm joints 5-7, taken directly from
+the menagerie model) are untouched. That tendon-coordinate force range is not
+itself a physical fingertip grip-force ceiling once tendon coefficients and
+finger contact geometry are accounted for; PHYSICA separately limits its own
+commanded, measured contact-normal target to `HARD_FORCE_CEILING_N = 30N`
+(see `physica/core.py`), well inside it either way.
 
 ## Task goal
 
@@ -125,34 +130,48 @@ alternatives in the code's module docstrings — see in particular
 128 evaluation seeds, `results/benchmark.json` — the exact file
 `run_ablation.py` writes by default:
 
-| Controller | Success rate | Damage rate |
-|---|---:|---:|
-| `parameter_oracle` (knows true mass+friction, not fragility) | 95.3% | 4.7% |
-| **`adaptive` (PHYSICA)** | **95.3%** | 4.7% |
-| Best single trained fixed force (grid-searched on 24 disjoint calibration seeds) | 89.8% | 10.2% |
-| Naive fixed force | 83.6% | 16.4% |
-| Domain-robust fixed force (ignores fragility) | 52.3% | 47.7% |
+| Controller | Success rate | 95% Wilson CI | Damage rate |
+|---|---:|---:|---:|
+| `parameter_oracle` (knows true mass+friction, not fragility) | 95.3% | 90.2–97.8% | 4.7% |
+| **`adaptive` (PHYSICA — identifies mass and friction; fragility remains hidden)** | **95.3%** | 90.2–97.8% | 4.7% |
+| `baseline_fixed_best_trained` (single constant, grid-searched on 24 disjoint calibration seeds) | 89.8% | 83.4–94.0% | 10.2% |
+| `baseline_fixed_low` (naive 6N default) | 83.6% | 76.2–89.0% | 16.4% |
+| `baseline_fixed_domain_robust` (17.17N — analytically sufficient to lift anything in the declared mass/friction domain, ignoring fragility) | 52.3% | 43.7–60.8% | 47.7% |
 
 Adaptive matches the parameter oracle exactly — a 0.0 percentage-point gap.
 The oracle is the strongest available comparator with identification error
 removed, not an absolute theoretical ceiling — it doesn't know the fragility
-limit either, and both use the same execution policy and safety factor. Every
-required-force tercile of the domain (light, medium, heavy objects) matches
-the oracle exactly; the entire remaining margin over the best fixed baseline
-is concentrated in the heavy/slippery tercile (+16.2 points there), exactly
-where a single constant is structurally incapable of working. The best fixed
-baseline needed 24 ground-truth-labeled calibration seeds and a 14-point grid
-search to find one constant, re-run whenever the object domain changes; the
-adaptive controller needs no *per-object* tuning on a new, never-seen object
-— it does still depend on a one-time *global* calibration (24 disjoint seeds
-correcting a known geometric bias in the slip-ratio estimator), the same
-calibration cost as the fixed baseline, spent once on the estimator instead
-of repeatedly per constant.
+limit either, and both use the same execution policy and safety factor.
 
-Mass identification: median 0.10% relative error. Friction identification:
-median 0.4% (noiseless), median 1.0% under injected real-hardware sensor
-noise (30/30 valid; see "Sensor-noise robustness" below). Causal
-falsification pass rate: 100%.
+Stratified by required-grip-force tercile:
+
+| Required-force tercile | n | adaptive | best-fixed | oracle |
+|---|---:|---:|---:|---:|
+| Low (light/grippy objects) | 43 | **100.0%** | 100.0% | 100.0% |
+| Mid | 42 | 100.0% | 100.0% | 100.0% |
+| High (heavy/slippery objects) | 43 | **86.0%** | 69.8% | **86.0%** |
+
+Every stratum matches the oracle exactly. The entire remaining gap over the
+best single fixed constant is concentrated in the hard tercile (+16.2 points
+there), exactly where a single constant is structurally incapable of working.
+
+The best fixed baseline needed 24 ground-truth-labeled calibration seeds and
+a 14-point grid search to find one constant, re-run whenever the object
+domain changes; the adaptive controller needs no *per-object* tuning on a
+new, never-seen object — it does still depend on a one-time *global*
+calibration (24 disjoint seeds correcting a known geometric bias in the
+slip-ratio estimator), the same calibration cost as the fixed baseline,
+spent once on the estimator instead of repeatedly per constant.
+
+Supporting numbers:
+- Mass identification: median 0.10% relative error.
+- Friction identification: median 0.4% relative error (noiseless), and under
+  injected real-hardware sensor noise (see "Sensor-noise robustness" below):
+  median 1.0% relative error, p90 4.3% (30/30 valid identifications).
+- Causal falsification pass rate: 100%.
+- Epistemic interlock trigger rate: 0% (every episode's identification was
+  trustworthy enough to act on, in the final configuration).
+- Identification validity rate: 100%.
 
 ## Current limitations
 
@@ -193,7 +212,12 @@ falsification pass rate: 100%.
 
 ## How to run
 
+All commands below assume this directory (`submissions/PHYSICA/`) as the
+working directory -- if you've just cloned the starter repo, `cd` here first:
+
 ```bash
+cd submissions/PHYSICA
+
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -203,12 +227,14 @@ pip install -r requirements.txt
 # a third-party asset not committed here -- fetch it into a temp location and
 # merge its files alongside physica_scene.xml (this does not overwrite it,
 # since the upstream repo has no file of that name). Pinned to the exact
-# commit this submission was built and benchmarked against:
+# commit this submission was built and benchmarked against, verified after
+# checkout rather than just assumed:
 MENAGERIE_COMMIT=71f066ad0be9cd271f7ed58c030243ef157af9f4
 git clone --filter=blob:none --sparse \
   https://github.com/google-deepmind/mujoco_menagerie.git /tmp/mj_menagerie
 git -C /tmp/mj_menagerie sparse-checkout set franka_emika_panda
 git -C /tmp/mj_menagerie checkout "$MENAGERIE_COMMIT"
+test "$(git -C /tmp/mj_menagerie rev-parse HEAD)" = "$MENAGERIE_COMMIT" || { echo "menagerie commit mismatch"; exit 1; }
 cp -r /tmp/mj_menagerie/franka_emika_panda/. vendor/mujoco_menagerie/franka_emika_panda/
 
 python3 run_ablation.py --seeds 128          # full evaluation, ~2 minutes -> results/benchmark.json

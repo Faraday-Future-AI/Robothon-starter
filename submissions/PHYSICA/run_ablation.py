@@ -42,6 +42,20 @@ def _json_default(o):
     raise TypeError(f"Object of type {o.__class__.__name__} is not JSON serializable")
 
 
+def _sanitize_nonfinite(obj):
+    """NaN/Infinity are valid Python floats but not valid JSON (RFC 8259) -- e.g.
+    mass_hat_trajectory is deliberately float('nan') when trajectory samples were
+    insufficient. Recursively replaces any non-finite float with None so the committed
+    artifact is strict, standards-compliant JSON any parser can read, not just Python's."""
+    if isinstance(obj, dict):
+        return {k: _sanitize_nonfinite(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_nonfinite(v) for v in obj]
+    if isinstance(obj, (float, np.floating)) and not math.isfinite(obj):
+        return None
+    return obj
+
+
 def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
     if n == 0:
         return (0.0, 0.0)
@@ -102,6 +116,11 @@ def main() -> None:
             rec[f"{name}_success"] = bool(res["success"])
             rec[f"{name}_damaged"] = bool(res.get("damaged", False))
             rec[f"{name}_peak_normal_n"] = float(res.get("episode_peak_normal_n", res.get("peak_normal_n", 0.0)))
+            # Raw (unclipped) peak, which damage classification now actually uses -- see
+            # physica/core.py's RawPeakTracker docstring. Committed separately from the
+            # control-clipped value above so the evidence is never silently capped.
+            rec[f"{name}_peak_normal_raw_n"] = float(
+                res.get("episode_peak_normal_raw_n", res.get("peak_normal_raw_n", 0.0)))
         records.append(rec)
 
         print(f"[{i+1}/{args.seeds}] seed={seed} adaptive={rec['adaptive_success']} "
@@ -172,7 +191,8 @@ def main() -> None:
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps({"summary": summary, "records": records}, indent=2, default=_json_default))
+    payload = _sanitize_nonfinite({"summary": summary, "records": records})
+    out_path.write_text(json.dumps(payload, indent=2, default=_json_default, allow_nan=False))
 
     print("\n=== SUMMARY ===")
     for k, v in summary.items():
