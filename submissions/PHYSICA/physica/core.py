@@ -3,7 +3,7 @@ PHYSICA core: active system identification, held-out causal verification, and a
 minimum-sufficient-force grasp controller for a Franka Panda in MuJoCo.
 
 Physical mechanism (every quantity below comes from a real MuJoCo API call --
-mj_contactForce, xfrc_applied, qpos/qvel -- not a hand-tuned constant):
+mj_contactForce, qpos/qvel -- not a hand-tuned constant):
 
   - Mass is recovered from Newton's second law applied to the grasped object at
     static equilibrium: while held aloft with velocity/acceleration near zero,
@@ -19,12 +19,17 @@ mj_contactForce, xfrc_applied, qpos/qvel -- not a hand-tuned constant):
     the required grip force. Damage is declared only when the live measured
     contact normal force (mj_contactForce again, not a Python-only counter)
     exceeds it at any point in the episode.
-  - "Causal verification" = a held-out, never-fitted intervention: an external
-    disturbance force is applied via `data.xfrc_applied` and the identified
-    (m_hat, mu_hat) are used to *predict*, before execution, whether the
-    current grip will hold against a specific lateral force computed from the
-    friction-cone limit (not a force comfortably inside the safety margin --
-    see episode.py for why the naive version of this test was tautological).
+  - "Causal verification" = a held-out, never-fitted intervention: (m_hat,
+    mu_hat) imply a bare (zero-margin) vertical hold threshold, and the
+    identified model is used to *predict*, before execution, whether a grip at
+    a new deliberately-chosen multiple of that threshold will hold or slip --
+    then that exact grip is executed and checked against the real contact
+    state. See `episode.falsification_test`'s own docstring for the full
+    mechanism, including why an earlier version (an external lateral
+    `xfrc_applied` disturbance sized from an assumed elliptic friction cone)
+    was replaced: this scene's solver uses a pyramidal cone, so that disturbance
+    was never actually close to the true limit and the test passed vacuously
+    regardless of whether the identified model was right.
 """
 from __future__ import annotations
 

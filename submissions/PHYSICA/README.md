@@ -122,7 +122,8 @@ alternatives in the code's module docstrings — see in particular
 
 ## Highlights
 
-128 evaluation seeds, `results/benchmark_v11_final.json`:
+128 evaluation seeds, `results/benchmark.json` — the exact file
+`run_ablation.py` writes by default:
 
 | Controller | Success rate | Damage rate |
 |---|---:|---:|
@@ -132,18 +133,26 @@ alternatives in the code's module docstrings — see in particular
 | Naive fixed force | 83.6% | 16.4% |
 | Domain-robust fixed force (ignores fragility) | 52.3% | 47.7% |
 
-Adaptive matches the parameter oracle exactly — a 0.0 percentage-point gap —
-the ceiling defined by knowing the object's true mass and friction. Every
+Adaptive matches the parameter oracle exactly — a 0.0 percentage-point gap.
+The oracle is the strongest available comparator with identification error
+removed, not an absolute theoretical ceiling — it doesn't know the fragility
+limit either, and both use the same execution policy and safety factor. Every
 required-force tercile of the domain (light, medium, heavy objects) matches
 the oracle exactly; the entire remaining margin over the best fixed baseline
 is concentrated in the heavy/slippery tercile (+16.2 points there), exactly
 where a single constant is structurally incapable of working. The best fixed
-baseline needed 24 calibration seeds and a 14-point grid search before
-deployment; the adaptive controller needs none, on a new, never-seen object.
+baseline needed 24 ground-truth-labeled calibration seeds and a 14-point grid
+search to find one constant, re-run whenever the object domain changes; the
+adaptive controller needs no *per-object* tuning on a new, never-seen object
+— it does still depend on a one-time *global* calibration (24 disjoint seeds
+correcting a known geometric bias in the slip-ratio estimator), the same
+calibration cost as the fixed baseline, spent once on the estimator instead
+of repeatedly per constant.
 
 Mass identification: median 0.10% relative error. Friction identification:
-median 0.4% (noiseless), median 1.6% under injected real-hardware sensor
-noise. Causal falsification pass rate: 100%.
+median 0.4% (noiseless), median 1.0% under injected real-hardware sensor
+noise (30/30 valid; see "Sensor-noise robustness" below). Causal
+falsification pass rate: 100%.
 
 ## Current limitations
 
@@ -193,16 +202,23 @@ pip install -r requirements.txt
 # physica_scene.xml. It `<include>`s the upstream Franka Panda model, which is
 # a third-party asset not committed here -- fetch it into a temp location and
 # merge its files alongside physica_scene.xml (this does not overwrite it,
-# since the upstream repo has no file of that name):
-git clone --depth 1 --filter=blob:none --sparse \
+# since the upstream repo has no file of that name). Pinned to the exact
+# commit this submission was built and benchmarked against:
+MENAGERIE_COMMIT=71f066ad0be9cd271f7ed58c030243ef157af9f4
+git clone --filter=blob:none --sparse \
   https://github.com/google-deepmind/mujoco_menagerie.git /tmp/mj_menagerie
 git -C /tmp/mj_menagerie sparse-checkout set franka_emika_panda
+git -C /tmp/mj_menagerie checkout "$MENAGERIE_COMMIT"
 cp -r /tmp/mj_menagerie/franka_emika_panda/. vendor/mujoco_menagerie/franka_emika_panda/
 
-python3 run_ablation.py --seeds 128        # full evaluation, ~2 minutes
-python3 record_demo.py --seed 10           # regenerate the demo video
-python3 verify_interlock.py --seeds 16     # fault-injection check, see below
+python3 run_ablation.py --seeds 128          # full evaluation, ~2 minutes -> results/benchmark.json
+python3 record_demo.py --seed 10 --corrupt-seed 21 --corrupt-case 0   # regenerate the demo video
+python3 verify_interlock.py --seeds 16       # fault-injection check, see below
+python3 run_noise_evaluation.py --seeds 30   # sensor-noise robustness check, see below
+python3 validate_submission.py               # cross-checks this README against all of the above
 ```
+
+Tested on macOS 15.6 (arm64), Python 3.13.1.
 
 ## Fault-injection check: does the interlock actually block execution?
 
@@ -213,19 +229,41 @@ acting. `verify_interlock.py` closes that gap directly: it takes otherwise-
 correct identification results and deliberately corrupts them (5x mass
 under/overestimate, 4x friction under/overestimate), re-runs the real
 `falsification_test` against the true object state, and checks whether the
-interlock catches the resulting mismatch.
+interlock catches the resulting mismatch. Writes
+`results/interlock_fault_injection.json` (per-seed records) and exits nonzero
+unless all 16 are blocked.
 
 Result: **16/16 (100%) of deliberately corrupted identifications were caught
 and blocked before execution** — fail-closed behavior demonstrated directly,
-not only asserted as an architectural property.
+not only asserted as an architectural property. The demo video's Episode 2
+shows one concrete instance of this live.
+
+## Sensor-noise robustness
+
+`run_noise_evaluation.py` injects the Franka Emika Panda's documented Force
+noise (RMS): 0.035N onto every force reading the identification pipeline
+sees (its single choke point, `core.calibrated_box_force`) and re-runs
+identification. Result: 30/30 valid identifications, mass median error 0.15%
+(p90 1.0%), friction median error 1.0% (p90 4.3%) — friction visibly worse
+than mass, as expected (see root README's "Hardware grounding" section for
+why), but degrading gracefully rather than catastrophically. Writes
+`results/noise_evaluation.json`.
 
 ## Demo video
 
-`outputs/physica_demo.mp4` (1:50) — one full episode, generated by running
-the actual submitted code (not hand-edited or staged): friction probing and
-confirmed slip, the escalating mass-probe ladder finding the minimum holding
-force (2.5N and 6N both slip, 11N holds), the estimated-vs-true parameter
-reveal (0.10%/0.35% error), the held-out causal verification, and the final
-safe lift/hold/lower/release with live grip-force telemetry shown against the
-fragility limit — on an object where both fixed-force baselines fail and the
-adaptive controller succeeds.
+`outputs/physica_demo.mp4` (~1:19) — two episodes, generated by running the
+actual submitted code (not hand-edited or staged).
+
+Episode 1: one full episode on an object where both fixed-force baselines
+fail and the adaptive controller succeeds — friction probing and confirmed
+slip, the escalating mass-probe ladder finding the minimum holding force, the
+estimated-vs-true parameter reveal (0.10%/0.42% error), the held-out causal
+verification, and the final safe lift/hold/lower/release with live
+grip-force telemetry shown against the fragility limit.
+
+Episode 2: identification runs normally, the result is then deliberately
+corrupted (5x mass underestimate, on-screen and disclosed as an artificial
+fault) exactly as `verify_interlock.py` does, and the same real
+`falsification_test` catches it — `MODEL FALSIFIED` / `EXECUTION BLOCKED`,
+no lift attempted. Episode 1 alone never exercises this path, since
+identification is accurate on every evaluated seed.

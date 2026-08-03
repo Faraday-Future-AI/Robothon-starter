@@ -21,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
+from physica.core import GRAVITY
 from physica.episode import run_episode, get_mu_calibration, get_best_fixed_force
 
 ROOT = Path(__file__).resolve().parent
@@ -79,9 +80,12 @@ def main() -> None:
         friction_rel_err = (abs(r.estimate["friction_hat"] - r.ground_truth["friction"]) / r.ground_truth["friction"]
                              if r.estimate.get("friction_valid") else None)
 
+        required_force_n = r.ground_truth["mass"] * GRAVITY / r.ground_truth["friction"]
+
         rec = {
             "seed": r.seed,
             "ground_truth": r.ground_truth,
+            "required_force_n": required_force_n,
             "estimate": est_clean,
             "mass_rel_err": mass_rel_err,
             "friction_rel_err": friction_rel_err,
@@ -141,6 +145,30 @@ def main() -> None:
     summary["median_friction_rel_err"] = float(np.median(friction_errs)) if friction_errs else None
     summary["p90_friction_rel_err"] = float(np.percentile(friction_errs, 90)) if friction_errs else None
     summary["identification_valid_rate"] = len(mass_errs) / n
+
+    # Required-grip-force tercile: buckets objects by *ground-truth* mass*g/friction (inherent
+    # task difficulty -- independent of any estimate), not by any controller's own identification,
+    # so the bucketing can't be biased by which controller is being scored within it. Boundaries
+    # are the 33rd/67th percentiles of that value across all evaluated seeds (<=/> split).
+    req_forces = np.array([rec["required_force_n"] for rec in records])
+    p33, p67 = float(np.percentile(req_forces, 100 / 3)), float(np.percentile(req_forces, 200 / 3))
+    tercile_masks = {
+        "low": req_forces <= p33,
+        "mid": (req_forces > p33) & (req_forces <= p67),
+        "high": req_forces > p67,
+    }
+    terciles = {"boundaries_n": {"p33": p33, "p67": p67}}
+    for group, mask in tercile_masks.items():
+        idx = np.where(mask)[0]
+        group_n = int(len(idx))
+        entry = {"n": group_n}
+        for name in CONTROLLERS:
+            succ = sum(records[i][f"{name}_success"] for i in idx)
+            dmg = sum(records[i][f"{name}_damaged"] for i in idx)
+            entry[f"{name}_success_rate"] = succ / group_n if group_n else None
+            entry[f"{name}_damage_rate"] = dmg / group_n if group_n else None
+        terciles[group] = entry
+    summary["required_force_terciles"] = terciles
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
