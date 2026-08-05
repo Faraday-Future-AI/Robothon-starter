@@ -1,0 +1,160 @@
+<mujoco model="robot_orchestra_v2">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81"/>
+  <visual><global offwidth="1920" offheight="1088"/></visual>
+
+  <default>
+    <joint armature="0.01" damping="1.0"/>
+    <geom condim="4" friction="0.5 0.005 0.0001"/>
+  </default>
+
+  <asset>
+    <texture name="stage_tex" type="2d" builtin="checker" rgb1="0.2 0.12 0.06" rgb2="0.15 0.09 0.04" width="512" height="512"/>
+    <material name="stage" texture="stage_tex" texrepeat="3 3" reflectance="0.15"/>
+    <material name="metal" rgba="0.55 0.55 0.6 1" specular="0.5" shininess="0.5"/>
+    <material name="brass" rgba="0.85 0.65 0.2 1" specular="0.7" shininess="0.7"/>
+    <material name="wood" rgba="0.55 0.35 0.15 1"/>
+    <material name="skin" rgba="0.95 0.9 0.85 1"/>
+    <material name="red" rgba="0.9 0.15 0.1 1"/>
+    <material name="orange" rgba="0.95 0.5 0.1 1"/>
+    <material name="yellow" rgba="0.9 0.85 0.1 1"/>
+    <material name="green" rgba="0.1 0.7 0.3 1"/>
+    <material name="blue" rgba="0.1 0.3 0.9 1"/>
+    <material name="white" rgba="0.95 0.95 0.95 1"/>
+    <material name="arm_color" rgba="0.3 0.3 0.35 1" specular="0.4" shininess="0.4"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="3 3 0.1" material="stage"/>
+    <light directional="true" diffuse="0.9 0.85 0.8" pos="0 0 5" dir="0 0 -1"/>
+    <light directional="true" diffuse="0.5 0.4 0.3" pos="2 2 4" dir="-1 -1 -1"/>
+
+    <!-- 舞台 -->
+    <body name="stage_body" pos="0 0 0.03">
+      <geom type="box" size="1.0 0.7 0.03" material="wood" mass="50"/>
+    </body>
+
+    <!-- ===== 鼓组 (固定) ===== -->
+    <body name="snare" pos="-0.5 0.0 0.12" mocap="true">
+      <geom type="cylinder" size="0.08 0.035" material="white" mass="1.5"/>
+      <geom type="cylinder" size="0.08 0.002" pos="0 0 0.035" material="skin" solref="0.001 1"/>
+    </body>
+    <body name="kick" pos="-0.5 -0.2 0.18" mocap="true">
+      <geom type="cylinder" size="0.12 0.08" material="white" mass="2"/>
+      <geom type="cylinder" size="0.12 0.002" pos="0 0 0.08" material="skin" solref="0.001 1"/>
+    </body>
+    <body name="hihat" pos="-0.35 0.15 0.2" mocap="true">
+      <geom type="cylinder" size="0.06 0.003" material="brass" mass="0.3"/>
+    </body>
+
+    <!-- ===== 木琴 (固定) ===== -->
+    <body name="xylo_base" pos="0.0 0.0 0.08" mocap="true">
+      <geom type="box" size="0.22 0.005 0.003" pos="0 0.06 0" material="metal"/>
+      <geom type="box" size="0.22 0.005 0.003" pos="0 -0.06 0" material="metal"/>
+      <geom type="box" size="0.035 0.05 0.006" pos="-0.16 0 0.006" material="red" solref="0.001 1"/>
+      <geom type="box" size="0.033 0.05 0.006" pos="-0.09 0 0.006" material="orange" solref="0.001 1"/>
+      <geom type="box" size="0.031 0.05 0.006" pos="-0.02 0 0.006" material="yellow" solref="0.001 1"/>
+      <geom type="box" size="0.029 0.05 0.006" pos="0.05 0 0.006" material="green" solref="0.001 1"/>
+      <geom type="box" size="0.027 0.05 0.006" pos="0.12 0 0.006" material="blue" solref="0.001 1"/>
+    </body>
+
+    <!-- ===== 镲片+三角铁 (固定) ===== -->
+    <body name="cymbal" pos="0.45 0.0 0.25" mocap="true">
+      <geom type="cylinder" size="0.08 0.003" material="brass" mass="0.2"/>
+    </body>
+    <body name="triangle_inst" pos="0.55 -0.15 0.22" mocap="true">
+      <geom type="capsule" size="0.004 0.025" pos="0 0.015 0" material="metal"/>
+      <geom type="capsule" size="0.004 0.025" pos="0.013 -0.008 0" material="metal" euler="0 0 1.047"/>
+      <geom type="capsule" size="0.004 0.025" pos="-0.013 -0.008 0" material="metal" euler="0 0 -1.047"/>
+    </body>
+
+    <!-- ===== 机械臂1: 鼓手 ===== -->
+    <body name="d_base" pos="-0.5 -0.25 0.06">
+      <geom type="cylinder" size="0.05 0.04" material="arm_color" mass="8"/>
+      <body name="d_link1" pos="0 0 0.04">
+        <joint name="d_j1" type="hinge" axis="0 0 1" range="-2 2" damping="15"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.2" size="0.03" material="arm_color"/>
+        <body name="d_link2" pos="0 0 0.2">
+          <joint name="d_j2" type="hinge" axis="0 1 0" range="-1.5 0.5" damping="15"/>
+          <geom type="capsule" fromto="0 0 0 0.2 0 0" size="0.025" material="arm_color"/>
+          <body name="d_link3" pos="0.2 0 0">
+            <joint name="d_j3" type="hinge" axis="0 1 0" range="-1.0 1.0" damping="10"/>
+            <geom type="capsule" fromto="0 0 0 0.15 0 0" size="0.02" material="arm_color"/>
+            <body name="d_stick" pos="0.15 0 0">
+              <geom type="capsule" fromto="0 0 0 0.18 0 0" size="0.006" material="wood" mass="0.03"/>
+              <site name="stick_tip" pos="0.18 0 0" size="0.008"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ===== 机械臂2: 木琴手 ===== -->
+    <body name="x_base" pos="0.0 -0.25 0.06">
+      <geom type="cylinder" size="0.05 0.04" material="arm_color" mass="8"/>
+      <body name="x_link1" pos="0 0 0.04">
+        <joint name="x_j1" type="hinge" axis="0 0 1" range="-2 2" damping="15"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.2" size="0.03" material="arm_color"/>
+        <body name="x_link2" pos="0 0 0.2">
+          <joint name="x_j2" type="hinge" axis="0 1 0" range="-1.5 0.5" damping="15"/>
+          <geom type="capsule" fromto="0 0 0 0.2 0 0" size="0.025" material="arm_color"/>
+          <body name="x_link3" pos="0.2 0 0">
+            <joint name="x_j3" type="hinge" axis="0 1 0" range="-1.0 1.0" damping="10"/>
+            <geom type="capsule" fromto="0 0 0 0.15 0 0" size="0.02" material="arm_color"/>
+            <body name="x_mallet" pos="0.15 0 0">
+              <geom type="capsule" fromto="0 0 0 0.15 0 0" size="0.006" material="wood" mass="0.03"/>
+              <geom type="sphere" size="0.015" pos="0.15 0 0" material="red" mass="0.01"/>
+              <site name="mallet_tip" pos="0.15 0 0" size="0.015"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ===== 机械臂3: 打击乐手 ===== -->
+    <body name="p_base" pos="0.4 -0.25 0.06">
+      <geom type="cylinder" size="0.05 0.04" material="arm_color" mass="8"/>
+      <body name="p_link1" pos="0 0 0.04">
+        <joint name="p_j1" type="hinge" axis="0 0 1" range="-2 2" damping="15"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.2" size="0.03" material="arm_color"/>
+        <body name="p_link2" pos="0 0 0.2">
+          <joint name="p_j2" type="hinge" axis="0 1 0" range="-1.5 0.5" damping="15"/>
+          <geom type="capsule" fromto="0 0 0 0.2 0 0" size="0.025" material="arm_color"/>
+          <body name="p_link3" pos="0.2 0 0">
+            <joint name="p_j3" type="hinge" axis="0 1 0" range="-1.0 1.0" damping="10"/>
+            <geom type="capsule" fromto="0 0 0 0.15 0 0" size="0.02" material="arm_color"/>
+            <body name="p_beater" pos="0.15 0 0">
+              <geom type="capsule" fromto="0 0 0 0.15 0 0" size="0.006" material="wood" mass="0.03"/>
+              <geom type="sphere" size="0.012" pos="0.15 0 0" material="brass" mass="0.01"/>
+              <site name="beater_tip" pos="0.15 0 0" size="0.012"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- 相机 -->
+    <camera name="overview" pos="0 -1.8 1.0" xyaxes="1 0 0 0 0.5 0.85" fovy="55"/>
+    <camera name="drummer_cam" pos="-0.6 -1.0 0.7" xyaxes="0.8 -0.6 0 -0.3 -0.4 0.9" fovy="45"/>
+    <camera name="xylo_cam" pos="0 -1.0 0.7" xyaxes="1 0 0 0 0.3 0.95" fovy="40"/>
+    <camera name="perc_cam" pos="0.6 -1.0 0.7" xyaxes="-0.8 -0.6 0 0.3 -0.4 0.9" fovy="45"/>
+  </worldbody>
+
+  <actuator>
+    <motor name="d_a1" joint="d_j1" ctrlrange="-50 50"/>
+    <motor name="d_a2" joint="d_j2" ctrlrange="-50 50"/>
+    <motor name="d_a3" joint="d_j3" ctrlrange="-50 50"/>
+    <motor name="x_a1" joint="x_j1" ctrlrange="-50 50"/>
+    <motor name="x_a2" joint="x_j2" ctrlrange="-50 50"/>
+    <motor name="x_a3" joint="x_j3" ctrlrange="-50 50"/>
+    <motor name="p_a1" joint="p_j1" ctrlrange="-50 50"/>
+    <motor name="p_a2" joint="p_j2" ctrlrange="-50 50"/>
+    <motor name="p_a3" joint="p_j3" ctrlrange="-50 50"/>
+  </actuator>
+
+  <sensor>
+    <touch name="drum_hit" site="stick_tip"/>
+    <touch name="xylo_hit" site="mallet_tip"/>
+    <touch name="perc_hit" site="beater_tip"/>
+  </sensor>
+</mujoco>
