@@ -1,0 +1,12 @@
+# BinBot Sorter - runtime dependencies (Python 3.10+)
+#
+#   python -m pip install -r submissions/binbot-sorter/requirements.txt
+#
+# The scene is built entirely from MuJoCo primitives, so no mesh or asset
+# downloads are needed. imageio-ffmpeg is only required to export the demo MP4.
+
+mujoco>=3.1.6
+numpy>=1.24
+imageio>=2.34
+imageio-ffmpeg>=0.4.9
+
