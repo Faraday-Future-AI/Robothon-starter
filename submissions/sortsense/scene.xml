@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SortSense - Tactile Mass-Sorting Cell
+  Robothon 2026 submission (MuJoCo / MJCF), authored from scratch.
+
+  Cell layout
+    * 6-DoF revolute arm with a parallel-jaw gripper, all links written in MJCF
+    * Work table, two sorting bins ("LIGHT" = blue, "HEAVY" = orange) and two
+      status lamps whose colour is driven at run time by the controller
+    * Four parcels that look exactly the same but have different hidden masses,
+      so the sorting decision can only be made by physically weighing them
+    * Sensor suite: wrist force/torque, fingertip touch pads, palm rangefinder,
+      joint encoders, actuator torques, TCP frame sensors, overview/front/wrist cameras
+
+  Frames and units: SI (m, kg, s, N), angles in radian.
+  Table top surface is at z = 0.40 m. The arm base is bolted at (0, 0, 0.40).
+-->
+<mujoco model="sortsense_cell">
+  <compiler angle="radian" autolimits="true" balanceinertia="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"
+          cone="elliptic" impratio="10"/>
+
+  <visual>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.55 0.55 0.55" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.14 0.18 0.24 1"/>
+    <global azimuth="140" elevation="-22" offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient"
+             rgb1="0.22 0.27 0.36" rgb2="0.04 0.05 0.07" width="512" height="3072"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512"
+             rgb1="0.13 0.14 0.16" rgb2="0.20 0.21 0.24"/>
+    <material name="grid" texture="grid" texrepeat="10 10" texuniform="true" reflectance="0.04"/>
+    <material name="table" rgba="0.30 0.32 0.36 1" reflectance="0.06"/>
+    <material name="metal" rgba="0.60 0.63 0.68 1" reflectance="0.22"/>
+    <material name="accent" rgba="0.84 0.34 0.18 1"/>
+    <material name="pad" rgba="0.11 0.11 0.13 1"/>
+    <material name="parcel" rgba="0.76 0.70 0.53 1"/>
+    <material name="bin_light_mat" rgba="0.18 0.52 0.85 1"/>
+    <material name="bin_heavy_mat" rgba="0.86 0.54 0.14 1"/>
+  </asset>
+
+  <default>
+    <joint damping="1.5" armature="0.05" frictionloss="0.02"/>
+    <geom solimp="0.95 0.99 0.001" solref="0.005 1"/>
+
+    <!-- Structural arm links are render-only: self collisions of a serial arm add
+         nothing to this task and would only make the scene fragile. -->
+    <default class="link">
+      <geom type="capsule" material="metal" density="600" contype="0" conaffinity="0" group="1"/>
+    </default>
+    <!-- Everything that must actually touch the parcels. -->
+    <default class="grip">
+      <geom material="pad" density="900" contype="1" conaffinity="1"
+            friction="1.4 0.02 0.001" group="0"/>
+    </default>
+    <default class="static">
+      <geom type="box" material="table" contype="1" conaffinity="1"
+            friction="0.9 0.01 0.001"/>
+    </default>
+    <default class="parcel">
+      <geom type="box" material="parcel" contype="1" conaffinity="1"
+            friction="1.1 0.02 0.001"/>
+    </default>
+
+    <default class="arm_act">
+      <position kp="900" forcerange="-220 220"/>
+    </default>
+    <default class="wrist_act">
+      <position kp="150" forcerange="-45 45"/>
+    </default>
+    <default class="finger_act">
+      <position kp="2500" forcerange="-70 70" ctrlrange="0.012 0.052"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light name="key" pos="0.45 -0.65 1.7" dir="-0.25 0.4 -1" diffuse="0.7 0.7 0.7"/>
+    <light name="fill" pos="-0.55 0.75 1.5" dir="0.35 -0.45 -1" diffuse="0.32 0.32 0.32"/>
+
+    <geom name="floor" type="plane" size="4 4 0.05" material="grid"
+          contype="1" conaffinity="1" friction="0.9 0.01 0.001"/>
+
+    <!-- ================= work table ================= -->
+    <body name="table" pos="0.15 0 0">
+      <geom name="table_top" class="static" size="0.45 0.50 0.02" pos="0 0 0.38"/>
+      <geom name="leg_1" class="static" size="0.025 0.025 0.18" pos="0.42 0.47 0.18"/>
+      <geom name="leg_2" class="static" size="0.025 0.025 0.18" pos="0.42 -0.47 0.18"/>
+      <geom name="leg_3" class="static" size="0.025 0.025 0.18" pos="-0.42 0.47 0.18"/>
+      <geom name="leg_4" class="static" size="0.025 0.025 0.18" pos="-0.42 -0.47 0.18"/>
+    </body>
+
+    <camera name="overview" pos="1.30 -1.10 1.25" mode="targetbody" target="table"/>
+    <camera name="front" pos="1.55 0.02 1.00" mode="targetbody" target="table"/>
+
+    <!-- ================= sorting bins ================= -->
+    <body name="bin_light" pos="0.06 0.34 0.40">
+      <geom name="bin_light_floor" class="static" material="bin_light_mat"
+            size="0.095 0.095 0.005" pos="0 0 0.005"/>
+      <geom name="bin_light_w1" class="static" material="bin_light_mat"
+            size="0.006 0.095 0.032" pos="0.089 0 0.037"/>
+      <geom name="bin_light_w2" class="static" material="bin_light_mat"
+            size="0.006 0.095 0.032" pos="-0.089 0 0.037"/>
+      <geom name="bin_light_w3" class="static" material="bin_light_mat"
+            size="0.095 0.006 0.032" pos="0 0.089 0.037"/>
+      <geom name="bin_light_w4" class="static" material="bin_light_mat"
+            size="0.095 0.006 0.032" pos="0 -0.089 0.037"/>
+      <geom name="lamp_light" type="sphere" size="0.017" pos="0 0.125 0.055"
+            rgba="0.16 0.16 0.18 1" contype="0" conaffinity="0"/>
+      <site name="bin_light_site" pos="0 0 0.02" size="0.004" rgba="0 0 0 0"/>
+    </body>
+
+    <body name="bin_heavy" pos="0.06 -0.34 0.40">
+      <geom name="bin_heavy_floor" class="static" material="bin_heavy_mat"
+            size="0.095 0.095 0.005" pos="0 0 0.005"/>
+      <geom name="bin_heavy_w1" class="static" material="bin_heavy_mat"
+            size="0.006 0.095 0.032" pos="0.089 0 0.037"/>
+      <geom name="bin_heavy_w2" class="static" material="bin_heavy_mat"
+            size="0.006 0.095 0.032" pos="-0.089 0 0.037"/>
+      <geom name="bin_heavy_w3" class="static" material="bin_heavy_mat"
+            size="0.095 0.006 0.032" pos="0 0.089 0.037"/>
+      <geom name="bin_heavy_w4" class="static" material="bin_heavy_mat"
+            size="0.095 0.006 0.032" pos="0 -0.089 0.037"/>
+      <geom name="lamp_heavy" type="sphere" size="0.017" pos="0 -0.125 0.055"
+            rgba="0.16 0.16 0.18 1" contype="0" conaffinity="0"/>
+      <site name="bin_heavy_site" pos="0 0 0.02" size="0.004" rgba="0 0 0 0"/>
+    </body>
+
+    <!-- ================= 6-DoF arm ================= -->
+    <body name="base_link" pos="0 0 0.40">
+      <geom name="pedestal" class="link" type="cylinder" size="0.065 0.035"
+            pos="0 0 0.035" material="accent"/>
+      <geom name="column" class="link" fromto="0 0 0.06 0 0 0.12" size="0.048"/>
+
+      <body name="shoulder_link" gravcomp="1">
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-3.0 3.0"/>
+        <geom name="shoulder" class="link" fromto="0 -0.05 0.12 0 0.05 0.12" size="0.05"/>
+
+        <body name="upper_arm" pos="0 0 0.12" gravcomp="1">
+          <joint name="joint2" type="hinge" axis="0 1 0" range="-1.6 2.6"/>
+          <geom name="upper_arm_geom" class="link" fromto="0 0 0 0 0 0.30" size="0.038"/>
+
+          <body name="forearm" pos="0 0 0.30" gravcomp="1">
+            <joint name="joint3" type="hinge" axis="0 1 0" range="-0.20 2.70"/>
+            <geom name="elbow" class="link" fromto="0 -0.042 0 0 0.042 0" size="0.042"/>
+            <geom name="forearm_geom" class="link" fromto="0 0 0 0 0 0.24" size="0.032"/>
+
+            <body name="wrist_yaw_link" pos="0 0 0.24" gravcomp="1">
+              <joint name="joint4" type="hinge" axis="0 0 1" range="-3.0 3.0"/>
+              <geom name="wrist_yaw_geom" class="link" fromto="0 0 0 0 0 0.05" size="0.030"/>
+
+              <body name="wrist_pitch_link" pos="0 0 0.05" gravcomp="1">
+                <joint name="joint5" type="hinge" axis="0 1 0" range="-2.2 2.2"/>
+                <geom name="wrist_pitch_geom" class="link"
+                      fromto="0 -0.032 0 0 0.032 0" size="0.030"/>
+
+                <body name="tool_link" pos="0 0 0.05" gravcomp="1">
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-3.0 3.0"/>
+                  <geom name="palm" type="box" size="0.036 0.046 0.018" pos="0 0 0.018"
+                        material="metal" density="700" contype="1" conaffinity="1"
+                        friction="0.9 0.01 0.001"/>
+
+                  <!-- wrist force/torque sensor frame, tool centre point, downward ray -->
+                  <site name="ft_site" pos="0 0 0" size="0.006" rgba="0.9 0.2 0.2 0.35"/>
+                  <site name="tcp" pos="0 0 0.110" size="0.006" rgba="0.2 0.9 0.45 0.5"/>
+                  <site name="palm_ray" pos="0 0 0.040" zaxis="0 0 1" size="0.004"
+                        rgba="0.2 0.6 1 0.35"/>
+                  <camera name="wrist" pos="0 -0.085 0.005" xyaxes="1 0 0 0 -1 0" fovy="80"/>
+
+                  <body name="finger_left" pos="0 0 0.036" gravcomp="1">
+                    <joint name="finger_left_joint" type="slide" axis="0 1 0"
+                           range="0.012 0.052"/>
+                    <geom name="finger_left_geom" class="grip" type="box"
+                          size="0.013 0.008 0.045" pos="0 0 0.045"/>
+                    <site name="pad_left" type="box" size="0.014 0.005 0.028"
+                          pos="0 -0.007 0.062" rgba="0.9 0.42 0.1 0.30"/>
+                  </body>
+
+                  <body name="finger_right" pos="0 0 0.036" gravcomp="1">
+                    <joint name="finger_right_joint" type="slide" axis="0 -1 0"
+                           range="0.012 0.052"/>
+                    <geom name="finger_right_geom" class="grip" type="box"
+                          size="0.013 0.008 0.045" pos="0 0 0.045"/>
+                    <site name="pad_right" type="box" size="0.014 0.005 0.028"
+                          pos="0 0.007 0.062" rgba="0.9 0.42 0.1 0.30"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ================= parcels =================
+         Same geometry, same material, different hidden mass. -->
+    <body name="parcel_a" pos="0.32 0.195 0.4225">
+      <freejoint name="parcel_a_free"/>
+      <geom name="parcel_a_geom" class="parcel" size="0.022 0.022 0.022" mass="0.055"/>
+    </body>
+    <body name="parcel_b" pos="0.32 0.065 0.4225">
+      <freejoint name="parcel_b_free"/>
+      <geom name="parcel_b_geom" class="parcel" size="0.022 0.022 0.022" mass="0.420"/>
+    </body>
+    <body name="parcel_c" pos="0.32 -0.065 0.4225">
+      <freejoint name="parcel_c_free"/>
+      <geom name="parcel_c_geom" class="parcel" size="0.022 0.022 0.022" mass="0.095"/>
+    </body>
+    <body name="parcel_d" pos="0.32 -0.195 0.4225">
+      <freejoint name="parcel_d_free"/>
+      <geom name="parcel_d_geom" class="parcel" size="0.022 0.022 0.022" mass="0.310"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="finger_left" body2="finger_right"/>
+  </contact>
+
+  <actuator>
+    <position class="arm_act" name="act_joint1" joint="joint1" ctrlrange="-3.0 3.0"/>
+    <position class="arm_act" name="act_joint2" joint="joint2" ctrlrange="-1.6 2.6"/>
+    <position class="arm_act" name="act_joint3" joint="joint3" ctrlrange="-0.20 2.70"/>
+    <position class="wrist_act" name="act_joint4" joint="joint4" ctrlrange="-3.0 3.0"/>
+    <position class="wrist_act" name="act_joint5" joint="joint5" ctrlrange="-2.2 2.2"/>
+    <position class="wrist_act" name="act_joint6" joint="joint6" ctrlrange="-3.0 3.0"/>
+    <position class="finger_act" name="act_finger_left" joint="finger_left_joint"/>
+    <position class="finger_act" name="act_finger_right" joint="finger_right_joint"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="q1" joint="joint1"/>
+    <jointpos name="q2" joint="joint2"/>
+    <jointpos name="q3" joint="joint3"/>
+    <jointpos name="q4" joint="joint4"/>
+    <jointpos name="q5" joint="joint5"/>
+    <jointpos name="q6" joint="joint6"/>
+    <jointpos name="q_finger_left" joint="finger_left_joint"/>
+    <jointpos name="q_finger_right" joint="finger_right_joint"/>
+
+    <jointvel name="dq1" joint="joint1"/>
+    <jointvel name="dq2" joint="joint2"/>
+    <jointvel name="dq3" joint="joint3"/>
+    <jointvel name="dq4" joint="joint4"/>
+    <jointvel name="dq5" joint="joint5"/>
+    <jointvel name="dq6" joint="joint6"/>
+
+    <actuatorfrc name="tau1" actuator="act_joint1"/>
+    <actuatorfrc name="tau2" actuator="act_joint2"/>
+    <actuatorfrc name="tau3" actuator="act_joint3"/>
+    <actuatorfrc name="tau_grip" actuator="act_finger_left"/>
+
+    <force name="wrist_force" site="ft_site"/>
+    <torque name="wrist_torque" site="ft_site"/>
+    <touch name="touch_left" site="pad_left"/>
+    <touch name="touch_right" site="pad_right"/>
+    <rangefinder name="palm_range" site="palm_ray"/>
+
+    <framepos name="tcp_pos" objtype="site" objname="tcp"/>
+    <framequat name="tcp_quat" objtype="site" objname="tcp"/>
+    <framelinvel name="tcp_linvel" objtype="site" objname="tcp"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home"
+         qpos="0 0.6 1.4 0 1.1416 0 0.050 0.050
+               0.32 0.195 0.4225 1 0 0 0
+               0.32 0.065 0.4225 1 0 0 0
+               0.32 -0.065 0.4225 1 0 0 0
+               0.32 -0.195 0.4225 1 0 0 0"
+         ctrl="0 0.6 1.4 0 1.1416 0 0.050 0.050"/>
+  </keyframe>
+</mujoco>
