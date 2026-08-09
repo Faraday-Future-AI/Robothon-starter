@@ -1,0 +1,197 @@
+<mujoco model="sortify_bench">
+  <!--
+    Sortify-Bench  |  Robothon 2026 submission
+    Self-contained MJCF scene: 6-DoF arm + parallel-jaw gripper, work table,
+    four colour-coded cubes and two sorting bins.  No external meshes, so the
+    scene loads on any machine with a plain pip install of mujoco.
+  -->
+
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" impratio="5"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="140" elevation="-25"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.45 0.45 0.45" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <default>
+    <joint damping="2" armature="0.05"/>
+    <geom solimp="0.95 0.99 0.001" solref="0.004 1"/>
+    <default class="link">
+      <geom type="capsule" material="steel" density="1100"/>
+    </default>
+    <default class="pad">
+      <geom type="box" material="rubber" density="1400" friction="2 0.05 0.002" condim="4"
+            solimp="0.98 0.995 0.001" solref="0.003 1"/>
+    </default>
+    <default class="cube">
+      <geom type="box" size="0.018 0.018 0.018" density="550" friction="1.2 0.05 0.002" condim="4"/>
+    </default>
+    <default class="bin">
+      <geom type="box" contype="1" conaffinity="1"/>
+    </default>
+    <default class="arm">
+      <position kp="1400" kv="90" forcerange="-160 160"/>
+    </default>
+    <default class="jaw">
+      <position kp="600" kv="20" ctrlrange="0 0.03" forcerange="-80 80"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.16 0.18 0.22" rgb2="0.02 0.02 0.03"
+             width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.19 0.20 0.23" rgb2="0.24 0.26 0.30"
+             width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="10 10" reflectance="0.05"/>
+    <material name="steel" rgba="0.76 0.79 0.83 1" specular="0.5" shininess="0.4"/>
+    <material name="dark" rgba="0.22 0.24 0.27 1"/>
+    <material name="rubber" rgba="0.13 0.14 0.16 1"/>
+    <material name="wood" rgba="0.56 0.44 0.32 1"/>
+    <material name="red" rgba="0.82 0.16 0.16 1"/>
+    <material name="blue" rgba="0.16 0.33 0.82 1"/>
+    <material name="red_bin" rgba="0.80 0.25 0.25 0.45"/>
+    <material name="blue_bin" rgba="0.25 0.35 0.80 0.45"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0.5 -0.7 1.9" dir="-0.1 0.35 -1" diffuse="0.7 0.7 0.7" specular="0.25 0.25 0.25"/>
+    <light name="fill" pos="0.4 0.9 1.6" dir="0 -0.5 -1" diffuse="0.3 0.3 0.3"/>
+    <geom name="floor" type="plane" size="4 4 0.1" material="grid"/>
+
+    <camera name="overview" pos="1.45 -1.05 1.25" xyaxes="0.59 0.81 0 -0.42 0.31 0.85"/>
+    <camera name="front" pos="1.75 0 0.95" xyaxes="0 1 0 -0.42 0 0.91"/>
+
+    <!-- robot pedestal: its top is flush with the table surface (z = 0.40 m) -->
+    <geom name="pedestal" type="cylinder" size="0.075 0.2" pos="0 0 0.2" material="dark"/>
+
+    <!-- work table, top surface at z = 0.40 m -->
+    <body name="table" pos="0.52 0 0">
+      <geom name="table_top" type="box" size="0.42 0.6 0.01" pos="0 0 0.39" material="wood"/>
+      <geom name="leg_fl" type="box" size="0.025 0.025 0.19" pos="0.38 0.55 0.19" material="dark"/>
+      <geom name="leg_fr" type="box" size="0.025 0.025 0.19" pos="0.38 -0.55 0.19" material="dark"/>
+      <geom name="leg_bl" type="box" size="0.025 0.025 0.19" pos="-0.38 0.55 0.19" material="dark"/>
+      <geom name="leg_br" type="box" size="0.025 0.025 0.19" pos="-0.38 -0.55 0.19" material="dark"/>
+    </body>
+
+    <!-- sorting bins standing on the table -->
+    <body name="bin_red" pos="0.55 0.34 0.40">
+      <geom class="bin" name="bin_red_floor" size="0.09 0.09 0.005" pos="0 0 0.005" material="red_bin"/>
+      <geom class="bin" name="bin_red_wy1" size="0.09 0.005 0.035" pos="0 0.085 0.035" material="red_bin"/>
+      <geom class="bin" name="bin_red_wy2" size="0.09 0.005 0.035" pos="0 -0.085 0.035" material="red_bin"/>
+      <geom class="bin" name="bin_red_wx1" size="0.005 0.09 0.035" pos="0.085 0 0.035" material="red_bin"/>
+      <geom class="bin" name="bin_red_wx2" size="0.005 0.09 0.035" pos="-0.085 0 0.035" material="red_bin"/>
+      <site name="bin_red_drop" pos="0 0 0.15" size="0.008" rgba="0.9 0.3 0.3 0.6"/>
+    </body>
+
+    <body name="bin_blue" pos="0.55 -0.34 0.40">
+      <geom class="bin" name="bin_blue_floor" size="0.09 0.09 0.005" pos="0 0 0.005" material="blue_bin"/>
+      <geom class="bin" name="bin_blue_wy1" size="0.09 0.005 0.035" pos="0 0.085 0.035" material="blue_bin"/>
+      <geom class="bin" name="bin_blue_wy2" size="0.09 0.005 0.035" pos="0 -0.085 0.035" material="blue_bin"/>
+      <geom class="bin" name="bin_blue_wx1" size="0.005 0.09 0.035" pos="0.085 0 0.035" material="blue_bin"/>
+      <geom class="bin" name="bin_blue_wx2" size="0.005 0.09 0.035" pos="-0.085 0 0.035" material="blue_bin"/>
+      <site name="bin_blue_drop" pos="0 0 0.15" size="0.008" rgba="0.3 0.4 0.9 0.6"/>
+    </body>
+
+    <!-- 6-DoF arm -->
+    <body name="base" pos="0 0 0.40">
+      <geom name="base_plate" type="cylinder" size="0.07 0.02" pos="0 0 0.02" material="dark"/>
+      <body name="link1" pos="0 0 0.06">
+        <joint name="j1" axis="0 0 1" range="-3.05 3.05"/>
+        <geom class="link" fromto="0 0 -0.03 0 0 0.045" size="0.048"/>
+        <body name="link2" pos="0 0 0.07">
+          <joint name="j2" axis="0 1 0" range="-1.85 1.85"/>
+          <geom class="link" fromto="0 0 0 0 0 0.28" size="0.042"/>
+          <body name="link3" pos="0 0 0.28">
+            <joint name="j3" axis="0 1 0" range="-2.4 2.4"/>
+            <geom class="link" fromto="0 0 0 0 0 0.24" size="0.036"/>
+            <body name="link4" pos="0 0 0.24">
+              <joint name="j4" axis="0 0 1" range="-3.05 3.05"/>
+              <geom class="link" fromto="0 0 0 0 0 0.055" size="0.032"/>
+              <body name="link5" pos="0 0 0.07">
+                <joint name="j5" axis="0 1 0" range="-2.0 2.0"/>
+                <geom class="link" fromto="0 0 -0.01 0 0 0.045" size="0.03"/>
+                <body name="wrist" pos="0 0 0.06">
+                  <joint name="j6" axis="0 0 1" range="-3.05 3.05"/>
+                  <geom name="palm" type="box" size="0.032 0.05 0.016" pos="0 0 0.016"
+                        material="dark" density="1200"/>
+                  <site name="pinch" pos="0 0 0.056" size="0.006" rgba="1 0.6 0.1 1"/>
+                  <camera name="wrist_cam" pos="0.085 0 0.02" xyaxes="0 -1 0 0.6 0 0.8" fovy="75"/>
+                  <body name="jaw_left" pos="0 0.038 0.036">
+                    <joint name="jaw_l" type="slide" axis="0 -1 0" range="0 0.03" damping="18"/>
+                    <geom class="pad" name="pad_l_geom" size="0.011 0.008 0.02" pos="0 0 0.02"/>
+                    <site name="pad_left" type="box" size="0.012 0.009 0.021" pos="0 0 0.02" rgba="1 1 1 0"/>
+                  </body>
+                  <body name="jaw_right" pos="0 -0.038 0.036">
+                    <joint name="jaw_r" type="slide" axis="0 1 0" range="0 0.03" damping="18"/>
+                    <geom class="pad" name="pad_r_geom" size="0.011 0.008 0.02" pos="0 0 0.02"/>
+                    <site name="pad_right" type="box" size="0.012 0.009 0.021" pos="0 0 0.02" rgba="1 1 1 0"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- payload: two red and two blue cubes (36 mm) -->
+    <body name="cube_red_1" pos="0.40 0.10 0.42">
+      <freejoint name="cube_red_1_free"/>
+      <geom class="cube" name="cube_red_1_geom" material="red"/>
+    </body>
+    <body name="cube_red_2" pos="0.56 0.15 0.42">
+      <freejoint name="cube_red_2_free"/>
+      <geom class="cube" name="cube_red_2_geom" material="red"/>
+    </body>
+    <body name="cube_blue_1" pos="0.50 -0.06 0.42">
+      <freejoint name="cube_blue_1_free"/>
+      <geom class="cube" name="cube_blue_1_geom" material="blue"/>
+    </body>
+    <body name="cube_blue_2" pos="0.34 -0.16 0.42">
+      <freejoint name="cube_blue_2_free"/>
+      <geom class="cube" name="cube_blue_2_geom" material="blue"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base" body2="link1"/>
+    <exclude body1="link1" body2="link2"/>
+    <exclude body1="wrist" body2="jaw_left"/>
+    <exclude body1="wrist" body2="jaw_right"/>
+    <exclude body1="jaw_left" body2="jaw_right"/>
+  </contact>
+
+  <actuator>
+    <position class="arm" name="a_j1" joint="j1" ctrlrange="-3.05 3.05"/>
+    <position class="arm" name="a_j2" joint="j2" ctrlrange="-1.85 1.85"/>
+    <position class="arm" name="a_j3" joint="j3" ctrlrange="-2.4 2.4"/>
+    <position class="arm" name="a_j4" joint="j4" ctrlrange="-3.05 3.05"/>
+    <position class="arm" name="a_j5" joint="j5" ctrlrange="-2.0 2.0" kp="800" forcerange="-60 60"/>
+    <position class="arm" name="a_j6" joint="j6" ctrlrange="-3.05 3.05" kp="600" forcerange="-40 40"/>
+    <position class="jaw" name="a_jaw_l" joint="jaw_l"/>
+    <position class="jaw" name="a_jaw_r" joint="jaw_r"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="pinch_pos" objtype="site" objname="pinch"/>
+    <framequat name="pinch_quat" objtype="site" objname="pinch"/>
+    <touch name="pad_left_touch" site="pad_left"/>
+    <touch name="pad_right_touch" site="pad_right"/>
+    <jointpos name="jaw_l_pos" joint="jaw_l"/>
+    <jointpos name="jaw_r_pos" joint="jaw_r"/>
+    <actuatorfrc name="jaw_l_frc" actuator="a_jaw_l"/>
+    <actuatorfrc name="jaw_r_frc" actuator="a_jaw_r"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home"
+         qpos="0 1.0 1.0 0 1.14 0 0 0
+               0.40 0.10 0.418 1 0 0 0
+               0.56 0.15 0.418 1 0 0 0
+               0.50 -0.06 0.418 1 0 0 0
+               0.34 -0.16 0.418 1 0 0 0"
+         ctrl="0 1.0 1.0 0 1.14 0 0 0"/>
+  </keyframe>
+</mujoco>

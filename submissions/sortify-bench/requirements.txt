@@ -1,0 +1,6 @@
+# Sortify-Bench dependencies (Python 3.9+)
+mujoco>=3.1.0
+numpy>=1.24
+# only needed for --video / MP4 export
+imageio>=2.31
+imageio-ffmpeg>=0.4.9
