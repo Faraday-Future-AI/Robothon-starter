@@ -3,7 +3,7 @@
 **Robothon 2026 submission** - a MuJoCo cell in which a 6-DoF arm has to sort
 parcels that are *impossible to tell apart by looking at them*.
 
-Registration UUID: `e4843e59-0fe9-49e5-9b28-18f758f1dae6`
+Registration UUID: `ed22fe11-5d47-4707-9027-4131db6e79ab`
 
 | | |
 |---|---|
