@@ -1,0 +1,171 @@
+<mujoco model="shelf_sort_bot">
+  <!-- Shelf Sort Bot - Robothon 2026 submission
+       A 5-DoF arm with a parallel-jaw gripper sorts colour-coded cubes
+       into matching bins on a workbench. Everything in this file is
+       procedurally defined MJCF, no external mesh assets are required. -->
+
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <global azimuth="140" elevation="-25" offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.24 0.29 0.38" rgb2="0.05 0.06 0.08" width="512" height="3072"/>
+    <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.16 0.17 0.20" rgb2="0.22 0.23 0.27" width="512" height="512"/>
+    <material name="grid" texture="grid_tex" texrepeat="10 10" reflectance="0.05"/>
+    <material name="wood" rgba="0.55 0.44 0.32 1"/>
+    <material name="metal" rgba="0.72 0.75 0.79 1"/>
+    <material name="dark" rgba="0.13 0.14 0.16 1"/>
+    <material name="red" rgba="0.86 0.20 0.18 1"/>
+    <material name="green" rgba="0.20 0.72 0.35 1"/>
+    <material name="blue" rgba="0.20 0.42 0.86 1"/>
+  </asset>
+
+  <default>
+    <geom solref="0.004 1" solimp="0.9 0.97 0.001" friction="1 0.05 0.005"/>
+    <default class="arm">
+      <joint type="hinge" damping="3" armature="0.1"/>
+      <geom type="capsule" material="metal" density="1100"/>
+      <position kp="600" kv="40" forcerange="-150 150"/>
+    </default>
+    <default class="pad">
+      <geom type="box" material="dark" density="1200" friction="2.5 0.2 0.01"/>
+    </default>
+    <default class="cube">
+      <geom type="box" size="0.022 0.022 0.022" density="450" friction="1.4 0.05 0.005"/>
+    </default>
+    <default class="bin">
+      <geom type="box" material="dark" density="800"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light name="key" pos="0.20 -0.70 2.00" dir="0 0.3 -1" diffuse="0.7 0.7 0.7" specular="0.2 0.2 0.2"/>
+    <light name="fill" pos="-0.80 0.90 1.80" dir="0.4 -0.4 -1" diffuse="0.35 0.35 0.35"/>
+    <geom name="floor" type="plane" size="4 4 0.1" material="grid"/>
+
+    <camera name="overview" pos="1.15 -1.05 1.35" mode="targetbody" target="table"/>
+    <camera name="front" pos="0.05 -1.30 1.05" mode="targetbody" target="table"/>
+
+    <!-- Workbench -->
+    <body name="table" pos="0 0 0">
+      <geom name="table_top" type="box" size="0.60 0.45 0.02" pos="0.05 0 0.38" material="wood"/>
+      <geom name="leg_fl" type="box" size="0.03 0.03 0.19" pos="-0.50 -0.40 0.19" material="dark"/>
+      <geom name="leg_fr" type="box" size="0.03 0.03 0.19" pos="0.58 -0.40 0.19" material="dark"/>
+      <geom name="leg_bl" type="box" size="0.03 0.03 0.19" pos="-0.50 0.40 0.19" material="dark"/>
+      <geom name="leg_br" type="box" size="0.03 0.03 0.19" pos="0.58 0.40 0.19" material="dark"/>
+    </body>
+
+    <!-- 5-DoF manipulator -->
+    <body name="arm_base" pos="-0.32 0 0.40">
+      <geom class="arm" type="cylinder" fromto="0 0 0 0 0 0.06" size="0.055"/>
+      <body name="shoulder" pos="0 0 0.08">
+        <joint class="arm" name="joint1" axis="0 0 1" range="-3.1416 3.1416"/>
+        <geom class="arm" type="sphere" size="0.050"/>
+        <body name="upper_arm" pos="0 0 0">
+          <joint class="arm" name="joint2" axis="0 1 0" range="-2.0944 2.0944"/>
+          <geom class="arm" fromto="0 0 0 0 0 0.30" size="0.038"/>
+          <body name="forearm" pos="0 0 0.30">
+            <joint class="arm" name="joint3" axis="0 1 0" range="-2.6180 2.6180"/>
+            <geom class="arm" fromto="0 0 0 0 0 0.28" size="0.032"/>
+            <body name="wrist_pitch" pos="0 0 0.28">
+              <joint class="arm" name="joint4" axis="0 1 0" range="-2.2689 2.2689"/>
+              <geom class="arm" fromto="0 0 0 0 0 0.07" size="0.028"/>
+              <body name="wrist_roll" pos="0 0 0.07">
+                <joint class="arm" name="joint5" axis="0 0 1" range="-3.1416 3.1416"/>
+                <geom class="arm" type="cylinder" fromto="0 0 0 0 0 0.03" size="0.030"/>
+                <body name="gripper" pos="0 0 0.03">
+                  <geom class="pad" name="gripper_palm" size="0.055 0.025 0.012" pos="0 0 0.012"/>
+                  <site name="ee_site" pos="0 0 0.060" size="0.008" rgba="0.90 0.20 0.20 0.35"/>
+                  <camera name="wrist_cam" pos="0 -0.10 0.03" xyaxes="1 0 0 0 0.45 0.89"/>
+                  <body name="finger_left" pos="0.045 0 0.024">
+                    <joint name="finger_left_joint" type="slide" axis="-1 0 0" range="0 0.037" damping="30" armature="0.01"/>
+                    <geom class="pad" name="finger_left_geom" size="0.008 0.016 0.036" pos="0 0 0.036"/>
+                    <site name="pad_left" type="box" size="0.003 0.016 0.036" pos="-0.008 0 0.036" rgba="0.9 0.6 0.1 0.25"/>
+                  </body>
+                  <body name="finger_right" pos="-0.045 0 0.024">
+                    <joint name="finger_right_joint" type="slide" axis="1 0 0" range="0 0.037" damping="30" armature="0.01"/>
+                    <geom class="pad" name="finger_right_geom" size="0.008 0.016 0.036" pos="0 0 0.036"/>
+                    <site name="pad_right" type="box" size="0.003 0.016 0.036" pos="0.008 0 0.036" rgba="0.9 0.6 0.1 0.25"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Sorting bins -->
+    <body name="bin_red" pos="-0.18 0.28 0.40">
+      <geom class="bin" name="bin_red_floor" size="0.065 0.065 0.006" pos="0 0 0.006" material="red"/>
+      <geom class="bin" name="bin_red_wy1" size="0.065 0.006 0.035" pos="0 0.059 0.041"/>
+      <geom class="bin" name="bin_red_wy2" size="0.065 0.006 0.035" pos="0 -0.059 0.041"/>
+      <geom class="bin" name="bin_red_wx1" size="0.006 0.065 0.035" pos="0.059 0 0.041"/>
+      <geom class="bin" name="bin_red_wx2" size="0.006 0.065 0.035" pos="-0.059 0 0.041"/>
+      <site name="bin_red_site" pos="0 0 0.012" size="0.008" rgba="0.86 0.20 0.18 0.3"/>
+    </body>
+
+    <body name="bin_green" pos="-0.02 0.28 0.40">
+      <geom class="bin" name="bin_green_floor" size="0.065 0.065 0.006" pos="0 0 0.006" material="green"/>
+      <geom class="bin" name="bin_green_wy1" size="0.065 0.006 0.035" pos="0 0.059 0.041"/>
+      <geom class="bin" name="bin_green_wy2" size="0.065 0.006 0.035" pos="0 -0.059 0.041"/>
+      <geom class="bin" name="bin_green_wx1" size="0.006 0.065 0.035" pos="0.059 0 0.041"/>
+      <geom class="bin" name="bin_green_wx2" size="0.006 0.065 0.035" pos="-0.059 0 0.041"/>
+      <site name="bin_green_site" pos="0 0 0.012" size="0.008" rgba="0.20 0.72 0.35 0.3"/>
+    </body>
+
+    <body name="bin_blue" pos="0.14 0.28 0.40">
+      <geom class="bin" name="bin_blue_floor" size="0.065 0.065 0.006" pos="0 0 0.006" material="blue"/>
+      <geom class="bin" name="bin_blue_wy1" size="0.065 0.006 0.035" pos="0 0.059 0.041"/>
+      <geom class="bin" name="bin_blue_wy2" size="0.065 0.006 0.035" pos="0 -0.059 0.041"/>
+      <geom class="bin" name="bin_blue_wx1" size="0.006 0.065 0.035" pos="0.059 0 0.041"/>
+      <geom class="bin" name="bin_blue_wx2" size="0.006 0.065 0.035" pos="-0.059 0 0.041"/>
+      <site name="bin_blue_site" pos="0 0 0.012" size="0.008" rgba="0.20 0.42 0.86 0.3"/>
+    </body>
+
+    <!-- Objects to be sorted -->
+    <body name="cube_red" pos="-0.15 -0.24 0.424">
+      <freejoint name="cube_red_free"/>
+      <geom class="cube" name="cube_red_geom" material="red"/>
+    </body>
+
+    <body name="cube_green" pos="0.05 -0.28 0.424">
+      <freejoint name="cube_green_free"/>
+      <geom class="cube" name="cube_green_geom" material="green"/>
+    </body>
+
+    <body name="cube_blue" pos="0.18 -0.20 0.424">
+      <freejoint name="cube_blue_free"/>
+      <geom class="cube" name="cube_blue_geom" material="blue"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint name="finger_coupling" joint1="finger_right_joint" joint2="finger_left_joint" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position class="arm" name="act_joint1" joint="joint1" ctrlrange="-3.1416 3.1416"/>
+    <position class="arm" name="act_joint2" joint="joint2" ctrlrange="-2.0944 2.0944"/>
+    <position class="arm" name="act_joint3" joint="joint3" ctrlrange="-2.6180 2.6180"/>
+    <position class="arm" name="act_joint4" joint="joint4" ctrlrange="-2.2689 2.2689"/>
+    <position class="arm" name="act_joint5" joint="joint5" ctrlrange="-3.1416 3.1416"/>
+    <position name="act_gripper" joint="finger_left_joint" kp="900" kv="30" ctrlrange="0 0.037" forcerange="-120 120"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framequat name="ee_quat" objtype="site" objname="ee_site"/>
+    <jointpos name="grip_travel" joint="finger_left_joint"/>
+    <touch name="touch_left" site="pad_left"/>
+    <touch name="touch_right" site="pad_right"/>
+    <framepos name="cube_red_pos" objtype="body" objname="cube_red"/>
+    <framepos name="cube_green_pos" objtype="body" objname="cube_green"/>
+    <framepos name="cube_blue_pos" objtype="body" objname="cube_blue"/>
+  </sensor>
+</mujoco>
