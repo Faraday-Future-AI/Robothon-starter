@@ -1,0 +1,554 @@
+<!--
+  Lightlag — subsea panel intervention scene.
+
+  A work-class ROV with a 6-DOF manipulator servicing a subsea control panel at
+  depth. What is worth checking here:
+
+    * ROV is a FLOATING BASE (freejoint) — arm motion recoils the vehicle, which
+      is the actual reason contact-rich subsea work is hard. Buoyancy, drag and
+      the current disturbance are applied from python (lightlag/hydro.py); the
+      MJCF declares only bodies and inertia.
+    * 6-axis wrist force/torque sensor + fingertip touch pads. The impedance
+      controller closes its force loop on these, not on privileged state.
+    * The faulty connector rides a PRISMATIC joint with 14 N frictionloss:
+      extraction needs sustained pull above stiction, so a jerk fails.
+    * Each connector has its OWN safety bolt whose tab sits 2 mm in front of that
+      connector's flange. With a bolt closed its connector physically cannot come
+      out — a contact constraint, not a scripted flag. Which connector is faulty
+      is randomised per episode, so the semantic decision gates everything.
+    * Socket A's bore leaves 2 mm radial clearance around the replacement plug
+      (bore inner 26 mm vs plug 24 mm). That tolerance is what the whole
+      force-controlled insertion story rests on.
+
+  Units: SI (m, kg, s, N). World: +z up; panel plate centred at x = 0.83, its
+  hardware facing -x toward the ROV.
+
+  qpos layout (nq = 28), in declaration order:
+    [0:3]    bolt_{a,b,c}_slide
+    [3:6]    conn_{a,b,c}_slide
+    [6:13]   rov freejoint (xyz + wxyz quat)
+    [13:19]  arm j1..j6
+    [19:21]  fingers fl, fr
+    [21:28]  spare plug freejoint
+  Read these from Scene rather than hard-coding them; lightlag/model.py resolves
+  every index by name.
+-->
+<mujoco model="lightlag_subsea">
+  <compiler angle="radian" autolimits="true"/>
+
+  <!-- 500 Hz. implicitfast keeps the stiff fingertip/socket contacts stable at
+       this step size; multiccd is what makes the 2 mm-clearance insertion behave
+       instead of tunnelling; elliptic friction cones make the grasp hold. -->
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10">
+    <flag multiccd="enable"/>
+  </option>
+
+  <size memory="32M"/>
+
+  <!-- Fog is the visibility model. NOTE: fogstart/fogend are multiples of
+       mjModel.stat.extent (1.83 m for this scene), NOT metres. The obvious
+       reading — "0.6 to 3 metres" — actually puts the fog wall at 1.1-5.5 m,
+       which leaves the panel at 0.7 m perfectly crisp and quietly voids the
+       whole low-visibility premise. 0.35/1.4 = 0.64-2.56 m, so the work face is
+       hazy and the background is gone. -->
+  <visual>
+    <rgba fog="0.03 0.14 0.19 1" haze="0.06 0.2 0.26 1"/>
+    <map fogstart="0.35" fogend="1.4" haze="0.3"/>
+    <!-- Offscreen framebuffer has to be declared big enough for the demo render;
+         mujoco.Renderer refuses any request larger than this, it does not resize. -->
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <headlight ambient="0.25 0.3 0.32" diffuse="0.35 0.4 0.42" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <default>
+    <default class="arm">
+      <joint type="hinge" armature="0.05" damping="1.2" frictionloss="0.15"/>
+      <geom type="capsule" material="mat_arm" density="1200" friction="0.9 0.02 0.002"/>
+      <default class="arm_motor">
+        <motor gear="1" ctrlrange="-120 120"/>
+      </default>
+    </default>
+
+    <!-- Fingertips: soft grippy pads, deliberately softer than default so grip
+         force reads smoothly on the touch sensors. -->
+    <default class="pad">
+      <geom type="box" material="mat_pad" density="900"
+            friction="1.6 0.05 0.004" solimp="0.9 0.95 0.002" solref="0.008 1"/>
+    </default>
+
+    <default class="panel">
+      <geom type="box" material="mat_panel" friction="0.7 0.02 0.002"
+            solimp="0.96 0.99 0.001" solref="0.004 1"/>
+    </default>
+
+    <default class="connector">
+      <geom type="cylinder" material="mat_conn" friction="0.8 0.03 0.002"
+            solimp="0.96 0.99 0.001" solref="0.004 1"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="tex_sky" type="skybox" builtin="gradient" width="512" height="512"
+             rgb1="0.05 0.19 0.25" rgb2="0.005 0.03 0.05"/>
+    <texture name="tex_seabed" type="2d" builtin="flat" width="512" height="512"
+             rgb1="0.16 0.15 0.13" rgb2="0.12 0.12 0.11" mark="random"
+             markrgb="0.22 0.21 0.19" random="0.02"/>
+    <material name="mat_seabed" texture="tex_seabed" texrepeat="12 12" specular="0.05" shininess="0.05"/>
+    <material name="mat_hull"   rgba="0.90 0.62 0.10 1" specular="0.35" shininess="0.35"/>
+    <material name="mat_frame"  rgba="0.20 0.22 0.24 1" specular="0.3"  shininess="0.3"/>
+    <material name="mat_arm"    rgba="0.72 0.74 0.76 1" specular="0.5"  shininess="0.5"/>
+    <material name="mat_pad"    rgba="0.15 0.15 0.16 1" specular="0.05" shininess="0.05"/>
+    <material name="mat_panel"  rgba="0.28 0.34 0.36 1" specular="0.25" shininess="0.25"/>
+    <material name="mat_conn"   rgba="0.55 0.58 0.60 1" specular="0.45" shininess="0.45"/>
+    <!-- The cue disc materials. This is the ONLY marking that distinguishes the
+         faulty connector, and it exists solely in the rendered image — nothing in
+         the controller may read which slot it is applied to.
+         Normalised chroma (R-B)/(R+G+B), which is what perception.py measures:
+           mat_corrosion  warm brown,        0.295  → the genuine fault
+           mat_stain      mineral staining,  0.250  → looks like it, isn't
+           mat_conn       cool grey,        -0.029  → healthy
+         Fog colour is bluer still (R-B = -0.16), so haze pulls every reading
+         toward one value. Note that haze alone only shrinks all three scores
+         proportionally, which would leave the ranking intact and the image-only
+         decision easy; it is the STAIN that makes the evidence genuinely
+         ambiguous, and mineral staining on subsea hardware is entirely ordinary.
+         The stain sits only 0.045 from real corrosion, against a 0.32 gap down to
+         healthy grey. So a panel WITHOUT a stain is easy and a panel WITH one is
+         genuinely ambiguous from a single camera — which is what puts a real floor
+         under the autonomy's confidence and makes asking the surface the correct
+         move rather than a scripted one. -->
+    <material name="mat_corrosion" rgba="0.42 0.30 0.16 1" specular="0.1" shininess="0.1"/>
+    <material name="mat_stain"     rgba="0.44 0.32 0.20 1" specular="0.1" shininess="0.1"/>
+    <material name="mat_bolt"   rgba="0.78 0.70 0.20 1" specular="0.5" shininess="0.5"/>
+    <material name="mat_spare"  rgba="0.25 0.62 0.45 1" specular="0.4" shininess="0.4"/>
+  </asset>
+
+  <worldbody>
+    <light name="sun" pos="0 0 4" dir="0 0 -1" directional="true"
+           diffuse="0.35 0.4 0.4" specular="0.1 0.1 0.1"/>
+
+    <geom name="seabed" type="plane" size="30 30 0.1" material="mat_seabed"
+          friction="0.9 0.02 0.002"/>
+
+    <camera name="cinematic" pos="-0.30 -1.30 1.30" xyaxes="0.97 -0.24 0 0.10 0.40 0.91"/>
+    <camera name="over_shoulder" pos="-0.15 -0.70 1.05" xyaxes="0.93 -0.36 0 0.15 0.38 0.91"/>
+    <camera name="panel_close" pos="0.30 -0.42 0.78" xyaxes="0.80 0.60 0 -0.18 0.24 0.95"/>
+    <!-- The demo camera. Set from the side rather than over the vehicle's
+         shoulder: from behind, the hull's float block fills half the frame and
+         the work face is exactly what you cannot see. This one is aimed at the
+         panel hardware with the arm in profile. -->
+    <camera name="demo" pos="0.30 -0.90 0.95" xyaxes="0.8966 -0.4430 0 0.1534 0.3105 0.9381"/>
+
+    <!-- ================= subsea control panel (welded to the world) ================= -->
+    <body name="panel" pos="0.83 0 0.55">
+      <geom class="panel" name="panel_plate" size="0.03 0.30 0.26"/>
+      <geom class="panel" name="panel_leg_l" size="0.03 0.03 0.145" pos="0 -0.26 -0.405" material="mat_frame"/>
+      <geom class="panel" name="panel_leg_r" size="0.03 0.03 0.145" pos="0  0.26 -0.405" material="mat_frame"/>
+      <geom class="panel" name="panel_base"  size="0.10 0.30 0.02" pos="0 0 -0.53" material="mat_frame"/>
+
+      <!-- Three receptacles, 0.14 m apart. Each is a BORE, not a solid boss: four
+           guide rails at r = 32 mm with rail radius 6 mm leave a clear bore of
+           26 mm against the 24 mm connector/plug → 2 mm radial clearance. A solid
+           cylinder here would embed the connector inside it and fire it out.
+           Note the rails are CAPSULES: their hemispherical end caps reach 6 mm
+           past the cylindrical section, so the geometry is set from the capped
+           extent [-0.100, -0.024], not from the nominal half-length. Sizing off
+           the half-length buries each end cap 5 mm inside the connector flange
+           and the scene starts with 96 N of self-inflicted contact. -->
+      <geom class="panel" name="bore_a_top" type="capsule" size="0.006 0.032" pos="-0.062 -0.140  0.092" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_a_bot" type="capsule" size="0.006 0.032" pos="-0.062 -0.140  0.028" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_a_in"  type="capsule" size="0.006 0.032" pos="-0.062 -0.108  0.060" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_a_out" type="capsule" size="0.006 0.032" pos="-0.062 -0.172  0.060" euler="0 1.5708 0" material="mat_frame"/>
+
+      <geom class="panel" name="bore_b_top" type="capsule" size="0.006 0.032" pos="-0.062  0.000  0.092" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_b_bot" type="capsule" size="0.006 0.032" pos="-0.062  0.000  0.028" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_b_in"  type="capsule" size="0.006 0.032" pos="-0.062  0.032  0.060" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_b_out" type="capsule" size="0.006 0.032" pos="-0.062 -0.032  0.060" euler="0 1.5708 0" material="mat_frame"/>
+
+      <geom class="panel" name="bore_c_top" type="capsule" size="0.006 0.032" pos="-0.062  0.140  0.092" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_c_bot" type="capsule" size="0.006 0.032" pos="-0.062  0.140  0.028" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_c_in"  type="capsule" size="0.006 0.032" pos="-0.062  0.172  0.060" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_c_out" type="capsule" size="0.006 0.032" pos="-0.062  0.108  0.060" euler="0 1.5708 0" material="mat_frame"/>
+
+
+      <!-- ---- spare port ----
+           The replacement plug goes HERE, not back into the socket it emptied.
+           The connectors ride prismatic guides and never detach, so an extracted
+           unit ends its travel 130 mm proud of the panel — sitting exactly across
+           the axis the plug would have to travel down. Real subsea panels carry a
+           parking/spare receptacle for the same reason.
+
+           Position is set by the arm's kinematics, not by aesthetics. The tool
+           holds the plug by its stem, 114 mm behind the nose, so the wrist works
+           114 mm further back than it does on the connector row. Put this port
+           low and centred (y=0, z=-0.10) and the staging pose needs an elbow angle
+           of 2.64 rad against a 2.5 rad limit — unreachable. Out at shoulder
+           height (y=-0.24, z=-0.02) the three key wrist distances come out
+           0.25/0.28/0.33 m, mid-envelope throughout.
+
+           The plug's path here clears an OPEN bolt A tab (z >= 0.090) by 6 mm
+           and clears an extracted connector by 100 mm laterally. -->
+      <!-- The spare port's bore is 116 mm long, nearly twice the connector bores.
+           That length is load-bearing. The plug's nose stands 17 mm proud of the
+           point the seating test measures, so it bottoms out on the panel plate
+           while a short bore still has only ~31 mm of the barrel engaged — and
+           31 mm of engagement inside 2 mm of clearance permits 7 degrees of tilt.
+           The result is a plug that is nose-deep, shoulders-out, wedged across the
+           mouth at 9 degrees: it passes a depth check and is not seated by any
+           honest definition. At 116 mm the full 76 mm barrel is captured before
+           the nose touches anything, which bounds the tilt at 3 degrees. -->
+      <geom class="panel" name="bore_s_top" type="capsule" size="0.006 0.058" pos="-0.090 -0.240  0.012" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_s_bot" type="capsule" size="0.006 0.058" pos="-0.090 -0.240 -0.052" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_s_in"  type="capsule" size="0.006 0.058" pos="-0.090 -0.208 -0.020" euler="0 1.5708 0" material="mat_frame"/>
+      <geom class="panel" name="bore_s_out" type="capsule" size="0.006 0.058" pos="-0.090 -0.272 -0.020" euler="0 1.5708 0" material="mat_frame"/>
+      <!-- No entry funnel here, deliberately. A flared mouth is the obvious way
+           to help a coarse manipulator find a 2 mm clearance, and it makes the
+           insertion IMPOSSIBLE: the tool grips the plug 118 mm behind its nose, so
+           at full seating depth the fingers sit at x = -0.170 — exactly inside
+           where a funnel would be — and jam on its rails 25 mm short of home.
+           Capture is done in software instead, by the lateral servo in
+           Skills._push_into_bore, which holds the nose on the bore axis until the
+           bore takes over. With the mouth clear, the fingers stop 16 mm outside
+           it and the plug goes all the way in. -->
+      <site name="spare_port_mouth" pos="-0.115 -0.240 -0.020" size="0.008" rgba="0.3 1 0.6 0"/>
+      <site name="spare_port_seat"  pos="-0.045 -0.240 -0.020" size="0.008" rgba="0.3 1 0.6 0"/>
+
+      <site name="socket_a_mouth" pos="-0.115 -0.140 0.060" size="0.008" rgba="1 0.5 0 0"/>
+      <site name="socket_a_seat"  pos="-0.045 -0.140 0.060" size="0.008" rgba="1 0.5 0 0"/>
+
+      <!-- ---- one safety bolt per receptacle ----
+           Closed (q=0): the tab sits ~2.5 mm in front of that connector's cue
+           disc (x=-0.1195), which is itself flush on the flange face, and
+           overlaps a 6 mm band of its rim, so pulling drives flange into tab →
+           extraction is physically blocked. Not a scripted flag; a contact.
+           Open (q=-0.070): the tab clears its own flange (needs > 64 mm of travel)
+           while staying clear of the neighbour's (needs < 76 mm). That 6 mm margin
+           either side is why the stroke is 70 mm and not 115 mm — with a longer
+           stroke, opening bolt B would block connector A and quietly mask
+           wrong-part attempts, corrupting the very metric we care about.
+           Web and knob sit above the flange plane so only the tab ever interferes.
+           The knob is a 32 x 60 mm handle lying along X, pointing at the ROV, and
+           its AXIS matters more than its size. A knob lying along Y — the same
+           axis the bolt slides on — cannot be grasped at all: the gripper also
+           closes along Y, so the first pad to touch simply shoves the bolt
+           sideways out of the jaws instead of seating in them. You cannot pinch a
+           part along the axis it is free to escape along. Lying along X the pads
+           close across the barrel, and the sideways drag is then carried by a pad
+           face in compression rather than by friction.
+           Size follows real practice: ROV intervention interfaces are
+           standardised (API 17H and relatives) to be worked by a coarse arm. -->
+           Asserted by tests/test_scene.py. -->
+      <body name="bolt_a" pos="0 0 0">
+        <joint name="bolt_a_slide" type="slide" axis="0 1 0" range="-0.070 0"
+               frictionloss="8.0" damping="4.0" armature="0.02"/>
+        <geom class="panel" name="bolt_a_tab"  size="0.006 0.028 0.010" pos="-0.128 -0.140 0.100" material="mat_bolt"/>
+        <geom class="panel" name="bolt_a_web"  size="0.005 0.010 0.032" pos="-0.125 -0.140 0.132" material="mat_bolt"/>
+        <geom class="panel" name="bolt_a_knob" type="cylinder" size="0.016 0.030" pos="-0.140 -0.140 0.170"
+              euler="0 1.5708 0" material="mat_bolt"/>
+        <site name="bolt_a_push" pos="-0.125 -0.112 0.170" size="0.010" rgba="1 1 0 0"/>
+      </body>
+
+      <body name="bolt_b" pos="0 0 0">
+        <joint name="bolt_b_slide" type="slide" axis="0 1 0" range="-0.070 0"
+               frictionloss="8.0" damping="4.0" armature="0.02"/>
+        <geom class="panel" name="bolt_b_tab"  size="0.006 0.028 0.010" pos="-0.128 0.000 0.100" material="mat_bolt"/>
+        <geom class="panel" name="bolt_b_web"  size="0.005 0.010 0.032" pos="-0.125 0.000 0.132" material="mat_bolt"/>
+        <geom class="panel" name="bolt_b_knob" type="cylinder" size="0.016 0.030" pos="-0.140 0.000 0.170"
+              euler="0 1.5708 0" material="mat_bolt"/>
+        <site name="bolt_b_push" pos="-0.125 0.028 0.170" size="0.010" rgba="1 1 0 0"/>
+      </body>
+
+      <body name="bolt_c" pos="0 0 0">
+        <joint name="bolt_c_slide" type="slide" axis="0 1 0" range="-0.070 0"
+               frictionloss="8.0" damping="4.0" armature="0.02"/>
+        <geom class="panel" name="bolt_c_tab"  size="0.006 0.028 0.010" pos="-0.128 0.140 0.100" material="mat_bolt"/>
+        <geom class="panel" name="bolt_c_web"  size="0.005 0.010 0.032" pos="-0.125 0.140 0.132" material="mat_bolt"/>
+        <geom class="panel" name="bolt_c_knob" type="cylinder" size="0.016 0.030" pos="-0.140 0.140 0.170"
+              euler="0 1.5708 0" material="mat_bolt"/>
+        <site name="bolt_c_push" pos="-0.125 0.168 0.170" size="0.010" rgba="1 1 0 0"/>
+      </body>
+
+      <!-- ---- the three connectors ----
+           Layout along -x: body [-0.107,-0.031] inside the bore, flange rim at
+           -0.112 (r = 36 mm — what the bolt tab catches), grip stem at -0.141.
+           All three are mechanically identical and all three carry a cue disc on
+           the FRONT FACE OF THE FLANGE — the one surface the pilot camera sees
+           head-on. An earlier version banded the barrel instead, which the bore
+           hides completely, so the cue was invisible exactly where it mattered.
+           WHICH connector is corroded is chosen at reset by swapping that disc's
+           material (lightlag/task.py), so the faulty unit is not baked in. -->
+      <body name="conn_a" pos="0 0 0">
+        <joint name="conn_a_slide" type="slide" axis="-1 0 0" range="0 0.13"
+               frictionloss="14.0" damping="2.5" armature="0.01"/>
+        <geom class="connector" name="conn_a_body"   size="0.024 0.038" pos="-0.069 -0.140 0.060" euler="0 1.5708 0" mass="0.90"/>
+        <geom class="connector" name="conn_a_flange" size="0.036 0.005" pos="-0.112 -0.140 0.060" euler="0 1.5708 0" mass="0.10"/>
+        <geom class="connector" name="conn_a_band"   size="0.0305 0.0012" pos="-0.1183 -0.140 0.060" euler="0 1.5708 0" mass="0.02"/>
+        <geom class="connector" name="conn_a_stem"   size="0.017 0.024" pos="-0.141 -0.140 0.060" euler="0 1.5708 0" mass="0.12"/>
+        <site name="conn_a_handle" pos="-0.141 -0.140 0.060" size="0.012" rgba="0 1 0 0"/>
+      </body>
+
+      <body name="conn_b" pos="0 0 0">
+        <joint name="conn_b_slide" type="slide" axis="-1 0 0" range="0 0.13"
+               frictionloss="14.0" damping="2.5" armature="0.01"/>
+        <geom class="connector" name="conn_b_body"   size="0.024 0.038" pos="-0.069 0.000 0.060" euler="0 1.5708 0" mass="0.90"/>
+        <geom class="connector" name="conn_b_flange" size="0.036 0.005" pos="-0.112 0.000 0.060" euler="0 1.5708 0" mass="0.10"/>
+        <geom class="connector" name="conn_b_band"   size="0.0305 0.0012" pos="-0.1183 0.000 0.060" euler="0 1.5708 0" mass="0.02"/>
+        <geom class="connector" name="conn_b_stem"   size="0.017 0.024" pos="-0.141 0.000 0.060" euler="0 1.5708 0" mass="0.12"/>
+        <site name="conn_b_handle" pos="-0.141 0.000 0.060" size="0.012" rgba="0 1 0 0"/>
+      </body>
+
+      <body name="conn_c" pos="0 0 0">
+        <joint name="conn_c_slide" type="slide" axis="-1 0 0" range="0 0.13"
+               frictionloss="14.0" damping="2.5" armature="0.01"/>
+        <geom class="connector" name="conn_c_body"   size="0.024 0.038" pos="-0.069 0.140 0.060" euler="0 1.5708 0" mass="0.90"/>
+        <geom class="connector" name="conn_c_flange" size="0.036 0.005" pos="-0.112 0.140 0.060" euler="0 1.5708 0" mass="0.10"/>
+        <geom class="connector" name="conn_c_band"   size="0.0305 0.0012" pos="-0.1183 0.140 0.060" euler="0 1.5708 0" mass="0.02"/>
+        <geom class="connector" name="conn_c_stem"   size="0.017 0.024" pos="-0.141 0.140 0.060" euler="0 1.5708 0" mass="0.12"/>
+        <site name="conn_c_handle" pos="-0.141 0.140 0.060" size="0.012" rgba="0 1 0 0"/>
+      </body>
+    </body>
+
+    <!-- ================= tool basket on the seabed =================
+         Deployed separately from the ROV, the way real subsea intervention
+         actually stages spares. It also puts the replacement plug on the same
+         axis as the sockets, so grasping it reuses the connector-stem grasp
+         skill instead of adding a new failure mode.
+
+         Placed so that the APPROACH pose, 100 mm back from the grasp, still sits
+         in front of the shoulder. Further out at (0.52, -0.28) the grasp itself
+         is reachable but its approach needs -1.94 rad of base yaw against a
+         -1.9 rad limit, so the fetch stage silently times out. -->
+    <body name="basket" pos="0.63 -0.26 0">
+      <geom class="panel" name="bk_leg_1" size="0.008 0.008 0.185" pos="-0.08 -0.04 0.185" material="mat_frame"/>
+      <geom class="panel" name="bk_leg_2" size="0.008 0.008 0.185" pos="-0.08  0.04 0.185" material="mat_frame"/>
+      <geom class="panel" name="bk_leg_3" size="0.008 0.008 0.185" pos="0.06 -0.04 0.185" material="mat_frame"/>
+      <geom class="panel" name="bk_leg_4" size="0.008 0.008 0.185" pos="0.06  0.04 0.185" material="mat_frame"/>
+      <geom class="panel" name="bk_deck"  size="0.050 0.050 0.010" pos="0 0 0.380" material="mat_frame"/>
+      <geom class="panel" name="bk_wall_o" size="0.050 0.005 0.020" pos="0 -0.032 0.410" material="mat_frame"/>
+      <geom class="panel" name="bk_wall_i" size="0.050 0.005 0.020" pos="0  0.032 0.410" material="mat_frame"/>
+    </body>
+
+    <!-- ================= ROV: floating base + 6-DOF manipulator ================= -->
+    <body name="rov" pos="0.02 0 0.62">
+      <freejoint name="rov_free"/>
+      <inertial pos="0 0 -0.02" mass="38" diaginertia="1.6 2.1 2.4"/>
+
+      <geom name="hull"        type="box" size="0.16 0.15 0.09" material="mat_hull" mass="0" friction="0.6 0.02 0.002"/>
+      <geom name="float_block" type="box" size="0.17 0.16 0.035" pos="0 0 0.11" material="mat_hull" mass="0"/>
+      <geom name="frame_l"     type="box" size="0.18 0.012 0.012" pos="0 -0.16 -0.04" material="mat_frame" mass="0"/>
+      <geom name="frame_r"     type="box" size="0.18 0.012 0.012" pos="0  0.16 -0.04" material="mat_frame" mass="0"/>
+      <geom name="skid_l"      type="box" size="0.16 0.02 0.012" pos="0 -0.13 -0.14" material="mat_frame" mass="0"/>
+      <geom name="skid_r"      type="box" size="0.16 0.02 0.012" pos="0  0.13 -0.14" material="mat_frame" mass="0"/>
+
+      <site name="imu" pos="0 0 0" size="0.01" rgba="0 0 0 0"/>
+      <!-- Pilot camera on a short mast AHEAD of the float block (which spans
+           x<=0.17): mounted any further back and the block itself fills the
+           middle of the pilot's view. -->
+      <camera name="rov_cam" pos="0.21 -0.03 0.13" xyaxes="0 -1 0 0.34 0 0.94" fovy="66"/>
+
+      <!-- Thruster mounting points: 4 vectored horizontals at 45° for
+           surge/sway/yaw, 4 verticals for heave/roll/pitch. Each drives an
+           actuator with `site` transmission along the site's z axis, so the
+           resulting moment about the vehicle comes from the geometry rather than
+           from a hand-written mixing table. lightlag/station.py reads these
+           positions and axes back out of the model to build the 6×8 allocation
+           matrix — change a mount here and the allocation follows.
+           The 45° axes are TANGENTIAL, not radial: point them through the centre
+           of mass and yaw authority collapses to 0.007 N·m per newton, leaving the
+           allocation matrix near-singular (smallest singular value 0.014). Angled
+           this way each corner thruster has a 0.205 m yaw lever. -->
+      <site name="thr_h1" pos=" 0.15 -0.14 -0.02" zaxis=" 0.7071  0.7071 0" size="0.012" rgba="0.2 0.7 1 0"/>
+      <site name="thr_h2" pos=" 0.15  0.14 -0.02" zaxis=" 0.7071 -0.7071 0" size="0.012" rgba="0.2 0.7 1 0"/>
+      <site name="thr_h3" pos="-0.15 -0.14 -0.02" zaxis=" 0.7071 -0.7071 0" size="0.012" rgba="0.2 0.7 1 0"/>
+      <site name="thr_h4" pos="-0.15  0.14 -0.02" zaxis=" 0.7071  0.7071 0" size="0.012" rgba="0.2 0.7 1 0"/>
+      <site name="thr_v1" pos=" 0.13 -0.15  0.02" zaxis="0 0 1" size="0.012" rgba="0.2 1 0.7 0"/>
+      <site name="thr_v2" pos=" 0.13  0.15  0.02" zaxis="0 0 1" size="0.012" rgba="0.2 1 0.7 0"/>
+      <site name="thr_v3" pos="-0.13 -0.15  0.02" zaxis="0 0 1" size="0.012" rgba="0.2 1 0.7 0"/>
+      <site name="thr_v4" pos="-0.13  0.15  0.02" zaxis="0 0 1" size="0.012" rgba="0.2 1 0.7 0"/>
+
+      <!-- ---------------- manipulator ---------------- -->
+      <body name="shoulder_yaw" pos="0.20 0 -0.09" childclass="arm">
+        <joint name="j1" axis="0 0 1" range="-1.9 1.9"/>
+        <geom name="l0" fromto="0 0 -0.03 0 0 0.03" size="0.045"/>
+
+        <body name="shoulder_pitch">
+          <joint name="j2" axis="0 1 0" range="-1.7 1.7"/>
+          <geom name="l1" fromto="0 0 0 0.24 0 0" size="0.037"/>
+
+          <body name="elbow" pos="0.24 0 0">
+            <joint name="j3" axis="0 1 0" range="-2.5 2.5"/>
+            <geom name="l2" fromto="0 0 0 0.21 0 0" size="0.031"/>
+
+            <body name="forearm_roll" pos="0.21 0 0">
+              <joint name="j4" axis="1 0 0" range="-2.8 2.8"/>
+              <geom name="l3" fromto="0 0 0 0.075 0 0" size="0.027"/>
+
+              <body name="wrist_pitch" pos="0.075 0 0">
+                <joint name="j5" axis="0 1 0" range="-1.9 1.9"/>
+                <geom name="l4" fromto="0 0 0 0.05 0 0" size="0.024"/>
+
+                <!-- The wrist F/T sensor sees everything distal of this joint:
+                     gripper weight + every contact wrench. -->
+                <body name="wrist_roll" pos="0.05 0 0">
+                  <joint name="j6" axis="1 0 0" range="-3.0 3.0"/>
+                  <geom name="l5" type="cylinder" size="0.028 0.018" euler="0 1.5708 0"/>
+                  <site name="ft_site" pos="0 0 0" size="0.01" rgba="1 0 0 0"/>
+
+                  <body name="gripper_base" pos="0.036 0 0">
+                    <geom name="g_base" type="box" size="0.022 0.036 0.022"/>
+                    <site name="tcp" pos="0.086 0 0" size="0.008" rgba="0 1 1 0"/>
+
+                    <body name="finger_l" pos="0.03 -0.03 0">
+                      <joint name="fl" type="slide" axis="0 -1 0" range="-0.018 0.030"
+                             armature="0.005" damping="250"/>
+                      <geom class="pad" name="fl_prox" size="0.030 0.007 0.018"/>
+                      <geom class="pad" name="fl_tip"  size="0.014 0.009 0.020" pos="0.044 -0.002 0"/>
+                      <site name="fl_touch" type="box" size="0.016 0.011 0.022" pos="0.044 -0.002 0" rgba="1 0.4 0 0"/>
+                    </body>
+
+                    <body name="finger_r" pos="0.03 0.03 0">
+                      <joint name="fr" type="slide" axis="0 1 0" range="-0.018 0.030"
+                             armature="0.005" damping="250"/>
+                      <geom class="pad" name="fr_prox" size="0.030 0.007 0.018"/>
+                      <geom class="pad" name="fr_tip"  size="0.014 0.009 0.020" pos="0.044 0.002 0"/>
+                      <site name="fr_touch" type="box" size="0.016 0.011 0.022" pos="0.044 0.002 0" rgba="1 0.4 0 0"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ================= replacement plug (free body, cradled in the basket) =================
+         Same 24 mm body as the connectors, with a tapered nose that does the
+         mechanical alignment during insertion. It bottoms out on the panel plate,
+         so "fully seated" is a hard stop you can feel on the wrist F/T sensor
+         rather than a distance threshold someone chose. -->
+    <body name="spare_plug" pos="0.63 -0.26 0.4145">
+      <freejoint name="spare_free"/>
+      <geom name="spare_body" type="cylinder" size="0.024 0.038" euler="0 1.5708 0"
+            material="mat_spare" mass="0.85" friction="0.8 0.03 0.002"
+            solimp="0.96 0.99 0.001" solref="0.004 1"/>
+      <geom name="spare_stem" type="cylinder" size="0.017 0.024" pos="-0.062 0 0" euler="0 1.5708 0"
+            material="mat_spare" mass="0.12" friction="1.0 0.03 0.002"/>
+      <geom name="spare_nose" type="capsule" size="0.019 0.006" pos="0.044 0 0" euler="0 1.5708 0"
+            material="mat_spare" mass="0.03" friction="0.6 0.02 0.002"/>
+      <site name="spare_handle" pos="-0.062 0 0" size="0.012" rgba="0 1 0 0"/>
+      <site name="spare_tip" pos="0.052 0 0" size="0.006" rgba="1 0 1 0"/>
+    </body>
+  </worldbody>
+
+  <!-- The shoulder housing is bolted through the hull, so those contact pairs
+       are mechanically impossible and only give the solver something to fight. -->
+  <contact>
+    <exclude body1="rov" body2="shoulder_yaw"/>
+    <exclude body1="rov" body2="shoulder_pitch"/>
+  </contact>
+
+  <!-- Fingers share one hydraulic circuit: a single actuator and a coupling
+       tendon, so grip force is one commanded quantity.
+       The 250 N·s/m joint damping is the circuit's flow restriction, and it is
+       load-bearing, not decoration. A finger pad weighs 27 g; drive it with 70 N
+       through the 6 N·s/m damping it had before and it reaches ~12 m/s before it
+       touches anything, arriving on the connector stem at 330 N and destroying
+       the part it was sent to grasp. Restricted like this the closing speed tops
+       out near 0.3 m/s. -->
+  <tendon>
+    <fixed name="grip_coupling">
+      <joint joint="fl" coef="1"/>
+      <joint joint="fr" coef="-1"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <tendon name="grip_symmetry" tendon1="grip_coupling" polycoef="0 0 0 0 0"
+            solimp="0.95 0.99 0.001" solref="0.004 1"/>
+  </equality>
+
+  <actuator>
+    <!-- Torque-controlled arm: the operational-space impedance controller writes
+         these directly. No position servos — force limiting would be a lie. -->
+    <motor class="arm_motor" name="a_j1" joint="j1"/>
+    <motor class="arm_motor" name="a_j2" joint="j2"/>
+    <motor class="arm_motor" name="a_j3" joint="j3"/>
+    <motor class="arm_motor" name="a_j4" joint="j4" ctrlrange="-60 60"/>
+    <motor class="arm_motor" name="a_j5" joint="j5" ctrlrange="-60 60"/>
+    <motor class="arm_motor" name="a_j6" joint="j6" ctrlrange="-40 40"/>
+    <!-- Grip: force-controlled, and deliberately saturated BELOW the 55 N that
+         counts as a damage event, so "the gripper cannot damage the hardware" is
+         a property of the model rather than a promise about the code. -->
+    <motor name="a_grip" joint="fl" gear="1" ctrlrange="-50 50"/>
+
+    <!-- Thrusters. dyntype="filter" with a 120 ms time constant is the thruster
+         spin-up lag: the station-keeper cannot instantly cancel a current gust,
+         which is a real limitation and part of why the arm has to compensate.
+         ±90 N each also means allocation SATURATES under a strong gust — the
+         station-keeping error you see in the telemetry is earned, not injected. -->
+    <general name="t_h1" site="thr_h1" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_h2" site="thr_h2" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_h3" site="thr_h3" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_h4" site="thr_h4" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_v1" site="thr_v1" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_v2" site="thr_v2" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_v3" site="thr_v3" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+    <general name="t_v4" site="thr_v4" gear="0 0 1 0 0 0" ctrlrange="-90 90" dyntype="filter" dynprm="0.12"/>
+  </actuator>
+
+  <sensor>
+    <!-- Wrist 6-axis F/T: the only force input the limiting loop gets. -->
+    <force  name="wrist_force"  site="ft_site"/>
+    <torque name="wrist_torque" site="ft_site"/>
+    <!-- Fingertip normal force: grasp and slip detection. -->
+    <touch name="touch_l" site="fl_touch"/>
+    <touch name="touch_r" site="fr_touch"/>
+    <!-- Vehicle IMU + attitude: station-keeping feedback. -->
+    <accelerometer name="imu_acc"  site="imu"/>
+    <gyro          name="imu_gyro" site="imu"/>
+    <framequat     name="imu_quat" objtype="site" objname="imu"/>
+    <framepos      name="rov_pos"  objtype="site" objname="imu"/>
+    <framelinvel   name="rov_vel"  objtype="site" objname="imu"/>
+    <!-- Arm proprioception. -->
+    <jointpos name="q_j1" joint="j1"/>
+    <jointpos name="q_j2" joint="j2"/>
+    <jointpos name="q_j3" joint="j3"/>
+    <jointpos name="q_j4" joint="j4"/>
+    <jointpos name="q_j5" joint="j5"/>
+    <jointpos name="q_j6" joint="j6"/>
+    <jointvel name="v_j1" joint="j1"/>
+    <jointvel name="v_j2" joint="j2"/>
+    <jointvel name="v_j3" joint="j3"/>
+    <jointvel name="v_j4" joint="j4"/>
+    <jointvel name="v_j5" joint="j5"/>
+    <jointvel name="v_j6" joint="j6"/>
+    <jointpos name="q_grip" joint="fl"/>
+    <!-- Task-state readouts, used to score an episode — never as controller input. -->
+    <jointpos   name="s_bolt_a"  joint="bolt_a_slide"/>
+    <jointpos   name="s_bolt_b"  joint="bolt_b_slide"/>
+    <jointpos   name="s_bolt_c"  joint="bolt_c_slide"/>
+    <jointpos   name="s_conn_a"  joint="conn_a_slide"/>
+    <jointpos   name="s_conn_b"  joint="conn_b_slide"/>
+    <jointpos   name="s_conn_c"  joint="conn_c_slide"/>
+    <framepos   name="tcp_pos"   objtype="site" objname="tcp"/>
+    <framexaxis name="tcp_xaxis" objtype="site" objname="tcp"/>
+    <framepos   name="spare_pos" objtype="site" objname="spare_tip"/>
+    <framexaxis name="spare_axis" objtype="site" objname="spare_tip"/>
+  </sensor>
+
+  <keyframe>
+    <!-- home: bolts closed, connectors seated, arm at the standoff pose clear of
+         the panel, plug cradled in the basket. The arm angles are not hand-picked:
+         tools/find_home.py solves IK for the standoff pose and checks the result
+         is contact-free, then writes the numbers here. -->
+    <key name="home"
+         qpos="0 0 0
+               0 0 0
+               0.02 0 0.62 1 0 0 0
+               0 -0.55 1.15 0 0.35 0
+               0.005 0.005
+               0.63 -0.26 0.4145 1 0 0 0"/>
+  </keyframe>
+</mujoco>

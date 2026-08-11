@@ -1,0 +1,8 @@
+# Everything the project needs. No system packages, no GPU, no model downloads.
+# Tested on Python 3.13 (macOS arm64) and Python 3.11 (Linux x86_64).
+mujoco>=3.2
+numpy>=1.26
+# Only used by tools/record_demo.py. imageio-ffmpeg ships a static ffmpeg binary,
+# so recording the demo does not need ffmpeg installed on the machine.
+imageio>=2.34
+imageio-ffmpeg>=0.5

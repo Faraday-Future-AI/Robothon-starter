@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT
+# Working artefacts, not deliverables.
+out/*.log
+out/pose_*.png
+out/frame_*.png
+out/demo_frame_*.png
+out/cam_demo.png
+out/eval_n20.*
+# Kept on purpose: the results table, the raw per-episode data behind it, and
+# the demo video. The numbers in the README should be checkable.
+!out/eval_n24.csv
+!out/eval_n24.txt
+!out/lightlag_demo.mp4
