@@ -1,0 +1,112 @@
+<mujoco model="tidy_arm">
+  <!--
+    Tidy-Arm: a 6-DoF revolute manipulator with a parallel-jaw gripper.
+    The model is built from MJCF primitives only (capsules / cylinders / boxes),
+    so it loads on every platform after a plain `pip install mujoco` and needs
+    no external mesh assets.
+  -->
+
+  <default>
+    <default class="arm">
+      <joint type="hinge" damping="6" armature="0.15" frictionloss="0.3"/>
+      <geom type="capsule" rgba="0.63 0.66 0.71 1" density="900" friction="0.9 0.02 0.001"/>
+      <position kp="1400" kv="110" forcerange="-220 220"/>
+      <site size="0.006" rgba="1 0.55 0.1 0.6" group="3"/>
+
+      <default class="shell">
+        <geom type="cylinder" rgba="0.18 0.20 0.24 1"/>
+      </default>
+
+      <default class="finger">
+        <joint type="slide" damping="40" armature="0.02" frictionloss="0.4"/>
+        <geom type="box" rgba="0.13 0.15 0.18 1" density="1400" friction="2.2 0.15 0.008"
+              condim="4" solimp="0.97 0.995 0.001" solref="0.004 1"/>
+        <position kp="700" kv="40" forcerange="-90 90"/>
+      </default>
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="pedestal" pos="0 0 0" childclass="arm">
+      <geom name="pedestal_geom" class="shell" size="0.085 0.05" pos="0 0 0.05"/>
+
+      <body name="shoulder_link" pos="0 0 0.10">
+        <joint name="shoulder_pan" axis="0 0 1" range="-3.05 3.05"/>
+        <geom name="shoulder_geom" class="shell" size="0.058 0.045" pos="0 0 0.042"/>
+
+        <body name="upper_arm" pos="0 0 0.062">
+          <joint name="shoulder_lift" axis="0 1 0" range="-1.85 1.85"/>
+          <geom name="upper_arm_geom" fromto="0 0 0 0 0 0.28" size="0.042"/>
+
+          <body name="forearm" pos="0 0 0.28">
+            <joint name="elbow" axis="0 1 0" range="-2.45 2.45"/>
+            <geom name="forearm_geom" fromto="0 0 0 0 0 0.25" size="0.033"/>
+
+            <body name="wrist_1_link" pos="0 0 0.25">
+              <joint name="wrist_1" axis="0 1 0" range="-2.0 2.0"/>
+              <geom name="wrist_1_geom" fromto="0 0 0 0 0 0.06" size="0.028"/>
+
+              <body name="wrist_2_link" pos="0 0 0.06">
+                <joint name="wrist_2" axis="0 0 1" range="-3.05 3.05"/>
+                <geom name="wrist_2_geom" fromto="0 0 0 0 0 0.045" size="0.026"/>
+
+                <body name="wrist_3_link" pos="0 0 0.045">
+                  <joint name="wrist_3" axis="0 1 0" range="-3.05 3.05"/>
+                  <geom name="wrist_3_geom" class="shell" size="0.024 0.016" pos="0 0 0.016"/>
+                  <site name="wrist_ft_site" pos="0 0 0.008"/>
+
+                  <body name="palm" pos="0 0 0.032">
+                    <geom name="palm_geom" type="box" size="0.045 0.028 0.016" rgba="0.20 0.22 0.26 1"/>
+                    <camera name="wrist_cam" pos="0 -0.06 0" xyaxes="1 0 0 0 -1 0" fovy="60"/>
+                    <site name="ee_site" pos="0 0 0.078" rgba="1 0.3 0.1 0.8"/>
+
+                    <body name="left_finger" pos="0.020 0 0.016" childclass="finger">
+                      <joint name="left_finger" axis="1 0 0" range="0 0.038"/>
+                      <geom name="left_finger_geom" size="0.009 0.016 0.042" pos="0 0 0.042"/>
+                      <site name="left_pad_site" type="box" size="0.011 0.018 0.044" pos="0 0 0.042"
+                            rgba="0.9 0.4 0.1 0.25"/>
+                    </body>
+
+                    <body name="right_finger" pos="-0.020 0 0.016" childclass="finger">
+                      <joint name="right_finger" axis="-1 0 0" range="0 0.038"/>
+                      <geom name="right_finger_geom" size="0.009 0.016 0.042" pos="0 0 0.042"/>
+                      <site name="right_pad_site" type="box" size="0.011 0.018 0.044" pos="0 0 0.042"
+                            rgba="0.9 0.4 0.1 0.25"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <!-- Mechanically couple the two jaws so one control signal drives the gripper. -->
+    <joint name="jaw_coupling" joint1="right_finger" joint2="left_finger" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position class="arm" name="shoulder_pan" joint="shoulder_pan" ctrlrange="-3.05 3.05"/>
+    <position class="arm" name="shoulder_lift" joint="shoulder_lift" ctrlrange="-1.85 1.85"/>
+    <position class="arm" name="elbow" joint="elbow" ctrlrange="-2.45 2.45"/>
+    <position class="arm" name="wrist_1" joint="wrist_1" ctrlrange="-2.0 2.0"/>
+    <position class="arm" name="wrist_2" joint="wrist_2" ctrlrange="-3.05 3.05"/>
+    <position class="arm" name="wrist_3" joint="wrist_3" ctrlrange="-3.05 3.05"/>
+    <position class="finger" name="gripper" joint="left_finger" ctrlrange="0 0.038"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framequat name="ee_quat" objtype="site" objname="ee_site"/>
+    <framelinvel name="ee_linvel" objtype="site" objname="ee_site"/>
+    <force name="wrist_force" site="wrist_ft_site"/>
+    <torque name="wrist_torque" site="wrist_ft_site"/>
+    <touch name="left_pad_touch" site="left_pad_site"/>
+    <touch name="right_pad_touch" site="right_pad_site"/>
+    <jointpos name="jaw_opening" joint="left_finger"/>
+    <actuatorfrc name="gripper_effort" actuator="gripper"/>
+  </sensor>
+</mujoco>
