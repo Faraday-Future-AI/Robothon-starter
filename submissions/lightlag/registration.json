@@ -1,0 +1,12 @@
+{
+  "uuid": "f5f0d0f9-8b8a-40f6-9e36-29c0766602b3",
+  "participant_name": "gina-systemd",
+  "project_name": "Lightlag — Shared Autonomy for Subsea Intervention Under Delay",
+  "ai_agent": "Claude Code",
+  "entrypoints": {
+    "tests": "python tests/test_scene.py",
+    "results": "python tools/run_eval.py --seeds 24",
+    "demo": "python tools/record_demo.py --seed 15",
+    "cockpit": "python tools/cockpit.py --seed 15"
+  }
+}
