@@ -122,7 +122,7 @@ working directory.
 | --- | --- |
 | `--randomize` / `--seed N` | randomise the parcel layout, reproducibly |
 | `--video PATH` | render an mp4 of the run |
-| `--camera overview|front|wrist_cam` | camera used for the video |
+| `--camera NAME` | camera used for the video: `overview`, `front` or `wrist_cam` |
 | `--control-hz`, `--fps` | control rate and video frame rate |
 | `--log none`, `--report none` | disable file outputs |
 
