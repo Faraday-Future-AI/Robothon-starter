@@ -1,0 +1,12 @@
+{
+  "uuid": "d4cf5b65-28b2-4001-a5ae-9ebde35dab99",
+  "project": "Weft",
+  "title": "Weft - Bimanual Deformable Manipulation in MuJoCo",
+  "summary": "Two 6-DOF arms fold a real MuJoCo flex cloth sheet; success is measured off the physics state, not asserted by the script.",
+  "tools": ["Claude Code (Opus)"],
+  "entrypoints": {
+    "run": "python scripts/run_task.py --task fold --seeds 0 1 2 3 4",
+    "demo": "python scripts/make_demo.py",
+    "tests": "pytest"
+  }
+}
