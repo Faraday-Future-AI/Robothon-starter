@@ -1,0 +1,14 @@
+mode          seated/3     complete     detected    latency s  false/clean       damage       peak N       time s
+-----------------------------------------------------------------------------------------------------------------
+blind             2.09          34%           0%          nan         0.00           3%          161           43
+guarded           2.28          56%          78%          7.7         0.00           6%          161           44
+
+fault       blind seated   guarded seated   guarded detect
+----------------------------------------------------------
+none                3.00             3.00              n/a
+slip                2.00             2.67             100%
+jam                 2.00             2.00             100%
+fade                1.80             1.80              40%
+
+false/clean = alarms per fault-free episode; a detector that always
+fires would show 100% detection and a large number here.

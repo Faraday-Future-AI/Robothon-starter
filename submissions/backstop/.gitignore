@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT
+out/*.log
+out/frame*.png
+# Kept: the results table, the per-episode data behind it, and the demo.
+!out/eval_n32.csv
+!out/eval_n32.txt
+!out/backstop_demo.mp4
