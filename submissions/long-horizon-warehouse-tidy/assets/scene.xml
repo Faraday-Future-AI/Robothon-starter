@@ -1,0 +1,104 @@
+<mujoco model="warehouse_tidy_scene">
+  <!--
+    Warehouse tidy-up cell: one workbench with three loose parcels (cubes) and
+    three colour-coded sorting bins.  The Tidy-Arm manipulator is pulled in with
+    <include>, so the robot description stays reusable on its own.
+  -->
+
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" gravity="0 0 -9.81"/>
+  <statistic center="0.2 -0.12 0.2" extent="1.1" meansize="0.05"/>
+
+  <visual>
+    <headlight diffuse="0.45 0.45 0.45" ambient="0.32 0.32 0.32" specular="0 0 0"/>
+    <rgba haze="0.13 0.15 0.18 1"/>
+    <global azimuth="138" elevation="-22" offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <map force="0.01"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.22 0.26 0.32" rgb2="0.04 0.05 0.07"
+             width="512" height="3072"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.15 0.17 0.20" rgb2="0.21 0.23 0.27"
+             width="512" height="512" mark="edge" markrgb="0.32 0.34 0.38"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="6 6" texuniform="true" reflectance="0.1"/>
+    <material name="bench_mat" rgba="0.46 0.36 0.25 1"/>
+    <material name="bin_mat" rgba="0.29 0.32 0.37 1"/>
+    <material name="parcel_red" rgba="0.80 0.18 0.16 1"/>
+    <material name="parcel_green" rgba="0.17 0.61 0.29 1"/>
+    <material name="parcel_blue" rgba="0.16 0.38 0.78 1"/>
+  </asset>
+
+  <include file="tidy_arm.xml"/>
+
+  <worldbody>
+    <light name="key_light" pos="0.7 -0.5 1.5" dir="-0.4 0.3 -1" directional="true"
+           diffuse="0.65 0.65 0.65" specular="0.1 0.1 0.1"/>
+    <light name="fill_light" pos="-0.6 0.7 1.2" dir="0.4 -0.5 -1" directional="true" diffuse="0.28 0.28 0.28"/>
+    <camera name="overview" pos="1.05 -0.9 0.85" xyaxes="0.664 0.746 0 -0.373 0.332 0.855" fovy="48"/>
+    <camera name="front" pos="1.25 0.0 0.55" xyaxes="0 1 0 -0.35 0 0.94" fovy="50"/>
+
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor_mat" friction="1 0.02 0.001"/>
+
+    <!-- workbench that holds the incoming parcels -->
+    <body name="bench" pos="0.42 0 0">
+      <geom name="bench_top" type="box" size="0.16 0.30 0.01" pos="0 0 0.10"
+            material="bench_mat" friction="1.1 0.02 0.001"/>
+      <geom name="bench_leg_a" type="box" size="0.014 0.014 0.045" pos="0.135 0.275 0.045" material="bench_mat"/>
+      <geom name="bench_leg_b" type="box" size="0.014 0.014 0.045" pos="0.135 -0.275 0.045" material="bench_mat"/>
+      <geom name="bench_leg_c" type="box" size="0.014 0.014 0.045" pos="-0.135 0.275 0.045" material="bench_mat"/>
+      <geom name="bench_leg_d" type="box" size="0.014 0.014 0.045" pos="-0.135 -0.275 0.045" material="bench_mat"/>
+    </body>
+
+    <!-- three sorting bins on an arc the arm can comfortably reach -->
+    <body name="bin_red" pos="0.18 -0.312 0">
+      <geom name="bin_red_floor" type="box" size="0.075 0.075 0.005" pos="0 0 0.005" material="bin_mat"/>
+      <geom name="bin_red_wall_a" type="box" size="0.075 0.006 0.032" pos="0 0.069 0.037" material="parcel_red"/>
+      <geom name="bin_red_wall_b" type="box" size="0.075 0.006 0.032" pos="0 -0.069 0.037" material="parcel_red"/>
+      <geom name="bin_red_wall_c" type="box" size="0.006 0.075 0.032" pos="0.069 0 0.037" material="parcel_red"/>
+      <geom name="bin_red_wall_d" type="box" size="0.006 0.075 0.032" pos="-0.069 0 0.037" material="parcel_red"/>
+      <site name="bin_red_site" pos="0 0 0.02" size="0.012" rgba="0.8 0.2 0.2 0.35"/>
+    </body>
+
+    <body name="bin_green" pos="0 -0.36 0">
+      <geom name="bin_green_floor" type="box" size="0.075 0.075 0.005" pos="0 0 0.005" material="bin_mat"/>
+      <geom name="bin_green_wall_a" type="box" size="0.075 0.006 0.032" pos="0 0.069 0.037" material="parcel_green"/>
+      <geom name="bin_green_wall_b" type="box" size="0.075 0.006 0.032" pos="0 -0.069 0.037" material="parcel_green"/>
+      <geom name="bin_green_wall_c" type="box" size="0.006 0.075 0.032" pos="0.069 0 0.037" material="parcel_green"/>
+      <geom name="bin_green_wall_d" type="box" size="0.006 0.075 0.032" pos="-0.069 0 0.037" material="parcel_green"/>
+      <site name="bin_green_site" pos="0 0 0.02" size="0.012" rgba="0.2 0.7 0.3 0.35"/>
+    </body>
+
+    <body name="bin_blue" pos="-0.18 -0.312 0">
+      <geom name="bin_blue_floor" type="box" size="0.075 0.075 0.005" pos="0 0 0.005" material="bin_mat"/>
+      <geom name="bin_blue_wall_a" type="box" size="0.075 0.006 0.032" pos="0 0.069 0.037" material="parcel_blue"/>
+      <geom name="bin_blue_wall_b" type="box" size="0.075 0.006 0.032" pos="0 -0.069 0.037" material="parcel_blue"/>
+      <geom name="bin_blue_wall_c" type="box" size="0.006 0.075 0.032" pos="0.069 0 0.037" material="parcel_blue"/>
+      <geom name="bin_blue_wall_d" type="box" size="0.006 0.075 0.032" pos="-0.069 0 0.037" material="parcel_blue"/>
+      <site name="bin_blue_site" pos="0 0 0.02" size="0.012" rgba="0.2 0.4 0.85 0.35"/>
+    </body>
+
+    <!-- parcels: free bodies with high-friction, 4-dimensional contacts -->
+    <body name="parcel_red" pos="0.38 0.16 0.126">
+      <freejoint name="parcel_red_free"/>
+      <geom name="parcel_red_geom" type="box" size="0.013 0.013 0.013" material="parcel_red" mass="0.045"
+            friction="1.3 0.08 0.004" condim="4" solimp="0.97 0.995 0.001" solref="0.004 1"/>
+      <site name="parcel_red_site" size="0.004" rgba="1 1 1 0.3"/>
+    </body>
+
+    <body name="parcel_green" pos="0.45 0.01 0.126">
+      <freejoint name="parcel_green_free"/>
+      <geom name="parcel_green_geom" type="box" size="0.013 0.013 0.013" material="parcel_green" mass="0.045"
+            friction="1.3 0.08 0.004" condim="4" solimp="0.97 0.995 0.001" solref="0.004 1"/>
+      <site name="parcel_green_site" size="0.004" rgba="1 1 1 0.3"/>
+    </body>
+
+    <body name="parcel_blue" pos="0.36 -0.15 0.126">
+      <freejoint name="parcel_blue_free"/>
+      <geom name="parcel_blue_geom" type="box" size="0.013 0.013 0.013" material="parcel_blue" mass="0.045"
+            friction="1.3 0.08 0.004" condim="4" solimp="0.97 0.995 0.001" solref="0.004 1"/>
+      <site name="parcel_blue_site" size="0.004" rgba="1 1 1 0.3"/>
+    </body>
+  </worldbody>
+</mujoco>

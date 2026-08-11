@@ -1,0 +1,7 @@
+# Long-Horizon Warehouse Tidy - runtime dependencies
+# Install with:  python -m pip install -r requirements.txt
+mujoco>=3.1.0
+numpy>=1.24
+# Only needed for --video (mp4 encoding of the demo run)
+imageio>=2.31
+imageio-ffmpeg>=0.4.9
