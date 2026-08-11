@@ -1,0 +1,11 @@
+# Core simulation. Everything the tasks and metrics need.
+mujoco==3.11.0
+numpy>=2.0
+
+# Video only (scripts/make_demo.py). Not needed to run or measure a task.
+imageio>=2.34
+imageio-ffmpeg>=0.5
+pillow>=10.0
+
+# Tests
+pytest>=8.0
