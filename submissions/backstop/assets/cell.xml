@@ -1,0 +1,325 @@
+<!--
+  Backstop — a fault-injection and recovery cell.
+
+  A 6-DOF arm moves three cylindrical parts from a feed tray into a three-slot
+  fixture — the job is done when the fixture is full.
+  The scene exists to make FAILURE observable, so three things are load-bearing:
+
+    * fingertip touch pads and a wrist 6-axis force/torque sensor. Every fault the
+      monitor detects has to be visible in these, because the monitor is not
+      allowed to know what the fault injector did.
+    * parts are FREE BODIES. A dropped part really falls, really topples, and has
+      to be really found and re-grasped lying down — recovery is a different
+      motion from the original grasp, not a retry of it.
+    * slot 3 can hold debris. A jam is then a real contact that stops the part,
+      not a flag that says "pretend this failed".
+
+  Units: SI. World +z up, table top at z = 0.40, arm base at the table's centre.
+
+  Layout is set by reach, not by taste. The tool is 236 mm long from wrist to TCP
+  and points straight down for every grasp, so the wrist has to sit that far ABOVE
+  the work — and the higher the wrist rides relative to the shoulder, the less
+  horizontal radius the two links have left. A low shoulder (z = 0.525) leaves
+  486 mm of horizontal reach and the far end of the tray needs 587 mm: the IK
+  quietly returns a 50 mm miss and the arm drives itself into the bench. Hence the
+  220 mm pedestal, the 320/290 mm links, and a tray and fixture pulled in to
+  x = 0.42.
+
+  The wrist pitch j5 runs to +-2.8 rad rather than the +-2.2 that looks natural.
+  Every grasp and every insertion points the tool straight down, and reaching the
+  far end of the tray puts the shoulder pitch past 1.8 rad, so the wrist has to
+  give back more than 2.2 rad to bring the tool vertical again. At the tighter
+  limit the IK parks on the stop and reports a 24 mm miss that looks like an
+  unreachable target and is really a joint range chosen without checking.
+-->
+<mujoco model="backstop_cell">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10">
+    <flag multiccd="enable"/>
+  </option>
+
+  <size memory="32M"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <headlight ambient="0.4 0.4 0.42" diffuse="0.55 0.55 0.57" specular="0.15 0.15 0.15"/>
+    <map znear="0.01"/>
+  </visual>
+
+  <default>
+    <default class="arm">
+      <joint type="hinge" armature="0.06" damping="2.0" frictionloss="0.2"/>
+      <geom type="capsule" material="mat_arm" density="1400" friction="0.9 0.02 0.002"/>
+      <default class="arm_motor">
+        <motor gear="1" ctrlrange="-150 150"/>
+      </default>
+    </default>
+    <default class="pad">
+      <geom type="box" material="mat_pad" density="900"
+            friction="1.5 0.05 0.004" solimp="0.9 0.95 0.002" solref="0.008 1"/>
+    </default>
+    <default class="rig">
+      <geom type="box" material="mat_rig" friction="0.7 0.02 0.002"
+            solimp="0.96 0.99 0.001" solref="0.004 1"/>
+    </default>
+    <default class="part">
+      <!-- priority=1 so the PART's friction governs every contact it takes part
+           in. MuJoCo otherwise combines two geoms by taking the element-wise
+           maximum, and the gripper pads at 1.5 would simply outvote a part whose
+           friction has been dropped to 0.02 — the injected slip fault would then
+           change a number in the model and nothing in the world. -->
+      <geom type="cylinder" material="mat_part" friction="0.8 0.02 0.002" priority="1"
+            solimp="0.96 0.99 0.001" solref="0.004 1"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="tex_sky" type="skybox" builtin="gradient" width="512" height="512"
+             rgb1="0.30 0.34 0.40" rgb2="0.08 0.09 0.11"/>
+    <texture name="tex_floor" type="2d" builtin="checker" width="512" height="512"
+             rgb1="0.18 0.19 0.21" rgb2="0.13 0.14 0.16"/>
+    <material name="mat_floor" texture="tex_floor" texrepeat="8 8" specular="0.1" shininess="0.1"/>
+    <material name="mat_table" rgba="0.55 0.56 0.58 1" specular="0.2" shininess="0.2"/>
+    <material name="mat_arm"   rgba="0.82 0.83 0.85 1" specular="0.5" shininess="0.5"/>
+    <material name="mat_pad"   rgba="0.14 0.14 0.15 1" specular="0.05" shininess="0.05"/>
+    <material name="mat_rig"   rgba="0.28 0.32 0.36 1" specular="0.3" shininess="0.3"/>
+    <material name="mat_part"  rgba="0.85 0.55 0.15 1" specular="0.4" shininess="0.4"/>
+    <material name="mat_seated" rgba="0.30 0.70 0.42 1" specular="0.4" shininess="0.4"/>
+    <material name="mat_debris" rgba="0.45 0.20 0.18 1" specular="0.1" shininess="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0.4 -0.5 2.0" dir="-0.2 0.3 -1" directional="true"
+           diffuse="0.55 0.55 0.55" specular="0.2 0.2 0.2"/>
+    <light name="fill" pos="-0.4 0.6 1.6" dir="0.3 -0.4 -1" directional="true"
+           diffuse="0.25 0.25 0.28"/>
+    <geom name="floor" type="plane" size="4 4 0.1" material="mat_floor"/>
+
+    <camera name="cinematic" pos="1.15 -1.05 1.25" xyaxes="0.68 0.73 0 -0.30 0.28 0.91"/>
+    <camera name="front"     pos="1.25 -0.10 0.95" xyaxes="0.08 1.00 0 -0.36 0.03 0.93"/>
+    <camera name="overhead"  pos="0.42 -0.05 1.55" xyaxes="0 1 0 -1 0 0"/>
+
+    <!-- ================= bench ================= -->
+    <body name="bench" pos="0.30 0 0">
+      <geom class="rig" name="table" size="0.55 0.50 0.20" pos="0 0 0.20" material="mat_table"/>
+    </body>
+
+    <!-- ================= feed tray: four parts stand upright ================= -->
+    <body name="tray" pos="0.42 -0.23 0.40">
+      <geom class="rig" name="tray_floor" size="0.064 0.085 0.006" pos="0 0 0.006"/>
+      <geom class="rig" name="tray_w_in"  size="0.006 0.085 0.030" pos="-0.070 0 0.036"/>
+      <geom class="rig" name="tray_w_out" size="0.006 0.085 0.030" pos=" 0.070 0 0.036"/>
+      <geom class="rig" name="tray_w_n"   size="0.064 0.006 0.030" pos="0 -0.091 0.036"/>
+      <geom class="rig" name="tray_w_s"   size="0.064 0.006 0.030" pos="0  0.091 0.036"/>
+      <!-- Dividers keep the parts upright and apart, so a pick is a pick and not
+           an exercise in bin clutter: the interesting failure here is losing a
+           part in transit, not perceiving a heap.
+           The channel is 128 mm wide because the OPEN JAWS span 102 mm outside to
+           outside — a tray sized to the part rather than to the tool leaves the
+           pads clipping both walls on the way down, and the descent stops 30 mm
+           high having touched nothing it was aiming at. -->
+      <geom class="rig" name="tray_d1" size="0.064 0.004 0.026" pos="0 -0.030 0.032"/>
+      <geom class="rig" name="tray_d2" size="0.064 0.004 0.026" pos="0  0.030 0.032"/>
+          </body>
+
+    <!-- ================= fixture: three vertical bores =================
+         Bore radius 26 mm against a 24 mm part: 2 mm of radial clearance, so
+         seating needs the part reasonably upright and reasonably centred. Each
+         bore is four vertical rails on a 34 mm circle (rail radius 5 mm) rather
+         than a solid boss: a solid cylinder would contain the part instead of receiving
+         it. Rails span z = 0.060..0.164, so a seated part is captured over most
+         of its 70 mm length and cannot sit in cocked.
+         Clear radius is 29 mm against a 24 mm part — 5 mm, not the 2 mm a
+         tight-fit demo would use. This project is about detecting and recovering
+         from faults, so the nominal insertion is deliberately forgiving: any
+         difficulty the results show should come from the injected fault and not
+         from an unrelated peg-in-hole problem competing for the same failure
+         column. At 2 mm the part catches a rail on the way in, cocks 11 degrees
+         and jams 19 mm down, on every single placement. -->
+    <body name="fixture" pos="0.42 0.16 0.40">
+      <geom class="rig" name="fx_base" size="0.075 0.155 0.030" pos="0 0 0.030"/>
+      <geom class="rig" name="fx_a_n" type="capsule" size="0.005 0.052" pos="-0.024 -0.114 0.112"/>
+      <geom class="rig" name="fx_a_s" type="capsule" size="0.005 0.052" pos="0.024 -0.066 0.112"/>
+      <geom class="rig" name="fx_a_e" type="capsule" size="0.005 0.052" pos="0.024 -0.114 0.112"/>
+      <geom class="rig" name="fx_a_w" type="capsule" size="0.005 0.052" pos="-0.024 -0.066 0.112"/>
+      <geom class="rig" name="fx_b_n" type="capsule" size="0.005 0.052" pos="-0.024 -0.024 0.112"/>
+      <geom class="rig" name="fx_b_s" type="capsule" size="0.005 0.052" pos="0.024 0.024 0.112"/>
+      <geom class="rig" name="fx_b_e" type="capsule" size="0.005 0.052" pos="0.024 -0.024 0.112"/>
+      <geom class="rig" name="fx_b_w" type="capsule" size="0.005 0.052" pos="-0.024 0.024 0.112"/>
+      <geom class="rig" name="fx_c_n" type="capsule" size="0.005 0.052" pos="-0.024 0.066 0.112"/>
+      <geom class="rig" name="fx_c_s" type="capsule" size="0.005 0.052" pos="0.024 0.114 0.112"/>
+      <geom class="rig" name="fx_c_e" type="capsule" size="0.005 0.052" pos="0.024 0.066 0.112"/>
+      <geom class="rig" name="fx_c_w" type="capsule" size="0.005 0.052" pos="-0.024 0.114 0.112"/>
+      <site name="slot_a" pos="0 -0.090 0.060" size="0.008" rgba="0 1 0 0"/>
+      <site name="slot_b" pos="0  0.000 0.060" size="0.008" rgba="0 1 0 0"/>
+      <site name="slot_c" pos="0  0.090 0.060" size="0.008" rgba="0 1 0 0"/>
+    </body>
+
+    <!-- ================= the arm ================= -->
+    <body name="base" pos="0 0 0.40" childclass="arm">
+      <geom name="pedestal" type="cylinder" size="0.075 0.11" pos="0 0 0.11" material="mat_rig"/>
+      <body name="shoulder_yaw" pos="0 0 0.24">
+        <joint name="j1" axis="0 0 1" range="-3.0 3.0"/>
+        <geom name="l0" fromto="0 0 -0.03 0 0 0.04" size="0.055"/>
+        <body name="shoulder_pitch" pos="0 0 0.05">
+          <joint name="j2" axis="0 1 0" range="-2.2 2.2"/>
+          <geom name="l1" fromto="0 0 0 0 0 0.32" size="0.045"/>
+          <body name="elbow" pos="0 0 0.32">
+            <joint name="j3" axis="0 1 0" range="-2.6 2.6"/>
+            <geom name="l2" fromto="0 0 0 0 0 0.29" size="0.038"/>
+            <body name="forearm_roll" pos="0 0 0.29">
+              <joint name="j4" axis="0 0 1" range="-3.0 3.0"/>
+              <geom name="l3" fromto="0 0 0 0 0 0.06" size="0.032"/>
+              <body name="wrist_pitch" pos="0 0 0.06">
+                <joint name="j5" axis="0 1 0" range="-2.8 2.8"/>
+                <geom name="l4" fromto="0 0 0 0 0 0.05" size="0.030"/>
+                <body name="wrist_roll" pos="0 0 0.05">
+                  <joint name="j6" axis="0 0 1" range="-3.0 3.0"/>
+                  <geom name="l5" type="cylinder" size="0.032 0.018"/>
+                  <!-- Everything distal of this site is what the F/T sensor sees:
+                       gripper, payload, and every contact wrench. Losing a part
+                       shows up here as a step change in load. -->
+                  <site name="ft" pos="0 0 0" size="0.01" rgba="1 0 0 0"/>
+                  <body name="hand" pos="0 0 0.028">
+                    <geom name="palm" type="box" size="0.030 0.045 0.022"/>
+                    <site name="tcp" pos="0 0 0.098" size="0.008" rgba="0 1 1 0"/>
+                    <body name="finger_l" pos="0 -0.034 0.050">
+                      <joint name="fl" type="slide" axis="0 -1 0" range="-0.020 0.032"
+                             armature="0.005" damping="220"/>
+                      <geom class="pad" name="fl_prox" size="0.010 0.008 0.034"/>
+                      <geom class="pad" name="fl_tip"  size="0.012 0.010 0.016" pos="0 -0.002 0.048"/>
+                      <site name="fl_touch" type="box" size="0.015 0.013 0.019" pos="0 -0.002 0.048" rgba="1 .4 0 0"/>
+                    </body>
+                    <body name="finger_r" pos="0 0.034 0.050">
+                      <joint name="fr" type="slide" axis="0 1 0" range="-0.020 0.032"
+                             armature="0.005" damping="220"/>
+                      <geom class="pad" name="fr_prox" size="0.010 0.008 0.034"/>
+                      <geom class="pad" name="fr_tip"  size="0.012 0.010 0.016" pos="0 0.002 0.048"/>
+                      <site name="fr_touch" type="box" size="0.015 0.013 0.019" pos="0 0.002 0.048" rgba="1 .4 0 0"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ================= the parts ================= -->
+    <body name="part0" pos="0.420 -0.290 0.446">
+      <freejoint name="part0_free"/>
+      <geom class="part" name="part0_g" size="0.024 0.035"/>
+      <site name="part0_top" pos="0 0 0.035" size="0.006" rgba="1 0 1 0"/>
+    </body>
+    <body name="part1" pos="0.420 -0.230 0.446">
+      <freejoint name="part1_free"/>
+      <geom class="part" name="part1_g" size="0.024 0.035"/>
+      <site name="part1_top" pos="0 0 0.035" size="0.006" rgba="1 0 1 0"/>
+    </body>
+    <body name="part2" pos="0.420 -0.170 0.446">
+      <freejoint name="part2_free"/>
+      <geom class="part" name="part2_g" size="0.024 0.035"/>
+      <site name="part2_top" pos="0 0 0.035" size="0.006" rgba="1 0 1 0"/>
+    </body>
+
+    <!-- Debris that can be parked in a bore to jam it. When unused it is parked
+         off to the side ON the floor: dropping it below the floor plane looks
+         tidy and buries it 1 m deep in a static contact worth 57 N, which then
+         registers as damage before the episode has started. Nothing about its
+         position is visible to the controller except through contact. -->
+    <body name="debris" pos="1.60 1.20 0.011">
+      <freejoint name="debris_free"/>
+      <geom class="rig" name="debris_g" type="box" size="0.020 0.020 0.010" material="mat_debris"/>
+    </body>
+  </worldbody>
+
+  <!-- The arm's own links are bolted to each other; only parent-child pairs are
+       excluded automatically, so l2 vs l4 and l3 vs l5 collide at perfectly legal
+       postures and the solver reports kilonewtons for a joint that physically
+       cannot fold that way. Excluding the whole chain is standard for a serial
+       arm — the fingers still collide with everything, which is what matters. -->
+  <contact>
+    <exclude body1="base" body2="shoulder_yaw"/>
+    <exclude body1="base" body2="shoulder_pitch"/>
+    <exclude body1="base" body2="elbow"/>
+    <exclude body1="base" body2="forearm_roll"/>
+    <exclude body1="base" body2="wrist_pitch"/>
+    <exclude body1="base" body2="wrist_roll"/>
+    <exclude body1="base" body2="hand"/>
+    <exclude body1="shoulder_yaw" body2="shoulder_pitch"/>
+    <exclude body1="shoulder_yaw" body2="elbow"/>
+    <exclude body1="shoulder_yaw" body2="forearm_roll"/>
+    <exclude body1="shoulder_yaw" body2="wrist_pitch"/>
+    <exclude body1="shoulder_yaw" body2="wrist_roll"/>
+    <exclude body1="shoulder_yaw" body2="hand"/>
+    <exclude body1="shoulder_pitch" body2="elbow"/>
+    <exclude body1="shoulder_pitch" body2="forearm_roll"/>
+    <exclude body1="shoulder_pitch" body2="wrist_pitch"/>
+    <exclude body1="shoulder_pitch" body2="wrist_roll"/>
+    <exclude body1="shoulder_pitch" body2="hand"/>
+    <exclude body1="elbow" body2="forearm_roll"/>
+    <exclude body1="elbow" body2="wrist_pitch"/>
+    <exclude body1="elbow" body2="wrist_roll"/>
+    <exclude body1="elbow" body2="hand"/>
+    <exclude body1="forearm_roll" body2="wrist_pitch"/>
+    <exclude body1="forearm_roll" body2="wrist_roll"/>
+    <exclude body1="forearm_roll" body2="hand"/>
+    <exclude body1="wrist_pitch" body2="wrist_roll"/>
+    <exclude body1="wrist_pitch" body2="hand"/>
+    <exclude body1="wrist_roll" body2="hand"/>
+  </contact>
+
+  <tendon>
+    <fixed name="grip_coupling">
+      <joint joint="fl" coef="1"/>
+      <joint joint="fr" coef="-1"/>
+    </fixed>
+  </tendon>
+  <equality>
+    <tendon name="grip_symmetry" tendon1="grip_coupling" polycoef="0 0 0 0 0"
+            solimp="0.95 0.99 0.001" solref="0.004 1"/>
+  </equality>
+
+  <actuator>
+    <motor class="arm_motor" name="a_j1" joint="j1"/>
+    <motor class="arm_motor" name="a_j2" joint="j2"/>
+    <motor class="arm_motor" name="a_j3" joint="j3"/>
+    <motor class="arm_motor" name="a_j4" joint="j4" ctrlrange="-60 60"/>
+    <motor class="arm_motor" name="a_j5" joint="j5" ctrlrange="-60 60"/>
+    <motor class="arm_motor" name="a_j6" joint="j6" ctrlrange="-40 40"/>
+    <!-- Grip saturates at 45 N, below the 70 N that counts as crushing a part. -->
+    <motor name="a_grip" joint="fl" gear="1" ctrlrange="-45 45"/>
+  </actuator>
+
+  <sensor>
+    <force  name="wrist_force"  site="ft"/>
+    <torque name="wrist_torque" site="ft"/>
+    <touch  name="touch_l" site="fl_touch"/>
+    <touch  name="touch_r" site="fr_touch"/>
+    <jointpos name="q_j1" joint="j1"/>
+    <jointpos name="q_j2" joint="j2"/>
+    <jointpos name="q_j3" joint="j3"/>
+    <jointpos name="q_j4" joint="j4"/>
+    <jointpos name="q_j5" joint="j5"/>
+    <jointpos name="q_j6" joint="j6"/>
+    <jointvel name="v_j1" joint="j1"/>
+    <jointvel name="v_j2" joint="j2"/>
+    <jointvel name="v_j3" joint="j3"/>
+    <jointvel name="v_j4" joint="j4"/>
+    <jointvel name="v_j5" joint="j5"/>
+    <jointvel name="v_j6" joint="j6"/>
+    <jointpos name="q_grip" joint="fl"/>
+    <framepos name="tcp_pos" objtype="site" objname="tcp"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 -0.35 0.85 0 0.95 0 0.030 0.030
+                           0.420 -0.290 0.446 1 0 0 0
+                           0.420 -0.230 0.446 1 0 0 0
+                           0.420 -0.170 0.446 1 0 0 0
+                           1.60 1.20 0.011 1 0 0 0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,12 @@
+{
+  "uuid": "f6bbe179-0898-49e6-b57e-be70ed1bd558",
+  "participant_name": "usede-wss",
+  "project_name": "Backstop — Fault Detection and Recovery in MuJoCo",
+  "ai_agent": "Claude Code",
+  "entrypoints": {
+    "tests": "python tests/test_cell.py",
+    "results": "python tools/run_eval.py --seeds 32",
+    "demo": "python tools/record_demo.py --seed 8",
+    "calibration": "python tools/calibrate_grip.py"
+  }
+}
